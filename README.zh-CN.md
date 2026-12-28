@@ -1,6 +1,6 @@
 # FatePal 排盘实验室
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [开发者指南](https://fatepal.ai/developers) · [下载离线版](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
+[**在线试算**](https://prcrecluse.github.io/fatepal/#lang=zh-CN) · [English](README.md) · [繁體中文](README.zh-TW.md) · [开发者指南](https://fatepal.ai/developers) · [下载离线版](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
 
 FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对照工具。固定出生时间、时差和坐标，每次只改一个条件，就能看到哪些字段变化。比较结果可以下载成 JSON，三套中文解读各有 13 章，每章都能展开核对依据。
 

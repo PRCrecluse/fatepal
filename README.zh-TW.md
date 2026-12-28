@@ -1,6 +1,6 @@
 # FatePal 排盤實驗室
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [開發者指南](https://fatepal.ai/zh-tw/developers) · [下載離線版](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
+[**線上試算**](https://prcrecluse.github.io/fatepal/#lang=zh-TW) · [English](README.md) · [简体中文](README.zh-CN.md) · [開發者指南](https://fatepal.ai/zh-tw/developers) · [下載離線版](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
 
 FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。想知道兩份命盤為什麼不同，先固定其他條件，只改動一項設定。你可以逐欄查看差異，或開啟其中一張命盤，查閱各章引用的星曜、宮位與干支。
 

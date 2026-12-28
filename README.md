@@ -1,10 +1,12 @@
 # FatePal Chart Lab
 
-[简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
+[**Try the live comparison**](https://prcrecluse.github.io/fatepal/) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
 
-**FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
+**FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu (Ziwei) and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
 
 [Explore 168 paired cases](docs/cases.md) · [Look up 147 rules](docs/rules.md) · [Use the JavaScript API](docs/api.md) · [Connect an MCP client](docs/agents.md)
+
+[Open FPX-001 in the browser](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en) · [Compare the New York clock rollback](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) · [Watch a rising sign change](https://prcrecluse.github.io/fatepal/#case=FPX-099&lang=en)
 
 ## Why can two charts disagree after 23:00?
 

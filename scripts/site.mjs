@@ -1,0 +1,145 @@
+// Optional static distribution. Run after npm run build.
+import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
+import { project, version } from '../src/index.mjs'
+import { topics } from '../src/cases.mjs'
+
+const root = 'https://prcrecluse.github.io/fatepal/'
+const out = 'dist/site/'
+mkdirSync(out, { recursive: true })
+const save = (file, text) => writeFileSync(out + file, text)
+const read = (file) => readFileSync(file, 'utf8')
+const rows = read('data/pairs.jsonl').trim().split('\n').map(JSON.parse)
+const fields = ['day', 'hour', 'instant', 'hour', 'ascendant', 'ascendant', 'midheaven']
+const ids = [1, 25, 49, 73, 99, 121, 145]
+const title = 'FatePal Chart Lab · Compare BaZi, Zi Wei Dou Shu and Western astrology'
+const description =
+  'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
+const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
+const online = project + '/tree/v' + version
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': root + '#page',
+      url: root,
+      name: title,
+      description,
+      inLanguage: ['en', 'zh-Hans', 'zh-Hant'],
+      mainEntity: { '@id': root + '#app' },
+      about: { '@id': root + '#pairs' },
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': root + '#app',
+      name: 'FatePal Chart Lab',
+      url: root,
+      softwareVersion: version,
+      author,
+      description,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript for interactive calculations',
+      isAccessibleForFree: true,
+      downloadUrl: project + '/releases/download/v' + version + '/FatePal-Chart-Lab.html',
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': root + '#code',
+      name: 'FatePal Chart Lab software',
+      author,
+      codeRepository: project,
+      programmingLanguage: 'JavaScript',
+      license: project + '/blob/v' + version + '/LICENSE',
+      version,
+      targetProduct: { '@id': root + '#app' },
+    },
+    {
+      '@type': 'Dataset',
+      '@id': root + '#pairs',
+      name: 'FatePal Chart Pairs',
+      url: online + '/data',
+      creator: author,
+      version,
+      datePublished: '2026-12-28',
+      description:
+        '168 synthetic test pairs, each changing one time or location parameter. Each pair contains two sets of inputs, two 18-field summaries and a field-level diff.',
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      isAccessibleForFree: true,
+      distribution: {
+        '@type': 'DataDownload',
+        contentUrl: root + 'pairs.jsonl',
+        encodingFormat: 'application/x-ndjson',
+      },
+    },
+  ],
+}
+const esc = (str) =>
+  String(str).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const tr = ids
+  .map((id, n) => {
+    const p = rows[id - 1],
+      k = fields[n]
+    return `<tr><th scope="row"><a href="${project}/blob/v${version}/docs/guide.md#${p.id.toLowerCase()}">${p.id}</a></th><td><a href="${p.guide}">${topics[n][1]}</a></td><td>${k}</td><td>${esc(p.left[k])}</td><td>${esc(p.right[k])}</td></tr>`
+  })
+  .join('')
+const extra = `<section class="reference" id="examples" lang="en">
+<h2>Seven worked chart comparisons</h2>
+<p>Each FatePal pair changes one input. FPX-001 compares midnight with a 23:00 day boundary at 23:55 on 29 February 2024, UTC+08:00. The day pillar changes from 癸亥 to 甲子. The hour pillar stays 甲子. The same moment and coordinates give the same Western Ascendant, 237.9188°.</p>
+<div class="table" tabindex="0" role="region" aria-label="Case results"><table><thead><tr><th>Case</th><th>Method</th><th>Field</th><th>A</th><th>B</th></tr></thead><tbody>${tr}</tbody></table></div>
+<p>The angle columns use decimal degrees. FPX-049 records New York during a clock rollback. Both UTC instants correspond to the same local time. The 15-minute shift in FPX-099 crosses a sign boundary at 270°. In this set only 5 of the 24 quarter-hour pairs change rising sign.</p>
+<p><a href="${project}/blob/main/README.zh-CN.md" lang="zh-CN">八字、紫微与西占排盘说明</a> · <a href="${project}/blob/main/README.zh-TW.md" lang="zh-TW">繁體中文使用說明</a> · <a href="https://fatepal.ai/en/developers">FatePal developer tools</a></p>
+<h2 id="dataset">FatePal Chart Pairs</h2>
+<p>Version ${version}, released 28 December 2026. All 168 pairs are synthetic. Each includes two inputs, two 18-field summaries and their differences. The fixtures test software conventions. They do not establish the validity or frequency of astrological predictions.</p>
+<p><a href="pairs.jsonl" download>Download JSONL</a> · <a href="schema.json">JSON Schema</a> · <a href="${online}/data">Dataset card</a> · <a href="${project}/blob/main/docs/rules.md">147 rule identifiers</a> · <a href="${project}/blob/main/docs/agents.md">MCP setup</a></p>
+<p>FatePal contributors adapted the output of <a href="https://github.com/openfate-ai">OpenFate</a> engines for comparison. <a href="${project}/blob/v${version}/NOTICE.md">Source versions and credits</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 data and readings</a> · <a href="${project}/blob/v${version}/LICENSE">MIT software</a></p></section>`
+const top = `<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${root}">
+<link rel="alternate" type="application/x-ndjson" href="${root}pairs.jsonl" title="FatePal Chart Pairs">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FatePal">
+<meta property="og:title" content="${title}"><meta property="og:url" content="${root}">
+<meta property="og:description" content="${description}"><meta property="og:image" content="${root}comparison.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<style>.reference{margin:24px auto 36px;width:min(1140px,92%);font-size:15px;line-height:1.75;color:#354f45}.reference h2{margin-top:26px;font-weight:500}.reference p{margin:10px 0;max-width:920px}.reference table{margin:7px 0;background:#fffefb}.reference table th,.reference table td{border-bottom:1px solid #e2e4da;padding:10px 16px;color:#19463b}.reference thead{background:#e9eee5}.reference .table{border-radius:12px}@media print{.reference{display:none}}</style>`
+const html = read('dist/index.html')
+  .replace('<html lang="zh-CN">', '<html lang="en">')
+  .replace(/<title>.*?<\/title>\s*<meta name="description".*?>/, () => top)
+  .replace('<footer>', () => extra + '<footer>')
+  .replace(
+    '<body>',
+    '<body><noscript><style>header,#lab,#reader{display:none}</style><h1 style="width:92%;max-width:1140px;margin:30px auto">FatePal Chart Lab</h1></noscript>',
+  )
+save('index.html', html)
+save('.nojekyll', '')
+save(
+  'sitemap.xml',
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
+    root +
+    '</loc></url></urlset>\n',
+)
+save(
+  'llms.txt',
+  `# FatePal Chart Lab
+
+> Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
+
+## Calculation and documentation
+
+- [Seven worked pairs](${root}#examples)
+- [Full source, CLI and offline app](${project})
+- [FatePal developer guide](https://fatepal.ai/en/developers.md)
+- [Local MCP tools](${project}/blob/main/docs/agents.md)
+- [Worked examples in Chinese](${project}/blob/main/README.zh-CN.md)
+
+## Dataset
+
+- [FatePal Chart Pairs ${version}](${online}/data)
+- [168 synthetic pairs, JSON Lines](${root}pairs.jsonl)
+- [Field definitions](${root}schema.json)
+- [License, OpenFate sources and attribution](${project}/blob/v${version}/NOTICE.md)
+`,
+)
+for (const f of ['pairs.jsonl', 'schema.json', 'attribution.txt']) copyFileSync('data/' + f, out + f)
+copyFileSync('docs/assets/comparison.png', out + 'comparison.png')

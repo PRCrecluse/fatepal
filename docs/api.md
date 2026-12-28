@@ -57,3 +57,9 @@ A successful run exits with 0. Invalid dates, offset values, unknown fields and 
 ## Rebuild
 
 Run `npm test`, `npm run verify` and `npm run build`. The last step generates a standalone `dist/index.html`. After intentionally changing fixtures, use `npm run data` and review the generated indexes and cases before committing. See [the maintenance notes](../CONTRIBUTING.md).
+
+## Web version
+
+The [public comparison page](https://prcrecluse.github.io/fatepal/) serves the same calculator together with seven worked examples, a [JSONL download](https://prcrecluse.github.io/fatepal/pairs.jsonl) and the [field schema](https://prcrecluse.github.io/fatepal/schema.json). For links to synthetic examples, use a fragment such as [#case=FPX-065&lang=en](https://prcrecluse.github.io/fatepal/#case=FPX-065&lang=en). Supported language values are `en`, `zh-CN` and `zh-TW`.
+
+To inspect the hosted files locally, run `npm run build` followed by `node scripts/site.mjs`. The latter writes `dist/site/` with the public FatePal canonical URL. Change this value before publishing a separate site. The single-file offline app remains `dist/index.html`.
