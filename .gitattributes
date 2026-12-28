@@ -8,3 +8,7 @@ docs/rules.md linguist-generated
 
 *.parquet binary
 data/checks/cases.jsonl linguist-generated
+
+experiments/solar/clocks.csv linguist-generated
+experiments/solar/comparisons.jsonl linguist-generated
+experiments/solar/summary.json linguist-generated

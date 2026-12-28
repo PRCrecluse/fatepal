@@ -26,6 +26,14 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 [打开可运行的 Notebook](examples/chart_comparisons.ipynb) · [查看七组实验的统计图](docs/assets/field-changes.png) · [用 Python 核对 216 条数据](docs/huggingface.md)
 
+## 出生时区回拨，四柱和紫微斗数会一起变吗？
+
+以纽约的两个 01:30 为例，按钟表时间排盘，两次都是乙丑时，命宫都在戌。两边都改用真太阳时后，八字取时为 00:50:20 和 01:50:20，时柱分别是甲子、乙丑，紫微命宫分别在亥、戌。两次的上升点分别为 152.4349° 和 164.2864°，校正前后各自保持不变。
+
+24 组回拨样例中，按钟表时间排盘，时柱都相同。两边都改用真太阳时，12 组的时柱和命宫地支出现差异。这个比例只适用于实验样例。
+
+[逐项比较四次排盘](https://prcrecluse.github.io/fatepal/zh-cn/solar-time/#case=FPX-049) · [144 组实验索引](https://prcrecluse.github.io/fatepal/zh-cn/solar-time/index.md) · [下载 576 行计算数据](https://prcrecluse.github.io/fatepal/solar-time/clocks.csv) · [复算程序](experiments/solar/README.md)
+
 ## 纽约时钟回拨，月柱会变吗？
 
 2021 年 11 月 7 日，纽约有两个 01:30，分别对应 05:30 和 06:30 UTC。两次都在立冬之后。原报告直接用排盘时间查节气表，两次都是戊戌月。换算到同一时区再比较，两次都是己亥月。差异来自时间基准的选择。报告保留原月柱，并提示秒级起运时间不可用。

@@ -26,6 +26,14 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [開啟可執行的 Notebook](examples/chart_comparisons.ipynb) · [查看七組實驗的統計圖](docs/assets/field-changes.png) · [以 Python 核對 216 筆資料](docs/huggingface.md)
 
+## 時鐘往回撥時，八字時柱和紫微命宮都會改變嗎？
+
+以紐約的兩個 01:30 為例，依鐘錶時間排盤，兩次都是乙丑時，命宮都在戌。兩邊都改用真太陽時後，八字取時分別是 00:50:20 和 01:50:20，時柱分別為甲子和乙丑，紫微命宮也分別在亥和戌。兩次的上升點各為 152.4349° 和 164.2864°，校正前後各自維持不變。
+
+24 組時鐘往回撥的範例中，採用鐘錶時間時，每一組的兩個時柱都相同。改用真太陽時後，有 12 組的時柱和命宮地支出現差異。這個比例只適用於這批範例。
+
+[逐欄看四次排盤](https://prcrecluse.github.io/fatepal/zh-tw/solar-time/#case=FPX-049) · [144 組範例索引](https://prcrecluse.github.io/fatepal/zh-tw/solar-time/index.md) · [下載 576 筆計算資料](https://prcrecluse.github.io/fatepal/solar-time/clocks.csv) · [驗算程式](experiments/solar/README.md)
+
 ## 紐約時鐘撥慢一小時，月柱會改變嗎？
 
 2021 年 11 月 7 日，紐約出現兩次 01:30，分別對應 05:30 和 06:30 UTC。兩個時刻都已過立冬。原報告直接拿排盤時間查表，兩筆的月柱都是戊戌。把出生時間和交節時間換算到同一時區後，兩筆都是己亥。差異來自採用的時間基準。報告保留原有月柱，並提醒起運時間無法精確到秒。

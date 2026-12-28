@@ -1,5 +1,10 @@
 # Changelog
 
+## Solar Time Comparisons 1.0.0 on main · 2026-12-28
+
+- Repeat 144 existing pairs with apparent solar time enabled on both sides. Publish the [four-way comparison](experiments/solar/README.md) with CSV, JSONL, independent checks and localized guides.
+- Keep the original Chart Pairs, the calculator, the MCP tools, the offline downloads and the Hugging Face package unchanged.
+
 ## Local Hugging Face packaging on main · 2026-12-28
 
 - Build two dataset folders and one static Space from local sources with fixed ZIP metadata. [Verify](huggingface/README.md) all 20 files and each field of 216 records offline.

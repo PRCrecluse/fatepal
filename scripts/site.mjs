@@ -1,5 +1,6 @@
 // Optional static distribution. Run after npm run build.
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
+import { buildSolar } from './solar.mjs'
 import { buildVerification } from './verification.mjs'
 import { project, version, appVersion } from '../src/index.mjs'
 import { topics } from '../src/cases.mjs'
@@ -18,7 +19,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root)]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -102,6 +103,9 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="verification">Why can the month pillar differ at a clock rollback?</h2>
 <p>In New York and Los Angeles on 7 November 2021, the local chart clock gives 戊戌. The two UTC instants in each pair both follow the solar term and give 己亥. The report keeps the original month and names the difference.</p>
 <p><a href="verification/">Check the 336 inputs against Skyfield, JPL DE421 and named time zones</a> · <a href="zh-cn/verification/" lang="zh-CN">复核节气与月柱</a> · <a href="zh-tw/verification/" lang="zh-TW">核對節氣與月柱</a></p>
+<h2 id="solar-experiments">Can true solar time change the hour pillar?</h2>
+<p>For the 24 pairs of repeated local times, the hour pillars agree in all 24 using civil time. Recalculate both sides with apparent solar time and the hour pillars differ in 12 pairs. The Life palace branch in Zi Wei Dou Shu differs in the same 12 pairs.</p>
+<p><a href="solar-time/">Explore 144 comparisons</a> · <a href="zh-cn/solar-time/" lang="zh-CN">真太阳时与时柱对照</a> · <a href="zh-tw/solar-time/" lang="zh-TW">真太陽時與時柱對照</a></p>
 <h2 id="dataset">FatePal Chart Pairs</h2>
 <p>Version ${version}, released 28 December 2026. All 168 pairs are synthetic. Each includes two inputs, two 18-field summaries and their differences. The fixtures test software conventions. They do not establish the validity or frequency of astrological predictions.</p>
 <p><a href="data/">Explore the results and filter by field</a> · <a href="zh-cn/data/" lang="zh-CN">逐项筛选三盘数据</a> · <a href="zh-tw/data/" lang="zh-TW">逐欄篩選三盤資料</a></p>
@@ -152,6 +156,12 @@ save(
 - [Worked examples in Chinese](${project}/blob/main/README.zh-CN.md)
 
 ## Time, solar terms and sky positions
+
+- [Civil vs apparent solar time for 144 paired inputs](${root}solar-time/index.md)
+- [真太阳时与时柱对照](${root}zh-cn/solar-time/index.md)
+- [真太陽時與時柱對照](${root}zh-tw/solar-time/index.md)
+- [Four chart calculations per pair, CSV](${root}solar-time/clocks.csv)
+- [All 18 field comparisons per pair, JSONL](${root}solar-time/comparisons.jsonl)
 
 - [Clock conventions and independent position checks](https://prcrecluse.github.io/fatepal/verification/index.md)
 - [时刻与节气复核](https://prcrecluse.github.io/fatepal/zh-cn/verification/index.md)

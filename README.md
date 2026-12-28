@@ -43,6 +43,14 @@ They changed different pillars in these tests. Of **24 day boundary comparisons*
 
 **繁體中文**　[FPX-001](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-001-note) 的出生時間是 23:55。改用子初換日後，日柱由癸亥變成甲子，紫微安星日期也往後移一天。這一組的時柱仍是甲子。[核對回撥時刻與交節時間](https://prcrecluse.github.io/fatepal/zh-tw/verification/)。
 
+**出生时区回拨，四柱和紫微斗数会一起变吗？** 纽约 2021 年 11 月 7 日的两个 01:30 相隔一小时。按钟表时间排盘，两次都是乙丑时，命宫都在戌。改用真太阳时后，八字取时为 00:50:20 和 01:50:20，时柱分别是甲子和乙丑，紫微命宫分别在亥和戌。[查看四次排盘](https://prcrecluse.github.io/fatepal/zh-cn/solar-time/#case=FPX-049) · [繁體中文對照](https://prcrecluse.github.io/fatepal/zh-tw/solar-time/#case=FPX-049)
+
+## Does true solar time change a BaZi hour pillar during a clock rollback?
+
+In 24 repeated-time pairs, A and B produced the same hour pillar in every civil-time comparison. Switch **both** sides to apparent solar time and the two hour pillars differ in 12 pairs. The Zi Wei Life palace branch differs in those same 12 pairs. These are deliberately selected examples.
+
+[Compare 144 pairs across 18 fields](https://prcrecluse.github.io/fatepal/solar-time/) · [Reproduce the four calculations for New York](experiments/solar/README.md) · [Download 576 rows](https://prcrecluse.github.io/fatepal/solar-time/clocks.csv)
+
 ## Can a clock rollback change the month pillar?
 
 For the two New York readings of **01:30 on 7 November 2021**, the answer is no under either convention. The choice of clock scale matters. The report gives **戊戌** for both readings. Comparing the UTC instants to the Winter Commences solar term gives **己亥** for both. The reading keeps its original pillars and flags the fallback estimate for luck-cycle timing.
