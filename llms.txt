@@ -15,7 +15,16 @@
 - [八字與紫微斗數 MCP 工具，含紐約時鐘回撥範例](https://prcrecluse.github.io/fatepal/zh-tw/mcp/index.md)
 - [17 citable JSON cases, exact URLs and SHA-256](https://prcrecluse.github.io/fatepal/birth-time/cases/index.json)
 - [New York 01:30, observations at /rows/10 and /rows/31](https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json)
-- [Local MCP tools](https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md)
+- [12 MCP tools restricted to public examples](https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md)
+- [Seven optional tools for a local birth chart, with fifteen reproducible requests](https://prcrecluse.github.io/fatepal/local-mcp/index.md)
+- [本机排盘、重复时刻与起运时间](https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/index.md)
+- [本機排盤、重複時刻與起運時間](https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/index.md)
+- [Replay the local requests in order](https://prcrecluse.github.io/fatepal/local-mcp/requests.jsonl)
+- [Input schemas for the optional Node.js server](https://prcrecluse.github.io/fatepal/local-mcp/tools.json)
+- [Why six Zi Wei rules cannot match under the pinned placement profile](https://prcrecluse.github.io/fatepal/ziwei-rules/index.md)
+- [紫微斗数安星条件和一分钟对照](https://prcrecluse.github.io/fatepal/zh-cn/ziwei-rules/index.md)
+- [紫微斗數安星條件與一分鐘比對](https://prcrecluse.github.io/fatepal/zh-tw/ziwei-rules/index.md)
+- [Run the same synthetic tasks against two open-source stdio servers](https://github.com/PRCrecluse/fatepal/tree/local-mcp-v1.5.0/experiments/stdio-comparison)
 - [Worked examples in Chinese](https://github.com/PRCrecluse/fatepal/blob/main/README.zh-CN.md)
 
 ## Time, solar terms and sky positions

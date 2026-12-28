@@ -18,6 +18,8 @@
 
 [FPX-001](https://prcrecluse.github.io/fatepal/zh-cn/patterns/#FPX-001) · [FPX-099](https://prcrecluse.github.io/fatepal/zh-cn/patterns/#FPX-099)
 
+[六个紫微格局在这套排盘设定下为何没有命中例](https://prcrecluse.github.io/fatepal/zh-cn/ziwei-rules/index.md)
+
 ## 如何复算
 
 在 FatePal 源码目录用 Node.js 20 或更高版本运行 npm ci --ignore-scripts，再执行各条命令。FPX 示例也支持 MCP 工具 explain_pattern。补充时刻仅支持在本地源码目录复算。

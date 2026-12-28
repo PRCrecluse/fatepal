@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ct8Aeby74j2SI4R8TekxiyMHk7oDw9uCHuO+NaSIdMY='; script-src 'sha256-E5MLrTZjexUkFD3+okb5EiAb8+fEZtwo7tbC/zOVSGk=' 'sha256-4Fu3YJMfQG6Sdy6AfEpG+ix2t9rSSC6y0Ni9mZKmB30='; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:">
+<meta name="referrer" content="no-referrer">
+<title>Why six Zi Wei Dou Shu patterns never match in this profile · FatePal</title>
+<meta name="description" content="For each of six Zi Wei Dou Shu rules, the required placements conflict. Move the clock by one minute to see which checks pass separately and why they cannot all pass together.">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/ziwei-rules/"><link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/ziwei-rules/index.md">
+<link rel="alternate" hreflang="en" href="https://prcrecluse.github.io/fatepal/ziwei-rules/"><link rel="alternate" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/ziwei-rules/"><link rel="alternate" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/ziwei-rules/"><link rel="alternate" hreflang="x-default" href="https://prcrecluse.github.io/fatepal/ziwei-rules/">
+<meta property="og:title" content="Why six Zi Wei Dou Shu patterns never match in this profile"><meta property="og:description" content="For each of six Zi Wei Dou Shu rules, the required placements conflict. Move the clock by one minute to see which checks pass separately and why they cannot all pass together.">
+<meta property="og:url" content="https://prcrecluse.github.io/fatepal/ziwei-rules/"><meta property="og:type" content="website">
+<style>* { box-sizing: border-box; }
+:root {
+  --ink: #173733;
+  --muted: #47635b;
+  --jade: #165b4e;
+  --olive: #e4eee5;
+  --line: #cddbd3;
+  --ochre: #894927;
+  --paper: #f7f7f1;
+  --cream: #fff3dc;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.61 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  scroll-padding-top: 1rem;
+}
+body,h1,h2,h3,h4,h5,p,ul,fieldset,pre { margin: 0; }
+body { max-width: 74rem; margin-inline: auto; padding-inline: clamp(.9rem, 4vw, 3rem); overflow-wrap: anywhere; }
+a { color: var(--jade); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--ochre); }
+button,summary,label { cursor: pointer; }
+button { color: var(--jade); font: inherit; }
+button:focus-visible, summary:focus-visible, a:focus-visible, .choice:focus-visible + label {
+  outline: .18rem solid #b35a25; outline-offset: .22rem;
+}
+.sr,.skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); white-space: nowrap; overflow: hidden; }
+.skip:focus { display: block; padding: .8rem; }
+code,pre { font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; font-size: .9em; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mast,footer,nav,.brand,.guide-head,.rule-head,.replay-row,.legend,.link-pair { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.1rem; }
+.mast,footer,.guide-head,.rule-head,.replay-row { justify-content: space-between; }
+.mast,footer { padding-block: 1.05rem; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.brand { color: var(--ink); font-size: 1.18rem; font-weight: 750; gap: .55rem; text-decoration: none; }
+.mast nav { margin-left: auto; margin-right: 1rem; }
+[aria-current=page] { color: var(--ink); font-weight: 720; text-decoration: none; }
+.hero { display: grid; grid-template-columns: minmax(0,1.28fr) minmax(0,1fr); align-items: center; gap: clamp(1.6rem,5vw,4.8rem); padding-block: clamp(1.8rem,4vw,3.6rem); }
+.eyebrow,.date { color: var(--ochre); font-size: .82rem; letter-spacing: .065em; font-weight: 730; }
+h1,h2 { font-family: Georgia, 'Times New Roman', 'Songti SC', 'Songti TC', serif; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem,4.5vw,3.55rem); line-height: 1.1; letter-spacing: -.02em; margin: .8rem 0 1.1rem; font-weight: 600; }
+h1 span { display: inline-block; }
+h2 { font-size: clamp(1.6rem,3.4vw,2.2rem); line-height: 1.22; font-weight: 600; }
+h3 { font-size: 1.07rem; line-height: 1.42; }
+:lang(zh-CN) h1,:lang(zh-TW) h1 { line-height: 1.25; letter-spacing: .005em; }
+.lead { max-width: 60ch; font-size: clamp(1rem,1.75vw,1.1rem); }
+.quick { margin-top: 1.35rem; font-size: .93rem; font-weight: 610; }
+.opening { background: #164e43; color: #fffdf3; padding: clamp(1.15rem,2.5vw,1.75rem); border-radius: 1rem; }
+.opening h2 { font-family: inherit; font-weight: 630; font-size: 1.23rem; }
+.opening p { color: #e3efe7; font-size: .92rem; line-height: 1.55; margin: .85rem 0 .45rem; }
+.opening .date { margin: 0 0 .32rem; color: #c3e4d6; font-size: .78rem; }
+.opening a { color: #ffdaa1; font-weight: 680; font-size: .92rem; }
+.opening a:focus-visible { outline-color: #ffdaa1; }
+table { width: 100%; border-collapse: collapse; text-align: center; }
+th { text-align: start; }
+th:not(:first-child) { text-align: center; }
+.opening table { margin-top: .78rem; font-size: .87rem; line-height: 1.36; }
+.opening th,.opening td { padding: .43rem .04rem; border-bottom: 1px solid #49766a; }
+.opening thead th { color: #c6e5d8; font-size: .84rem; }
+.opening th:first-child { width: 54%; font-weight: 550; }
+.opening td { white-space: nowrap; }
+.flag-matched { color: #a9efc5; }
+.flag-miss { color: #ffcf9d; }
+.guide { border-block: 1px solid var(--line); padding-block: 1.4rem; }
+.guide h2 { font: inherit; font-weight: 720; font-size: 1.05rem; }
+.guide p,.guide-head a { color: var(--muted); font-size: .91rem; }
+.toc { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: stretch; gap: .55rem; margin: .8rem 0 1rem; }
+.toc a { display: flex; gap: .6rem; align-items: center; padding: .7rem .75rem; font-size: .88rem; line-height: 1.36; text-decoration: none; border: 1px solid var(--line); border-radius: .55rem; background: #fff; }
+.toc b { font-weight: 620; }
+.toc a:hover { border-color: var(--jade); background: var(--olive); }
+.toc span { flex-shrink: 0; white-space: nowrap; font-size: .77rem; font-weight: 720; color: var(--ochre); }
+.toc a:last-child { background: #f9eedb; border-color: #dfc7a6; color: #723d22; }
+.example { margin-block: 1.55rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem,3vw,2.05rem); }
+.example:target { border-color: var(--jade); box-shadow: 0 0 0 2px var(--olive); }
+.rule-head { align-items: flex-start; gap: .75rem; }
+.rule-head h2 { margin-top: .32rem; }
+.rule-head h2 a { color: var(--ink); text-decoration: none; }
+.rule-head h2 a:hover { text-decoration: underline; }
+.rule-head h2 span { color: var(--muted); font-size: .7em; font-weight: 520; }
+.rule-head>div:first-child { flex: 1 1 24rem; }
+.link-pair { font-size: .86rem; gap: .46rem 1rem; }
+.permalink { text-decoration: none; color: var(--muted); }
+.story { margin: .85rem 0 1.25rem; max-width: 90ch; }
+.switch { min-inline-size: 0; padding: 0; border: 0; }
+.switch-label { display: inline-block; margin-right: .85rem; font-weight: 600; color: var(--muted); font-size: .84rem; }
+.choice + label { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 2.6rem; min-width: 5.4rem; border: 1px solid #98afa3; border-radius: .46rem; color: var(--jade); margin-right: .28rem; font-weight: 720; }
+.choice + label:hover { background: var(--olive); }
+.choice:checked + label { color: white; background: var(--jade); border-color: var(--jade); }
+.choice-0:checked ~ .pair :is(.map-1,.instant-1),
+.choice-1:checked ~ .pair :is(.map-0,.instant-0) { display: none; }
+.pair { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); align-items: center; gap: clamp(1.6rem,4vw,3.6rem); margin: 1.15rem 0; }
+.diagram { min-width: 0; width: 100%; max-width: 27.5rem; justify-self: center; }
+.map { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: repeat(4,minmax(4.7rem,1fr)); gap: .27rem; aspect-ratio: 1; }
+.center,.cell { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: .54rem; }
+.cell { background: #f7f8f3; color: #657970; border: 1px solid #d7e1d9; line-height: 1.4; padding: .15rem; }
+.cell b { font: 500 clamp(1.1rem,2.05vw,1.45rem)/1.14 'Songti SC','Songti TC',serif; }
+.cell span { font-size: .81rem; font-weight: 660; }
+.cell.placed { background: #e3eee7; color: #174f42; border-color: #bbd5c6; }
+.cell.near { background: var(--cream); color: #7d421e; border: 1px dashed #ae7738; }
+.cell.focus { color: white; background: var(--jade); border: 2px solid var(--jade); }
+.cell.focus.near { box-shadow: inset 0 0 0 2px #f6ce8c; }
+.center { grid-column: 2 / span 2; grid-row: 2 / span 2; text-align: center; background: #f4f5ee; color: var(--ink); border: 1px solid var(--line); }
+.center>span { font-size: .8rem; color: var(--muted); }
+.center b { font: 600 clamp(1.8rem,3.5vw,2.6rem)/1.28 Georgia,serif; }
+.center strong { margin-top: .23rem; font-size: .9rem; }
+.center code { font-size: .82rem; color: var(--muted); }
+.legend,.instant { color: var(--muted); justify-content: center; text-align: center; font-size: .8rem; }
+.legend { margin-top: .78rem; gap: .28rem .8rem; }
+.swatch { display: inline-flex; align-items: center; gap: .35rem; }
+.swatch::before { content: ''; display: inline-block; width: .84rem; height: .84rem; background: var(--jade); border-radius: .19rem; }
+.swatch.zone::before { background: var(--cream); border: 1px dashed #a46c30; }
+.instant { margin-top: .2rem; }
+.matrix { font-size: .91rem; line-height: 1.38; table-layout: fixed; }
+.matrix th,.matrix td { padding: .42rem .32rem; border-bottom: 1px solid #dae4dd; }
+.matrix th { font-weight: 530; }
+.matrix th:first-child { width: 56%; }
+.matrix thead th { font-weight: 720; color: var(--muted); }
+.matrix .positions td { font-size: 1rem; font-weight: 630; }
+.matrix .rule-heading th { font-weight: 690; font-size: .85rem; padding-top: .85rem; color: var(--jade); }
+.matrix .nested th { padding-left: 1.15rem; font-size: .86rem; color: var(--muted); }
+.matrix .group th { font-weight: 680; }
+.matrix td[data-result] { font-size: .86rem; white-space: nowrap; }
+.matrix td[data-result=miss],.matrix td[data-status=miss] { color: #854521; }
+.matrix td[data-result=matched],.matrix td[data-status=matched] { color: var(--jade); }
+.matrix .full th,.matrix .full td { font-weight: 710; border-bottom: 0; padding-top: .58rem; }
+.matrix .full code { display: block; font-size: .83rem; font-weight: 500; }
+.choice-0:checked ~ .pair tr>:nth-child(2),
+.choice-1:checked ~ .pair tr>:nth-child(3) { background: #edf5ef; }
+.choice-0:checked ~ .pair thead th:nth-child(2),
+.choice-1:checked ~ .pair thead th:nth-child(3) { background: var(--jade); color: white; border-radius: .38rem .38rem 0 0; }
+.reason { background: #f0f5ed; padding: 1rem 1.2rem; border-radius: .7rem; margin-block: 1.25rem 1rem; }
+.reason h3 { font-size: .91rem; font-weight: 720; color: var(--jade); margin-bottom: .22rem; }
+.reason p { font-size: .97rem; }
+.formula,.peer { display: inline-block; color: var(--jade); margin-top: .6rem; font-weight: 660; }
+.comparison { border-color: #dec59f; }
+.comparison .reason { background: #fbf3e6; }
+.note { font-size: .93rem; color: var(--muted); margin-bottom: 1rem; }
+details { border-top: 1px solid var(--line); }
+summary { font-weight: 620; padding-block: .8rem; color: var(--jade); font-size: .94rem; }
+.detail { font-size: .88rem; color: var(--muted); padding-bottom: 1rem; }
+.evidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.4rem; }
+.evidence section { min-width: 0; }
+.evidence h4 { margin: 1rem 0 .35rem; font-size: .92rem; color: var(--ink); }
+.evidence h5 { font-size: .86rem; margin: .75rem 0 .25rem; color: var(--ink); }
+.evidence ul { padding-left: 1.15rem; }
+.evidence pre { background: #f5f7f3; border-radius: .4rem; padding: .6rem; }
+.sha { word-break: break-all; }
+.replay-row { gap: .6rem 1rem; font-size: .86rem; }
+.command { display: flex; align-items: center; gap: .8rem; justify-content: space-between; border: 1px solid var(--line); border-radius: .52rem; background: #f6f8f4; padding: .52rem .72rem; min-width: 0; }
+.replay-row .command { flex: 1 1 32rem; }
+.command pre { min-width: 0; line-height: 1.6; }
+.command code { font-size: 1em; }
+.command button { flex-shrink: 0; max-width: 7rem; font-size: .79rem; font-weight: 670; border-radius: .38rem; background: #fff; border: 1px solid #99b0a3; padding: .48rem .6rem; }
+.command button:hover { background: var(--olive); }
+.method,.sources { padding-block: 2rem; border-top: 1px solid var(--line); }
+.method p,.sources p { max-width: 90ch; margin-top: .9rem; }
+.method h3 { margin-top: 1.5rem; }
+.method .command,.sources nav { margin-top: .95rem; }
+.equation { display: grid; grid-template-columns: minmax(0,3.8fr) minmax(0,1fr); border-radius: .8rem; overflow: hidden; background: var(--olive); margin: 1.2rem 0; }
+.equation ul { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); padding: 0; list-style: none; }
+.equation li,.equation>div { position: relative; text-align: center; padding: 1.12rem .7rem; font-size: .82rem; }
+.equation li+li::before { content:'×'; position: absolute; left: -.28rem; top: 1.45rem; color: var(--muted); font-size: 1rem; }
+.equation b { display: block; font: 600 1.8rem/1.3 Georgia,serif; margin-bottom: .12rem; }
+.equation>div { background: var(--jade); color: #fff; }
+.sources p,footer { font-size: .9rem; color: var(--muted); }
+footer { border-top: 1px solid var(--line); border-bottom: 0; padding-bottom: 2rem; }
+@media (max-width: 60rem) {
+  .pair { gap: 1.45rem; }
+  .toc { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .matrix th:first-child { width: 51%; }
+  .matrix td[data-result] { font-size: .8rem; }
+}
+@media (max-width: 51rem) {
+  .hero,.pair,.evidence { grid-template-columns: minmax(0,1fr); }
+  .hero { gap: 1.35rem; }
+  .mast nav { margin: 0; }
+  .opening { max-width: none; }
+  .rule-head>div:first-child { flex-basis: 100%; }
+  .matrix th:first-child { width: 56%; }
+  .equation { grid-template-columns: 1fr; }
+  .equation>div { display: flex; justify-content: center; align-items: center; gap: .85rem; }
+}
+@media (max-width: 38rem) {
+  .mast nav { order: 3; width: 100%; gap: 1.25rem; }
+  .mast { font-size: .85rem; }
+  .toc { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .42rem; }
+  .toc a { font-size: .84rem; padding: .58rem; gap: .4rem; }
+  .example { padding: .94rem; margin-inline: -.23rem; }
+  .switch-label { display: block; margin-bottom: .42rem; }
+  .switch label { min-height: 2.8rem; min-width: 6.1rem; }
+  .map { grid-template-rows: repeat(4,minmax(4.12rem,1fr)); gap: .19rem; }
+  .cell { border-radius: .38rem; }
+  .cell b { font-size: 1.06rem; }
+  .cell span { font-size: .74rem; line-height: 1.24; }
+  .matrix th,.matrix td { padding: .42rem .2rem; }
+  .matrix th:first-child { width: 51%; }
+  .matrix { font-size: .88rem; }
+  .matrix .nested th { padding-left: .7rem; }
+  .matrix .full code { font-size: .76rem; }
+  .equation li { font-size: .75rem; padding: .85rem .18rem; line-height: 1.32; }
+  .equation li b { font-size: 1.42rem; }
+  .equation li+li::before { top: 1rem; }
+  .equation>div { padding: .7rem; }
+  .method .command { flex-direction: column; align-items: stretch; }
+  .method .command button { align-self: start; }
+}
+@media (max-width: 23rem) {
+  .matrix th:first-child { width: 47%; }
+  .matrix td[data-result] span { display: none; }
+  h1 span { font-size: min(2.1rem,10.6vw); }
+  .matrix .full code { font-size: .68rem; }
+  .center>span,.center code { font-size: .73rem; }
+  .toc { grid-template-columns: 1fr; }
+  .equation li { font-size: .7rem; }
+  .equation li+li::before { font-size: .82rem; left: -.2rem; }
+}
+@media print {
+  .mast nav,.quick,.link-pair,.guide,.replay-row,.command button,.switch-label,.choice + label,.legend,footer { display: none; }
+  body { max-width: none; padding: 0; color: #111; }
+  .map,.instant { display: none !important; }
+  .pair { display: block; }
+  .example { break-inside: avoid; border-color: #888; }
+  .hero { display: block; }
+  .opening { background: none; color: #111; }
+  .opening * { color: #111 !important; }
+}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://prcrecluse.github.io/fatepal/ziwei-rules/#page","url":"https://prcrecluse.github.io/fatepal/ziwei-rules/","name":"Why six Zi Wei Dou Shu patterns never match in this profile","description":"For each of six Zi Wei Dou Shu rules, the required placements conflict. Move the clock by one minute to see which checks pass separately and why they cannot all pass together.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"FatePal Chart Lab","url":"https://prcrecluse.github.io/fatepal/"},"mainEntity":{"@type":"ItemList","numberOfItems":7,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://prcrecluse.github.io/fatepal/ziwei-rules/#lights-emperor","name":"The lights and Zi Wei · 金輿扶駕","item":{"@type":"DefinedTerm","@id":"https://prcrecluse.github.io/fatepal/ziwei-rules/#lights-emperor","termCode":"lights-emperor","name":"The lights and Zi Wei","alternateName":"金輿扶駕","description":"The Sun is always three places behind Zi Wei. Whenever Zi Wei occupies Life, the Sun cannot be one of its two immediate neighbors."}},{"@type":"ListItem","position":2,"url":"https://prcrecluse.github.io/fatepal/ziwei-rules/#wealth-prison","name":"Wealth and Prison · 財與囚仇","item":{"@type":"DefinedTerm","@id":"https://prcrecluse.github.io/fatepal/ziwei-rules/#wealth-prison","termCode":"wealth-prison","name":"Wealth and Prison","alternateName":"財與囚仇","description":"Both stars follow Zi Wei. Wu Qu is four places back and Lian Zhen eight. The four-place gap rules out sharing any palace, including Life or Body."}},{"@type":"ListItem","position":3,"url":"https://prcrecluse.github.io/fatepal/ziwei-rules/#shade-seal-body","name":"Shelter and Seal supporting Body · 蔭印拱身","item":{"@type":"DefinedTerm","@id":"https://prcrecluse.github.io/fatepal/ziwei-rules/#shade-seal-body","termCode":"shade-seal-body","name":"Shelter and Seal supporting Body","alternateName":"蔭印拱身","description":"Property is three steps from Life. Body can be only 0, 2, 4, 6, 8 or 10 steps away. A second check also fails. The external meeting positions are 4, 6 and 8 steps from Body. Two adjacent stars cannot both occupy them."}},{"@type":"ListItem","position":4,"url":"https://prcrecluse.github.io/fatepal/ziwei-rules/#horse-and-blade","name":"Horse and Blade · 馬頭帶劍","item":{"@type":"DefinedTerm","@id":"https://prcrecluse.github.io/fatepal/ziwei-rules/#horse-and-blade","termCode":"horse-and-blade","name":"Horse and Blade","alternateName":"馬頭帶劍","description":"Across all 60 year stem–branch pairs the Horse occupies 寅, 巳, 申 or 亥. The Blade occupies 卯, 辰, 午, 未, 酉, 戌, 子 or 丑. The sets have no common branch."}},{"@type":"ListItem","position":5,"url":"https://prcrecluse.github.io/fatepal/ziwei-rules/#wealth-seal-lu","name":"Wealth and Seal flanking Lu · 財印夾祿","item":{"@type":"DefinedTerm","@id":"https://prcrecluse.github.io/fatepal/ziwei-rules/#wealth-seal-lu","termCode":"wealth-seal-lu","name":"Wealth and Seal flanking Lu","alternateName":"財印夾祿","description":"In this definition the two flanking stars are Tian Xiang and Tian Liang. They are one step apart. Stars flanking a central palace must be two steps apart across it."}},{"@type":"ListItem","position":6,"url":"https://prcrecluse.github.io/fatepal/ziwei-rules/#wealth-shade-seal","name":"Wealth and Shelter flanking the Seal · 財蔭夾印","item":{"@type":"DefinedTerm","@id":"https://prcrecluse.github.io/fatepal/ziwei-rules/#wealth-shade-seal","termCode":"wealth-shade-seal","name":"Wealth and Shelter flanking the Seal","alternateName":"財蔭夾印","description":"The difference between the positions of Wu Qu and Tian Xiang is always even. It can never be one step in either direction."}},{"@type":"ListItem","position":7,"url":"https://prcrecluse.github.io/fatepal/ziwei-rules/#blade-at-noon","name":"Arrow at Wu · 馬頭帶箭（午宮式）","item":{"@type":"DefinedTerm","@id":"https://prcrecluse.github.io/fatepal/ziwei-rules/#blade-at-noon","termCode":"blade-at-noon","name":"Arrow at Wu","alternateName":"馬頭帶箭（午宮式）","description":"Wu (午) names the branch of Life. A birth at noon is not required. This variant checks only that Life is at 午 and contains the Blade. The similarly named 馬頭帶劍 requires the Horse as well and misses both charts."}}]},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+</head><body id="top">
+<a class="skip" href="#guide">Skip to the comparisons</a>
+<header class="mast"><a class="brand" href="https://prcrecluse.github.io/fatepal/#lang=en"><svg width="34" height="34" aria-hidden="true" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#247462"/><circle cx="20" cy="20" r="12" stroke="#247462"/><path d="M20 5L23 17L35 20L23 23L20 35L17 23L5 20Q20 20 20 5Z" fill="#b16a2b"/></svg>FatePal</a>
+<nav aria-label="Language"><a data-language="https://prcrecluse.github.io/fatepal/ziwei-rules/" lang="en" hreflang="en" href="https://prcrecluse.github.io/fatepal/ziwei-rules/" aria-current="page">English</a><a data-language="https://prcrecluse.github.io/fatepal/zh-cn/ziwei-rules/" lang="zh-CN" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/ziwei-rules/">简体中文</a><a data-language="https://prcrecluse.github.io/fatepal/zh-tw/ziwei-rules/" lang="zh-TW" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/ziwei-rules/">繁體中文</a></nav><a href="https://prcrecluse.github.io/fatepal/patterns/">All 147 rules →</a></header>
+<main><section class="hero">
+    <div><p class="eyebrow">Zi Wei Dou Shu · One minute apart</p><h1>Why do six Zi Wei patterns never match?</h1><p class="lead">For each of six Zi Wei Dou Shu rules, the required placements conflict. Move the clock by one minute to see which checks pass separately and why they cannot all pass together.</p>
+      <nav class="quick"><a href="#guide">Choose a pattern</a><a href="#method">Why more dates cannot help</a><a href="#replay">Reproduce the examples</a></nav>
+    </div>
+    <aside class="opening"><p class="date">2004-06-15</p><h2>The lights and Zi Wei · 金輿扶駕</h2>
+      <table><thead><tr><th scope="col">Checks</th><th scope="col">18:59</th><th scope="col">19:00</th></tr></thead>
+      <tbody><tr><th scope="row">Zi Wei in Life</th><td class="flag-matched">✓ Pass</td><td class="flag-miss">× Fail</td></tr><tr><th scope="row">Sun and Moon flank Life</th><td class="flag-miss">× Fail</td><td class="flag-matched">✓ Pass</td></tr><tr><th scope="row">Full rule</th><td><code>miss</code></td><td><code>miss</code></td></tr></tbody></table>
+      <p>One check passes at each time. Both would have to pass on the same chart.</p><a href="#lights-emperor">See the palaces <span aria-hidden="true">↓</span></a>
+    </aside>
+  </section>
+<section id="guide" class="guide"><div class="guide-head"><h2>Choose a pattern</h2><a href="https://prcrecluse.github.io/fatepal/ziwei-rules/index.md">Markdown ↗</a></div>
+<nav aria-label="Six constraints and one comparison" class="toc"><a href="#lights-emperor"><span>01</span><b>The lights and Zi Wei</b></a><a href="#wealth-prison"><span>02</span><b>Wealth and Prison</b></a><a href="#shade-seal-body"><span>03</span><b>Shelter and Seal supporting Body</b></a><a href="#horse-and-blade"><span>04</span><b>Horse and Blade</b></a><a href="#wealth-seal-lu"><span>05</span><b>Wealth and Seal flanking Lu</b></a><a href="#wealth-shade-seal"><span>06</span><b>Wealth and Shelter flanking the Seal</b></a><a href="#blade-at-noon"><span>07</span><b>Arrow at Wu</b></a></nav><p>All seven pairs use June 15 in the year shown. Each uses a synthetic female input, the Gregorian calendar, UTC+08:00, 120° E, 30° N, civil time and a midnight day boundary. Only the clock changes. Select either time to highlight its column and palace map. The map shows only the placements named in the table. Branches start at 寅 in the lower left and run clockwise.</p></section>
+<article id="lights-emperor" class="example">
+    <header class="rule-head"><div><p class="eyebrow">01 · 2004-06-15</p>
+    <h2><a href="#lights-emperor">The lights and Zi Wei</a> <span lang="zh-Hant">金輿扶駕</span></h2></div>
+    <div class="link-pair"><a class="permalink" href="#lights-emperor"><code>#lights-emperor</code></a><a href="https://prcrecluse.github.io/fatepal/patterns/#ziwei-lights-emperor">Find this rule ↗</a></div></header>
+    <p class="story">At 18:59, Zi Wei occupies Life at 申. The Moon is next door at 酉, but the Sun is at 巳. At 19:00 the Sun at 午 and the Moon at 申 flank Life at 未. Zi Wei is now at 酉.</p>
+    <fieldset class="switch"><legend class="sr">The lights and Zi Wei · Show local time</legend>
+      <span class="switch-label">Show local time · UTC+08:00</span><input id="lights-emperor-time-0" type="radio" class="choice choice-0 sr" name="clock-lights-emperor" checked>
+      <label for="lights-emperor-time-0">18:59<span class="sr"> · No match · 2004-06-15T10:59:00.000Z</span></label><input id="lights-emperor-time-1" type="radio" class="choice choice-1 sr" name="clock-lights-emperor">
+      <label for="lights-emperor-time-1">19:00<span class="sr"> · No match · 2004-06-15T11:00:00.000Z</span></label>
+      <div class="pair">
+        <div class="diagram">
+          <div class="map map-0" aria-hidden="true" data-time="18:59">
+    <div class="center"><span>2004-06-15</span><b>18:59</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell placed"><b>巳</b><span>太陽</span></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell near"><b>未</b></div><div data-branch="申" class="cell focus placed"><b>申</b><span>命</span><span>紫微</span></div><div data-branch="辰" class="cell"><b>辰</b></div><div data-branch="酉" class="cell near placed"><b>酉</b><span>太陰</span></div><div data-branch="卯" class="cell"><b>卯</b></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell"><b>寅</b></div><div data-branch="丑" class="cell"><b>丑</b></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div><div class="map map-1" aria-hidden="true" data-time="19:00">
+    <div class="center"><span>2004-06-15</span><b>19:00</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell near placed"><b>午</b><span>太陽</span></div><div data-branch="未" class="cell focus placed"><b>未</b><span>命</span></div><div data-branch="申" class="cell near placed"><b>申</b><span>太陰</span></div><div data-branch="辰" class="cell"><b>辰</b></div><div data-branch="酉" class="cell placed"><b>酉</b><span>紫微</span></div><div data-branch="卯" class="cell"><b>卯</b></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell"><b>寅</b></div><div data-branch="丑" class="cell"><b>丑</b></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div>
+          <div class="legend"><span class="swatch">Palace in focus</span><span class="swatch zone">Immediate neighbors</span></div>
+          <p class="instant"><time class="instant-0" datetime="2004-06-15T10:59:00.000Z">2004-06-15T10:59:00.000Z</time><time class="instant-1" datetime="2004-06-15T11:00:00.000Z">2004-06-15T11:00:00.000Z</time></p>
+        </div>
+        <div><table class="matrix"><caption class="sr">The lights and Zi Wei · 金輿扶駕 · 2004-06-15 · Checks</caption><thead><tr><th scope="col">Placements</th><th scope="col">18:59</th><th scope="col">19:00</th></tr></thead>
+    <tbody class="positions"><tr data-key="命"><th scope="row">Life 命</th><td>申</td><td>未</td></tr><tr data-key="紫微"><th scope="row">Zi Wei 紫微</th><td>申</td><td>酉</td></tr><tr data-key="太陽"><th scope="row">Sun 太陽</th><td>巳</td><td>午</td></tr><tr data-key="太陰"><th scope="row">Moon 太陰</th><td>酉</td><td>申</td></tr></tbody><tbody>
+    <tr class="rule-heading"><th colspan="3" scope="rowgroup">Both checks must pass</th></tr><tr class="check" data-check="0"><th scope="row">Zi Wei in Life</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check" data-check="1"><th scope="row">Sun and Moon flank Life</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td></tr>
+    <tr class="full"><th scope="row">Full rule</th><td data-status="miss">No match<code>miss</code></td><td data-status="miss">No match<code>miss</code></td></tr></tbody>
+  </table></div>
+      </div>
+    </fieldset>
+    <section class="reason"><h3>Placement rule</h3><p>The Sun is always three places behind Zi Wei. Whenever Zi Wei occupies Life, the Sun cannot be one of its two immediate neighbors.</p>
+      <code class="formula">太陽 = z − 3</code>
+      
+    </section>
+    
+    <details><summary>Original checks and chart references</summary>
+    <div class="detail"><p>Full natal chart · <code>openfate-ziwei-natal/1</code></p><p>Each JSON Pointer starts at the full natal chart. Native check labels retain their original spelling. SHA-256 covers the UTF-8 JSON with two-space indentation and a final newline.</p>
+    <div class="evidence"><section><h4>18:59 · 2004-06-15T10:59:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>命 會齊 紫微 <code>matched</code></li><li>命 分夾兩鄰 太陽 太陰 <code>miss</code></li></ul><h5>Engine references</h5><pre>/palaces/6/name = &quot;命宮&quot;
+/palaces/6/majorStars/0/name = &quot;紫微&quot;
+/palaces/5/name = &quot;兄弟&quot;
+/palaces/7/name = &quot;父母&quot;
+/palaces/3/majorStars/0/name = &quot;太陽&quot;
+/palaces/7/majorStars/0/name = &quot;太陰&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 6
+/bodyPalaceIndex = 0
+/palaces/6/branch = &quot;申&quot;
+/palaces/0/branch = &quot;寅&quot;
+/palaces/9/branch = &quot;亥&quot;
+/palaces/2/branch = &quot;辰&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/10/branch = &quot;子&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/1/branch = &quot;卯&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">8d3418e7346b1ac05b74d3f1e1a39c4ebc9b645d5c04e41fed1a2a54efcc7620</code></section><section><h4>19:00 · 2004-06-15T11:00:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>命 會齊 紫微 <code>miss</code></li><li>命 分夾兩鄰 太陽 太陰 <code>matched</code></li></ul><h5>Engine references</h5><pre>/palaces/5/name = &quot;命宮&quot;
+/palaces/7/majorStars/0/name = &quot;紫微&quot;
+/palaces/4/name = &quot;兄弟&quot;
+/palaces/6/name = &quot;父母&quot;
+/palaces/4/majorStars/0/name = &quot;太陽&quot;
+/palaces/6/majorStars/1/name = &quot;太陰&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 5
+/bodyPalaceIndex = 1
+/palaces/5/branch = &quot;未&quot;
+/palaces/1/branch = &quot;卯&quot;
+/palaces/8/branch = &quot;戌&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/4/branch = &quot;午&quot;
+/palaces/6/branch = &quot;申&quot;
+/palaces/9/branch = &quot;亥&quot;
+/palaces/10/branch = &quot;子&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/0/branch = &quot;寅&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">06a3638ce494438c0238da21c282ceafd55613ebb44e0cec192067e5aa9a1260</code></section></div></div></details>
+    <div class="replay-row"><div class="command"><pre><code>node experiments/ziwei-six/run.mjs . lights-emperor</code></pre><button type="button" hidden data-copy="Copy" data-copied="Copied" data-manual="Select and copy" aria-live="polite">Copy</button></div><a href="#guide">↑ Back to patterns</a></div>
+  </article>
+<article id="wealth-prison" class="example">
+    <header class="rule-head"><div><p class="eyebrow">02 · 2019-06-15</p>
+    <h2><a href="#wealth-prison">Wealth and Prison</a> <span lang="zh-Hant">財與囚仇</span></h2></div>
+    <div class="link-pair"><a class="permalink" href="#wealth-prison"><code>#wealth-prison</code></a><a href="https://prcrecluse.github.io/fatepal/patterns/#ziwei-wealth-prison">Find this rule ↗</a></div></header>
+    <p class="story">At 04:59, Wu Qu occupies Life at 辰. At 05:00, Lian Zhen occupies Life at 卯. The individual checks switch, while both “together” checks still fail.</p>
+    <fieldset class="switch"><legend class="sr">Wealth and Prison · Show local time</legend>
+      <span class="switch-label">Show local time · UTC+08:00</span><input id="wealth-prison-time-0" type="radio" class="choice choice-0 sr" name="clock-wealth-prison" checked>
+      <label for="wealth-prison-time-0">04:59<span class="sr"> · No match · 2019-06-14T20:59:00.000Z</span></label><input id="wealth-prison-time-1" type="radio" class="choice choice-1 sr" name="clock-wealth-prison">
+      <label for="wealth-prison-time-1">05:00<span class="sr"> · No match · 2019-06-14T21:00:00.000Z</span></label>
+      <div class="pair">
+        <div class="diagram">
+          <div class="map map-0" aria-hidden="true" data-time="04:59">
+    <div class="center"><span>2019-06-15</span><b>04:59</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell"><b>未</b></div><div data-branch="申" class="cell focus placed"><b>申</b><span>身</span></div><div data-branch="辰" class="cell focus placed"><b>辰</b><span>命</span><span>武曲</span></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell"><b>卯</b></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell"><b>寅</b></div><div data-branch="丑" class="cell"><b>丑</b></div><div data-branch="子" class="cell placed"><b>子</b><span>廉貞</span></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div><div class="map map-1" aria-hidden="true" data-time="05:00">
+    <div class="center"><span>2019-06-15</span><b>05:00</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell placed"><b>未</b><span>武曲</span></div><div data-branch="申" class="cell"><b>申</b></div><div data-branch="辰" class="cell"><b>辰</b></div><div data-branch="酉" class="cell focus placed"><b>酉</b><span>身</span></div><div data-branch="卯" class="cell focus placed"><b>卯</b><span>命</span><span>廉貞</span></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell"><b>寅</b></div><div data-branch="丑" class="cell"><b>丑</b></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div>
+          <div class="legend"><span class="swatch">Palace in focus</span></div>
+          <p class="instant"><time class="instant-0" datetime="2019-06-14T20:59:00.000Z">2019-06-14T20:59:00.000Z</time><time class="instant-1" datetime="2019-06-14T21:00:00.000Z">2019-06-14T21:00:00.000Z</time></p>
+        </div>
+        <div><table class="matrix"><caption class="sr">Wealth and Prison · 財與囚仇 · 2019-06-15 · Checks</caption><thead><tr><th scope="col">Placements</th><th scope="col">04:59</th><th scope="col">05:00</th></tr></thead>
+    <tbody class="positions"><tr data-key="命"><th scope="row">Life 命</th><td>辰</td><td>卯</td></tr><tr data-key="身"><th scope="row">Body 身</th><td>申</td><td>酉</td></tr><tr data-key="武曲"><th scope="row">Wu Qu 武曲</th><td>辰</td><td>未</td></tr><tr data-key="廉貞"><th scope="row">Lian Zhen 廉貞</th><td>子</td><td>卯</td></tr></tbody><tbody>
+    <tr class="rule-heading"><th colspan="3" scope="rowgroup">Both stars in Life or both in Body</th></tr><tr class="check group" data-check="0"><th scope="row">Together in Life</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check nested" data-check="0.0"><th scope="row">Wu Qu in Life</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check nested" data-check="0.1"><th scope="row">Lian Zhen in Life</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td></tr><tr class="check group" data-check="1"><th scope="row">Together in Body</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check nested" data-check="1.0"><th scope="row">Wu Qu in Body</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check nested" data-check="1.1"><th scope="row">Lian Zhen in Body</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr>
+    <tr class="full"><th scope="row">Full rule</th><td data-status="miss">No match<code>miss</code></td><td data-status="miss">No match<code>miss</code></td></tr></tbody>
+  </table></div>
+      </div>
+    </fieldset>
+    <section class="reason"><h3>Placement rule</h3><p>Both stars follow Zi Wei. Wu Qu is four places back and Lian Zhen eight. The four-place gap rules out sharing any palace, including Life or Body.</p>
+      <code class="formula">武曲 = z − 4   ·   廉貞 = z − 8</code>
+      
+    </section>
+    
+    <details><summary>Original checks and chart references</summary>
+    <div class="detail"><p>Full natal chart · <code>openfate-ziwei-natal/1</code></p><p>Each JSON Pointer starts at the full natal chart. Native check labels retain their original spelling. SHA-256 covers the UTF-8 JSON with two-space indentation and a final newline.</p>
+    <div class="evidence"><section><h4>04:59 · 2019-06-14T20:59:00.000Z</h4><p><code>任一組成立 · miss</code></p>
+        <ul lang="zh-Hant"><li>全部條件 <code>miss</code></li><li>命 會齊 武曲 <code>matched</code></li><li>命 會齊 廉貞 <code>miss</code></li><li>全部條件 <code>miss</code></li><li>身 會齊 武曲 <code>miss</code></li><li>身 會齊 廉貞 <code>miss</code></li></ul><h5>Engine references</h5><pre>/palaces/2/name = &quot;命宮&quot;
+/palaces/2/majorStars/0/name = &quot;武曲&quot;
+/palaces/10/majorStars/0/name = &quot;廉貞&quot;
+/palaces/6/name = &quot;官祿&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 2
+/bodyPalaceIndex = 6
+/palaces/2/branch = &quot;辰&quot;
+/palaces/6/branch = &quot;申&quot;
+/palaces/5/branch = &quot;未&quot;
+/palaces/10/branch = &quot;子&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/4/branch = &quot;午&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">e06aa38860519077e5bd69cba6441be882169b1b44e556ddde9e8aeb605859e2</code></section><section><h4>05:00 · 2019-06-14T21:00:00.000Z</h4><p><code>任一組成立 · miss</code></p>
+        <ul lang="zh-Hant"><li>全部條件 <code>miss</code></li><li>命 會齊 武曲 <code>miss</code></li><li>命 會齊 廉貞 <code>matched</code></li><li>全部條件 <code>miss</code></li><li>身 會齊 武曲 <code>miss</code></li><li>身 會齊 廉貞 <code>miss</code></li></ul><h5>Engine references</h5><pre>/palaces/1/name = &quot;命宮&quot;
+/palaces/5/majorStars/0/name = &quot;武曲&quot;
+/palaces/1/majorStars/0/name = &quot;廉貞&quot;
+/palaces/7/name = &quot;遷移&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 1
+/bodyPalaceIndex = 7
+/palaces/1/branch = &quot;卯&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/4/branch = &quot;午&quot;
+/palaces/9/branch = &quot;亥&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/6/branch = &quot;申&quot;
+/palaces/8/branch = &quot;戌&quot;
+/palaces/5/branch = &quot;未&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">c7b7756ae367c2e1140f25d98d25422b27a974c2f962d7fa89806219add3ddb9</code></section></div></div></details>
+    <div class="replay-row"><div class="command"><pre><code>node experiments/ziwei-six/run.mjs . wealth-prison</code></pre><button type="button" hidden data-copy="Copy" data-copied="Copied" data-manual="Select and copy" aria-live="polite">Copy</button></div><a href="#guide">↑ Back to patterns</a></div>
+  </article>
+<article id="shade-seal-body" class="example">
+    <header class="rule-head"><div><p class="eyebrow">03 · 2020-06-15</p>
+    <h2><a href="#shade-seal-body">Shelter and Seal supporting Body</a> <span lang="zh-Hant">蔭印拱身</span></h2></div>
+    <div class="link-pair"><a class="permalink" href="#shade-seal-body"><code>#shade-seal-body</code></a><a href="https://prcrecluse.github.io/fatepal/patterns/#ziwei-shade-seal-body">Find this rule ↗</a></div></header>
+    <p class="story">Body and Property switch between 未 and 申. Only Tian Xiang at 丑 meets Body at 02:59, only Tian Liang at 寅 at 03:00. Both charts keep 地空, 地劫, 天空, 截空 and 旬空 out of Body.</p>
+    <fieldset class="switch"><legend class="sr">Shelter and Seal supporting Body · Show local time</legend>
+      <span class="switch-label">Show local time · UTC+08:00</span><input id="shade-seal-body-time-0" type="radio" class="choice choice-0 sr" name="clock-shade-seal-body" checked>
+      <label for="shade-seal-body-time-0">02:59<span class="sr"> · No match · 2020-06-14T18:59:00.000Z</span></label><input id="shade-seal-body-time-1" type="radio" class="choice choice-1 sr" name="clock-shade-seal-body">
+      <label for="shade-seal-body-time-1">03:00<span class="sr"> · No match · 2020-06-14T19:00:00.000Z</span></label>
+      <div class="pair">
+        <div class="diagram">
+          <div class="map map-0" aria-hidden="true" data-time="02:59">
+    <div class="center"><span>2020-06-15</span><b>02:59</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell focus placed"><b>未</b><span>身</span></div><div data-branch="申" class="cell placed"><b>申</b><span>田宅</span></div><div data-branch="辰" class="cell"><b>辰</b></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell near"><b>卯</b></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell placed"><b>寅</b><span>天梁</span></div><div data-branch="丑" class="cell near placed"><b>丑</b><span>天相</span></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell near"><b>亥</b></div>
+  </div><div class="map map-1" aria-hidden="true" data-time="03:00">
+    <div class="center"><span>2020-06-15</span><b>03:00</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell placed"><b>未</b><span>田宅</span></div><div data-branch="申" class="cell focus placed"><b>申</b><span>身</span></div><div data-branch="辰" class="cell near"><b>辰</b></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell"><b>卯</b></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell near placed"><b>寅</b><span>天梁</span></div><div data-branch="丑" class="cell placed"><b>丑</b><span>天相</span></div><div data-branch="子" class="cell near"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div>
+          <div class="legend"><span class="swatch">Palace in focus</span><span class="swatch zone">Offsets 4, 6 and 8</span></div>
+          <p class="instant"><time class="instant-0" datetime="2020-06-14T18:59:00.000Z">2020-06-14T18:59:00.000Z</time><time class="instant-1" datetime="2020-06-14T19:00:00.000Z">2020-06-14T19:00:00.000Z</time></p>
+        </div>
+        <div><table class="matrix"><caption class="sr">Shelter and Seal supporting Body · 蔭印拱身 · 2020-06-15 · Checks</caption><thead><tr><th scope="col">Placements</th><th scope="col">02:59</th><th scope="col">03:00</th></tr></thead>
+    <tbody class="positions"><tr data-key="身"><th scope="row">Body 身</th><td>未</td><td>申</td></tr><tr data-key="田宅"><th scope="row">Property 田宅</th><td>申</td><td>未</td></tr><tr data-key="天相"><th scope="row">Tian Xiang 天相</th><td>丑</td><td>丑</td></tr><tr data-key="天梁"><th scope="row">Tian Liang 天梁</th><td>寅</td><td>寅</td></tr></tbody><tbody>
+    <tr class="rule-heading"><th colspan="3" scope="rowgroup">All three checks must pass</th></tr><tr class="check" data-check="0"><th scope="row">Body in Property</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check" data-check="1"><th scope="row">Both stars meet Body externally</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check" data-check="2"><th scope="row">Body clear of all five empty stars</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td></tr>
+    <tr class="full"><th scope="row">Full rule</th><td data-status="miss">No match<code>miss</code></td><td data-status="miss">No match<code>miss</code></td></tr></tbody>
+  </table></div>
+      </div>
+    </fieldset>
+    <section class="reason"><h3>Placement rule</h3><p>Property is three steps from Life. Body can be only 0, 2, 4, 6, 8 or 10 steps away. A second check also fails. The external meeting positions are 4, 6 and 8 steps from Body. Two adjacent stars cannot both occupy them.</p>
+      
+      
+    </section>
+    <p class="note"><strong>Leap month</strong> · June 15, 2020 was day 24 of the leap fourth lunar month. These charts use split-halves. Under the upstream same-month setting the Body and Property pairs are 午/未 and 未/午. The rule still misses both times.</p>
+    <details><summary>Original checks and chart references</summary>
+    <div class="detail"><p>Full natal chart · <code>openfate-ziwei-natal/1</code></p><p>Each JSON Pointer starts at the full natal chart. Native check labels retain their original spelling. SHA-256 covers the UTF-8 JSON with two-space indentation and a final newline.</p>
+    <div class="evidence"><section><h4>02:59 · 2020-06-14T18:59:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>身 同一宮 田宅 <code>miss</code></li><li>身:外會 會齊 天梁 天相 <code>miss</code></li><li>身 避開 地空 地劫 天空 截空 旬空 <code>matched</code></li></ul><h5>Engine references</h5><pre>/palaces/5/name = &quot;福德&quot;
+/palaces/6/name = &quot;田宅&quot;
+/palaces/1/name = &quot;夫妻&quot;
+/palaces/9/name = &quot;遷移&quot;
+/palaces/11/name = &quot;財帛&quot;
+/palaces/0/majorStars/1/name = &quot;天梁&quot;
+/palaces/11/majorStars/0/name = &quot;天相&quot;
+/palaces/8/minorStars/0/name = &quot;地空&quot;
+/palaces/10/minorStars/0/name = &quot;地劫&quot;
+/palaces/11/auxiliaryStars/0/name = &quot;天空&quot;
+/palaces/4/auxiliaryStars/1/name = &quot;截空&quot;
+/palaces/2/auxiliaryStars/2/name = &quot;旬空&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 3
+/bodyPalaceIndex = 5
+/palaces/3/branch = &quot;巳&quot;
+/palaces/5/branch = &quot;未&quot;
+/palaces/6/branch = &quot;申&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/2/branch = &quot;辰&quot;
+/palaces/8/branch = &quot;戌&quot;
+/palaces/0/branch = &quot;寅&quot;
+/palaces/1/branch = &quot;卯&quot;
+/palaces/9/branch = &quot;亥&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">ad94c000cb8c3e44b7b96b9dbb88b9c8be9cb266f48c132752b633a630fdd919</code></section><section><h4>03:00 · 2020-06-14T19:00:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>身 同一宮 田宅 <code>miss</code></li><li>身:外會 會齊 天梁 天相 <code>miss</code></li><li>身 避開 地空 地劫 天空 截空 旬空 <code>matched</code></li></ul><h5>Engine references</h5><pre>/palaces/6/name = &quot;官祿&quot;
+/palaces/5/name = &quot;田宅&quot;
+/palaces/0/name = &quot;夫妻&quot;
+/palaces/2/name = &quot;命宮&quot;
+/palaces/10/name = &quot;財帛&quot;
+/palaces/0/majorStars/1/name = &quot;天梁&quot;
+/palaces/11/majorStars/0/name = &quot;天相&quot;
+/palaces/7/minorStars/0/name = &quot;地空&quot;
+/palaces/11/minorStars/1/name = &quot;地劫&quot;
+/palaces/11/auxiliaryStars/0/name = &quot;天空&quot;
+/palaces/4/auxiliaryStars/2/name = &quot;截空&quot;
+/palaces/2/auxiliaryStars/5/name = &quot;旬空&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 2
+/bodyPalaceIndex = 6
+/palaces/2/branch = &quot;辰&quot;
+/palaces/6/branch = &quot;申&quot;
+/palaces/5/branch = &quot;未&quot;
+/palaces/10/branch = &quot;子&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/8/branch = &quot;戌&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/0/branch = &quot;寅&quot;
+/palaces/1/branch = &quot;卯&quot;
+/palaces/9/branch = &quot;亥&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">938b8412173b6b5b911e5143fc392978571b21c3ee40fae7e5f2c61669f946bc</code></section></div></div></details>
+    <div class="replay-row"><div class="command"><pre><code>node experiments/ziwei-six/run.mjs . shade-seal-body</code></pre><button type="button" hidden data-copy="Copy" data-copied="Copied" data-manual="Select and copy" aria-live="polite">Copy</button></div><a href="#guide">↑ Back to patterns</a></div>
+  </article>
+<article id="horse-and-blade" class="example">
+    <header class="rule-head"><div><p class="eyebrow">04 · 2021-06-15</p>
+    <h2><a href="#horse-and-blade">Horse and Blade</a> <span lang="zh-Hant">馬頭帶劍</span></h2></div>
+    <div class="link-pair"><a class="permalink" href="#horse-and-blade"><code>#horse-and-blade</code></a><a href="https://prcrecluse.github.io/fatepal/patterns/#ziwei-horse-and-blade">Find this rule ↗</a></div></header>
+    <p class="story">The Horse stays at 亥 and the Blade stays at 戌. Life moves from 亥 to 戌 at 15:00. Each star occupies Life once, on a different chart.</p>
+    <fieldset class="switch"><legend class="sr">Horse and Blade · Show local time</legend>
+      <span class="switch-label">Show local time · UTC+08:00</span><input id="horse-and-blade-time-0" type="radio" class="choice choice-0 sr" name="clock-horse-and-blade" checked>
+      <label for="horse-and-blade-time-0">14:59<span class="sr"> · No match · 2021-06-15T06:59:00.000Z</span></label><input id="horse-and-blade-time-1" type="radio" class="choice choice-1 sr" name="clock-horse-and-blade">
+      <label for="horse-and-blade-time-1">15:00<span class="sr"> · No match · 2021-06-15T07:00:00.000Z</span></label>
+      <div class="pair">
+        <div class="diagram">
+          <div class="map map-0" aria-hidden="true" data-time="14:59">
+    <div class="center"><span>2021-06-15</span><b>14:59</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell"><b>未</b></div><div data-branch="申" class="cell"><b>申</b></div><div data-branch="辰" class="cell"><b>辰</b></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell"><b>卯</b></div><div data-branch="戌" class="cell placed"><b>戌</b><span>擎羊</span></div><div data-branch="寅" class="cell"><b>寅</b></div><div data-branch="丑" class="cell"><b>丑</b></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell focus placed"><b>亥</b><span>命</span><span>天馬</span></div>
+  </div><div class="map map-1" aria-hidden="true" data-time="15:00">
+    <div class="center"><span>2021-06-15</span><b>15:00</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell"><b>未</b></div><div data-branch="申" class="cell"><b>申</b></div><div data-branch="辰" class="cell"><b>辰</b></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell"><b>卯</b></div><div data-branch="戌" class="cell focus placed"><b>戌</b><span>命</span><span>擎羊</span></div><div data-branch="寅" class="cell"><b>寅</b></div><div data-branch="丑" class="cell"><b>丑</b></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell placed"><b>亥</b><span>天馬</span></div>
+  </div>
+          <div class="legend"><span class="swatch">Palace in focus</span></div>
+          <p class="instant"><time class="instant-0" datetime="2021-06-15T06:59:00.000Z">2021-06-15T06:59:00.000Z</time><time class="instant-1" datetime="2021-06-15T07:00:00.000Z">2021-06-15T07:00:00.000Z</time></p>
+        </div>
+        <div><table class="matrix"><caption class="sr">Horse and Blade · 馬頭帶劍 · 2021-06-15 · Checks</caption><thead><tr><th scope="col">Placements</th><th scope="col">14:59</th><th scope="col">15:00</th></tr></thead>
+    <tbody class="positions"><tr data-key="命"><th scope="row">Life 命</th><td>亥</td><td>戌</td></tr><tr data-key="天馬"><th scope="row">Horse 天馬</th><td>亥</td><td>亥</td></tr><tr data-key="擎羊"><th scope="row">Blade 擎羊</th><td>戌</td><td>戌</td></tr></tbody><tbody>
+    <tr class="rule-heading"><th colspan="3" scope="rowgroup">Both checks must pass</th></tr><tr class="check" data-check="0"><th scope="row">Horse in Life</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check" data-check="1"><th scope="row">Blade in Life</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td></tr>
+    <tr class="full"><th scope="row">Full rule</th><td data-status="miss">No match<code>miss</code></td><td data-status="miss">No match<code>miss</code></td></tr></tbody>
+  </table></div>
+      </div>
+    </fieldset>
+    <section class="reason"><h3>Placement rule</h3><p>Across all 60 year stem–branch pairs the Horse occupies 寅, 巳, 申 or 亥. The Blade occupies 卯, 辰, 午, 未, 酉, 戌, 子 or 丑. The sets have no common branch.</p>
+      
+      <a class="peer" href="#blade-at-noon">Arrow at Wu · 馬頭帶箭（午宮式） →</a>
+    </section>
+    
+    <details><summary>Original checks and chart references</summary>
+    <div class="detail"><p>Full natal chart · <code>openfate-ziwei-natal/1</code></p><p>Each JSON Pointer starts at the full natal chart. Native check labels retain their original spelling. SHA-256 covers the UTF-8 JSON with two-space indentation and a final newline.</p>
+    <div class="evidence"><section><h4>14:59 · 2021-06-15T06:59:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>命 會齊 天馬 <code>matched</code></li><li>命 會齊 擎羊 <code>miss</code></li></ul><h5>Engine references</h5><pre>/palaces/9/name = &quot;命宮&quot;
+/palaces/9/minorStars/1/name = &quot;天馬&quot;
+/palaces/8/minorStars/1/name = &quot;擎羊&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 9
+/bodyPalaceIndex = 11
+/palaces/9/branch = &quot;亥&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/0/branch = &quot;寅&quot;
+/palaces/5/branch = &quot;未&quot;
+/palaces/1/branch = &quot;卯&quot;
+/palaces/10/branch = &quot;子&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/4/branch = &quot;午&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/8/branch = &quot;戌&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">a5c103da0e336eefcf616105d850c950bd4e074491b9401c4b9c180d90680cef</code></section><section><h4>15:00 · 2021-06-15T07:00:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>命 會齊 天馬 <code>miss</code></li><li>命 會齊 擎羊 <code>matched</code></li></ul><h5>Engine references</h5><pre>/palaces/8/name = &quot;命宮&quot;
+/palaces/9/minorStars/0/name = &quot;天馬&quot;
+/palaces/8/minorStars/0/name = &quot;擎羊&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 8
+/bodyPalaceIndex = 0
+/palaces/8/branch = &quot;戌&quot;
+/palaces/0/branch = &quot;寅&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/4/branch = &quot;午&quot;
+/palaces/1/branch = &quot;卯&quot;
+/palaces/10/branch = &quot;子&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/9/branch = &quot;亥&quot;
+/palaces/5/branch = &quot;未&quot;
+/palaces/7/branch = &quot;酉&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">6e8fcb3713cd6b62ede7a3f320c285791f038e4b9821f904b7b1f93cb996d135</code></section></div></div></details>
+    <div class="replay-row"><div class="command"><pre><code>node experiments/ziwei-six/run.mjs . horse-and-blade</code></pre><button type="button" hidden data-copy="Copy" data-copied="Copied" data-manual="Select and copy" aria-live="polite">Copy</button></div><a href="#guide">↑ Back to patterns</a></div>
+  </article>
+<article id="wealth-seal-lu" class="example">
+    <header class="rule-head"><div><p class="eyebrow">05 · 2024-06-15</p>
+    <h2><a href="#wealth-seal-lu">Wealth and Seal flanking Lu</a> <span lang="zh-Hant">財印夾祿</span></h2></div>
+    <div class="link-pair"><a class="permalink" href="#wealth-seal-lu"><code>#wealth-seal-lu</code></a><a href="https://prcrecluse.github.io/fatepal/patterns/#ziwei-wealth-seal-lu">Find this rule ↗</a></div></header>
+    <p class="story">At 08:59 Lu Cun is in Life at 寅. Tian Xiang at 卯 is next door, but Tian Liang sits at 辰, leaving the flank at 丑 unfilled. At 09:00 Life moves to 丑 and Tian Xiang joins Lu Cun at 寅.</p>
+    <fieldset class="switch"><legend class="sr">Wealth and Seal flanking Lu · Show local time</legend>
+      <span class="switch-label">Show local time · UTC+08:00</span><input id="wealth-seal-lu-time-0" type="radio" class="choice choice-0 sr" name="clock-wealth-seal-lu" checked>
+      <label for="wealth-seal-lu-time-0">08:59<span class="sr"> · No match · 2024-06-15T00:59:00.000Z</span></label><input id="wealth-seal-lu-time-1" type="radio" class="choice choice-1 sr" name="clock-wealth-seal-lu">
+      <label for="wealth-seal-lu-time-1">09:00<span class="sr"> · No match · 2024-06-15T01:00:00.000Z</span></label>
+      <div class="pair">
+        <div class="diagram">
+          <div class="map map-0" aria-hidden="true" data-time="08:59">
+    <div class="center"><span>2024-06-15</span><b>08:59</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell"><b>未</b></div><div data-branch="申" class="cell"><b>申</b></div><div data-branch="辰" class="cell placed"><b>辰</b><span>天梁</span></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell near placed"><b>卯</b><span>天相</span></div><div data-branch="戌" class="cell placed"><b>戌</b><span>財帛</span></div><div data-branch="寅" class="cell focus placed"><b>寅</b><span>命</span><span>祿存</span></div><div data-branch="丑" class="cell near"><b>丑</b></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div><div class="map map-1" aria-hidden="true" data-time="09:00">
+    <div class="center"><span>2024-06-15</span><b>09:00</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell"><b>未</b></div><div data-branch="申" class="cell"><b>申</b></div><div data-branch="辰" class="cell"><b>辰</b></div><div data-branch="酉" class="cell placed"><b>酉</b><span>財帛</span></div><div data-branch="卯" class="cell near placed"><b>卯</b><span>天梁</span></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell focus placed"><b>寅</b><span>祿存</span><span>天相</span></div><div data-branch="丑" class="cell near placed"><b>丑</b><span>命</span></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div>
+          <div class="legend"><span class="swatch">Palace in focus</span><span class="swatch zone">Immediate neighbors</span></div>
+          <p class="instant"><time class="instant-0" datetime="2024-06-15T00:59:00.000Z">2024-06-15T00:59:00.000Z</time><time class="instant-1" datetime="2024-06-15T01:00:00.000Z">2024-06-15T01:00:00.000Z</time></p>
+        </div>
+        <div><table class="matrix"><caption class="sr">Wealth and Seal flanking Lu · 財印夾祿 · 2024-06-15 · Checks</caption><thead><tr><th scope="col">Placements</th><th scope="col">08:59</th><th scope="col">09:00</th></tr></thead>
+    <tbody class="positions"><tr data-key="命"><th scope="row">Life 命</th><td>寅</td><td>丑</td></tr><tr data-key="財帛"><th scope="row">Wealth 財帛</th><td>戌</td><td>酉</td></tr><tr data-key="祿存"><th scope="row">Lu Cun 祿存</th><td>寅</td><td>寅</td></tr><tr data-key="天相"><th scope="row">Tian Xiang 天相</th><td>卯</td><td>寅</td></tr><tr data-key="天梁"><th scope="row">Tian Liang 天梁</th><td>辰</td><td>卯</td></tr></tbody><tbody>
+    <tr class="rule-heading"><th colspan="3" scope="rowgroup">Both checks must pass</th></tr><tr class="check group" data-check="0"><th scope="row">Lu Cun in either palace</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check nested" data-check="0.0"><th scope="row">Lu Cun in Life</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check nested" data-check="0.1"><th scope="row">Lu Cun in Wealth</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check" data-check="1"><th scope="row">Tian Liang and Tian Xiang flank Lu Cun</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr>
+    <tr class="full"><th scope="row">Full rule</th><td data-status="miss">No match<code>miss</code></td><td data-status="miss">No match<code>miss</code></td></tr></tbody>
+  </table></div>
+      </div>
+    </fieldset>
+    <section class="reason"><h3>Placement rule</h3><p>In this definition the two flanking stars are Tian Xiang and Tian Liang. They are one step apart. Stars flanking a central palace must be two steps apart across it.</p>
+      <code class="formula">天相 = f + 4   ·   天梁 = f + 5</code>
+      
+    </section>
+    
+    <details><summary>Original checks and chart references</summary>
+    <div class="detail"><p>Full natal chart · <code>openfate-ziwei-natal/1</code></p><p>Each JSON Pointer starts at the full natal chart. Native check labels retain their original spelling. SHA-256 covers the UTF-8 JSON with two-space indentation and a final newline.</p>
+    <div class="evidence"><section><h4>08:59 · 2024-06-15T00:59:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>任一組成立 <code>matched</code></li><li>命 會齊 祿存 <code>matched</code></li><li>財帛 會齊 祿存 <code>miss</code></li><li>祿存 分夾兩鄰 天梁 天相 <code>miss</code></li></ul><h5>Engine references</h5><pre>/palaces/0/name = &quot;命宮&quot;
+/palaces/0/minorStars/0/name = &quot;祿存&quot;
+/palaces/8/name = &quot;財帛&quot;
+/palaces/1/name = &quot;父母&quot;
+/palaces/11/name = &quot;兄弟&quot;
+/palaces/2/majorStars/1/name = &quot;天梁&quot;
+/palaces/1/majorStars/0/name = &quot;天相&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 0
+/bodyPalaceIndex = 8
+/palaces/0/branch = &quot;寅&quot;
+/palaces/8/branch = &quot;戌&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/9/branch = &quot;亥&quot;
+/palaces/10/branch = &quot;子&quot;
+/palaces/1/branch = &quot;卯&quot;
+/palaces/2/branch = &quot;辰&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/7/branch = &quot;酉&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">2e0ea8560afe940f3ab5f4e05f73d4ea7ef922ea4f754a560ab5c45ffcd928ed</code></section><section><h4>09:00 · 2024-06-15T01:00:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>任一組成立 <code>miss</code></li><li>命 會齊 祿存 <code>miss</code></li><li>財帛 會齊 祿存 <code>miss</code></li><li>祿存 分夾兩鄰 天梁 天相 <code>miss</code></li></ul><h5>Engine references</h5><pre>/palaces/11/name = &quot;命宮&quot;
+/palaces/0/minorStars/0/name = &quot;祿存&quot;
+/palaces/7/name = &quot;財帛&quot;
+/palaces/0/name = &quot;父母&quot;
+/palaces/1/name = &quot;福德&quot;
+/palaces/1/majorStars/1/name = &quot;天梁&quot;
+/palaces/0/majorStars/1/name = &quot;天相&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 11
+/bodyPalaceIndex = 9
+/palaces/11/branch = &quot;丑&quot;
+/palaces/9/branch = &quot;亥&quot;
+/palaces/2/branch = &quot;辰&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/4/branch = &quot;午&quot;
+/palaces/8/branch = &quot;戌&quot;
+/palaces/1/branch = &quot;卯&quot;
+/palaces/0/branch = &quot;寅&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">b6d9dbe18bdcb168a0e911b20f8d9a9dd464c5ee546a05810b43a806344dcf97</code></section></div></div></details>
+    <div class="replay-row"><div class="command"><pre><code>node experiments/ziwei-six/run.mjs . wealth-seal-lu</code></pre><button type="button" hidden data-copy="Copy" data-copied="Copied" data-manual="Select and copy" aria-live="polite">Copy</button></div><a href="#guide">↑ Back to patterns</a></div>
+  </article>
+<article id="wealth-shade-seal" class="example">
+    <header class="rule-head"><div><p class="eyebrow">06 · 2025-06-15</p>
+    <h2><a href="#wealth-shade-seal">Wealth and Shelter flanking the Seal</a> <span lang="zh-Hant">財蔭夾印</span></h2></div>
+    <div class="link-pair"><a class="permalink" href="#wealth-shade-seal"><code>#wealth-shade-seal</code></a><a href="https://prcrecluse.github.io/fatepal/patterns/#ziwei-wealth-shade-seal">Find this rule ↗</a></div></header>
+    <p class="story">Tian Xiang is at 卯 and Tian Liang at 辰. Wu Qu would have to occupy 寅, but it is at 丑. Life leaves 卯 at 07:00 while the three stars keep their branches.</p>
+    <fieldset class="switch"><legend class="sr">Wealth and Shelter flanking the Seal · Show local time</legend>
+      <span class="switch-label">Show local time · UTC+08:00</span><input id="wealth-shade-seal-time-0" type="radio" class="choice choice-0 sr" name="clock-wealth-shade-seal" checked>
+      <label for="wealth-shade-seal-time-0">06:59<span class="sr"> · No match · 2025-06-14T22:59:00.000Z</span></label><input id="wealth-shade-seal-time-1" type="radio" class="choice choice-1 sr" name="clock-wealth-shade-seal">
+      <label for="wealth-shade-seal-time-1">07:00<span class="sr"> · No match · 2025-06-14T23:00:00.000Z</span></label>
+      <div class="pair">
+        <div class="diagram">
+          <div class="map map-0" aria-hidden="true" data-time="06:59">
+    <div class="center"><span>2025-06-15</span><b>06:59</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell placed"><b>午</b><span>田宅</span></div><div data-branch="未" class="cell"><b>未</b></div><div data-branch="申" class="cell"><b>申</b></div><div data-branch="辰" class="cell near placed"><b>辰</b><span>天梁</span></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell focus placed"><b>卯</b><span>命</span><span>天相</span></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell near"><b>寅</b></div><div data-branch="丑" class="cell placed"><b>丑</b><span>武曲</span></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div><div class="map map-1" aria-hidden="true" data-time="07:00">
+    <div class="center"><span>2025-06-15</span><b>07:00</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell placed"><b>巳</b><span>田宅</span></div><div data-branch="午" class="cell"><b>午</b></div><div data-branch="未" class="cell"><b>未</b></div><div data-branch="申" class="cell"><b>申</b></div><div data-branch="辰" class="cell near placed"><b>辰</b><span>天梁</span></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell focus placed"><b>卯</b><span>天相</span></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell near placed"><b>寅</b><span>命</span></div><div data-branch="丑" class="cell placed"><b>丑</b><span>武曲</span></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div>
+          <div class="legend"><span class="swatch">Palace in focus</span><span class="swatch zone">Immediate neighbors</span></div>
+          <p class="instant"><time class="instant-0" datetime="2025-06-14T22:59:00.000Z">2025-06-14T22:59:00.000Z</time><time class="instant-1" datetime="2025-06-14T23:00:00.000Z">2025-06-14T23:00:00.000Z</time></p>
+        </div>
+        <div><table class="matrix"><caption class="sr">Wealth and Shelter flanking the Seal · 財蔭夾印 · 2025-06-15 · Checks</caption><thead><tr><th scope="col">Placements</th><th scope="col">06:59</th><th scope="col">07:00</th></tr></thead>
+    <tbody class="positions"><tr data-key="命"><th scope="row">Life 命</th><td>卯</td><td>寅</td></tr><tr data-key="田宅"><th scope="row">Property 田宅</th><td>午</td><td>巳</td></tr><tr data-key="天相"><th scope="row">Tian Xiang 天相</th><td>卯</td><td>卯</td></tr><tr data-key="天梁"><th scope="row">Tian Liang 天梁</th><td>辰</td><td>辰</td></tr><tr data-key="武曲"><th scope="row">Wu Qu 武曲</th><td>丑</td><td>丑</td></tr></tbody><tbody>
+    <tr class="rule-heading"><th colspan="3" scope="rowgroup">Both checks must pass</th></tr><tr class="check group" data-check="0"><th scope="row">Tian Xiang in either palace</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check nested" data-check="0.0"><th scope="row">Tian Xiang in Life</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check nested" data-check="0.1"><th scope="row">Tian Xiang in Property</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check" data-check="1"><th scope="row">Wu Qu and Tian Liang flank Tian Xiang</th><td data-result="miss"><span aria-hidden="true">×</span> Fail</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr>
+    <tr class="full"><th scope="row">Full rule</th><td data-status="miss">No match<code>miss</code></td><td data-status="miss">No match<code>miss</code></td></tr></tbody>
+  </table></div>
+      </div>
+    </fieldset>
+    <section class="reason"><h3>Placement rule</h3><p>The difference between the positions of Wu Qu and Tian Xiang is always even. It can never be one step in either direction.</p>
+      <code class="formula">武曲 − 天相 = (z − 4) − (−z + 4) = 2z − 8</code>
+      
+    </section>
+    
+    <details><summary>Original checks and chart references</summary>
+    <div class="detail"><p>Full natal chart · <code>openfate-ziwei-natal/1</code></p><p>Each JSON Pointer starts at the full natal chart. Native check labels retain their original spelling. SHA-256 covers the UTF-8 JSON with two-space indentation and a final newline.</p>
+    <div class="evidence"><section><h4>06:59 · 2025-06-14T22:59:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>任一組成立 <code>matched</code></li><li>命 會齊 天相 <code>matched</code></li><li>田宅 會齊 天相 <code>miss</code></li><li>天相 分夾兩鄰 武曲 天梁 <code>miss</code></li></ul><h5>Engine references</h5><pre>/palaces/1/name = &quot;命宮&quot;
+/palaces/1/majorStars/0/name = &quot;天相&quot;
+/palaces/4/name = &quot;田宅&quot;
+/palaces/0/name = &quot;兄弟&quot;
+/palaces/2/name = &quot;父母&quot;
+/palaces/11/majorStars/0/name = &quot;武曲&quot;
+/palaces/2/majorStars/1/name = &quot;天梁&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 1
+/bodyPalaceIndex = 7
+/palaces/1/branch = &quot;卯&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/4/branch = &quot;午&quot;
+/palaces/9/branch = &quot;亥&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/0/branch = &quot;寅&quot;
+/palaces/10/branch = &quot;子&quot;
+/palaces/2/branch = &quot;辰&quot;
+/palaces/11/branch = &quot;丑&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">fd6c680259cbfe7a97339ea9246a391f9d256b31da83efd6f9440770bdce26ca</code></section><section><h4>07:00 · 2025-06-14T23:00:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>任一組成立 <code>miss</code></li><li>命 會齊 天相 <code>miss</code></li><li>田宅 會齊 天相 <code>miss</code></li><li>天相 分夾兩鄰 武曲 天梁 <code>miss</code></li></ul><h5>Engine references</h5><pre>/palaces/0/name = &quot;命宮&quot;
+/palaces/1/majorStars/0/name = &quot;天相&quot;
+/palaces/3/name = &quot;田宅&quot;
+/palaces/1/name = &quot;父母&quot;
+/palaces/2/name = &quot;福德&quot;
+/palaces/11/majorStars/0/name = &quot;武曲&quot;
+/palaces/2/majorStars/1/name = &quot;天梁&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 0
+/bodyPalaceIndex = 8
+/palaces/0/branch = &quot;寅&quot;
+/palaces/8/branch = &quot;戌&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/9/branch = &quot;亥&quot;
+/palaces/10/branch = &quot;子&quot;
+/palaces/1/branch = &quot;卯&quot;
+/palaces/2/branch = &quot;辰&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/7/branch = &quot;酉&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">c52a08412e337635ba013164062116b19adbff3b53554f670f8051ece51e2240</code></section></div></div></details>
+    <div class="replay-row"><div class="command"><pre><code>node experiments/ziwei-six/run.mjs . wealth-shade-seal</code></pre><button type="button" hidden data-copy="Copy" data-copied="Copied" data-manual="Select and copy" aria-live="polite">Copy</button></div><a href="#guide">↑ Back to patterns</a></div>
+  </article>
+<article id="blade-at-noon" class="example comparison">
+    <header class="rule-head"><div><p class="eyebrow">07 · Comparison · 2026-06-15</p>
+    <h2><a href="#blade-at-noon">Arrow at Wu</a> <span lang="zh-Hant">馬頭帶箭（午宮式）</span></h2></div>
+    <div class="link-pair"><a class="permalink" href="#blade-at-noon"><code>#blade-at-noon</code></a><a href="https://prcrecluse.github.io/fatepal/patterns/#ziwei-blade-at-noon">Find this rule ↗</a></div></header>
+    <p class="story">At 00:59, Life and the Blade occupy 午. At 01:00 Life moves to 巳. The Blade stays at 午, and the Horse remains at 申 both times.</p>
+    <fieldset class="switch"><legend class="sr">Arrow at Wu · Show local time</legend>
+      <span class="switch-label">Show local time · UTC+08:00</span><input id="blade-at-noon-time-0" type="radio" class="choice choice-0 sr" name="clock-blade-at-noon" checked>
+      <label for="blade-at-noon-time-0">00:59<span class="sr"> · Match · 2026-06-14T16:59:00.000Z</span></label><input id="blade-at-noon-time-1" type="radio" class="choice choice-1 sr" name="clock-blade-at-noon">
+      <label for="blade-at-noon-time-1">01:00<span class="sr"> · No match · 2026-06-14T17:00:00.000Z</span></label>
+      <div class="pair">
+        <div class="diagram">
+          <div class="map map-0" aria-hidden="true" data-time="00:59">
+    <div class="center"><span>2026-06-15</span><b>00:59</b><strong>Match</strong><code>matched</code></div><div data-branch="巳" class="cell"><b>巳</b></div><div data-branch="午" class="cell focus near placed"><b>午</b><span>命</span><span>擎羊</span></div><div data-branch="未" class="cell"><b>未</b></div><div data-branch="申" class="cell placed"><b>申</b><span>天馬</span></div><div data-branch="辰" class="cell"><b>辰</b></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell"><b>卯</b></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell"><b>寅</b></div><div data-branch="丑" class="cell"><b>丑</b></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div><div class="map map-1" aria-hidden="true" data-time="01:00">
+    <div class="center"><span>2026-06-15</span><b>01:00</b><strong>No match</strong><code>miss</code></div><div data-branch="巳" class="cell focus placed"><b>巳</b><span>命</span></div><div data-branch="午" class="cell near placed"><b>午</b><span>擎羊</span></div><div data-branch="未" class="cell"><b>未</b></div><div data-branch="申" class="cell placed"><b>申</b><span>天馬</span></div><div data-branch="辰" class="cell"><b>辰</b></div><div data-branch="酉" class="cell"><b>酉</b></div><div data-branch="卯" class="cell"><b>卯</b></div><div data-branch="戌" class="cell"><b>戌</b></div><div data-branch="寅" class="cell"><b>寅</b></div><div data-branch="丑" class="cell"><b>丑</b></div><div data-branch="子" class="cell"><b>子</b></div><div data-branch="亥" class="cell"><b>亥</b></div>
+  </div>
+          <div class="legend"><span class="swatch">Palace in focus</span><span class="swatch zone">Wu branch 午</span></div>
+          <p class="instant"><time class="instant-0" datetime="2026-06-14T16:59:00.000Z">2026-06-14T16:59:00.000Z</time><time class="instant-1" datetime="2026-06-14T17:00:00.000Z">2026-06-14T17:00:00.000Z</time></p>
+        </div>
+        <div><table class="matrix"><caption class="sr">Arrow at Wu · 馬頭帶箭（午宮式） · 2026-06-15 · Checks</caption><thead><tr><th scope="col">Placements</th><th scope="col">00:59</th><th scope="col">01:00</th></tr></thead>
+    <tbody class="positions"><tr data-key="命"><th scope="row">Life 命</th><td>午</td><td>巳</td></tr><tr data-key="擎羊"><th scope="row">Blade 擎羊</th><td>午</td><td>午</td></tr><tr data-key="天馬"><th scope="row">Horse 天馬</th><td>申</td><td>申</td></tr></tbody><tbody>
+    <tr class="rule-heading"><th colspan="3" scope="rowgroup">Both checks must pass</th></tr><tr class="check" data-check="0"><th scope="row">Life at Wu (午)</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr><tr class="check" data-check="1"><th scope="row">Blade in Life</th><td data-result="matched"><span aria-hidden="true">✓</span> Pass</td><td data-result="miss"><span aria-hidden="true">×</span> Fail</td></tr>
+    <tr class="full"><th scope="row">Full rule</th><td data-status="matched">Match<code>matched</code></td><td data-status="miss">No match<code>miss</code></td></tr></tbody>
+  </table></div>
+      </div>
+    </fieldset>
+    <section class="reason"><h3>Why the names matter</h3><p>Wu (午) names the branch of Life. A birth at noon is not required. This variant checks only that Life is at 午 and contains the Blade. The similarly named 馬頭帶劍 requires the Horse as well and misses both charts.</p>
+      
+      <a class="peer" href="#horse-and-blade">Horse and Blade · 馬頭帶劍 →</a>
+    </section>
+    
+    <details><summary>Original checks and chart references</summary>
+    <div class="detail"><p>Full natal chart · <code>openfate-ziwei-natal/1</code></p><p>Each JSON Pointer starts at the full natal chart. Native check labels retain their original spelling. SHA-256 covers the UTF-8 JSON with two-space indentation and a final newline.</p>
+    <div class="evidence"><section><h4>00:59 · 2026-06-14T16:59:00.000Z</h4><p><code>全部條件 · matched</code></p>
+        <ul lang="zh-Hant"><li>命 地支 午 <code>matched</code></li><li>命 會齊 擎羊 <code>matched</code></li></ul><h5>Engine references</h5><pre>/palaces/4/name = &quot;命宮&quot;
+/palaces/4/branch = &quot;午&quot;
+/palaces/4/minorStars/1/name = &quot;擎羊&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 4
+/bodyPalaceIndex = 4
+/palaces/4/branch = &quot;午&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/0/branch = &quot;寅&quot;
+/palaces/9/branch = &quot;亥&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/6/branch = &quot;申&quot;
+/palaces/8/branch = &quot;戌&quot;
+/palaces/5/branch = &quot;未&quot;
+/palaces/1/branch = &quot;卯&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">3200982eb17abb922236a454d30b5432e9a40f79a7d817acc4c9a9c52b709d33</code></section><section><h4>01:00 · 2026-06-14T17:00:00.000Z</h4><p><code>全部條件 · miss</code></p>
+        <ul lang="zh-Hant"><li>命 地支 午 <code>miss</code></li><li>命 會齊 擎羊 <code>miss</code></li></ul><h5>Engine references</h5><pre>/palaces/3/name = &quot;命宮&quot;
+/palaces/3/branch = &quot;巳&quot;
+/palaces/4/minorStars/1/name = &quot;擎羊&quot;</pre>
+        <h5>Additional palace indices and branches</h5><pre>/lifePalaceIndex = 3
+/bodyPalaceIndex = 5
+/palaces/3/branch = &quot;巳&quot;
+/palaces/5/branch = &quot;未&quot;
+/palaces/6/branch = &quot;申&quot;
+/palaces/11/branch = &quot;丑&quot;
+/palaces/1/branch = &quot;卯&quot;
+/palaces/8/branch = &quot;戌&quot;
+/palaces/2/branch = &quot;辰&quot;
+/palaces/7/branch = &quot;酉&quot;
+/palaces/4/branch = &quot;午&quot;</pre>
+        <h5>SHA-256</h5><code class="sha">ee18b4e7f99dd936731964628b277fe7876933ba6d726f1a3929fecdebee132a</code></section></div></div></details>
+    <div class="replay-row"><div class="command"><pre><code>node experiments/ziwei-six/run.mjs . blade-at-noon</code></pre><button type="button" hidden data-copy="Copy" data-copied="Copied" data-manual="Select and copy" aria-live="polite">Copy</button></div><a href="#guide">↑ Back to patterns</a></div>
+  </article>
+<section class="method" id="method"><p class="eyebrow">Zi Wei Dou Shu · One minute apart</p><h2>Why more dates cannot help</h2>
+    <p>Number the twelve places from 寅 at 0 to 丑 at 11. Adding 12 returns to the same place. Let z be the position of Zi Wei (紫微) and f = −z the position of Tian Fu (天府). Flanking means occupying both immediate neighbors, one star on each side.</p>
+    <div class="equation"><ul><li><b>12</b>Zi Wei positions</li><li><b>12</b>Life positions</li><li><b>6</b>Body offsets</li><li><b>60</b>Year pairs</li><li><b>2</b>Empty-star cases</li></ul><div><b>103,680</b><span>possible combinations to check</span></div></div>
+    <p>Allow the variables to vary independently, even when the calendar might exclude some combinations. None of the six rule trees can pass in this larger set. These are logical combinations, so their count cannot be used as a birth frequency.</p><h3>Scope of the comparison</h3><p>Of the 83 Zi Wei rules, 75 match at least once in 336 original and 81 supplemental calculations. The six above return miss on all 417 charts. The two remaining rules, 衣錦還鄉 and 水上駕星, require observations beyond birth data and return needs-input. The noon comparison belongs to the 75.</p>
+    <p>The upstream atlas records 1,111,872 charts and zero matches for each of the six IDs. This is a published count from the same placement algorithm. The constraints above explain the zero.</p><p>The conclusion applies to the Zhongzhou placement settings and rule definitions used here. Other schools may read the same names differently.</p>
+  </section>
+  <section id="replay" class="method"><h2>Reproduce the examples</h2><p>Use a local FatePal checkout containing experiments/ziwei-six and the locked Node dependencies. Run these commands from the project root. The first recomputes the 14 inputs. The second checks the conditions over the expanded set. The commands on each example select one rule by its ID.</p>
+    <div class="command"><pre><code>node experiments/ziwei-six/run.mjs . --all
+node experiments/ziwei-six/run.mjs . --proof</code></pre><button type="button" hidden data-copy="Copy" data-copied="Copied" data-manual="Select and copy" aria-live="polite">Copy</button></div><p>With the original v1.5.0 code alone, the public chart API can also replay the opening pair. Use this example from the project root.</p><div class="command"><pre><code>node --input-type=module - &lt;&lt;'JS'
+import { chart } from './src/index.mjs'
+import { ziweiRuleEvidence } from './src/ziwei-evidence.mjs'
+for (const time of ['18:59', '19:00']) {
+  const report = chart({ date: '2004-06-15', time, gender: 'female',
+    offset: 8, longitude: 120, latitude: 30, solar: false, midnight: true })
+  const { rule } = ziweiRuleEvidence(report, 'lights-emperor')
+  console.log(time, rule.status, rule.checks.children.map(c =&gt; c.status))
+}
+JS</code></pre><button type="button" hidden data-copy="Copy" data-copied="Copied" data-manual="Select and copy" aria-live="polite">Copy</button></div></section>
+  <section id="sources" class="sources"><h2>Sources and reuse</h2>
+    <nav><a href="https://github.com/PRCrecluse/fatepal/blob/v1.5.0/vendor/openfate/ziwei-engine/src/pattern-rules.cjs">Rule definitions</a><a href="https://github.com/PRCrecluse/fatepal/blob/v1.5.0/vendor/openfate/ziwei-engine/src/patterns.cjs">Evaluation logic</a><a href="https://github.com/PRCrecluse/fatepal/blob/v1.5.0/vendor/openfate/ziwei-engine/vendor/iztro/lib/star/majorStar.js">Major-star order</a><a href="https://github.com/PRCrecluse/fatepal/blob/v1.5.0/vendor/openfate/ziwei-engine/vendor/iztro/lib/star/location.js">Star positions</a><a href="https://github.com/PRCrecluse/fatepal/blob/v1.5.0/vendor/openfate/ziwei-engine/vendor/iztro/lib/astro/palace.js">Body and Life</a><a href="https://github.com/openfate-ai/ziwei-engine/blob/94618605bd2cd21cc8cee7aaba0dfdf28e14fa42/atlas/manifest.json">Upstream atlas</a><a href="https://github.com/PRCrecluse/fatepal/blob/v1.5.0/experiments/pattern-coverage/README.md">Original study</a><a href="https://github.com/PRCrecluse/fatepal/blob/v1.5.0/NOTICE.md">Credits</a></nav>
+    <p>The examples use synthetic inputs for cultural and software study. They establish no predictive validity. Original rules and labels by OpenFate. Placements use SylarLong’s iztro. FatePal adds the minute comparisons, diagrams and constraint analysis.</p>
+    <p>FatePal 1.5.0 · <code>openfate-ziwei-patterns/1</code> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/v1.5.0/LICENSE">MIT</a></p>
+  </section></main>
+<footer>FatePal Chart Lab · v1.5.0<nav><a href="https://github.com/PRCrecluse/fatepal">GitHub</a><a href="https://prcrecluse.github.io/fatepal/patterns/">All 147 rules</a><a href="#guide">↑ Back to patterns</a></nav></footer>
+<script>(() => {
+  const languages = Array.from(document.querySelectorAll('[data-language]'))
+  function keepAnchor() {
+    const id = location.hash.slice(1)
+    const hash = /^[a-z][a-z-]*$/.test(id) && document.getElementById(id) ? '#' + id : ''
+    for (const link of languages) link.href = link.dataset.language + hash
+  }
+  keepAnchor()
+  addEventListener('hashchange', keepAnchor)
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    const text = button.parentElement.querySelector('code')
+    let timer
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      clearTimeout(timer)
+      try {
+        await navigator.clipboard.writeText(text.textContent)
+        button.textContent = button.dataset.copied
+      } catch {
+        const selected = getSelection(), range = document.createRange()
+        range.selectNodeContents(text)
+        selected.removeAllRanges()
+        selected.addRange(range)
+        button.textContent = button.dataset.manual
+      }
+      timer = setTimeout(() => { button.textContent = button.dataset.copy }, 2400)
+    })
+  }
+})()
+</script></body></html>

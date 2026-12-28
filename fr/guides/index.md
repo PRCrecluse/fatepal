@@ -52,6 +52,21 @@ Lisez les deux dernières lignes ensemble. Le BaZi indique 23:43:08 et le Zi Wei
 
 La longitude de l’ascendant (`ascendant`) reste à **13,3096°** dans les trois calculs. Le [moteur d’astrologie occidentale](https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs) reçoit toujours les mêmes coordonnées et le même instant (`instant`).
 
+### Quelle date le serveur MCP local retient-il pour placer les étoiles ?
+
+Décompressez `FatePal-Local-MCP-1.5.0.zip`, proposé sur la [page de la version](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0). Dans le dossier obtenu, lancez les exemples fictifs sous Bash avec `shasum` et Node.js 20 ou ultérieur. La requête 6 montre comment demander le détail des heures.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+Pour reprendre le cas de Brest avec [`local_chart` (guide en anglais)](https://prcrecluse.github.io/fatepal/local-mcp/), passez `includeClocks: true` à côté de `input`. Gardez `solar: true` dans `input`. En passant de `midnight: true` à `false`, vous lirez toujours le 30 juin à 23 h 43 min 09 s dans `clocks.ziweiClock`. En revanche, `clocks.ziweiDate` passe du 30 juin au 1er juillet.
+
+L’[exemple de la règle `shade-seal-body` (en anglais)](https://prcrecluse.github.io/fatepal/ziwei-rules/#shade-seal-body) illustre une autre convention du Zi Wei Dou Shu. Le 15 juin 2020 correspond au 24ᵉ jour du quatrième mois lunaire intercalaire. Le moteur traite séparément les deux moitiés de ce mois (`split-halves`).
+
+Les chapitres proposent le texte chinois d’origine et des notes rédigées séparément en anglais. Vérifiez si votre client MCP conserve ou transmet vos requêtes et les résultats.
+
 ### Refaire l’essai avec un autre horaire
 
 Repartez de l’heure civile inscrite sur le document pour éviter une double correction. L’[exemple de Paris](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/fr.md) détaille la part de la longitude dans la correction. Dans [FPX-001](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en), vous pouvez [vérifier le changement de jour](https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-001) sans aucune correction solaire.

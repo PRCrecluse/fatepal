@@ -6,6 +6,8 @@ FatePal Chart Lab MCP 1.5.0 · [Published example](https://prcrecluse.github.io/
 
 [English](https://prcrecluse.github.io/fatepal/mcp/index.md) · [简体](https://prcrecluse.github.io/fatepal/zh-cn/mcp/index.md) · [繁體](https://prcrecluse.github.io/fatepal/zh-tw/mcp/index.md)
 
+[To use a custom time, try the separate local MCP server. It requires explicit opt-in and a trusted client.](https://prcrecluse.github.io/fatepal/local-mcp/index.md)
+
 ## How do I check an assistant’s answer?
 
 ### Why does 01:30 occur twice in New York?

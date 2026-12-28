@@ -65,6 +65,21 @@ node src/cli.mjs case FPX-001
 
 札幌の2例は[公開データ168組](https://github.com/PRCrecluse/fatepal/blob/main/data/README.md)とは別の架空の入力です。結果は採用した流派や計算規則に依存します。これらの比較から占いの予測精度は判断できません。
 
+## ローカルの MCP サーバーで解説の根拠を確かめる
+
+札幌の 23:35 の例を [`local_relationship`（使い方は英語）](https://prcrecluse.github.io/fatepal/local-mcp/) で試すときは、上の関数が返す JSON を `input` に渡します。補正の前後で `selected[0].pointer` は同じでも、`selected[0].roles` は日支・時支の 2 件から年支を含む 3 件に増えます。
+
+[リリースページ](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0) から `FatePal-Local-MCP-1.5.0.zip` をダウンロードし、展開したフォルダーで Bash を開きます。`shasum` と Node.js 20 以上で、付属のサンプルを実行できます。
+
+```bash
+shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+応答の `id` が 13 の例では、四柱推命の第 4 章の英文が同じでも、`fields` の `/pillars/hour/stemTenGod` は偏印から比肩に変わります。紫微斗数の [金輿扶駕の例（英語）](https://prcrecluse.github.io/fatepal/ziwei-rules/#lights-emperor) では、18:59 と 19:00 で満たす条件が入れ替わります。同じ命盤で両方を満たす必要があるため、判定はどちらも `miss` です。
+
+各章には中国語の原文と、別途執筆した英語の解説があります。MCP クライアントが入力や結果を保存・転送するかどうかも確認してください。
+
 ## プライバシーと出典
 
 依存パッケージの導入後は、[コマンドライン版](https://github.com/PRCrecluse/fatepal/blob/main/src/cli.mjs)をオフラインで使えます。実際の生年月日や座標をシェルの履歴に残さないようにし、入力を含むレポートは公開しないでください。

@@ -1,0 +1,1808 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ATyw+pjJXc4Oar5dd10O/6BLqJr+ccE5bxqpdjGRjWU='; script-src 'sha256-APFY6b8iZm67yXmll+1IFUJkcK7WP01vLawZApdnI6k=' 'sha256-ukNucy8qeTGAAUGXx385XyjH+VDO42H1REQoKQe+hTM='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"><meta name="referrer" content="no-referrer">
+<title>FatePal 本机 MCP 工具，核对八字、紫微斗数与西洋占星 · 15 个示例</title><meta name="description" content="用 7 个本机工具复算 15 个合成案例。核对夏令时回拨、八字起运、紫微命宫和西占相位，细查解读引用的原始字段。">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/"><link rel="alternate" hreflang="en" href="https://prcrecluse.github.io/fatepal/local-mcp/"><link rel="alternate" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/"><link rel="alternate" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/">
+<link rel="alternate" hreflang="x-default" href="https://prcrecluse.github.io/fatepal/local-mcp/"><link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/index.md">
+<meta property="og:type" content="article"><meta property="og:title" content="FatePal 本机 MCP 工具，核对八字、紫微斗数与西洋占星"><meta property="og:description" content="用 7 个本机工具复算 15 个合成案例。核对夏令时回拨、八字起运、紫微命宫和西占相位，细查解读引用的原始字段。"><meta property="og:url" content="https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/">
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --ink: #163731;
+  --calm: #44635b;
+  --primary: #115a4b;
+  --line: #cfdcd2;
+  --paper: #f5f6ef;
+  --gold: #ffda99;
+  --dark: #103b34;
+  --card: #fffefa;
+  --muted: #e9f0e8;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.62 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  scroll-padding-block-start: 16px;
+}
+body,
+p,
+pre,
+h1,
+h2,
+h3,
+dd,
+dt,
+dl,
+ul {
+  margin: 0;
+}
+[hidden],
+.js,
+.pick {
+  display: none !important;
+}
+.ready .js {
+  display: block !important;
+}
+a {
+  color: var(--primary);
+  text-underline-offset: 0.23em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid #c36c22;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+header :focus-visible,
+footer :focus-visible {
+  outline-color: var(--gold);
+}
+.skip {
+  z-index: 3;
+  background: white;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 10px;
+  transform: translateY(-175%);
+}
+.skip:focus {
+  transform: none;
+}
+.wrap {
+  width: 91%;
+  max-width: 1152px;
+  margin-inline: auto;
+}
+header,
+footer {
+  background: var(--dark);
+  color: #fffcef;
+}
+header a,
+footer a {
+  color: inherit;
+}
+.top,
+.hero,
+.hero-buttons,
+.row,
+.actions,
+.strip,
+.pager,
+footer .wrap > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.top {
+  padding: 16px 0;
+  border-bottom: 1px solid #456960;
+}
+.top a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.top .brand {
+  font-size: 1.34rem;
+  font-weight: 720;
+  gap: 8px;
+  letter-spacing: -0.03em;
+}
+.brand span {
+  font-size: 1.55rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.top nav {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 6px;
+}
+.top nav a,
+.gh {
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  font-weight: 580;
+}
+.top nav [aria-current],
+.top nav a:hover,
+.gh:hover {
+  background: #2a594f;
+  color: #ffe2a7;
+}
+.gh {
+  border: 1px solid #5b8277;
+}
+.hero {
+  padding-block: 38px 45px;
+  gap: 6%;
+  justify-content: space-between;
+}
+.hero > div:first-child {
+  max-width: 640px;
+  flex: 1;
+}
+.eyebrow {
+  font-size: 0.82rem;
+  font-weight: 710;
+  color: #f8d598;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.19;
+  text-wrap: balance;
+}
+h1,
+h2,
+.dial b {
+  font-family: Georgia, 'Times New Roman', 'Songti SC', 'Songti TC', serif;
+}
+h1 {
+  margin: 14px 0 17px;
+  font-weight: 540;
+  font-size: clamp(2.35rem, 4.6vw, 4.05rem);
+  letter-spacing: -0.028em;
+  line-height: 1.03;
+}
+:lang(zh) h1 {
+  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+  line-height: 1.2;
+  font-weight: 660;
+}
+.lead {
+  color: #d4e8df;
+  max-width: 55ch;
+  font-size: 1.06rem;
+}
+.hero-buttons {
+  margin-top: 24px;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+  font-weight: 600;
+  gap: 12px 23px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 660;
+  min-height: 44px;
+  line-height: 1.3;
+  padding: 12px 18px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.btn:hover {
+  background: #17483e;
+}
+.hero .btn {
+  color: #1a4136;
+  background: var(--gold);
+}
+.hero .btn:hover {
+  background: #ffeac2;
+}
+.dial {
+  width: 39%;
+  max-width: 445px;
+  min-width: 280px;
+  position: relative;
+}
+.dial svg {
+  display: block;
+  width: 100%;
+}
+.dial p {
+  letter-spacing: 0.035em;
+  font-size: 0.88rem;
+  color: #f7f5e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.dial b {
+  color: var(--gold);
+  font-size: 1.18rem;
+}
+.dial p span {
+  font-size: 0.86rem;
+  color: #b9d9cb;
+  padding-left: 14px;
+  border-left: 1px solid #629489;
+}
+.strip {
+  justify-content: space-between;
+  padding: 28px 0 20px;
+}
+.strip strong {
+  font-size: 1.22rem;
+  font-weight: 700;
+}
+.strip span {
+  font-size: 0.9rem;
+  color: var(--calm);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(225px, 24%) minmax(0, 1fr);
+  gap: clamp(18px, 3.5vw, 56px);
+  padding-bottom: 54px;
+}
+.rail {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.rail b,
+.row span,
+dt {
+  font-size: 0.78rem;
+  color: #536759;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+}
+.rail b {
+  display: block;
+  margin: 3px 0 5px 10px;
+}
+.rail a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  font-size: 0.94rem;
+  line-height: 1.42;
+  min-height: 39px;
+  border-radius: 7px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.rail small {
+  font:
+    500 0.79rem ui-monospace,
+    monospace;
+  color: #687e70;
+}
+.rail a:hover {
+  background: #e2ebe1;
+}
+.rail [aria-current],
+.rail [aria-current]:hover {
+  background: var(--dark);
+  color: #fffdf1;
+}
+.rail [aria-current] small {
+  color: var(--gold);
+}
+.stage {
+  min-width: 0;
+}
+article {
+  padding: clamp(18px, 2.95vw, 40px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 9px #14392806;
+}
+.row {
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.row span {
+  color: #91522c;
+}
+.row code {
+  background: var(--muted);
+  color: var(--primary);
+  padding: 3px 9px;
+  border-radius: 5px;
+  line-height: 1.58;
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: clamp(1.72rem, 3vw, 2.42rem);
+  font-weight: 550;
+  letter-spacing: -0.019em;
+  margin: 17px 0 23px;
+}
+:lang(zh) h2 {
+  font-size: clamp(1.52rem, 2.5vw, 2.13rem);
+  font-weight: 640;
+  line-height: 1.4;
+}
+h2:focus {
+  outline: none;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #edf2e9;
+  border-radius: 10px;
+  padding: 17px 0;
+}
+dl div {
+  padding: 0 clamp(12px, 1.5vw, 21px);
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+dl div + div {
+  border-left: 1px solid #c9d5c8;
+}
+dt {
+  letter-spacing: 0.035em;
+}
+dd {
+  color: #154f44;
+  line-height: 1.28;
+  font-size: clamp(1.16rem, 2.2vw, 1.85rem);
+  font-weight: 655;
+  overflow-wrap: anywhere;
+}
+dd.compact {
+  font-size: 1.12rem;
+  align-self: center;
+}
+#gap dl div:nth-child(2) dd {
+  text-decoration: line-through;
+  color: #985028;
+}
+.reading {
+  font-size: 1.06rem;
+  margin: 22px 0 12px;
+  line-height: 1.7;
+}
+.also {
+  color: var(--calm);
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+summary {
+  cursor: pointer;
+  text-underline-offset: 0.25em;
+  min-height: 48px;
+  padding: 13px 0;
+  font-weight: 620;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+summary:hover {
+  text-decoration: underline;
+}
+summary::marker {
+  color: #337564;
+}
+summary span {
+  float: right;
+  font:
+    500 0.78rem/2 ui-monospace,
+    monospace;
+  color: #4f665c;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+article details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+details p {
+  font-size: 0.92rem;
+  color: var(--calm);
+  margin-bottom: 12px;
+}
+pre {
+  background: #122f2b;
+  color: #ebf7ea;
+  max-height: 27rem;
+  border-radius: 10px;
+  overflow: auto;
+  font:
+    0.862rem/1.65 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 15px 18px;
+  scrollbar-color: #9eb9ad #123b34;
+  margin-bottom: 14px;
+  tab-size: 2;
+}
+pre code {
+  font: inherit;
+}
+.ready .actions,
+.ready .pager {
+  display: flex !important;
+}
+.actions {
+  margin-top: 21px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.copy {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid #36907b;
+}
+.copy:hover {
+  background: #e0eee7;
+}
+[role='status'] {
+  font-size: 0.93rem;
+  color: var(--primary);
+}
+[role='status']:empty {
+  display: none;
+}
+.pager {
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: 0.95rem;
+}
+.pager a {
+  font-weight: 640;
+  padding: 6px 0;
+}
+.pager span {
+  font:
+    0.85rem ui-monospace,
+    monospace;
+  color: var(--calm);
+}
+#setup {
+  border-top: 1px solid var(--line);
+  background: #e7eee6;
+}
+.guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  padding: 50px 0;
+}
+.guide > div {
+  min-width: 0;
+}
+.guide h2 {
+  margin-top: 0;
+}
+.guide p {
+  margin: 13px 0;
+}
+.guide a {
+  overflow-wrap: anywhere;
+}
+.guide h3 {
+  font-size: 1.25rem;
+  margin-top: 28px;
+}
+.guide h3:first-child {
+  margin-top: 0;
+}
+.notice {
+  padding-left: 16px;
+  border-left: 3px solid #ad6531;
+  font-size: 0.96rem;
+  font-weight: 570;
+}
+footer {
+  padding: 32px 0;
+  font-size: 0.92rem;
+  color: #ddece4;
+}
+footer .wrap > div {
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  color: #fff4d7;
+}
+footer p {
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .ready .rail {
+    display: none;
+  }
+  .ready .pick {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.93rem;
+    color: var(--calm);
+  }
+  select {
+    flex: 1;
+    min-height: 44px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #a8beb2;
+    color: var(--ink);
+    background: white;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 610;
+  }
+  .grid {
+    display: block;
+  }
+  .rail {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 22px;
+  }
+  .hero {
+    gap: 3%;
+  }
+  .lead {
+    font-size: 1rem;
+  }
+  .dial {
+    width: 40%;
+    min-width: 256px;
+  }
+  h1 {
+    font-size: clamp(2.45rem, 5.5vw, 3.25rem);
+  }
+  .guide {
+    gap: 4%;
+  }
+  .strip {
+    padding: 20px 0 14px;
+  }
+}
+@media (max-width: 680px) {
+  .wrap {
+    width: 91.5%;
+  }
+  .top {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 12px 0;
+  }
+  .top nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .top nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 4px 3px;
+    font-size: 0.9rem;
+    min-height: 37px;
+  }
+  .gh {
+    margin-left: auto;
+    padding: 3px 10px;
+  }
+  .hero {
+    padding: 24px 0 27px;
+    display: block;
+  }
+  .dial {
+    display: none;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 9vw, 3.4rem);
+    line-height: 1.07;
+  }
+  :lang(zh) h1 {
+    font-size: clamp(1.9rem, 7.5vw, 2.8rem);
+  }
+  .hero-buttons {
+    gap: 14px;
+    margin-top: 18px;
+    justify-content: flex-start;
+    font-size: 0.9rem;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+  }
+  .btn {
+    font-size: 0.88rem;
+    padding: 10px 13px;
+  }
+  .strip {
+    display: grid;
+    gap: 1px;
+  }
+  .strip span {
+    font-size: 0.85rem;
+  }
+  .guide {
+    display: block;
+    padding: 32px 0;
+  }
+  .guide > div + div {
+    margin-top: 28px;
+  }
+  .grid {
+    padding-bottom: 30px;
+  }
+  .rail {
+    grid-template-columns: 1fr;
+  }
+  .reading {
+    font-size: 1rem;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .row code {
+    font-size: 0.77rem;
+  }
+  h2 {
+    margin: 13px 0 16px;
+  }
+  dl div {
+    padding: 0 10px;
+  }
+  dt {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+  dd {
+    font-size: 1.2rem;
+  }
+  dd.compact {
+    font-size: 1rem;
+  }
+  article:not(#fold, #gap) dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 13px;
+  }
+  article:not(#fold, #gap) dl div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 11px;
+    padding: 12px 0;
+    border: none;
+  }
+  article:not(#fold, #gap) dl div + div {
+    border-top: 1px solid #c9d5c8;
+  }
+  article:not(#fold, #gap) dd {
+    text-align: right;
+    max-width: 65%;
+  }
+  .ready .pick {
+    display: block !important;
+  }
+  .pick select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    font-size: 1rem;
+  }
+  pre {
+    font-size: 0.79rem;
+    padding: 13px 12px;
+  }
+}
+@media (max-width: 405px) {
+  .btn {
+    padding-inline: 10px;
+    font-size: 0.85rem;
+  }
+  .hero-buttons {
+    gap: 12px;
+  }
+  .hero-buttons > a:not(.btn) {
+    font-size: 0.87rem;
+  }
+  article {
+    padding: 15px;
+  }
+  #fold dl,
+  #gap dl {
+    margin-inline: -5px;
+  }
+  #fold dl div,
+  #gap dl div {
+    padding-inline: 6px;
+  }
+  #fold dt,
+  #gap dt {
+    font-size: 0.69rem;
+  }
+  #fold dd,
+  #gap dd {
+    font-size: 1.1rem;
+  }
+}
+@media print {
+  header,
+  footer,
+  #setup {
+    background: white;
+    color: var(--ink);
+  }
+  .brand span,
+  .lead,
+  .eyebrow,
+  footer .wrap > div {
+    color: var(--ink);
+  }
+  .rail,
+  .hero-buttons,
+  .top nav,
+  .gh,
+  .dial,
+  .pick,
+  .ready .pick,
+  .ready .actions,
+  .ready .pager {
+    display: none !important;
+  }
+  .grid,
+  .guide,
+  article[hidden] {
+    display: block !important;
+  }
+  article {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"FatePal 本机 MCP 工具，核对八字、紫微斗数与西洋占星","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/","inLanguage":"zh-CN","description":"用 7 个本机工具复算 15 个合成案例。核对夏令时回拨、八字起运、紫微命宫和西占相位，细查解读引用的原始字段。","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"about":{"@type":"SoftwareSourceCode","name":"FatePal Local MCP","codeRepository":"https://github.com/PRCrecluse/fatepal","programmingLanguage":"JavaScript","version":"1.5.0","url":"https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0","license":"https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/LICENSE"},"isPartOf":{"@type":"WebSite","name":"FatePal Chart Lab","url":"https://prcrecluse.github.io/fatepal/"},"hasPart":[{"@type":"WebPageElement","name":"同一个 01:30 为什么对应两个 UTC 时刻？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#fold","description":"2021 年 11 月 7 日，纽约时钟回拨，凌晨 1 点这一小时走了两遍。只凭 01:30 无法选定偏移。没有其他记录佐证时，保留两种可能。下面的排盘取第一次作为示范。"},{"@type":"WebPageElement","name":"春季的 02:30 去哪了？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#gap","description":"2024 年 3 月 10 日，纽约时钟从 01:59 跳到 03:00。02:30 没有对应时刻。请停下来查原始记录。借用前后一小时的时差，会排出另一个时刻的盘。"},{"@type":"WebPageElement","name":"起运时间算不出来，排盘还能看吗？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#chart","description":"可以。取 UTC−04:00，命宫在戌，主星为武曲，上升星座是处女座。原盘月柱取戊戌，同一瞬间按 UTC+08:00 节气表核对为己亥。两套月柱分开看，起运日期留空。"},{"@type":"WebPageElement","name":"首运从哪一天开始？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#cycle","description":"输入 1995 年 6 月 15 日 09:37，按示例设定顺行，首运癸未，2002 年 12 月 17 日 09:37 起运。只有开启 includeCycle 才返回这些细节。起运时刻可能透露原始分钟。"},{"@type":"WebPageElement","name":"文字没变，引用的十神也没变吗？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#comparison","description":"把 09:37 改为 13:37，英文八字笔记第 4 章的文字不变，引用的时干十神却从偏印变成比肩。这里只比较两个时刻的英文内容。"},{"@type":"WebPageElement","name":"09:37 为什么没有选中日时关系？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#no-link","description":"日支为丑，时支为巳。这一条规则没有选中两个位置之间的直接关系。它只看这张盘的日支和时支，不能据此推断他人的情况。"},{"@type":"WebPageElement","name":"13:37 的解读依据是哪两个地支？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#clash","description":"时支变成未，日支仍是丑。命中记录同时标明「日」和「时」，可在完整关系依据中核对。地支相冲是传统分类，不能用来断定现实关系。"},{"@type":"WebPageElement","name":"不知道出生时辰，能留空吗？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#unknown","description":"这项工具允许只传日期和排运规则使用的 gender 字段。依赖时辰的部分留空。缺少时辰与已知时辰但未命中关系是两种结果。"},{"@type":"WebPageElement","name":"建禄格的结论能查到哪一步？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#lu","description":"规则先按月令取建禄，再从年、月、时干查到正官。原始依据指向整组四柱，没有为两项条件分别标注字段。转述时须保留这个限制。"},{"@type":"WebPageElement","name":"不提供出生信息，能查章节和格局吗？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#catalog","description":"只传 ziwei 就能取得 13 章目录和 83 个格局编号。章节从 1 开始，第 1 章是 life。此请求只列可选项，不为调用者排盘。"},{"@type":"WebPageElement","name":"命宫和对宫各有哪些主星？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#life","description":"命宫在丑，太阳、太阴同坐。对面的迁移宫在未，没有主星。中文原文和英文笔记都提到这两颗主星，沿宫位编号可以核对两边各自的星曜列表。"},{"@type":"WebPageElement","name":"怎样核对「日月同临」的两项条件？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#lights","description":"格局规则在命宫分别查太阳和太阴。两项条件共用同一条宫名记录，主星则分别取列表中的两项。格局编号与章节选文的规则编号各有用途。"},{"@type":"WebPageElement","name":"「水上驾星」为什么仍待定？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#pending","description":"这条规则还依赖逐年记录，单凭这张盘无法确认。应保留 needs-input 和空的依据列表。不要为了补齐样例而推测或索取个人经历。"},{"@type":"WebPageElement","name":"最接近大三角的三颗星差多少？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#trine","description":"月亮、金星、火星这组三条边与 120° 的差距都超过容许的 6°。最接近的月亮与火星仍差 10.67°。可以根据这组最接近的候选核对未命中的原因。"},{"@type":"WebPageElement","name":"第一组 T 三角的顶点是哪颗行星？","url":"https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#square","description":"是火星。水星与木星接近对分，两者与火星的夹角都在 90° 的容许范围内。工具共找到两组，以下角度仅对应第一组。"}]}</script></head>
+<body><a href="#book" class="skip">跳到示例</a><header><div class="wrap top">
+<a class="brand" href="https://prcrecluse.github.io/fatepal/"><span aria-hidden="true">✳</span> FatePal</a>
+<nav aria-label="切换语言"><a href="https://prcrecluse.github.io/fatepal/local-mcp/" lang="en" hreflang="en">English</a><a href="https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/" lang="zh-TW" hreflang="zh-TW">繁體中文</a></nav>
+<a class="gh" href="https://github.com/PRCrecluse/fatepal">GitHub ↗</a></div>
+<div class="wrap hero"><div><p class="eyebrow">本机 MCP &nbsp; / &nbsp; v1.5.0 &nbsp; · &nbsp; stdio</p><h1>同一个 01:30，怎么会排出两张盘？</h1><p class="lead">先看纽约时钟上的两次 01:30，再用 7 个 MCP 工具在本机排盘。每个示例都能从结果查回输入和依据。</p>
+<div class="hero-buttons"><a href="https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/FatePal-Local-MCP-1.5.0.zip" class="btn">下载 Node.js 版  ↓</a><a href="#setup" >如何运行 ↘</a></div></div><div class="dial"><svg role="img" aria-label="纽约 01:30 · UTC 05:30 / 06:30" viewBox="0 0 452 240">
+ <g transform="translate(117 120)" fill="none"><circle r="104" stroke="#598a7d" stroke-dasharray="1 5"/><circle r="94" stroke="#679b89"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(0)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(6)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(12)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(18)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(24)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(30)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(36)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(42)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(48)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(54)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(60)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(66)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(72)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(78)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(84)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(90)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(96)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(102)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(108)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(114)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(120)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(126)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(132)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(138)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(144)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(150)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(156)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(162)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(168)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(174)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(180)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(186)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(192)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(198)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(204)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(210)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(216)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(222)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(228)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(234)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(240)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(246)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(252)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(258)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(264)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(270)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(276)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(282)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(288)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(294)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(300)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(306)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(312)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(318)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(324)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(330)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(336)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(342)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(348)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(354)"/><circle r="65" fill="#103832" stroke="#46786a"/>
+ <g stroke-linecap="round"><path d="M0 0V59" stroke="#ffda94" stroke-width="4"/><path d="M0 0L30 -30" stroke="#fff4d7" stroke-width="5"/><circle r="6" stroke="#ffda94" stroke-width="3" fill="#143e36"/></g>
+ <path d="M-44 -48Q-67 -24 -64 10M-70 -1L-64 10L-57 -1" stroke="#94bfb0" stroke-width="1.6"/>
+ </g>
+ <path fill="none" stroke="#eabc74" d="M211 120H229Q243 120 243 106V77Q243 63 257 63H284M229 120Q243 120 243 134V163Q243 177 257 177H284"/>
+ <g fill="#f9ce88"><circle cx="284" cy="63" r="4"/><circle cx="284" cy="177" r="4"/></g>
+ <g fill="#fff6db" font-family="ui-monospace,monospace"><text x="299" y="72" font-size="29">05:30Z</text><text x="299" y="186" font-size="29">06:30Z</text></g>
+ <g fill="#b7d8c9" font-size="14"><text x="299" y="45">UTC−04:00</text><text x="299" y="159">UTC−05:00</text></g>
+ </svg><p>纽约 <b>01:30</b><span>2021-11-07</span></p></div></div></header>
+<main><div class="wrap" id="book">
+<div class="strip"><strong>查看 15 个示例</strong><span>本页只用合成数据，无需填写出生信息。</span></div>
+<div class="grid">
+<nav class="rail" aria-label="选择示例"><div><b>当地时间</b><a data-choice="fold" href="#fold"><small>#04</small>同一分钟出现两次</a><a data-choice="gap" href="#gap"><small>#05</small>被跳过的分钟</a><a data-choice="chart" href="#chart"><small>#06</small>第一次 01:30</a></div><div><b>八字</b><a data-choice="cycle" href="#cycle"><small>#14</small>起运与首运</a><a data-choice="comparison" href="#comparison"><small>#13</small>同一句话，依据变了</a><a data-choice="no-link" href="#no-link"><small>#10</small>09:37 · 未取到日时关系</a><a data-choice="clash" href="#clash"><small>#11</small>13:37 · 丑未相冲</a><a data-choice="unknown" href="#unknown"><small>#12</small>时辰不详</a><a data-choice="lu" href="#lu"><small>#16</small>建禄格的两项条件</a></div><div><b>紫微斗数</b><a data-choice="catalog" href="#catalog"><small>#03</small>查章节编号</a><a data-choice="life" href="#life"><small>#07</small>命宫与迁移宫</a><a data-choice="lights" href="#lights"><small>#17</small>日月同临</a><a data-choice="pending" href="#pending"><small>#09</small>保留待定</a></div><div><b>西洋占星</b><a data-choice="trine" href="#trine"><small>#08</small>大三角</a><a data-choice="square" href="#square"><small>#15</small>T 三角</a></div></nav>
+<div class="stage"><label class="pick" for="picker">选择示例<select id="picker"><optgroup label="当地时间"><option value="fold">04 · 同一分钟出现两次</option><option value="gap">05 · 被跳过的分钟</option><option value="chart">06 · 第一次 01:30</option></optgroup><optgroup label="八字"><option value="cycle">14 · 起运与首运</option><option value="comparison">13 · 同一句话，依据变了</option><option value="no-link">10 · 09:37 · 未取到日时关系</option><option value="clash">11 · 13:37 · 丑未相冲</option><option value="unknown">12 · 时辰不详</option><option value="lu">16 · 建禄格的两项条件</option></optgroup><optgroup label="紫微斗数"><option value="catalog">03 · 查章节编号</option><option value="life">07 · 命宫与迁移宫</option><option value="lights">17 · 日月同临</option><option value="pending">09 · 保留待定</option></optgroup><optgroup label="西洋占星"><option value="trine">08 · 大三角</option><option value="square">15 · T 三角</option></optgroup></select></label>
+<article id="fold" data-id="4">
+ <div class="row"><span>请求 04</span><code>local_resolve_time</code></div>
+ <h2 tabindex="-1">同一个 01:30 为什么对应两个 UTC 时刻？</h2>
+ <dl><div><dt>当地时间</dt><dd class="">01:30</dd></div><div><dt>UTC−04:00</dt><dd class="">05:30Z</dd></div><div><dt>UTC−05:00</dt><dd class="">06:30Z</dd></div></dl>
+ <p class="reading">2021 年 11 月 7 日，纽约时钟回拨，凌晨 1 点这一小时走了两遍。只凭 01:30 无法选定偏移。没有其他记录佐证时，保留两种可能。下面的排盘取第一次作为示范。</p>
+ <p class="also">关联示例 · <a href="#gap" data-also>被跳过的分钟</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;fold&quot;,
+  &quot;candidates&quot;: [
+    {
+      &quot;utc&quot;: &quot;2021-11-07T05:30:00Z&quot;,
+      &quot;offset&quot;: &quot;-04:00&quot;,
+      &quot;offsetSeconds&quot;: -14400,
+      &quot;chartOffset&quot;: -4
+    },
+    {
+      &quot;utc&quot;: &quot;2021-11-07T06:30:00Z&quot;,
+      &quot;offset&quot;: &quot;-05:00&quot;,
+      &quot;offsetSeconds&quot;: -18000,
+      &quot;chartOffset&quot;: -5
+    }
+  ]
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:4,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_resolve_time&quot;,&quot;arguments&quot;:{&quot;local&quot;:&quot;2021-11-07T01:30&quot;,&quot;timeZone&quot;:&quot;America/New_York&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="fold.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="gap" data-id="5">
+ <div class="row"><span>请求 05</span><code>local_resolve_time</code></div>
+ <h2 tabindex="-1">春季的 02:30 去哪了？</h2>
+ <dl><div><dt>跳时前</dt><dd class="">01:59</dd></div><div><dt>不存在</dt><dd class="">02:30</dd></div><div><dt>下一分钟</dt><dd class="">03:00</dd></div></dl>
+ <p class="reading">2024 年 3 月 10 日，纽约时钟从 01:59 跳到 03:00。02:30 没有对应时刻。请停下来查原始记录。借用前后一小时的时差，会排出另一个时刻的盘。</p>
+ <p class="also">关联示例 · <a href="#fold" data-also>同一分钟出现两次</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;gap&quot;,
+  &quot;candidates&quot;: []
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:5,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_resolve_time&quot;,&quot;arguments&quot;:{&quot;local&quot;:&quot;2024-03-10T02:30&quot;,&quot;timeZone&quot;:&quot;America/New_York&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="gap.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="chart" data-id="6">
+ <div class="row"><span>请求 06</span><code>local_chart</code></div>
+ <h2 tabindex="-1">起运时间算不出来，排盘还能看吗？</h2>
+ <dl><div><dt>八字</dt><dd class="">辛丑 戊戌 己未 乙丑</dd></div><div><dt>命宫</dt><dd class="">戌 · 武曲</dd></div><div><dt>上升点</dt><dd class="">152.4349°</dd></div></dl>
+ <p class="reading">可以。取 UTC−04:00，命宫在戌，主星为武曲，上升星座是处女座。原盘月柱取戊戌，同一瞬间按 UTC+08:00 节气表核对为己亥。两套月柱分开看，起运日期留空。</p>
+ <p class="also">关联示例 · <a href="#cycle" data-also>起运与首运</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;summary&quot;: {
+    &quot;pillars&quot;: &quot;辛丑 戊戌 己未 乙丑&quot;,
+    &quot;lifeBranch&quot;: &quot;戌&quot;,
+    &quot;lifeStars&quot;: &quot;武曲&quot;,
+    &quot;ascendantSign&quot;: &quot;Virgo&quot;,
+    &quot;ascendant&quot;: 152.4349
+  },
+  &quot;timing&quot;: {
+    &quot;chartTerms&quot;: {
+      &quot;year&quot;: &quot;辛丑&quot;,
+      &quot;month&quot;: &quot;戊戌&quot;
+    },
+    &quot;atInstant&quot;: {
+      &quot;year&quot;: &quot;辛丑&quot;,
+      &quot;month&quot;: &quot;己亥&quot;
+    }
+  },
+  &quot;cycle&quot;: {
+    &quot;version&quot;: &quot;DAYUN_SECOND_V2&quot;,
+    &quot;status&quot;: &quot;UNAVAILABLE&quot;,
+    &quot;reason&quot;: &quot;PILLAR_TERM_BOUNDARY_MISMATCH&quot;,
+    &quot;fallbackVersion&quot;: &quot;LEGACY_SHICHEN_V1&quot;,
+    &quot;direction&quot;: null,
+    &quot;startDate&quot;: null,
+    &quot;firstCycle&quot;: null,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/status&quot;,
+        &quot;value&quot;: &quot;UNAVAILABLE&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/version&quot;,
+        &quot;value&quot;: &quot;DAYUN_SECOND_V2&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/reason&quot;,
+        &quot;value&quot;: &quot;PILLAR_TERM_BOUNDARY_MISMATCH&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/fallbackVersion&quot;,
+        &quot;value&quot;: &quot;LEGACY_SHICHEN_V1&quot;
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:6,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_chart&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;2021-11-07&quot;,&quot;time&quot;:&quot;01:30&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:-74.006,&quot;latitude&quot;:40.7128,&quot;offset&quot;:-4,&quot;solar&quot;:false,&quot;midnight&quot;:true,&quot;timeZone&quot;:&quot;America/New_York&quot;},&quot;includeClocks&quot;:true,&quot;includeCycle&quot;:true}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="chart.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="cycle" data-id="14">
+ <div class="row"><span>请求 14</span><code>local_chart</code></div>
+ <h2 tabindex="-1">首运从哪一天开始？</h2>
+ <dl><div><dt>方向</dt><dd class="">forward</dd></div><div><dt>首运</dt><dd class="">癸未</dd></div><div><dt>起运时间</dt><dd class="compact">2002-12-17 09:37:00</dd></div></dl>
+ <p class="reading">输入 1995 年 6 月 15 日 09:37，按示例设定顺行，首运癸未，2002 年 12 月 17 日 09:37 起运。只有开启 includeCycle 才返回这些细节。起运时刻可能透露原始分钟。</p>
+ <p class="also">关联示例 · <a href="#chart" data-also>第一次 01:30</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;cycle&quot;: {
+    &quot;version&quot;: &quot;DAYUN_SECOND_V2&quot;,
+    &quot;status&quot;: &quot;CALCULATED&quot;,
+    &quot;reason&quot;: null,
+    &quot;fallbackVersion&quot;: null,
+    &quot;direction&quot;: &quot;forward&quot;,
+    &quot;startDate&quot;: &quot;2002-12-17 09:37:00&quot;,
+    &quot;firstCycle&quot;: &quot;癸未&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/status&quot;,
+        &quot;value&quot;: &quot;CALCULATED&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/version&quot;,
+        &quot;value&quot;: &quot;DAYUN_SECOND_V2&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/isForward&quot;,
+        &quot;value&quot;: true
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/startDate&quot;,
+        &quot;value&quot;: &quot;2002-12-17 09:37:00&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/cycles/0/ganZhi&quot;,
+        &quot;value&quot;: &quot;癸未&quot;
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:14,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_chart&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;includeCycle&quot;:true}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="cycle.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="comparison" data-id="13">
+ <div class="row"><span>请求 13</span><code>local_compare_chapter</code></div>
+ <h2 tabindex="-1">文字没变，引用的十神也没变吗？</h2>
+ <dl><div><dt>输入一</dt><dd class="">09:37 · 偏印</dd></div><div><dt>输入二</dt><dd class="">13:37 · 比肩</dd></div><div><dt>变化类型</dt><dd class="compact">evidence-only</dd></div></dl>
+ <p class="reading">把 09:37 改为 13:37，英文八字笔记第 4 章的文字不变，引用的时干十神却从偏印变成比肩。这里只比较两个时刻的英文内容。</p>
+ <p class="also">关联示例 · <a href="#clash" data-also>13:37 · 丑未相冲</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;changedInputs&quot;: [
+    &quot;time&quot;
+  ],
+  &quot;readings&quot;: {
+    &quot;en&quot;: {
+      &quot;kind&quot;: &quot;evidence-only&quot;,
+      &quot;changed&quot;: {
+        &quot;reading&quot;: false,
+        &quot;evidence&quot;: true,
+        &quot;paths&quot;: true,
+        &quot;values&quot;: true
+      },
+      &quot;added&quot;: [
+        &quot;/interactions/2&quot;
+      ],
+      &quot;removed&quot;: [
+        &quot;/interactions/1&quot;
+      ],
+      &quot;modified&quot;: [
+        &quot;/pillars/hour/stemTenGod&quot;
+      ]
+    }
+  },
+  &quot;fields&quot;: {
+    &quot;/pillars/hour/stemTenGod&quot;: {
+      &quot;left&quot;: &quot;偏印&quot;,
+      &quot;right&quot;: &quot;比肩&quot;
+    }
+  }
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:13,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_compare_chapter&quot;,&quot;arguments&quot;:{&quot;left&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;right&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;13:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;bazi&quot;,&quot;chapter&quot;:4,&quot;language&quot;:&quot;en&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="comparison.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="no-link" data-id="10">
+ <div class="row"><span>请求 10</span><code>local_relationship</code></div>
+ <h2 tabindex="-1">09:37 为什么没有选中日时关系？</h2>
+ <dl><div><dt>当地时间</dt><dd class="">09:37</dd></div><div><dt>选文规则</dt><dd class="compact">day-hour-no-link</dd></div><div><dt>选中关系数</dt><dd class="">0</dd></div></dl>
+ <p class="reading">日支为丑，时支为巳。这一条规则没有选中两个位置之间的直接关系。它只看这张盘的日支和时支，不能据此推断他人的情况。</p>
+ <p class="also">关联示例 · <a href="#clash" data-also>13:37 · 丑未相冲</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;available&quot;,
+  &quot;rule&quot;: {
+    &quot;topic&quot;: &quot;relationship&quot;,
+    &quot;language&quot;: &quot;zh-Hant&quot;,
+    &quot;status&quot;: &quot;available&quot;,
+    &quot;rulesVersion&quot;: &quot;1.0.0&quot;,
+    &quot;ruleId&quot;: &quot;day-hour-no-link&quot;,
+    &quot;title&quot;: &quot;先從對方真的說過的需要談起&quot;,
+    &quot;body&quot;: &quot;這張盤的日支和時支之間沒有列出直接地支關係。若想知道對方在意的是什麼，可以回到最近一次見面，問他當時最希望你怎麼回應。&quot;,
+    &quot;practice&quot;: &quot;請對方舉一個具體時刻。記下他希望你做的那件小事，下一次碰到相似情況再試。&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;ref&quot;: &quot;/pillars/day/branch&quot;,
+        &quot;value&quot;: &quot;丑&quot;,
+        &quot;label&quot;: &quot;日支丑&quot;
+      },
+      {
+        &quot;ref&quot;: &quot;/pillars/hour/branch&quot;,
+        &quot;value&quot;: &quot;巳&quot;,
+        &quot;label&quot;: &quot;時支巳&quot;
+      }
+    ],
+    &quot;otherRelations&quot;: []
+  },
+  &quot;selected&quot;: [],
+  &quot;root&quot;: &quot;relationshipReading(input).basis&quot;
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:10,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_relationship&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false}}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="no-link.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="clash" data-id="11">
+ <div class="row"><span>请求 11</span><code>local_relationship</code></div>
+ <h2 tabindex="-1">13:37 的解读依据是哪两个地支？</h2>
+ <dl><div><dt>当地时间</dt><dd class="">13:37</dd></div><div><dt>选文规则</dt><dd class="compact">day-hour-clash</dd></div><div><dt>选中关系数</dt><dd class="">1</dd></div></dl>
+ <p class="reading">时支变成未，日支仍是丑。命中记录同时标明「日」和「时」，可在完整关系依据中核对。地支相冲是传统分类，不能用来断定现实关系。</p>
+ <p class="also">关联示例 · <a href="#no-link" data-also>09:37 · 未取到日时关系</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;available&quot;,
+  &quot;rule&quot;: {
+    &quot;topic&quot;: &quot;relationship&quot;,
+    &quot;language&quot;: &quot;zh-Hant&quot;,
+    &quot;status&quot;: &quot;available&quot;,
+    &quot;rulesVersion&quot;: &quot;1.0.0&quot;,
+    &quot;ruleId&quot;: &quot;day-hour-clash&quot;,
+    &quot;title&quot;: &quot;把最早那個約定問清楚&quot;,
+    &quot;body&quot;: &quot;如果兩個人常為見面吵架，先回想答應赴約的那一刻。一個人想把整晚留給彼此，另一個人以為吃完還能去辦事。兩邊都守約，也可能等不到自己期待的那個晚上。&quot;,
+    &quot;practice&quot;: &quot;下次先各說一件最想一起做的事，以及幾點需要離開，再決定怎麼約。&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;ref&quot;: &quot;/pillars/day/branch&quot;,
+        &quot;value&quot;: &quot;丑&quot;,
+        &quot;label&quot;: &quot;日支丑&quot;
+      },
+      {
+        &quot;ref&quot;: &quot;/pillars/hour/branch&quot;,
+        &quot;value&quot;: &quot;未&quot;,
+        &quot;label&quot;: &quot;時支未&quot;
+      },
+      {
+        &quot;ref&quot;: &quot;/interactions/0/id&quot;,
+        &quot;value&quot;: &quot;CLASH:day:丑|hour:未&quot;,
+        &quot;label&quot;: &quot;日支丑、時支未相沖&quot;
+      }
+    ],
+    &quot;otherRelations&quot;: []
+  },
+  &quot;selected&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/interactions/0/id&quot;,
+      &quot;id&quot;: &quot;CLASH:day:丑|hour:未&quot;,
+      &quot;roles&quot;: [
+        &quot;day 丑&quot;,
+        &quot;hour 未&quot;
+      ],
+      &quot;label&quot;: &quot;Clash (丑未相冲)&quot;
+    }
+  ],
+  &quot;root&quot;: &quot;relationshipReading(input).basis&quot;
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:11,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_relationship&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;13:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false}}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="clash.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="unknown" data-id="12">
+ <div class="row"><span>请求 12</span><code>local_relationship</code></div>
+ <h2 tabindex="-1">不知道出生时辰，能留空吗？</h2>
+ <dl><div><dt>时辰</dt><dd class="">—</dd></div><div><dt>选文规则</dt><dd class="compact">hour-unknown</dd></div><div><dt>选中关系数</dt><dd class="">0</dd></div></dl>
+ <p class="reading">这项工具允许只传日期和排运规则使用的 gender 字段。依赖时辰的部分留空。缺少时辰与已知时辰但未命中关系是两种结果。</p>
+ <p class="also">关联示例 · <a href="#no-link" data-also>09:37 · 未取到日时关系</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;unknown-hour&quot;,
+  &quot;rule&quot;: {
+    &quot;topic&quot;: &quot;relationship&quot;,
+    &quot;language&quot;: &quot;zh-Hant&quot;,
+    &quot;status&quot;: &quot;unknown-hour&quot;,
+    &quot;rulesVersion&quot;: &quot;1.0.0&quot;,
+    &quot;ruleId&quot;: &quot;hour-unknown&quot;,
+    &quot;title&quot;: &quot;保留時柱，等出生時刻確認再讀&quot;,
+    &quot;body&quot;: &quot;目前只有年、月、日三柱。這一章用日支和時支的關係選擇生活情境，時柱留白時，這段判讀也先留白。&quot;,
+    &quot;practice&quot;: &quot;若有出生時間紀錄，可補上原始鐘點與時區後重新排盤。&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;ref&quot;: &quot;/pillars/day/branch&quot;,
+        &quot;value&quot;: &quot;丑&quot;,
+        &quot;label&quot;: &quot;日支丑&quot;
+      },
+      {
+        &quot;ref&quot;: &quot;/pillars/hour&quot;,
+        &quot;value&quot;: null,
+        &quot;label&quot;: &quot;時柱未提供&quot;
+      }
+    ],
+    &quot;otherRelations&quot;: []
+  },
+  &quot;selected&quot;: [],
+  &quot;root&quot;: &quot;relationshipReading(input).basis&quot;
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:12,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_relationship&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;gender&quot;:&quot;female&quot;}}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="unknown.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="lu" data-id="16">
+ <div class="row"><span>请求 16</span><code>local_rule</code></div>
+ <h2 tabindex="-1">建禄格的结论能查到哪一步？</h2>
+ <dl><div><dt>格局</dt><dd class="">建祿格</dd></div><div><dt>依据</dt><dd class="">正官</dd></div><div><dt>状态</dt><dd class="">match</dd></div></dl>
+ <p class="reading">规则先按月令取建禄，再从年、月、时干查到正官。原始依据指向整组四柱，没有为两项条件分别标注字段。转述时须保留这个限制。</p>
+ <p class="also">关联示例 · <a href="#comparison" data-also>同一句话，依据变了</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;lu&quot;,
+    &quot;status&quot;: &quot;match&quot;,
+    &quot;checks&quot;: [
+      {
+        &quot;label&quot;: &quot;取月令為建祿格&quot;,
+        &quot;ok&quot;: true
+      },
+      {
+        &quot;label&quot;: &quot;年、月、時干取官殺或食傷或財，見正官&quot;,
+        &quot;ok&quot;: true
+      }
+    ]
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;input&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/fourPillars&quot;,
+        &quot;value&quot;: &quot;乙亥 壬午 丁丑 乙巳&quot;
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:16,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;bazi&quot;,&quot;rule&quot;:&quot;lu&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="lu.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="catalog" data-id="3">
+ <div class="row"><span>请求 03</span><code>local_catalog</code></div>
+ <h2 tabindex="-1">不提供出生信息，能查章节和格局吗？</h2>
+ <dl><div><dt>体系</dt><dd class="">ziwei</dd></div><div><dt>章节</dt><dd class="">13</dd></div><div><dt>格局</dt><dd class="">83</dd></div></dl>
+ <p class="reading">只传 ziwei 就能取得 13 章目录和 83 个格局编号。章节从 1 开始，第 1 章是 life。此请求只列可选项，不为调用者排盘。</p>
+ <p class="also">关联示例 · <a href="#life" data-also>命宫与迁移宫</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;system&quot;: &quot;ziwei&quot;,
+  &quot;chapters&quot;: [
+    {
+      &quot;number&quot;: 1,
+      &quot;id&quot;: &quot;life&quot;
+    },
+    {
+      &quot;number&quot;: 2,
+      &quot;id&quot;: &quot;siblings&quot;
+    },
+    {
+      &quot;number&quot;: 3,
+      &quot;id&quot;: &quot;partnership&quot;
+    },
+    {
+      &quot;number&quot;: 4,
+      &quot;id&quot;: &quot;mentoring&quot;
+    },
+    {
+      &quot;number&quot;: 5,
+      &quot;id&quot;: &quot;resources&quot;
+    },
+    {
+      &quot;number&quot;: 6,
+      &quot;id&quot;: &quot;rhythm&quot;
+    },
+    {
+      &quot;number&quot;: 7,
+      &quot;id&quot;: &quot;away&quot;
+    },
+    {
+      &quot;number&quot;: 8,
+      &quot;id&quot;: &quot;allies&quot;
+    },
+    {
+      &quot;number&quot;: 9,
+      &quot;id&quot;: &quot;work&quot;
+    },
+    {
+      &quot;number&quot;: 10,
+      &quot;id&quot;: &quot;home&quot;
+    },
+    {
+      &quot;number&quot;: 11,
+      &quot;id&quot;: &quot;rest&quot;
+    },
+    {
+      &quot;number&quot;: 12,
+      &quot;id&quot;: &quot;elders&quot;
+    },
+    {
+      &quot;number&quot;: 13,
+      &quot;id&quot;: &quot;life-body&quot;
+    }
+  ],
+  &quot;rules&quot;: [
+    {
+      &quot;id&quot;: &quot;lights-together&quot;,
+      &quot;name&quot;: &quot;日月同臨&quot;,
+      &quot;en&quot;: &quot;Sun and Moon together&quot;
+    },
+    {
+      &quot;id&quot;: &quot;water-stars&quot;,
+      &quot;name&quot;: &quot;水上駕星&quot;,
+      &quot;en&quot;: &quot;Stars on water&quot;
+    }
+  ]
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_catalog&quot;,&quot;arguments&quot;:{&quot;system&quot;:&quot;ziwei&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="catalog.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="life" data-id="7">
+ <div class="row"><span>请求 07</span><code>local_chapter</code></div>
+ <h2 tabindex="-1">命宫和对宫各有哪些主星？</h2>
+ <dl><div><dt>命宫</dt><dd class="">丑</dd></div><div><dt>主星</dt><dd class="">太陽 · 太陰</dd></div><div><dt>对宫及主星</dt><dd class="">未 · []</dd></div></dl>
+ <p class="reading">命宫在丑，太阳、太阴同坐。对面的迁移宫在未，没有主星。中文原文和英文笔记都提到这两颗主星，沿宫位编号可以核对两边各自的星曜列表。</p>
+ <p class="also">关联示例 · <a href="#lights" data-also>日月同临</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;id&quot;: &quot;life&quot;,
+  &quot;chapter&quot;: 1,
+  &quot;rule&quot;: &quot;zw.life.seat.太陽+太陰.change&quot;,
+  &quot;readings&quot;: {
+    &quot;zh&quot;: {
+      &quot;title&quot;: &quot;命宮｜你習慣怎麼開局&quot;,
+      &quot;parts&quot;: [
+        {
+          &quot;name&quot;: &quot;&quot;,
+          &quot;text&quot;: &quot;新任務沒人分工時，你通常先做哪件事？丑位坐太陽、太陰。按太陽的取象，留意誰願意把自己的做法示範給別人看。本宮還見太陰化忌。先約大家決定第一步，之後聽聽誰原本有不同打算。&quot;
+        }
+      ],
+      &quot;pointers&quot;: [
+        &quot;/palaces/11/name&quot;,
+        &quot;/palaces/11/branch&quot;,
+        &quot;/palaces/11/stars&quot;,
+        &quot;/palaces/11/opposite&quot;,
+        &quot;/palaces/5/name&quot;,
+        &quot;/palaces/5/stars&quot;,
+        &quot;/palaces/11/changes&quot;
+      ]
+    },
+    &quot;en&quot;: {
+      &quot;title&quot;: &quot;Life · How you begin&quot;,
+      &quot;parts&quot;: [
+        {
+          &quot;name&quot;: &quot;In this chart&quot;,
+          &quot;text&quot;: &quot;The Life palace (命宮) is at 丑 with Tai Yang (太陽) and Tai Yin (太陰). Opposite it, the Travel palace at 未 has no principal stars. This palace also carries Tai Yin Hua Ji.&quot;
+        },
+        {
+          &quot;name&quot;: &quot;How to read it&quot;,
+          &quot;text&quot;: &quot;Start with the stars listed in Life. For this exercise, use making a contribution visible and making room for quiet work as themes. The two trines connect this palace to Career (巳) and Wealth (酉). Taken together, the palace, the opposite and the trines form a four-position comparison.&quot;
+        },
+        {
+          &quot;name&quot;: &quot;A question to try&quot;,
+          &quot;text&quot;: &quot;When you enter a new group, what do you do before offering a view? How does that change with people you already know?&quot;
+        }
+      ],
+      &quot;pointers&quot;: [
+        &quot;/palaces/11&quot;,
+        &quot;/palaces/5&quot;,
+        &quot;/palaces/3&quot;,
+        &quot;/palaces/7&quot;
+      ]
+    }
+  },
+  &quot;fields&quot;: {
+    &quot;/palaces/11/name&quot;: &quot;命宮&quot;,
+    &quot;/palaces/11/branch&quot;: &quot;丑&quot;,
+    &quot;/palaces/11/stars&quot;: [
+      &quot;太陽&quot;,
+      &quot;太陰&quot;
+    ],
+    &quot;/palaces/11/opposite&quot;: 5,
+    &quot;/palaces/5/name&quot;: &quot;遷移&quot;,
+    &quot;/palaces/5/stars&quot;: [],
+    &quot;/palaces/11/changes&quot;: [
+      &quot;太陰化忌&quot;
+    ],
+    &quot;/palaces/11&quot;: {
+      &quot;name&quot;: &quot;命宮&quot;,
+      &quot;branch&quot;: &quot;丑&quot;,
+      &quot;stars&quot;: [
+        &quot;太陽&quot;,
+        &quot;太陰&quot;
+      ],
+      &quot;changes&quot;: [
+        &quot;太陰化忌&quot;
+      ],
+      &quot;ages&quot;: [
+        6,
+        15
+      ],
+      &quot;opposite&quot;: 5,
+      &quot;trines&quot;: [
+        3,
+        7
+      ]
+    },
+    &quot;/palaces/5&quot;: {
+      &quot;name&quot;: &quot;遷移&quot;,
+      &quot;branch&quot;: &quot;未&quot;,
+      &quot;stars&quot;: [],
+      &quot;changes&quot;: [],
+      &quot;ages&quot;: [
+        66,
+        75
+      ],
+      &quot;opposite&quot;: 11,
+      &quot;trines&quot;: [
+        9,
+        1
+      ]
+    },
+    &quot;/palaces/3&quot;: {
+      &quot;name&quot;: &quot;官祿&quot;,
+      &quot;branch&quot;: &quot;巳&quot;,
+      &quot;stars&quot;: [
+        &quot;天梁&quot;
+      ],
+      &quot;changes&quot;: [
+        &quot;天梁化權&quot;
+      ],
+      &quot;ages&quot;: [
+        46,
+        55
+      ],
+      &quot;opposite&quot;: 9,
+      &quot;trines&quot;: [
+        7,
+        11
+      ]
+    },
+    &quot;/palaces/7&quot;: {
+      &quot;name&quot;: &quot;財帛&quot;,
+      &quot;branch&quot;: &quot;酉&quot;,
+      &quot;stars&quot;: [],
+      &quot;changes&quot;: [],
+      &quot;ages&quot;: [
+        86,
+        95
+      ],
+      &quot;opposite&quot;: 1,
+      &quot;trines&quot;: [
+        11,
+        3
+      ]
+    }
+  }
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:7,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_chapter&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;ziwei&quot;,&quot;chapter&quot;:1,&quot;language&quot;:&quot;both&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="life.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="lights" data-id="17">
+ <div class="row"><span>请求 17</span><code>local_rule</code></div>
+ <h2 tabindex="-1">怎样核对「日月同临」的两项条件？</h2>
+ <dl><div><dt>主星一</dt><dd class="">太陽</dd></div><div><dt>主星二</dt><dd class="">太陰</dd></div><div><dt>状态</dt><dd class="">matched</dd></div></dl>
+ <p class="reading">格局规则在命宫分别查太阳和太阴。两项条件共用同一条宫名记录，主星则分别取列表中的两项。格局编号与章节选文的规则编号各有用途。</p>
+ <p class="also">关联示例 · <a href="#life" data-also>命宫与迁移宫</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;lights-together&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;checks&quot;: {
+      &quot;label&quot;: &quot;全部條件&quot;,
+      &quot;status&quot;: &quot;matched&quot;,
+      &quot;children&quot;: [
+        {
+          &quot;label&quot;: &quot;命 會齊 太陽&quot;,
+          &quot;status&quot;: &quot;matched&quot;,
+          &quot;refs&quot;: [
+            &quot;/palaces/11/name&quot;,
+            &quot;/palaces/11/majorStars/0/name&quot;
+          ]
+        },
+        {
+          &quot;label&quot;: &quot;命 會齊 太陰&quot;,
+          &quot;status&quot;: &quot;matched&quot;,
+          &quot;refs&quot;: [
+            &quot;/palaces/11/name&quot;,
+            &quot;/palaces/11/majorStars/1/name&quot;
+          ]
+        }
+      ]
+    }
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;references&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/palaces/11/name&quot;,
+        &quot;value&quot;: &quot;命宮&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/palaces/11/majorStars/0/name&quot;,
+        &quot;value&quot;: &quot;太陽&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/palaces/11/majorStars/1/name&quot;,
+        &quot;value&quot;: &quot;太陰&quot;
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:17,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;ziwei&quot;,&quot;rule&quot;:&quot;lights-together&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="lights.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="pending" data-id="9">
+ <div class="row"><span>请求 09</span><code>local_rule</code></div>
+ <h2 tabindex="-1">「水上驾星」为什么仍待定？</h2>
+ <dl><div><dt>格局</dt><dd class="">water-stars</dd></div><div><dt>状态</dt><dd class="">needs-input</dd></div><div><dt>依据字段</dt><dd class="">0</dd></div></dl>
+ <p class="reading">这条规则还依赖逐年记录，单凭这张盘无法确认。应保留 needs-input 和空的依据列表。不要为了补齐样例而推测或索取个人经历。</p>
+ <p class="also">关联示例 · <a href="#lights" data-also>日月同临</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;water-stars&quot;,
+    &quot;status&quot;: &quot;needs-input&quot;,
+    &quot;checks&quot;: {
+      &quot;label&quot;: &quot;此條寫相鄰年度生活起落。本版接受本人提供的逐年評記，以至少三個連續年份交替為明確門檻。&quot;,
+      &quot;status&quot;: &quot;needs-input&quot;,
+      &quot;refs&quot;: []
+    }
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;none&quot;,
+    &quot;fields&quot;: []
+  }
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:9,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;ziwei&quot;,&quot;rule&quot;:&quot;water-stars&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="pending.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="trine" data-id="8">
+ <div class="row"><span>请求 08</span><code>local_rule</code></div>
+ <h2 tabindex="-1">最接近大三角的三颗星差多少？</h2>
+ <dl><div><dt>月亮 · 金星</dt><dd class="">134.79°</dd></div><div><dt>月亮 · 火星</dt><dd class="">130.67°</dd></div><div><dt>金星 · 火星</dt><dd class="">94.54°</dd></div></dl>
+ <p class="reading">月亮、金星、火星这组三条边与 120° 的差距都超过容许的 6°。最接近的月亮与火星仍差 10.67°。可以根据这组最接近的候选核对未命中的原因。</p>
+ <p class="also">关联示例 · <a href="#square" data-also>T 三角</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;grand-trine&quot;,
+    &quot;status&quot;: &quot;miss&quot;,
+    &quot;closest&quot;: {
+      &quot;bodies&quot;: [
+        &quot;Moon&quot;,
+        &quot;Venus&quot;,
+        &quot;Mars&quot;
+      ],
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Moon · Venus 120°&quot;,
+          &quot;status&quot;: &quot;miss&quot;,
+          &quot;angle&quot;: 120,
+          &quot;separation&quot;: 134.7947434070589,
+          &quot;deviation&quot;: 14.794743407058888,
+          &quot;orb&quot;: 6,
+          &quot;refs&quot;: [
+            &quot;/positions/1/longitude&quot;,
+            &quot;/positions/3/longitude&quot;
+          ]
+        },
+        {
+          &quot;label&quot;: &quot;Moon · Mars 120°&quot;,
+          &quot;status&quot;: &quot;miss&quot;,
+          &quot;angle&quot;: 120,
+          &quot;separation&quot;: 130.66700778877782,
+          &quot;deviation&quot;: 10.667007788777823,
+          &quot;orb&quot;: 6,
+          &quot;refs&quot;: [
+            &quot;/positions/1/longitude&quot;,
+            &quot;/positions/4/longitude&quot;
+          ]
+        },
+        {
+          &quot;label&quot;: &quot;Venus · Mars 120°&quot;,
+          &quot;status&quot;: &quot;miss&quot;,
+          &quot;angle&quot;: 120,
+          &quot;separation&quot;: 94.53824880416329,
+          &quot;deviation&quot;: 25.46175119583671,
+          &quot;orb&quot;: 6,
+          &quot;refs&quot;: [
+            &quot;/positions/3/longitude&quot;,
+            &quot;/positions/4/longitude&quot;
+          ]
+        }
+      ]
+    }
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;references&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/positions/1/longitude&quot;,
+        &quot;value&quot;: 290.54481521594425
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/3/longitude&quot;,
+        &quot;value&quot;: 65.33955862300314
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/4/longitude&quot;,
+        &quot;value&quot;: 159.87780742716643
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:8,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;western&quot;,&quot;rule&quot;:&quot;grand-trine&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="trine.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<article id="square" data-id="15">
+ <div class="row"><span>请求 15</span><code>local_rule</code></div>
+ <h2 tabindex="-1">第一组 T 三角的顶点是哪颗行星？</h2>
+ <dl><div><dt>水星 · 火星</dt><dd class="">89.88°</dd></div><div><dt>水星 · 木星</dt><dd class="">178.83°</dd></div><div><dt>火星 · 木星</dt><dd class="">88.94°</dd></div></dl>
+ <p class="reading">是火星。水星与木星接近对分，两者与火星的夹角都在 90° 的容许范围内。工具共找到两组，以下角度仅对应第一组。</p>
+ <p class="also">关联示例 · <a href="#trine" data-also>大三角</a></p>
+ <details><summary>展开依据<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;t-square&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;instances&quot;: [
+      {
+        &quot;bodies&quot;: [
+          &quot;Mercury&quot;,
+          &quot;Mars&quot;,
+          &quot;Jupiter&quot;
+        ],
+        &quot;checks&quot;: [
+          {
+            &quot;label&quot;: &quot;Mercury · Mars 90°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 90,
+            &quot;separation&quot;: 89.88306908494167,
+            &quot;deviation&quot;: 0.11693091505833308,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/2/longitude&quot;,
+              &quot;/positions/4/longitude&quot;
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;Mercury · Jupiter 180°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 180,
+            &quot;separation&quot;: 178.82635230025414,
+            &quot;deviation&quot;: 1.1736476997458567,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/2/longitude&quot;,
+              &quot;/positions/5/longitude&quot;
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;Mars · Jupiter 90°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 90,
+            &quot;separation&quot;: 88.94328321531248,
+            &quot;deviation&quot;: 1.0567167846875236,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/4/longitude&quot;,
+              &quot;/positions/5/longitude&quot;
+            ]
+          }
+        ]
+      },
+      {
+        &quot;bodies&quot;: [
+          &quot;Venus&quot;,
+          &quot;Mars&quot;,
+          &quot;Jupiter&quot;
+        ],
+        &quot;checks&quot;: [
+          {
+            &quot;label&quot;: &quot;Venus · Mars 90°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 90,
+            &quot;separation&quot;: 94.53824880416329,
+            &quot;deviation&quot;: 4.538248804163288,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/3/longitude&quot;,
+              &quot;/positions/4/longitude&quot;
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;Venus · Jupiter 180°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 180,
+            &quot;separation&quot;: 176.51846798052424,
+            &quot;deviation&quot;: 3.4815320194757646,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/3/longitude&quot;,
+              &quot;/positions/5/longitude&quot;
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;Mars · Jupiter 90°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 90,
+            &quot;separation&quot;: 88.94328321531248,
+            &quot;deviation&quot;: 1.0567167846875236,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/4/longitude&quot;,
+              &quot;/positions/5/longitude&quot;
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;references&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/positions/2/longitude&quot;,
+        &quot;value&quot;: 69.99473834222476
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/4/longitude&quot;,
+        &quot;value&quot;: 159.87780742716643
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/5/longitude&quot;,
+        &quot;value&quot;: 248.8210906424789
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/3/longitude&quot;,
+        &quot;value&quot;: 65.33955862300314
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>复跑这三行<span>JSONL</span></summary><p>含初始化、就绪通知和一次调用。就绪通知不返回内容，共有两条响应。</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:15,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;western&quot;,&quot;rule&quot;:&quot;t-square&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="square.jsonl">↓ &nbsp;保存请求</a><button class="btn copy" type="button">复制 JSONL</button>
+ <span role="status" data-ok="已复制三行" data-fail="请选中下方三行复制。"></span></div>
+ </article>
+<div class="pager js"><a id="prev" href="#square">← 上一例</a><span id="place"></span><a id="next" href="#gap">下一例 →</a></div>
+</div></div></div>
+<section id="setup"><div class="wrap guide"><div><h2>在本机复算一次</h2><p>解压后在该文件夹打开终端。使用 Node.js 20 或更高版本。独立程序已包含依赖，无需 API 密钥。</p><a href="https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/FatePal-Local-MCP-1.5.0.zip">FatePal-Local-MCP-1.5.0.zip ↓</a><p class="js">将保存的请求放到 fatepal-local.mjs 旁边，在 macOS、Linux 或 Windows 命令提示符中执行。</p>
+<pre class="js" tabindex="0"><code id="one" data-command="node fatepal-local.mjs --allow-local-inputs &lt; example.jsonl">node fatepal-local.mjs --allow-local-inputs &lt; example.jsonl</code></pre>
+<details class="js"><summary>Windows PowerShell</summary><pre tabindex="0"><code id="ps" data-command="Get-Content -Encoding UTF8 example.jsonl | node fatepal-local.mjs --allow-local-inputs">Get-Content -Encoding UTF8 example.jsonl | node fatepal-local.mjs --allow-local-inputs</code></pre></details>
+<p>复算全部示例时使用压缩包里的 requests.jsonl。18 行输入会得到 17 行响应，包含握手和工具列表。</p><pre tabindex="0" class=""><code>node fatepal-local.mjs --allow-local-inputs &lt; requests.jsonl</code></pre><a id="back" href="#fold">↑ 回到示例</a>
+</div><div><h3>连接可信客户端</h3><p>另建名为 fatepal-local 的 stdio 服务。命令为 node，两个参数依次是 fatepal-local.mjs 的绝对路径和 --allow-local-inputs。不要填入命令中的输入重定向。缺少该开关时，程序会在读取请求前退出。</p><p class="notice">本机程序通过标准输入输出在内存中运算。客户端或模型仍可能记录或转发敏感数据，包括推算出的时间。请先用合成示例，不要填姓名、地址或个人经历。</p><h3>复核时保留时钟设定</h3><p>1995 年 6 月的示例使用东经 120°、北纬 30°、UTC+08:00 的民用时间，23 时换日。纽约示例使用民用时间，午夜换日。若省略两个开关，默认使用真太阳时和午夜换日。</p><p>仅填数字时差无法核对当地时区。同时填写 timeZone 和 offset 才会检查该分钟。把解析结果中的 tzdb 填入 requiredTzdb，版本不同时会停止。不同环境即使标签一样，历史资料的覆盖也可能不同。</p></div></div></section>
+</main>
+<footer><div class="wrap"><div><a href="https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/docs/local-mcp.md" >参数说明</a><a href="https://prcrecluse.github.io/fatepal/local-mcp/tools.json" >工具参数定义</a><a href="https://prcrecluse.github.io/fatepal/local-mcp/requests.jsonl" >全部请求</a><a href="https://prcrecluse.github.io/fatepal/zh-cn/mcp/" >只查公开案例的 12 项工具</a><a href="https://prcrecluse.github.io/fatepal/zh-cn/ziwei-rules/" >六个紫微格局在当前设定下为何无法成立</a><a href="https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/NOTICE.md" >来源和授权</a><a href="https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/index.md" >Markdown 全文</a></div><p>示例展示软件规则和传统解读方法，不能据此预测个人结果。英文笔记独立撰写，所引字段可能与中文原文不同。</p>
+<p><a href="https://prcrecluse.github.io/fatepal/" >FatePal</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/NOTICE.md" >OpenFate</a> · <a href="https://creativecommons.org/licenses/by/4.0/" >CC BY 4.0</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/LICENSE" >MIT</a></p></div></footer>
+<script>;(() => {
+  const by = (id) => document.getElementById(id)
+  const cards = Array.from(document.querySelectorAll('article[data-id]'))
+  const links = Array.from(document.querySelectorAll('[data-choice]'))
+  const picker = by('picker')
+  const book = by('book')
+  const f = (key) => cards.find((q) => q.id === key)
+  const hash = () => location.hash.slice(1)
+  let current = f(hash()) || cards[0]
+  function select(card, move) {
+    current = card
+    cards.forEach((q) => (q.hidden = q !== current))
+    links.forEach((q) => {
+      if (q.dataset.choice === current.id) q.setAttribute('aria-current', 'true')
+      else q.removeAttribute('aria-current')
+    })
+    picker.value = current.id
+    const n = cards.indexOf(card)
+    by('place').textContent = String(n + 1).padStart(2, '0') + ' / ' + cards.length
+    by('prev').href = '#' + cards[(n + cards.length - 1) % cards.length].id
+    by('next').href = '#' + cards[(n + 1) % cards.length].id
+    by('back').href = '#' + card.id
+    by('one').textContent = by('one').dataset.command.replace('example.jsonl', card.id + '.jsonl')
+    by('ps').textContent = by('ps').dataset.command.replace('example.jsonl', card.id + '.jsonl')
+    document.querySelectorAll('a[lang][hreflang]').forEach((l) => {
+      l.hash = card.id
+    })
+    if (move) {
+      card.querySelector('h2').focus({ preventScroll: true })
+      book.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+  }
+  function go(key) {
+    const target = f(key)
+    if (!target) return
+    if (hash() !== key) history.pushState(null, '', '#' + key)
+    select(target, true)
+  }
+  for (const a of document.querySelectorAll('[data-choice], #prev, #next, [data-also], #back')) {
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.button !== 0) return
+      e.preventDefault()
+      go(a.hash.slice(1))
+    })
+  }
+  picker.addEventListener('change', () => go(picker.value))
+  window.addEventListener('hashchange', () => {
+    const item = f(hash())
+    if (item) select(item, true)
+    else if (!hash()) select(cards[0], false)
+  })
+  for (const card of cards) {
+    const text = card.querySelector('.wire code').textContent
+    const btn = card.querySelector('.copy')
+    const pre = card.querySelector('.wire')
+    const save = card.querySelector('.save')
+    const info = card.querySelector('[role=status]')
+    save.href = URL.createObjectURL(
+      new Blob([text], { type: 'application/x-ndjson;charset=UTF-8' }),
+    )
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text)
+        info.textContent = info.dataset.ok
+      } catch {
+        pre.closest('details').open = true
+        const selected = window.getSelection()
+        const range = document.createRange()
+        range.selectNodeContents(pre.querySelector('code'))
+        selected.removeAllRanges()
+        selected.addRange(range)
+        info.textContent = info.dataset.fail
+        pre.focus({ preventScroll: true })
+      }
+    })
+  }
+  select(current, false)
+  document.documentElement.classList.add('ready')
+  if (f(hash()))
+    requestAnimationFrame(() => {
+      if (f(hash())) select(f(hash()), true)
+    })
+})()
+</script></body></html>

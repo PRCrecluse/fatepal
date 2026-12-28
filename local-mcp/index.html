@@ -1,0 +1,1808 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ATyw+pjJXc4Oar5dd10O/6BLqJr+ccE5bxqpdjGRjWU='; script-src 'sha256-+kOfiUt3L4NcFmnxVYOxq075jascJYjPPUTlOZ3tPWo=' 'sha256-ukNucy8qeTGAAUGXx385XyjH+VDO42H1REQoKQe+hTM='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"><meta name="referrer" content="no-referrer">
+<title>FatePal Local MCP for BaZi, Zi Wei Dou Shu and Western astrology · 15 examples</title><meta name="description" content="Replay 15 synthetic requests with seven optional Node.js tools. Check local time, chart rules and the evidence behind a reading, including a missing hour and a repeated minute.">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/local-mcp/"><link rel="alternate" hreflang="en" href="https://prcrecluse.github.io/fatepal/local-mcp/"><link rel="alternate" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/"><link rel="alternate" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/">
+<link rel="alternate" hreflang="x-default" href="https://prcrecluse.github.io/fatepal/local-mcp/"><link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/local-mcp/index.md">
+<meta property="og:type" content="article"><meta property="og:title" content="FatePal Local MCP for BaZi, Zi Wei Dou Shu and Western astrology"><meta property="og:description" content="Replay 15 synthetic requests with seven optional Node.js tools. Check local time, chart rules and the evidence behind a reading, including a missing hour and a repeated minute."><meta property="og:url" content="https://prcrecluse.github.io/fatepal/local-mcp/">
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --ink: #163731;
+  --calm: #44635b;
+  --primary: #115a4b;
+  --line: #cfdcd2;
+  --paper: #f5f6ef;
+  --gold: #ffda99;
+  --dark: #103b34;
+  --card: #fffefa;
+  --muted: #e9f0e8;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.62 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  scroll-padding-block-start: 16px;
+}
+body,
+p,
+pre,
+h1,
+h2,
+h3,
+dd,
+dt,
+dl,
+ul {
+  margin: 0;
+}
+[hidden],
+.js,
+.pick {
+  display: none !important;
+}
+.ready .js {
+  display: block !important;
+}
+a {
+  color: var(--primary);
+  text-underline-offset: 0.23em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid #c36c22;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+header :focus-visible,
+footer :focus-visible {
+  outline-color: var(--gold);
+}
+.skip {
+  z-index: 3;
+  background: white;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 10px;
+  transform: translateY(-175%);
+}
+.skip:focus {
+  transform: none;
+}
+.wrap {
+  width: 91%;
+  max-width: 1152px;
+  margin-inline: auto;
+}
+header,
+footer {
+  background: var(--dark);
+  color: #fffcef;
+}
+header a,
+footer a {
+  color: inherit;
+}
+.top,
+.hero,
+.hero-buttons,
+.row,
+.actions,
+.strip,
+.pager,
+footer .wrap > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.top {
+  padding: 16px 0;
+  border-bottom: 1px solid #456960;
+}
+.top a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.top .brand {
+  font-size: 1.34rem;
+  font-weight: 720;
+  gap: 8px;
+  letter-spacing: -0.03em;
+}
+.brand span {
+  font-size: 1.55rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.top nav {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 6px;
+}
+.top nav a,
+.gh {
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  font-weight: 580;
+}
+.top nav [aria-current],
+.top nav a:hover,
+.gh:hover {
+  background: #2a594f;
+  color: #ffe2a7;
+}
+.gh {
+  border: 1px solid #5b8277;
+}
+.hero {
+  padding-block: 38px 45px;
+  gap: 6%;
+  justify-content: space-between;
+}
+.hero > div:first-child {
+  max-width: 640px;
+  flex: 1;
+}
+.eyebrow {
+  font-size: 0.82rem;
+  font-weight: 710;
+  color: #f8d598;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.19;
+  text-wrap: balance;
+}
+h1,
+h2,
+.dial b {
+  font-family: Georgia, 'Times New Roman', 'Songti SC', 'Songti TC', serif;
+}
+h1 {
+  margin: 14px 0 17px;
+  font-weight: 540;
+  font-size: clamp(2.35rem, 4.6vw, 4.05rem);
+  letter-spacing: -0.028em;
+  line-height: 1.03;
+}
+:lang(zh) h1 {
+  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+  line-height: 1.2;
+  font-weight: 660;
+}
+.lead {
+  color: #d4e8df;
+  max-width: 55ch;
+  font-size: 1.06rem;
+}
+.hero-buttons {
+  margin-top: 24px;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+  font-weight: 600;
+  gap: 12px 23px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 660;
+  min-height: 44px;
+  line-height: 1.3;
+  padding: 12px 18px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.btn:hover {
+  background: #17483e;
+}
+.hero .btn {
+  color: #1a4136;
+  background: var(--gold);
+}
+.hero .btn:hover {
+  background: #ffeac2;
+}
+.dial {
+  width: 39%;
+  max-width: 445px;
+  min-width: 280px;
+  position: relative;
+}
+.dial svg {
+  display: block;
+  width: 100%;
+}
+.dial p {
+  letter-spacing: 0.035em;
+  font-size: 0.88rem;
+  color: #f7f5e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.dial b {
+  color: var(--gold);
+  font-size: 1.18rem;
+}
+.dial p span {
+  font-size: 0.86rem;
+  color: #b9d9cb;
+  padding-left: 14px;
+  border-left: 1px solid #629489;
+}
+.strip {
+  justify-content: space-between;
+  padding: 28px 0 20px;
+}
+.strip strong {
+  font-size: 1.22rem;
+  font-weight: 700;
+}
+.strip span {
+  font-size: 0.9rem;
+  color: var(--calm);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(225px, 24%) minmax(0, 1fr);
+  gap: clamp(18px, 3.5vw, 56px);
+  padding-bottom: 54px;
+}
+.rail {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.rail b,
+.row span,
+dt {
+  font-size: 0.78rem;
+  color: #536759;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+}
+.rail b {
+  display: block;
+  margin: 3px 0 5px 10px;
+}
+.rail a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  font-size: 0.94rem;
+  line-height: 1.42;
+  min-height: 39px;
+  border-radius: 7px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.rail small {
+  font:
+    500 0.79rem ui-monospace,
+    monospace;
+  color: #687e70;
+}
+.rail a:hover {
+  background: #e2ebe1;
+}
+.rail [aria-current],
+.rail [aria-current]:hover {
+  background: var(--dark);
+  color: #fffdf1;
+}
+.rail [aria-current] small {
+  color: var(--gold);
+}
+.stage {
+  min-width: 0;
+}
+article {
+  padding: clamp(18px, 2.95vw, 40px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 9px #14392806;
+}
+.row {
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.row span {
+  color: #91522c;
+}
+.row code {
+  background: var(--muted);
+  color: var(--primary);
+  padding: 3px 9px;
+  border-radius: 5px;
+  line-height: 1.58;
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: clamp(1.72rem, 3vw, 2.42rem);
+  font-weight: 550;
+  letter-spacing: -0.019em;
+  margin: 17px 0 23px;
+}
+:lang(zh) h2 {
+  font-size: clamp(1.52rem, 2.5vw, 2.13rem);
+  font-weight: 640;
+  line-height: 1.4;
+}
+h2:focus {
+  outline: none;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #edf2e9;
+  border-radius: 10px;
+  padding: 17px 0;
+}
+dl div {
+  padding: 0 clamp(12px, 1.5vw, 21px);
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+dl div + div {
+  border-left: 1px solid #c9d5c8;
+}
+dt {
+  letter-spacing: 0.035em;
+}
+dd {
+  color: #154f44;
+  line-height: 1.28;
+  font-size: clamp(1.16rem, 2.2vw, 1.85rem);
+  font-weight: 655;
+  overflow-wrap: anywhere;
+}
+dd.compact {
+  font-size: 1.12rem;
+  align-self: center;
+}
+#gap dl div:nth-child(2) dd {
+  text-decoration: line-through;
+  color: #985028;
+}
+.reading {
+  font-size: 1.06rem;
+  margin: 22px 0 12px;
+  line-height: 1.7;
+}
+.also {
+  color: var(--calm);
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+summary {
+  cursor: pointer;
+  text-underline-offset: 0.25em;
+  min-height: 48px;
+  padding: 13px 0;
+  font-weight: 620;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+summary:hover {
+  text-decoration: underline;
+}
+summary::marker {
+  color: #337564;
+}
+summary span {
+  float: right;
+  font:
+    500 0.78rem/2 ui-monospace,
+    monospace;
+  color: #4f665c;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+article details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+details p {
+  font-size: 0.92rem;
+  color: var(--calm);
+  margin-bottom: 12px;
+}
+pre {
+  background: #122f2b;
+  color: #ebf7ea;
+  max-height: 27rem;
+  border-radius: 10px;
+  overflow: auto;
+  font:
+    0.862rem/1.65 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 15px 18px;
+  scrollbar-color: #9eb9ad #123b34;
+  margin-bottom: 14px;
+  tab-size: 2;
+}
+pre code {
+  font: inherit;
+}
+.ready .actions,
+.ready .pager {
+  display: flex !important;
+}
+.actions {
+  margin-top: 21px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.copy {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid #36907b;
+}
+.copy:hover {
+  background: #e0eee7;
+}
+[role='status'] {
+  font-size: 0.93rem;
+  color: var(--primary);
+}
+[role='status']:empty {
+  display: none;
+}
+.pager {
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: 0.95rem;
+}
+.pager a {
+  font-weight: 640;
+  padding: 6px 0;
+}
+.pager span {
+  font:
+    0.85rem ui-monospace,
+    monospace;
+  color: var(--calm);
+}
+#setup {
+  border-top: 1px solid var(--line);
+  background: #e7eee6;
+}
+.guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  padding: 50px 0;
+}
+.guide > div {
+  min-width: 0;
+}
+.guide h2 {
+  margin-top: 0;
+}
+.guide p {
+  margin: 13px 0;
+}
+.guide a {
+  overflow-wrap: anywhere;
+}
+.guide h3 {
+  font-size: 1.25rem;
+  margin-top: 28px;
+}
+.guide h3:first-child {
+  margin-top: 0;
+}
+.notice {
+  padding-left: 16px;
+  border-left: 3px solid #ad6531;
+  font-size: 0.96rem;
+  font-weight: 570;
+}
+footer {
+  padding: 32px 0;
+  font-size: 0.92rem;
+  color: #ddece4;
+}
+footer .wrap > div {
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  color: #fff4d7;
+}
+footer p {
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .ready .rail {
+    display: none;
+  }
+  .ready .pick {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.93rem;
+    color: var(--calm);
+  }
+  select {
+    flex: 1;
+    min-height: 44px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid #a8beb2;
+    color: var(--ink);
+    background: white;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 610;
+  }
+  .grid {
+    display: block;
+  }
+  .rail {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 22px;
+  }
+  .hero {
+    gap: 3%;
+  }
+  .lead {
+    font-size: 1rem;
+  }
+  .dial {
+    width: 40%;
+    min-width: 256px;
+  }
+  h1 {
+    font-size: clamp(2.45rem, 5.5vw, 3.25rem);
+  }
+  .guide {
+    gap: 4%;
+  }
+  .strip {
+    padding: 20px 0 14px;
+  }
+}
+@media (max-width: 680px) {
+  .wrap {
+    width: 91.5%;
+  }
+  .top {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 12px 0;
+  }
+  .top nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .top nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 4px 3px;
+    font-size: 0.9rem;
+    min-height: 37px;
+  }
+  .gh {
+    margin-left: auto;
+    padding: 3px 10px;
+  }
+  .hero {
+    padding: 24px 0 27px;
+    display: block;
+  }
+  .dial {
+    display: none;
+  }
+  h1 {
+    font-size: clamp(2.25rem, 9vw, 3.4rem);
+    line-height: 1.07;
+  }
+  :lang(zh) h1 {
+    font-size: clamp(1.9rem, 7.5vw, 2.8rem);
+  }
+  .hero-buttons {
+    gap: 14px;
+    margin-top: 18px;
+    justify-content: flex-start;
+    font-size: 0.9rem;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+  }
+  .btn {
+    font-size: 0.88rem;
+    padding: 10px 13px;
+  }
+  .strip {
+    display: grid;
+    gap: 1px;
+  }
+  .strip span {
+    font-size: 0.85rem;
+  }
+  .guide {
+    display: block;
+    padding: 32px 0;
+  }
+  .guide > div + div {
+    margin-top: 28px;
+  }
+  .grid {
+    padding-bottom: 30px;
+  }
+  .rail {
+    grid-template-columns: 1fr;
+  }
+  .reading {
+    font-size: 1rem;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .row code {
+    font-size: 0.77rem;
+  }
+  h2 {
+    margin: 13px 0 16px;
+  }
+  dl div {
+    padding: 0 10px;
+  }
+  dt {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+  dd {
+    font-size: 1.2rem;
+  }
+  dd.compact {
+    font-size: 1rem;
+  }
+  article:not(#fold, #gap) dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 13px;
+  }
+  article:not(#fold, #gap) dl div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 11px;
+    padding: 12px 0;
+    border: none;
+  }
+  article:not(#fold, #gap) dl div + div {
+    border-top: 1px solid #c9d5c8;
+  }
+  article:not(#fold, #gap) dd {
+    text-align: right;
+    max-width: 65%;
+  }
+  .ready .pick {
+    display: block !important;
+  }
+  .pick select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    font-size: 1rem;
+  }
+  pre {
+    font-size: 0.79rem;
+    padding: 13px 12px;
+  }
+}
+@media (max-width: 405px) {
+  .btn {
+    padding-inline: 10px;
+    font-size: 0.85rem;
+  }
+  .hero-buttons {
+    gap: 12px;
+  }
+  .hero-buttons > a:not(.btn) {
+    font-size: 0.87rem;
+  }
+  article {
+    padding: 15px;
+  }
+  #fold dl,
+  #gap dl {
+    margin-inline: -5px;
+  }
+  #fold dl div,
+  #gap dl div {
+    padding-inline: 6px;
+  }
+  #fold dt,
+  #gap dt {
+    font-size: 0.69rem;
+  }
+  #fold dd,
+  #gap dd {
+    font-size: 1.1rem;
+  }
+}
+@media print {
+  header,
+  footer,
+  #setup {
+    background: white;
+    color: var(--ink);
+  }
+  .brand span,
+  .lead,
+  .eyebrow,
+  footer .wrap > div {
+    color: var(--ink);
+  }
+  .rail,
+  .hero-buttons,
+  .top nav,
+  .gh,
+  .dial,
+  .pick,
+  .ready .pick,
+  .ready .actions,
+  .ready .pager {
+    display: none !important;
+  }
+  .grid,
+  .guide,
+  article[hidden] {
+    display: block !important;
+  }
+  article {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"FatePal Local MCP for BaZi, Zi Wei Dou Shu and Western astrology","url":"https://prcrecluse.github.io/fatepal/local-mcp/","inLanguage":"en","description":"Replay 15 synthetic requests with seven optional Node.js tools. Check local time, chart rules and the evidence behind a reading, including a missing hour and a repeated minute.","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"about":{"@type":"SoftwareSourceCode","name":"FatePal Local MCP","codeRepository":"https://github.com/PRCrecluse/fatepal","programmingLanguage":"JavaScript","version":"1.5.0","url":"https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0","license":"https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/LICENSE"},"isPartOf":{"@type":"WebSite","name":"FatePal Chart Lab","url":"https://prcrecluse.github.io/fatepal/"},"hasPart":[{"@type":"WebPageElement","name":"Why does 01:30 have two UTC times?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#fold","description":"On 7 November 2021 New York clocks repeated the hour starting at 01:00. A record of 01:30 fits both instants. Keep both candidates unless another record identifies the offset. The next chart uses the first one as an example."},{"@type":"WebPageElement","name":"What happens to 02:30 in the spring?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#gap","description":"On 10 March 2024 the New York clock went from 01:59 to 03:00. There is no candidate for 02:30. Stop and check the record. Borrowing an adjacent offset would create a different instant."},{"@type":"WebPageElement","name":"Can the chart be calculated if cycle onset is unresolved?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#chart","description":"Yes. At UTC−04:00 the chart has Wu Qu in the Life palace at 戌 and a Virgo ascendant. The reading uses 戊戌 for the month. The same instant on the UTC+08:00 term table gives 己亥. Keep the two conventions separate and leave the cycle date empty."},{"@type":"WebPageElement","name":"Where did the first cycle date come from?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#cycle","description":"At 09:37 on 15 June 1995 this configuration runs forward. The first cycle is 癸未. The recorded start is 17 December 2002 at 09:37. Only includeCycle asks for these details. A precise onset can reveal the original minute."},{"@type":"WebPageElement","name":"Can a cited value change while the wording stays the same?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#comparison","description":"Yes. Move only the time from 09:37 to 13:37. The fourth English BaZi note keeps its wording. The Ten God of the hour stem changes from Indirect Resource (偏印) to Friend (比肩). This comparison covers two endpoints and one language."},{"@type":"WebPageElement","name":"What does an empty selection mean at 09:37?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#no-link","description":"The branch of the day is 丑 and the hour branch is 巳. This rule selects no direct link between those two positions. It says nothing about another person or about every other interaction in the chart."},{"@type":"WebPageElement","name":"Which two branches select the 13:37 reading?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#clash","description":"The hour changes to 未 while the day stays 丑. The selected interaction records both roles. Read the identifier alongside the full relationship basis. A branch relation is a traditional classification and cannot predict a relationship."},{"@type":"WebPageElement","name":"Can I leave the hour out?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#unknown","description":"For this relationship tool, supply only the date and the cycle convention field gender. The hour-dependent reading stays unresolved. A missing hour and a known hour with no selected link give different answers."},{"@type":"WebPageElement","name":"What supports the Jian Lu classification?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#lu","description":"The rule accepts the month classification and finds Direct Officer among the visible stems. It cites the four pillars as a whole. The two checks do not come with individual field pointers. Keep that limit with the result."},{"@type":"WebPageElement","name":"How do I find a chapter without sending a birth record?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#catalog","description":"Ask the catalog for ziwei. It lists 13 chapters and 83 pattern IDs. Chapter numbers start at 1. The first is life. This call lists available choices and does not evaluate any chart for the caller."},{"@type":"WebPageElement","name":"Which stars are in the Life palace?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#life","description":"Life is at 丑 and contains Tai Yang (太陽) and Tai Yin (太陰). The opposite Travel palace at 未 has no principal stars. The same two names appear in the Chinese chapter and the English note. Follow the palace indices to verify each claim."},{"@type":"WebPageElement","name":"How does the rule check for both stars?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#lights","description":"The pattern checks the Life palace twice, once for each star. Both checks refer to the same palace name and different entries in its list of principal stars. The pattern ID and the chapter’s wording rule serve different purposes."},{"@type":"WebPageElement","name":"Why is water-stars unresolved?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#pending","description":"The selected convention depends on observations that are absent here. The chart alone cannot establish the sequence. Keep needs-input and an empty evidence list. Do not infer or request personal history to complete the example."},{"@type":"WebPageElement","name":"How far is the nearest trio from a Grand Trine?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#trine","description":"For the Moon, Venus and Mars, all three separations miss 120° by more than the 6° allowance. Even the nearest edge, Moon to Mars, is off by 10.67°. The closest trio is useful for checking a miss."},{"@type":"WebPageElement","name":"Which planet is the apex of the first T-Square?","url":"https://prcrecluse.github.io/fatepal/local-mcp/#square","description":"Mars. Mercury and Jupiter are almost opposite. Both make a square to Mars within the 6° allowance. The tool finds two instances. The three angles below describe the first one only."}]}</script></head>
+<body><a href="#book" class="skip">Skip to the examples</a><header><div class="wrap top">
+<a class="brand" href="https://prcrecluse.github.io/fatepal/"><span aria-hidden="true">✳</span> FatePal</a>
+<nav aria-label="Language"><a href="https://prcrecluse.github.io/fatepal/local-mcp/" lang="en" hreflang="en" aria-current="page">English</a><a href="https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/" lang="zh-TW" hreflang="zh-TW">繁體中文</a></nav>
+<a class="gh" href="https://github.com/PRCrecluse/fatepal">GitHub ↗</a></div>
+<div class="wrap hero"><div><p class="eyebrow">Local MCP &nbsp; / &nbsp; v1.5.0 &nbsp; · &nbsp; stdio</p><h1>Why can 01:30 give two charts?</h1><p class="lead">Run a BaZi, Zi Wei Dou Shu or Western chart locally with seven MCP tools. Start with the two times New York clocks read 01:30. Then follow one result back to its inputs.</p>
+<div class="hero-buttons"><a href="https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/FatePal-Local-MCP-1.5.0.zip" class="btn">Download for Node.js  ↓</a><a href="#setup" >How to run it ↘</a></div></div><div class="dial"><svg role="img" aria-label="New York 01:30 · UTC 05:30 / 06:30" viewBox="0 0 452 240">
+ <g transform="translate(117 120)" fill="none"><circle r="104" stroke="#598a7d" stroke-dasharray="1 5"/><circle r="94" stroke="#679b89"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(0)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(6)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(12)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(18)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(24)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(30)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(36)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(42)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(48)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(54)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(60)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(66)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(72)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(78)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(84)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(90)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(96)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(102)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(108)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(114)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(120)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(126)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(132)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(138)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(144)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(150)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(156)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(162)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(168)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(174)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(180)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(186)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(192)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(198)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(204)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(210)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(216)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(222)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(228)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(234)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(240)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(246)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(252)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(258)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(264)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(270)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(276)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(282)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(288)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(294)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(300)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(306)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(312)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(318)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(324)"/><path d="M0 -88V-77" stroke="#fed392" stroke-width="2" transform="rotate(330)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(336)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(342)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(348)"/><path d="M0 -88V-84" stroke="#82ad9f" stroke-width="1" transform="rotate(354)"/><circle r="65" fill="#103832" stroke="#46786a"/>
+ <g stroke-linecap="round"><path d="M0 0V59" stroke="#ffda94" stroke-width="4"/><path d="M0 0L30 -30" stroke="#fff4d7" stroke-width="5"/><circle r="6" stroke="#ffda94" stroke-width="3" fill="#143e36"/></g>
+ <path d="M-44 -48Q-67 -24 -64 10M-70 -1L-64 10L-57 -1" stroke="#94bfb0" stroke-width="1.6"/>
+ </g>
+ <path fill="none" stroke="#eabc74" d="M211 120H229Q243 120 243 106V77Q243 63 257 63H284M229 120Q243 120 243 134V163Q243 177 257 177H284"/>
+ <g fill="#f9ce88"><circle cx="284" cy="63" r="4"/><circle cx="284" cy="177" r="4"/></g>
+ <g fill="#fff6db" font-family="ui-monospace,monospace"><text x="299" y="72" font-size="29">05:30Z</text><text x="299" y="186" font-size="29">06:30Z</text></g>
+ <g fill="#b7d8c9" font-size="14"><text x="299" y="45">UTC−04:00</text><text x="299" y="159">UTC−05:00</text></g>
+ </svg><p>New York <b>01:30</b><span>2021-11-07</span></p></div></div></header>
+<main><div class="wrap" id="book">
+<div class="strip"><strong>Explore 15 examples</strong><span>All examples use synthetic data. No personal details needed.</span></div>
+<div class="grid">
+<nav class="rail" aria-label="Choose an example"><div><b>Civil time</b><a data-choice="fold" href="#fold"><small>#04</small>A repeated minute</a><a data-choice="gap" href="#gap"><small>#05</small>A skipped minute</a><a data-choice="chart" href="#chart"><small>#06</small>The first 01:30</a></div><div><b>BaZi</b><a data-choice="cycle" href="#cycle"><small>#14</small>Cycle onset</a><a data-choice="comparison" href="#comparison"><small>#13</small>Same words, different field</a><a data-choice="no-link" href="#no-link"><small>#10</small>09:37 · No direct link</a><a data-choice="clash" href="#clash"><small>#11</small>13:37 · A clash</a><a data-choice="unknown" href="#unknown"><small>#12</small>Hour unknown</a><a data-choice="lu" href="#lu"><small>#16</small>The Jian Lu checks</a></div><div><b>Zi Wei Dou Shu</b><a data-choice="catalog" href="#catalog"><small>#03</small>Find a chapter</a><a data-choice="life" href="#life"><small>#07</small>Life and Travel</a><a data-choice="lights" href="#lights"><small>#17</small>Sun and Moon together</a><a data-choice="pending" href="#pending"><small>#09</small>A rule left open</a></div><div><b>Western astrology</b><a data-choice="trine" href="#trine"><small>#08</small>Grand Trine</a><a data-choice="square" href="#square"><small>#15</small>T-Square</a></div></nav>
+<div class="stage"><label class="pick" for="picker">Choose an example<select id="picker"><optgroup label="Civil time"><option value="fold">04 · A repeated minute</option><option value="gap">05 · A skipped minute</option><option value="chart">06 · The first 01:30</option></optgroup><optgroup label="BaZi"><option value="cycle">14 · Cycle onset</option><option value="comparison">13 · Same words, different field</option><option value="no-link">10 · 09:37 · No direct link</option><option value="clash">11 · 13:37 · A clash</option><option value="unknown">12 · Hour unknown</option><option value="lu">16 · The Jian Lu checks</option></optgroup><optgroup label="Zi Wei Dou Shu"><option value="catalog">03 · Find a chapter</option><option value="life">07 · Life and Travel</option><option value="lights">17 · Sun and Moon together</option><option value="pending">09 · A rule left open</option></optgroup><optgroup label="Western astrology"><option value="trine">08 · Grand Trine</option><option value="square">15 · T-Square</option></optgroup></select></label>
+<article id="fold" data-id="4">
+ <div class="row"><span>Request 04</span><code>local_resolve_time</code></div>
+ <h2 tabindex="-1">Why does 01:30 have two UTC times?</h2>
+ <dl><div><dt>Local time</dt><dd class="">01:30</dd></div><div><dt>UTC−04:00</dt><dd class="">05:30Z</dd></div><div><dt>UTC−05:00</dt><dd class="">06:30Z</dd></div></dl>
+ <p class="reading">On 7 November 2021 New York clocks repeated the hour starting at 01:00. A record of 01:30 fits both instants. Keep both candidates unless another record identifies the offset. The next chart uses the first one as an example.</p>
+ <p class="also">See also · <a href="#gap" data-also>A skipped minute</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;fold&quot;,
+  &quot;candidates&quot;: [
+    {
+      &quot;utc&quot;: &quot;2021-11-07T05:30:00Z&quot;,
+      &quot;offset&quot;: &quot;-04:00&quot;,
+      &quot;offsetSeconds&quot;: -14400,
+      &quot;chartOffset&quot;: -4
+    },
+    {
+      &quot;utc&quot;: &quot;2021-11-07T06:30:00Z&quot;,
+      &quot;offset&quot;: &quot;-05:00&quot;,
+      &quot;offsetSeconds&quot;: -18000,
+      &quot;chartOffset&quot;: -5
+    }
+  ]
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:4,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_resolve_time&quot;,&quot;arguments&quot;:{&quot;local&quot;:&quot;2021-11-07T01:30&quot;,&quot;timeZone&quot;:&quot;America/New_York&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="fold.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="gap" data-id="5">
+ <div class="row"><span>Request 05</span><code>local_resolve_time</code></div>
+ <h2 tabindex="-1">What happens to 02:30 in the spring?</h2>
+ <dl><div><dt>Last minute</dt><dd class="">01:59</dd></div><div><dt>Skipped</dt><dd class="">02:30</dd></div><div><dt>Next minute</dt><dd class="">03:00</dd></div></dl>
+ <p class="reading">On 10 March 2024 the New York clock went from 01:59 to 03:00. There is no candidate for 02:30. Stop and check the record. Borrowing an adjacent offset would create a different instant.</p>
+ <p class="also">See also · <a href="#fold" data-also>A repeated minute</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;gap&quot;,
+  &quot;candidates&quot;: []
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:5,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_resolve_time&quot;,&quot;arguments&quot;:{&quot;local&quot;:&quot;2024-03-10T02:30&quot;,&quot;timeZone&quot;:&quot;America/New_York&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="gap.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="chart" data-id="6">
+ <div class="row"><span>Request 06</span><code>local_chart</code></div>
+ <h2 tabindex="-1">Can the chart be calculated if cycle onset is unresolved?</h2>
+ <dl><div><dt>BaZi</dt><dd class="">辛丑 戊戌 己未 乙丑</dd></div><div><dt>Life palace</dt><dd class="">戌 · 武曲</dd></div><div><dt>Ascendant</dt><dd class="">152.4349°</dd></div></dl>
+ <p class="reading">Yes. At UTC−04:00 the chart has Wu Qu in the Life palace at 戌 and a Virgo ascendant. The reading uses 戊戌 for the month. The same instant on the UTC+08:00 term table gives 己亥. Keep the two conventions separate and leave the cycle date empty.</p>
+ <p class="also">See also · <a href="#cycle" data-also>Cycle onset</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;summary&quot;: {
+    &quot;pillars&quot;: &quot;辛丑 戊戌 己未 乙丑&quot;,
+    &quot;lifeBranch&quot;: &quot;戌&quot;,
+    &quot;lifeStars&quot;: &quot;武曲&quot;,
+    &quot;ascendantSign&quot;: &quot;Virgo&quot;,
+    &quot;ascendant&quot;: 152.4349
+  },
+  &quot;timing&quot;: {
+    &quot;chartTerms&quot;: {
+      &quot;year&quot;: &quot;辛丑&quot;,
+      &quot;month&quot;: &quot;戊戌&quot;
+    },
+    &quot;atInstant&quot;: {
+      &quot;year&quot;: &quot;辛丑&quot;,
+      &quot;month&quot;: &quot;己亥&quot;
+    }
+  },
+  &quot;cycle&quot;: {
+    &quot;version&quot;: &quot;DAYUN_SECOND_V2&quot;,
+    &quot;status&quot;: &quot;UNAVAILABLE&quot;,
+    &quot;reason&quot;: &quot;PILLAR_TERM_BOUNDARY_MISMATCH&quot;,
+    &quot;fallbackVersion&quot;: &quot;LEGACY_SHICHEN_V1&quot;,
+    &quot;direction&quot;: null,
+    &quot;startDate&quot;: null,
+    &quot;firstCycle&quot;: null,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/status&quot;,
+        &quot;value&quot;: &quot;UNAVAILABLE&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/version&quot;,
+        &quot;value&quot;: &quot;DAYUN_SECOND_V2&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/reason&quot;,
+        &quot;value&quot;: &quot;PILLAR_TERM_BOUNDARY_MISMATCH&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/fallbackVersion&quot;,
+        &quot;value&quot;: &quot;LEGACY_SHICHEN_V1&quot;
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:6,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_chart&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;2021-11-07&quot;,&quot;time&quot;:&quot;01:30&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:-74.006,&quot;latitude&quot;:40.7128,&quot;offset&quot;:-4,&quot;solar&quot;:false,&quot;midnight&quot;:true,&quot;timeZone&quot;:&quot;America/New_York&quot;},&quot;includeClocks&quot;:true,&quot;includeCycle&quot;:true}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="chart.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="cycle" data-id="14">
+ <div class="row"><span>Request 14</span><code>local_chart</code></div>
+ <h2 tabindex="-1">Where did the first cycle date come from?</h2>
+ <dl><div><dt>Direction</dt><dd class="">forward</dd></div><div><dt>First cycle</dt><dd class="">癸未</dd></div><div><dt>Cycle onset</dt><dd class="compact">2002-12-17 09:37:00</dd></div></dl>
+ <p class="reading">At 09:37 on 15 June 1995 this configuration runs forward. The first cycle is 癸未. The recorded start is 17 December 2002 at 09:37. Only includeCycle asks for these details. A precise onset can reveal the original minute.</p>
+ <p class="also">See also · <a href="#chart" data-also>The first 01:30</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;cycle&quot;: {
+    &quot;version&quot;: &quot;DAYUN_SECOND_V2&quot;,
+    &quot;status&quot;: &quot;CALCULATED&quot;,
+    &quot;reason&quot;: null,
+    &quot;fallbackVersion&quot;: null,
+    &quot;direction&quot;: &quot;forward&quot;,
+    &quot;startDate&quot;: &quot;2002-12-17 09:37:00&quot;,
+    &quot;firstCycle&quot;: &quot;癸未&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/status&quot;,
+        &quot;value&quot;: &quot;CALCULATED&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/timing/version&quot;,
+        &quot;value&quot;: &quot;DAYUN_SECOND_V2&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/isForward&quot;,
+        &quot;value&quot;: true
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/startDate&quot;,
+        &quot;value&quot;: &quot;2002-12-17 09:37:00&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/daYun/cycles/0/ganZhi&quot;,
+        &quot;value&quot;: &quot;癸未&quot;
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:14,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_chart&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;includeCycle&quot;:true}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="cycle.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="comparison" data-id="13">
+ <div class="row"><span>Request 13</span><code>local_compare_chapter</code></div>
+ <h2 tabindex="-1">Can a cited value change while the wording stays the same?</h2>
+ <dl><div><dt>First input</dt><dd class="">09:37 · 偏印</dd></div><div><dt>Second input</dt><dd class="">13:37 · 比肩</dd></div><div><dt>Change</dt><dd class="compact">evidence-only</dd></div></dl>
+ <p class="reading">Yes. Move only the time from 09:37 to 13:37. The fourth English BaZi note keeps its wording. The Ten God of the hour stem changes from Indirect Resource (偏印) to Friend (比肩). This comparison covers two endpoints and one language.</p>
+ <p class="also">See also · <a href="#clash" data-also>13:37 · A clash</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;changedInputs&quot;: [
+    &quot;time&quot;
+  ],
+  &quot;readings&quot;: {
+    &quot;en&quot;: {
+      &quot;kind&quot;: &quot;evidence-only&quot;,
+      &quot;changed&quot;: {
+        &quot;reading&quot;: false,
+        &quot;evidence&quot;: true,
+        &quot;paths&quot;: true,
+        &quot;values&quot;: true
+      },
+      &quot;added&quot;: [
+        &quot;/interactions/2&quot;
+      ],
+      &quot;removed&quot;: [
+        &quot;/interactions/1&quot;
+      ],
+      &quot;modified&quot;: [
+        &quot;/pillars/hour/stemTenGod&quot;
+      ]
+    }
+  },
+  &quot;fields&quot;: {
+    &quot;/pillars/hour/stemTenGod&quot;: {
+      &quot;left&quot;: &quot;偏印&quot;,
+      &quot;right&quot;: &quot;比肩&quot;
+    }
+  }
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:13,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_compare_chapter&quot;,&quot;arguments&quot;:{&quot;left&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;right&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;13:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;bazi&quot;,&quot;chapter&quot;:4,&quot;language&quot;:&quot;en&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="comparison.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="no-link" data-id="10">
+ <div class="row"><span>Request 10</span><code>local_relationship</code></div>
+ <h2 tabindex="-1">What does an empty selection mean at 09:37?</h2>
+ <dl><div><dt>Local time</dt><dd class="">09:37</dd></div><div><dt>Rule</dt><dd class="compact">day-hour-no-link</dd></div><div><dt>Selected</dt><dd class="">0</dd></div></dl>
+ <p class="reading">The branch of the day is 丑 and the hour branch is 巳. This rule selects no direct link between those two positions. It says nothing about another person or about every other interaction in the chart.</p>
+ <p class="also">See also · <a href="#clash" data-also>13:37 · A clash</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;available&quot;,
+  &quot;rule&quot;: {
+    &quot;topic&quot;: &quot;relationship&quot;,
+    &quot;language&quot;: &quot;zh-Hant&quot;,
+    &quot;status&quot;: &quot;available&quot;,
+    &quot;rulesVersion&quot;: &quot;1.0.0&quot;,
+    &quot;ruleId&quot;: &quot;day-hour-no-link&quot;,
+    &quot;title&quot;: &quot;先從對方真的說過的需要談起&quot;,
+    &quot;body&quot;: &quot;這張盤的日支和時支之間沒有列出直接地支關係。若想知道對方在意的是什麼，可以回到最近一次見面，問他當時最希望你怎麼回應。&quot;,
+    &quot;practice&quot;: &quot;請對方舉一個具體時刻。記下他希望你做的那件小事，下一次碰到相似情況再試。&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;ref&quot;: &quot;/pillars/day/branch&quot;,
+        &quot;value&quot;: &quot;丑&quot;,
+        &quot;label&quot;: &quot;日支丑&quot;
+      },
+      {
+        &quot;ref&quot;: &quot;/pillars/hour/branch&quot;,
+        &quot;value&quot;: &quot;巳&quot;,
+        &quot;label&quot;: &quot;時支巳&quot;
+      }
+    ],
+    &quot;otherRelations&quot;: []
+  },
+  &quot;selected&quot;: [],
+  &quot;root&quot;: &quot;relationshipReading(input).basis&quot;
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:10,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_relationship&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false}}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="no-link.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="clash" data-id="11">
+ <div class="row"><span>Request 11</span><code>local_relationship</code></div>
+ <h2 tabindex="-1">Which two branches select the 13:37 reading?</h2>
+ <dl><div><dt>Local time</dt><dd class="">13:37</dd></div><div><dt>Rule</dt><dd class="compact">day-hour-clash</dd></div><div><dt>Selected</dt><dd class="">1</dd></div></dl>
+ <p class="reading">The hour changes to 未 while the day stays 丑. The selected interaction records both roles. Read the identifier alongside the full relationship basis. A branch relation is a traditional classification and cannot predict a relationship.</p>
+ <p class="also">See also · <a href="#no-link" data-also>09:37 · No direct link</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;available&quot;,
+  &quot;rule&quot;: {
+    &quot;topic&quot;: &quot;relationship&quot;,
+    &quot;language&quot;: &quot;zh-Hant&quot;,
+    &quot;status&quot;: &quot;available&quot;,
+    &quot;rulesVersion&quot;: &quot;1.0.0&quot;,
+    &quot;ruleId&quot;: &quot;day-hour-clash&quot;,
+    &quot;title&quot;: &quot;把最早那個約定問清楚&quot;,
+    &quot;body&quot;: &quot;如果兩個人常為見面吵架，先回想答應赴約的那一刻。一個人想把整晚留給彼此，另一個人以為吃完還能去辦事。兩邊都守約，也可能等不到自己期待的那個晚上。&quot;,
+    &quot;practice&quot;: &quot;下次先各說一件最想一起做的事，以及幾點需要離開，再決定怎麼約。&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;ref&quot;: &quot;/pillars/day/branch&quot;,
+        &quot;value&quot;: &quot;丑&quot;,
+        &quot;label&quot;: &quot;日支丑&quot;
+      },
+      {
+        &quot;ref&quot;: &quot;/pillars/hour/branch&quot;,
+        &quot;value&quot;: &quot;未&quot;,
+        &quot;label&quot;: &quot;時支未&quot;
+      },
+      {
+        &quot;ref&quot;: &quot;/interactions/0/id&quot;,
+        &quot;value&quot;: &quot;CLASH:day:丑|hour:未&quot;,
+        &quot;label&quot;: &quot;日支丑、時支未相沖&quot;
+      }
+    ],
+    &quot;otherRelations&quot;: []
+  },
+  &quot;selected&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/interactions/0/id&quot;,
+      &quot;id&quot;: &quot;CLASH:day:丑|hour:未&quot;,
+      &quot;roles&quot;: [
+        &quot;day 丑&quot;,
+        &quot;hour 未&quot;
+      ],
+      &quot;label&quot;: &quot;Clash (丑未相冲)&quot;
+    }
+  ],
+  &quot;root&quot;: &quot;relationshipReading(input).basis&quot;
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:11,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_relationship&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;13:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false}}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="clash.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="unknown" data-id="12">
+ <div class="row"><span>Request 12</span><code>local_relationship</code></div>
+ <h2 tabindex="-1">Can I leave the hour out?</h2>
+ <dl><div><dt>Hour</dt><dd class="">—</dd></div><div><dt>Rule</dt><dd class="compact">hour-unknown</dd></div><div><dt>Selected</dt><dd class="">0</dd></div></dl>
+ <p class="reading">For this relationship tool, supply only the date and the cycle convention field gender. The hour-dependent reading stays unresolved. A missing hour and a known hour with no selected link give different answers.</p>
+ <p class="also">See also · <a href="#no-link" data-also>09:37 · No direct link</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;status&quot;: &quot;unknown-hour&quot;,
+  &quot;rule&quot;: {
+    &quot;topic&quot;: &quot;relationship&quot;,
+    &quot;language&quot;: &quot;zh-Hant&quot;,
+    &quot;status&quot;: &quot;unknown-hour&quot;,
+    &quot;rulesVersion&quot;: &quot;1.0.0&quot;,
+    &quot;ruleId&quot;: &quot;hour-unknown&quot;,
+    &quot;title&quot;: &quot;保留時柱，等出生時刻確認再讀&quot;,
+    &quot;body&quot;: &quot;目前只有年、月、日三柱。這一章用日支和時支的關係選擇生活情境，時柱留白時，這段判讀也先留白。&quot;,
+    &quot;practice&quot;: &quot;若有出生時間紀錄，可補上原始鐘點與時區後重新排盤。&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;ref&quot;: &quot;/pillars/day/branch&quot;,
+        &quot;value&quot;: &quot;丑&quot;,
+        &quot;label&quot;: &quot;日支丑&quot;
+      },
+      {
+        &quot;ref&quot;: &quot;/pillars/hour&quot;,
+        &quot;value&quot;: null,
+        &quot;label&quot;: &quot;時柱未提供&quot;
+      }
+    ],
+    &quot;otherRelations&quot;: []
+  },
+  &quot;selected&quot;: [],
+  &quot;root&quot;: &quot;relationshipReading(input).basis&quot;
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:12,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_relationship&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;gender&quot;:&quot;female&quot;}}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="unknown.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="lu" data-id="16">
+ <div class="row"><span>Request 16</span><code>local_rule</code></div>
+ <h2 tabindex="-1">What supports the Jian Lu classification?</h2>
+ <dl><div><dt>Classification</dt><dd class="">建祿格</dd></div><div><dt>Support</dt><dd class="">正官</dd></div><div><dt>Status</dt><dd class="">match</dd></div></dl>
+ <p class="reading">The rule accepts the month classification and finds Direct Officer among the visible stems. It cites the four pillars as a whole. The two checks do not come with individual field pointers. Keep that limit with the result.</p>
+ <p class="also">See also · <a href="#comparison" data-also>Same words, different field</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;lu&quot;,
+    &quot;status&quot;: &quot;match&quot;,
+    &quot;checks&quot;: [
+      {
+        &quot;label&quot;: &quot;取月令為建祿格&quot;,
+        &quot;ok&quot;: true
+      },
+      {
+        &quot;label&quot;: &quot;年、月、時干取官殺或食傷或財，見正官&quot;,
+        &quot;ok&quot;: true
+      }
+    ]
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;input&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/fourPillars&quot;,
+        &quot;value&quot;: &quot;乙亥 壬午 丁丑 乙巳&quot;
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:16,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;bazi&quot;,&quot;rule&quot;:&quot;lu&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="lu.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="catalog" data-id="3">
+ <div class="row"><span>Request 03</span><code>local_catalog</code></div>
+ <h2 tabindex="-1">How do I find a chapter without sending a birth record?</h2>
+ <dl><div><dt>System</dt><dd class="">ziwei</dd></div><div><dt>Chapters</dt><dd class="">13</dd></div><div><dt>Rules</dt><dd class="">83</dd></div></dl>
+ <p class="reading">Ask the catalog for ziwei. It lists 13 chapters and 83 pattern IDs. Chapter numbers start at 1. The first is life. This call lists available choices and does not evaluate any chart for the caller.</p>
+ <p class="also">See also · <a href="#life" data-also>Life and Travel</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;system&quot;: &quot;ziwei&quot;,
+  &quot;chapters&quot;: [
+    {
+      &quot;number&quot;: 1,
+      &quot;id&quot;: &quot;life&quot;
+    },
+    {
+      &quot;number&quot;: 2,
+      &quot;id&quot;: &quot;siblings&quot;
+    },
+    {
+      &quot;number&quot;: 3,
+      &quot;id&quot;: &quot;partnership&quot;
+    },
+    {
+      &quot;number&quot;: 4,
+      &quot;id&quot;: &quot;mentoring&quot;
+    },
+    {
+      &quot;number&quot;: 5,
+      &quot;id&quot;: &quot;resources&quot;
+    },
+    {
+      &quot;number&quot;: 6,
+      &quot;id&quot;: &quot;rhythm&quot;
+    },
+    {
+      &quot;number&quot;: 7,
+      &quot;id&quot;: &quot;away&quot;
+    },
+    {
+      &quot;number&quot;: 8,
+      &quot;id&quot;: &quot;allies&quot;
+    },
+    {
+      &quot;number&quot;: 9,
+      &quot;id&quot;: &quot;work&quot;
+    },
+    {
+      &quot;number&quot;: 10,
+      &quot;id&quot;: &quot;home&quot;
+    },
+    {
+      &quot;number&quot;: 11,
+      &quot;id&quot;: &quot;rest&quot;
+    },
+    {
+      &quot;number&quot;: 12,
+      &quot;id&quot;: &quot;elders&quot;
+    },
+    {
+      &quot;number&quot;: 13,
+      &quot;id&quot;: &quot;life-body&quot;
+    }
+  ],
+  &quot;rules&quot;: [
+    {
+      &quot;id&quot;: &quot;lights-together&quot;,
+      &quot;name&quot;: &quot;日月同臨&quot;,
+      &quot;en&quot;: &quot;Sun and Moon together&quot;
+    },
+    {
+      &quot;id&quot;: &quot;water-stars&quot;,
+      &quot;name&quot;: &quot;水上駕星&quot;,
+      &quot;en&quot;: &quot;Stars on water&quot;
+    }
+  ]
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_catalog&quot;,&quot;arguments&quot;:{&quot;system&quot;:&quot;ziwei&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="catalog.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="life" data-id="7">
+ <div class="row"><span>Request 07</span><code>local_chapter</code></div>
+ <h2 tabindex="-1">Which stars are in the Life palace?</h2>
+ <dl><div><dt>Life palace</dt><dd class="">丑</dd></div><div><dt>Principal stars</dt><dd class="">太陽 · 太陰</dd></div><div><dt>Opposite · stars</dt><dd class="">未 · []</dd></div></dl>
+ <p class="reading">Life is at 丑 and contains Tai Yang (太陽) and Tai Yin (太陰). The opposite Travel palace at 未 has no principal stars. The same two names appear in the Chinese chapter and the English note. Follow the palace indices to verify each claim.</p>
+ <p class="also">See also · <a href="#lights" data-also>Sun and Moon together</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;id&quot;: &quot;life&quot;,
+  &quot;chapter&quot;: 1,
+  &quot;rule&quot;: &quot;zw.life.seat.太陽+太陰.change&quot;,
+  &quot;readings&quot;: {
+    &quot;zh&quot;: {
+      &quot;title&quot;: &quot;命宮｜你習慣怎麼開局&quot;,
+      &quot;parts&quot;: [
+        {
+          &quot;name&quot;: &quot;&quot;,
+          &quot;text&quot;: &quot;新任務沒人分工時，你通常先做哪件事？丑位坐太陽、太陰。按太陽的取象，留意誰願意把自己的做法示範給別人看。本宮還見太陰化忌。先約大家決定第一步，之後聽聽誰原本有不同打算。&quot;
+        }
+      ],
+      &quot;pointers&quot;: [
+        &quot;/palaces/11/name&quot;,
+        &quot;/palaces/11/branch&quot;,
+        &quot;/palaces/11/stars&quot;,
+        &quot;/palaces/11/opposite&quot;,
+        &quot;/palaces/5/name&quot;,
+        &quot;/palaces/5/stars&quot;,
+        &quot;/palaces/11/changes&quot;
+      ]
+    },
+    &quot;en&quot;: {
+      &quot;title&quot;: &quot;Life · How you begin&quot;,
+      &quot;parts&quot;: [
+        {
+          &quot;name&quot;: &quot;In this chart&quot;,
+          &quot;text&quot;: &quot;The Life palace (命宮) is at 丑 with Tai Yang (太陽) and Tai Yin (太陰). Opposite it, the Travel palace at 未 has no principal stars. This palace also carries Tai Yin Hua Ji.&quot;
+        },
+        {
+          &quot;name&quot;: &quot;How to read it&quot;,
+          &quot;text&quot;: &quot;Start with the stars listed in Life. For this exercise, use making a contribution visible and making room for quiet work as themes. The two trines connect this palace to Career (巳) and Wealth (酉). Taken together, the palace, the opposite and the trines form a four-position comparison.&quot;
+        },
+        {
+          &quot;name&quot;: &quot;A question to try&quot;,
+          &quot;text&quot;: &quot;When you enter a new group, what do you do before offering a view? How does that change with people you already know?&quot;
+        }
+      ],
+      &quot;pointers&quot;: [
+        &quot;/palaces/11&quot;,
+        &quot;/palaces/5&quot;,
+        &quot;/palaces/3&quot;,
+        &quot;/palaces/7&quot;
+      ]
+    }
+  },
+  &quot;fields&quot;: {
+    &quot;/palaces/11/name&quot;: &quot;命宮&quot;,
+    &quot;/palaces/11/branch&quot;: &quot;丑&quot;,
+    &quot;/palaces/11/stars&quot;: [
+      &quot;太陽&quot;,
+      &quot;太陰&quot;
+    ],
+    &quot;/palaces/11/opposite&quot;: 5,
+    &quot;/palaces/5/name&quot;: &quot;遷移&quot;,
+    &quot;/palaces/5/stars&quot;: [],
+    &quot;/palaces/11/changes&quot;: [
+      &quot;太陰化忌&quot;
+    ],
+    &quot;/palaces/11&quot;: {
+      &quot;name&quot;: &quot;命宮&quot;,
+      &quot;branch&quot;: &quot;丑&quot;,
+      &quot;stars&quot;: [
+        &quot;太陽&quot;,
+        &quot;太陰&quot;
+      ],
+      &quot;changes&quot;: [
+        &quot;太陰化忌&quot;
+      ],
+      &quot;ages&quot;: [
+        6,
+        15
+      ],
+      &quot;opposite&quot;: 5,
+      &quot;trines&quot;: [
+        3,
+        7
+      ]
+    },
+    &quot;/palaces/5&quot;: {
+      &quot;name&quot;: &quot;遷移&quot;,
+      &quot;branch&quot;: &quot;未&quot;,
+      &quot;stars&quot;: [],
+      &quot;changes&quot;: [],
+      &quot;ages&quot;: [
+        66,
+        75
+      ],
+      &quot;opposite&quot;: 11,
+      &quot;trines&quot;: [
+        9,
+        1
+      ]
+    },
+    &quot;/palaces/3&quot;: {
+      &quot;name&quot;: &quot;官祿&quot;,
+      &quot;branch&quot;: &quot;巳&quot;,
+      &quot;stars&quot;: [
+        &quot;天梁&quot;
+      ],
+      &quot;changes&quot;: [
+        &quot;天梁化權&quot;
+      ],
+      &quot;ages&quot;: [
+        46,
+        55
+      ],
+      &quot;opposite&quot;: 9,
+      &quot;trines&quot;: [
+        7,
+        11
+      ]
+    },
+    &quot;/palaces/7&quot;: {
+      &quot;name&quot;: &quot;財帛&quot;,
+      &quot;branch&quot;: &quot;酉&quot;,
+      &quot;stars&quot;: [],
+      &quot;changes&quot;: [],
+      &quot;ages&quot;: [
+        86,
+        95
+      ],
+      &quot;opposite&quot;: 1,
+      &quot;trines&quot;: [
+        11,
+        3
+      ]
+    }
+  }
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:7,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_chapter&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;ziwei&quot;,&quot;chapter&quot;:1,&quot;language&quot;:&quot;both&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="life.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="lights" data-id="17">
+ <div class="row"><span>Request 17</span><code>local_rule</code></div>
+ <h2 tabindex="-1">How does the rule check for both stars?</h2>
+ <dl><div><dt>First star</dt><dd class="">太陽</dd></div><div><dt>Second star</dt><dd class="">太陰</dd></div><div><dt>Status</dt><dd class="">matched</dd></div></dl>
+ <p class="reading">The pattern checks the Life palace twice, once for each star. Both checks refer to the same palace name and different entries in its list of principal stars. The pattern ID and the chapter’s wording rule serve different purposes.</p>
+ <p class="also">See also · <a href="#life" data-also>Life and Travel</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;lights-together&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;checks&quot;: {
+      &quot;label&quot;: &quot;全部條件&quot;,
+      &quot;status&quot;: &quot;matched&quot;,
+      &quot;children&quot;: [
+        {
+          &quot;label&quot;: &quot;命 會齊 太陽&quot;,
+          &quot;status&quot;: &quot;matched&quot;,
+          &quot;refs&quot;: [
+            &quot;/palaces/11/name&quot;,
+            &quot;/palaces/11/majorStars/0/name&quot;
+          ]
+        },
+        {
+          &quot;label&quot;: &quot;命 會齊 太陰&quot;,
+          &quot;status&quot;: &quot;matched&quot;,
+          &quot;refs&quot;: [
+            &quot;/palaces/11/name&quot;,
+            &quot;/palaces/11/majorStars/1/name&quot;
+          ]
+        }
+      ]
+    }
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;references&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/palaces/11/name&quot;,
+        &quot;value&quot;: &quot;命宮&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/palaces/11/majorStars/0/name&quot;,
+        &quot;value&quot;: &quot;太陽&quot;
+      },
+      {
+        &quot;pointer&quot;: &quot;/palaces/11/majorStars/1/name&quot;,
+        &quot;value&quot;: &quot;太陰&quot;
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:17,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;ziwei&quot;,&quot;rule&quot;:&quot;lights-together&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="lights.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="pending" data-id="9">
+ <div class="row"><span>Request 09</span><code>local_rule</code></div>
+ <h2 tabindex="-1">Why is water-stars unresolved?</h2>
+ <dl><div><dt>Rule</dt><dd class="">water-stars</dd></div><div><dt>Status</dt><dd class="">needs-input</dd></div><div><dt>Fields</dt><dd class="">0</dd></div></dl>
+ <p class="reading">The selected convention depends on observations that are absent here. The chart alone cannot establish the sequence. Keep needs-input and an empty evidence list. Do not infer or request personal history to complete the example.</p>
+ <p class="also">See also · <a href="#lights" data-also>Sun and Moon together</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;water-stars&quot;,
+    &quot;status&quot;: &quot;needs-input&quot;,
+    &quot;checks&quot;: {
+      &quot;label&quot;: &quot;此條寫相鄰年度生活起落。本版接受本人提供的逐年評記，以至少三個連續年份交替為明確門檻。&quot;,
+      &quot;status&quot;: &quot;needs-input&quot;,
+      &quot;refs&quot;: []
+    }
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;none&quot;,
+    &quot;fields&quot;: []
+  }
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:9,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;ziwei&quot;,&quot;rule&quot;:&quot;water-stars&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="pending.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="trine" data-id="8">
+ <div class="row"><span>Request 08</span><code>local_rule</code></div>
+ <h2 tabindex="-1">How far is the nearest trio from a Grand Trine?</h2>
+ <dl><div><dt>Moon · Venus</dt><dd class="">134.79°</dd></div><div><dt>Moon · Mars</dt><dd class="">130.67°</dd></div><div><dt>Venus · Mars</dt><dd class="">94.54°</dd></div></dl>
+ <p class="reading">For the Moon, Venus and Mars, all three separations miss 120° by more than the 6° allowance. Even the nearest edge, Moon to Mars, is off by 10.67°. The closest trio is useful for checking a miss.</p>
+ <p class="also">See also · <a href="#square" data-also>T-Square</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;grand-trine&quot;,
+    &quot;status&quot;: &quot;miss&quot;,
+    &quot;closest&quot;: {
+      &quot;bodies&quot;: [
+        &quot;Moon&quot;,
+        &quot;Venus&quot;,
+        &quot;Mars&quot;
+      ],
+      &quot;checks&quot;: [
+        {
+          &quot;label&quot;: &quot;Moon · Venus 120°&quot;,
+          &quot;status&quot;: &quot;miss&quot;,
+          &quot;angle&quot;: 120,
+          &quot;separation&quot;: 134.7947434070589,
+          &quot;deviation&quot;: 14.794743407058888,
+          &quot;orb&quot;: 6,
+          &quot;refs&quot;: [
+            &quot;/positions/1/longitude&quot;,
+            &quot;/positions/3/longitude&quot;
+          ]
+        },
+        {
+          &quot;label&quot;: &quot;Moon · Mars 120°&quot;,
+          &quot;status&quot;: &quot;miss&quot;,
+          &quot;angle&quot;: 120,
+          &quot;separation&quot;: 130.66700778877782,
+          &quot;deviation&quot;: 10.667007788777823,
+          &quot;orb&quot;: 6,
+          &quot;refs&quot;: [
+            &quot;/positions/1/longitude&quot;,
+            &quot;/positions/4/longitude&quot;
+          ]
+        },
+        {
+          &quot;label&quot;: &quot;Venus · Mars 120°&quot;,
+          &quot;status&quot;: &quot;miss&quot;,
+          &quot;angle&quot;: 120,
+          &quot;separation&quot;: 94.53824880416329,
+          &quot;deviation&quot;: 25.46175119583671,
+          &quot;orb&quot;: 6,
+          &quot;refs&quot;: [
+            &quot;/positions/3/longitude&quot;,
+            &quot;/positions/4/longitude&quot;
+          ]
+        }
+      ]
+    }
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;references&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/positions/1/longitude&quot;,
+        &quot;value&quot;: 290.54481521594425
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/3/longitude&quot;,
+        &quot;value&quot;: 65.33955862300314
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/4/longitude&quot;,
+        &quot;value&quot;: 159.87780742716643
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:8,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;western&quot;,&quot;rule&quot;:&quot;grand-trine&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="trine.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<article id="square" data-id="15">
+ <div class="row"><span>Request 15</span><code>local_rule</code></div>
+ <h2 tabindex="-1">Which planet is the apex of the first T-Square?</h2>
+ <dl><div><dt>Mercury · Mars</dt><dd class="">89.88°</dd></div><div><dt>Mercury · Jupiter</dt><dd class="">178.83°</dd></div><div><dt>Mars · Jupiter</dt><dd class="">88.94°</dd></div></dl>
+ <p class="reading">Mars. Mercury and Jupiter are almost opposite. Both make a square to Mars within the 6° allowance. The tool finds two instances. The three angles below describe the first one only.</p>
+ <p class="also">See also · <a href="#trine" data-also>Grand Trine</a></p>
+ <details><summary>Inspect the evidence<span>JSON</span></summary><pre tabindex="0" class=""><code>{
+  &quot;result&quot;: {
+    &quot;id&quot;: &quot;t-square&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;instances&quot;: [
+      {
+        &quot;bodies&quot;: [
+          &quot;Mercury&quot;,
+          &quot;Mars&quot;,
+          &quot;Jupiter&quot;
+        ],
+        &quot;checks&quot;: [
+          {
+            &quot;label&quot;: &quot;Mercury · Mars 90°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 90,
+            &quot;separation&quot;: 89.88306908494167,
+            &quot;deviation&quot;: 0.11693091505833308,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/2/longitude&quot;,
+              &quot;/positions/4/longitude&quot;
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;Mercury · Jupiter 180°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 180,
+            &quot;separation&quot;: 178.82635230025414,
+            &quot;deviation&quot;: 1.1736476997458567,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/2/longitude&quot;,
+              &quot;/positions/5/longitude&quot;
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;Mars · Jupiter 90°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 90,
+            &quot;separation&quot;: 88.94328321531248,
+            &quot;deviation&quot;: 1.0567167846875236,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/4/longitude&quot;,
+              &quot;/positions/5/longitude&quot;
+            ]
+          }
+        ]
+      },
+      {
+        &quot;bodies&quot;: [
+          &quot;Venus&quot;,
+          &quot;Mars&quot;,
+          &quot;Jupiter&quot;
+        ],
+        &quot;checks&quot;: [
+          {
+            &quot;label&quot;: &quot;Venus · Mars 90°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 90,
+            &quot;separation&quot;: 94.53824880416329,
+            &quot;deviation&quot;: 4.538248804163288,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/3/longitude&quot;,
+              &quot;/positions/4/longitude&quot;
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;Venus · Jupiter 180°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 180,
+            &quot;separation&quot;: 176.51846798052424,
+            &quot;deviation&quot;: 3.4815320194757646,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/3/longitude&quot;,
+              &quot;/positions/5/longitude&quot;
+            ]
+          },
+          {
+            &quot;label&quot;: &quot;Mars · Jupiter 90°&quot;,
+            &quot;status&quot;: &quot;matched&quot;,
+            &quot;angle&quot;: 90,
+            &quot;separation&quot;: 88.94328321531248,
+            &quot;deviation&quot;: 1.0567167846875236,
+            &quot;orb&quot;: 6,
+            &quot;refs&quot;: [
+              &quot;/positions/4/longitude&quot;,
+              &quot;/positions/5/longitude&quot;
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  &quot;evidence&quot;: {
+    &quot;basis&quot;: &quot;references&quot;,
+    &quot;fields&quot;: [
+      {
+        &quot;pointer&quot;: &quot;/positions/2/longitude&quot;,
+        &quot;value&quot;: 69.99473834222476
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/4/longitude&quot;,
+        &quot;value&quot;: 159.87780742716643
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/5/longitude&quot;,
+        &quot;value&quot;: 248.8210906424789
+      },
+      {
+        &quot;pointer&quot;: &quot;/positions/3/longitude&quot;,
+        &quot;value&quot;: 65.33955862300314
+      }
+    ]
+  }
+}</code></pre></details>
+ <details><summary>Three lines to replay<span>JSONL</span></summary><p>Includes the handshake and one tool call. Expect two replies. The initialization notification is silent.</p><pre tabindex="0" class="wire"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-11-25&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;synthetic-local-example&quot;,&quot;version&quot;:&quot;1.0.0&quot;}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:15,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;local_rule&quot;,&quot;arguments&quot;:{&quot;input&quot;:{&quot;date&quot;:&quot;1995-06-15&quot;,&quot;time&quot;:&quot;09:37&quot;,&quot;gender&quot;:&quot;female&quot;,&quot;longitude&quot;:120,&quot;latitude&quot;:30,&quot;offset&quot;:8,&quot;solar&quot;:false,&quot;midnight&quot;:false},&quot;system&quot;:&quot;western&quot;,&quot;rule&quot;:&quot;t-square&quot;}}}
+</code></pre></details>
+ <div class="js actions"><a class="btn save" download="square.jsonl">↓ &nbsp;Save request</a><button class="btn copy" type="button">Copy JSONL</button>
+ <span role="status" data-ok="Copied three lines" data-fail="Select and copy the three lines below."></span></div>
+ </article>
+<div class="pager js"><a id="prev" href="#square">← Previous</a><span id="place"></span><a id="next" href="#gap">Next →</a></div>
+</div></div></div>
+<section id="setup"><div class="wrap guide"><div><h2>Run one example locally</h2><p>Unzip the package and open a terminal in the extracted folder. Use Node.js 20 or newer. The standalone program includes its dependencies. It needs no API key.</p><a href="https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/FatePal-Local-MCP-1.5.0.zip">FatePal-Local-MCP-1.5.0.zip ↓</a><p class="js">Put your saved request beside fatepal-local.mjs. Run this in macOS, Linux or Windows Command Prompt.</p>
+<pre class="js" tabindex="0"><code id="one" data-command="node fatepal-local.mjs --allow-local-inputs &lt; example.jsonl">node fatepal-local.mjs --allow-local-inputs &lt; example.jsonl</code></pre>
+<details class="js"><summary>Windows PowerShell</summary><pre tabindex="0"><code id="ps" data-command="Get-Content -Encoding UTF8 example.jsonl | node fatepal-local.mjs --allow-local-inputs">Get-Content -Encoding UTF8 example.jsonl | node fatepal-local.mjs --allow-local-inputs</code></pre></details>
+<p>For the whole set, use requests.jsonl from the ZIP. Its 18 input lines produce 17 replies, including the handshake and tool list.</p><pre tabindex="0" class=""><code>node fatepal-local.mjs --allow-local-inputs &lt; requests.jsonl</code></pre><a id="back" href="#fold">↑ Back to examples</a>
+</div><div><h3>Connect a trusted client</h3><p>Create a separate stdio entry named fatepal-local. Use node as the command. The first argument is the absolute path to fatepal-local.mjs. The second is --allow-local-inputs. Leave out the shell redirection. Without the flag the program exits before reading requests.</p><p class="notice">The local server works in memory over standard input and output. A client or model can still record or forward sensitive data, including derived times. Try the synthetic examples first. Omit names, addresses and personal histories.</p><h3>Keep the clock settings with the result</h3><p>The June 1995 examples use civil time at UTC+08:00, 120° E, 30° N and a 23:00 day boundary. The New York chart uses civil time and midnight. The two switches default to apparent solar time and midnight when omitted.</p><p>A numeric offset cannot check a time zone on its own. Include timeZone alongside offset to check that minute. Copy the resolver’s tzdb into requiredTzdb to stop if the database version changes. A version label alone cannot guarantee identical historical coverage.</p></div></div></section>
+</main>
+<footer><div class="wrap"><div><a href="https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/docs/local-mcp.md" >Input reference</a><a href="https://prcrecluse.github.io/fatepal/local-mcp/tools.json" >Tool schemas</a><a href="https://prcrecluse.github.io/fatepal/local-mcp/requests.jsonl" >All requests</a><a href="https://prcrecluse.github.io/fatepal/mcp/" >12 tools for public examples only</a><a href="https://prcrecluse.github.io/fatepal/ziwei-rules/" >Why six Zi Wei patterns never match in this profile</a><a href="https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/NOTICE.md" >Sources and licenses</a><a href="https://prcrecluse.github.io/fatepal/local-mcp/index.md" >Full guide in Markdown</a></div><p>Synthetic illustrations of software conventions and traditional interpretations. No prediction or validation of personal outcomes. The English notes and Chinese readings use different wording and may cite different fields.</p>
+<p><a href="https://prcrecluse.github.io/fatepal/" >FatePal</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/NOTICE.md" >OpenFate</a> · <a href="https://creativecommons.org/licenses/by/4.0/" >CC BY 4.0</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/local-mcp-v1.5.0/LICENSE" >MIT</a></p></div></footer>
+<script>;(() => {
+  const by = (id) => document.getElementById(id)
+  const cards = Array.from(document.querySelectorAll('article[data-id]'))
+  const links = Array.from(document.querySelectorAll('[data-choice]'))
+  const picker = by('picker')
+  const book = by('book')
+  const f = (key) => cards.find((q) => q.id === key)
+  const hash = () => location.hash.slice(1)
+  let current = f(hash()) || cards[0]
+  function select(card, move) {
+    current = card
+    cards.forEach((q) => (q.hidden = q !== current))
+    links.forEach((q) => {
+      if (q.dataset.choice === current.id) q.setAttribute('aria-current', 'true')
+      else q.removeAttribute('aria-current')
+    })
+    picker.value = current.id
+    const n = cards.indexOf(card)
+    by('place').textContent = String(n + 1).padStart(2, '0') + ' / ' + cards.length
+    by('prev').href = '#' + cards[(n + cards.length - 1) % cards.length].id
+    by('next').href = '#' + cards[(n + 1) % cards.length].id
+    by('back').href = '#' + card.id
+    by('one').textContent = by('one').dataset.command.replace('example.jsonl', card.id + '.jsonl')
+    by('ps').textContent = by('ps').dataset.command.replace('example.jsonl', card.id + '.jsonl')
+    document.querySelectorAll('a[lang][hreflang]').forEach((l) => {
+      l.hash = card.id
+    })
+    if (move) {
+      card.querySelector('h2').focus({ preventScroll: true })
+      book.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+  }
+  function go(key) {
+    const target = f(key)
+    if (!target) return
+    if (hash() !== key) history.pushState(null, '', '#' + key)
+    select(target, true)
+  }
+  for (const a of document.querySelectorAll('[data-choice], #prev, #next, [data-also], #back')) {
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.button !== 0) return
+      e.preventDefault()
+      go(a.hash.slice(1))
+    })
+  }
+  picker.addEventListener('change', () => go(picker.value))
+  window.addEventListener('hashchange', () => {
+    const item = f(hash())
+    if (item) select(item, true)
+    else if (!hash()) select(cards[0], false)
+  })
+  for (const card of cards) {
+    const text = card.querySelector('.wire code').textContent
+    const btn = card.querySelector('.copy')
+    const pre = card.querySelector('.wire')
+    const save = card.querySelector('.save')
+    const info = card.querySelector('[role=status]')
+    save.href = URL.createObjectURL(
+      new Blob([text], { type: 'application/x-ndjson;charset=UTF-8' }),
+    )
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text)
+        info.textContent = info.dataset.ok
+      } catch {
+        pre.closest('details').open = true
+        const selected = window.getSelection()
+        const range = document.createRange()
+        range.selectNodeContents(pre.querySelector('code'))
+        selected.removeAllRanges()
+        selected.addRange(range)
+        info.textContent = info.dataset.fail
+        pre.focus({ preventScroll: true })
+      }
+    })
+  }
+  select(current, false)
+  document.documentElement.classList.add('ready')
+  if (f(hash()))
+    requestAnimationFrame(() => {
+      if (f(hash())) select(f(hash()), true)
+    })
+})()
+</script></body></html>

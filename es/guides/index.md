@@ -63,6 +63,21 @@ node src/cli.mjs birth-minute FPW-005 02:30
 
 El resultado también indica `gap`. En esta [consulta de datos publicados](https://github.com/PRCrecluse/fatepal/blob/main/src/birth-windows.mjs), la lista vacía se llama `rows`. Si solo conoces el día, la [lectura de BaZi sin hora](https://github.com/PRCrecluse/fatepal/blob/main/docs/relationship-reading.md) permite dejar el pilar de la hora sin calcular.
 
+## ¿Qué pasa si intento calcular la carta de las 01:30 con el servidor MCP local?
+
+Descarga `FatePal-Local-MCP-1.5.0.zip` desde la [página de la versión](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0). Descomprímelo y abre Bash en esa carpeta. Con `shasum` y Node.js 20 o posterior puedes probar los ejemplos. La petición 5 reproduce un salto de hora en Nueva York.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+Para Las Palmas, prueba [`local_resolve_time` (guía en inglés)](https://prcrecluse.github.io/fatepal/local-mcp/) con `2024-03-31T01:30` en `local` y `Atlantic/Canary` en `timeZone`. Devuelve `gap`. Si incluyes esa zona en `input.timeZone`, `local_chart` detiene el cálculo tanto con `offset: 0` como con `offset: 1`. Revisa el registro antes de continuar.
+
+En la [prueba de Zi Wei Dou Shu (en inglés)](https://prcrecluse.github.io/fatepal/ziwei-rules/#lights-emperor) sí hay dos cartas completas. A las 18:59 se cumple la primera condición de `lights-emperor` y a las 19:00, la segunda. Ambas cartas dan `miss` porque la regla exige las dos condiciones en una misma carta.
+
+Los capítulos ofrecen el original chino y notas redactadas por separado en inglés. Comprueba si tu cliente MCP guarda o reenvía las consultas y los resultados.
+
 ## Uso y fuentes
 
 Los horarios de prueba son ficticios. Sirven para verificar el cálculo, sin atribuir capacidad predictiva a las interpretaciones. Los comandos funcionan sin conexión tras la instalación. Evita que tus datos de nacimiento queden en el historial de la terminal o en informes de errores públicos.

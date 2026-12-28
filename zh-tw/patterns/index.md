@@ -18,6 +18,8 @@
 
 [FPX-001](https://prcrecluse.github.io/fatepal/zh-tw/patterns/#FPX-001) · [FPX-099](https://prcrecluse.github.io/fatepal/zh-tw/patterns/#FPX-099)
 
+[六種紫微格局在此排盤設定下為何沒有符合的範例](https://prcrecluse.github.io/fatepal/zh-tw/ziwei-rules/index.md)
+
 ## 如何重算
 
 在 FatePal 原始碼目錄使用 Node.js 20 以上版本執行 npm ci --ignore-scripts，再執行各項指令。FPX 範例也可用 MCP 工具 explain_pattern。補充的時刻只能在本機原始碼目錄重算。

@@ -612,6 +612,14 @@ node src/cli.mjs case FPX-001
 </code></pre>
 <p><a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-025">FPX-025</a> では、東経115度、UTC+08:00 で 01:04 が 00:31:26 に補正され、時柱が癸丑から壬子に変わります。<a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-001">FPX-001</a> では、同じ UTC+08:00 で時刻を 23:55 に固定し、日付を切り替える時刻だけを午前0時から23時に変えます。<a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/places/ja.md">東京の例</a>でもこの設定を試せます。</p>
 <p>札幌の2例は<a href="https://github.com/PRCrecluse/fatepal/blob/main/data/README.md">公開データ168組</a>とは別の架空の入力です。結果は採用した流派や計算規則に依存します。これらの比較から占いの予測精度は判断できません。</p>
+<h2>ローカルの MCP サーバーで解説の根拠を確かめる</h2>
+<p>札幌の 23:35 の例を <a href="https://prcrecluse.github.io/fatepal/local-mcp/"><code>local_relationship</code>（使い方は英語）</a> で試すときは、上の関数が返す JSON を <code>input</code> に渡します。補正の前後で <code>selected[0].pointer</code> は同じでも、<code>selected[0].roles</code> は日支・時支の 2 件から年支を含む 3 件に増えます。</p>
+<p><a href="https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0">リリースページ</a> から <code>FatePal-Local-MCP-1.5.0.zip</code> をダウンロードし、展開したフォルダーで Bash を開きます。<code>shasum</code> と Node.js 20 以上で、付属のサンプルを実行できます。</p>
+<pre tabindex="0"><code class="language-bash">shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs &lt; requests.jsonl
+</code></pre>
+<p>応答の <code>id</code> が 13 の例では、四柱推命の第 4 章の英文が同じでも、<code>fields</code> の <code>/pillars/hour/stemTenGod</code> は偏印から比肩に変わります。紫微斗数の <a href="https://prcrecluse.github.io/fatepal/ziwei-rules/#lights-emperor">金輿扶駕の例（英語）</a> では、18:59 と 19:00 で満たす条件が入れ替わります。同じ命盤で両方を満たす必要があるため、判定はどちらも <code>miss</code> です。</p>
+<p>各章には中国語の原文と、別途執筆した英語の解説があります。MCP クライアントが入力や結果を保存・転送するかどうかも確認してください。</p>
 <h2>プライバシーと出典</h2>
 <p>依存パッケージの導入後は、<a href="https://github.com/PRCrecluse/fatepal/blob/main/src/cli.mjs">コマンドライン版</a>をオフラインで使えます。実際の生年月日や座標をシェルの履歴に残さないようにし、入力を含むレポートは公開しないでください。</p>
 <p>比較機能と検証例は FatePal contributors が作成しました。3種類の計算エンジンと中国語の解説の基になった規則は OpenFate によるものです。ソフトウェアは <a href="https://github.com/PRCrecluse/fatepal/blob/main/LICENSE">MIT</a>、<a href="https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt">Chart Pairs</a>・規則集・翻案した解説は <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> です。再配布の際は <a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">NOTICE.md</a> に従い、出典、ライセンス、変更点を明記してください。</p>

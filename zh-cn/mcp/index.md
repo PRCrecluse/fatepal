@@ -6,6 +6,8 @@ FatePal Chart Lab MCP 1.5.0 · [公开案例](https://prcrecluse.github.io/fatep
 
 [English](https://prcrecluse.github.io/fatepal/mcp/index.md) · [简体](https://prcrecluse.github.io/fatepal/zh-cn/mcp/index.md) · [繁體](https://prcrecluse.github.io/fatepal/zh-tw/mcp/index.md)
 
+[需要输入自己的时刻时，请另用本机 MCP 服务。只在可信客户端中明确启用。](https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/index.md)
+
 ## 怎样核对助手给出的答案？
 
 ### 为什么纽约会有两个 01:30？

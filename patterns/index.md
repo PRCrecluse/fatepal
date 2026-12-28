@@ -18,6 +18,8 @@ Across 168 pairs, 63 had at least one change. Of the 455 changes, 41 switched be
 
 [FPX-001](https://prcrecluse.github.io/fatepal/patterns/#FPX-001) · [FPX-099](https://prcrecluse.github.io/fatepal/patterns/#FPX-099)
 
+[Why six Zi Wei patterns have no positive example in this profile](https://prcrecluse.github.io/fatepal/ziwei-rules/index.md)
+
 ## How to check a result
 
 Run the commands in the FatePal source folder with Node.js 20+ after npm ci --ignore-scripts. FPX examples also work with the MCP tool explain_pattern. Supplemental times run locally in the source checkout.
