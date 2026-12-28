@@ -15,6 +15,12 @@
 
 ## Time, solar terms and sky positions
 
+- [Civil vs apparent solar time for 144 paired inputs](https://prcrecluse.github.io/fatepal/solar-time/index.md)
+- [真太阳时与时柱对照](https://prcrecluse.github.io/fatepal/zh-cn/solar-time/index.md)
+- [真太陽時與時柱對照](https://prcrecluse.github.io/fatepal/zh-tw/solar-time/index.md)
+- [Four chart calculations per pair, CSV](https://prcrecluse.github.io/fatepal/solar-time/clocks.csv)
+- [All 18 field comparisons per pair, JSONL](https://prcrecluse.github.io/fatepal/solar-time/comparisons.jsonl)
+
 - [Clock conventions and independent position checks](https://prcrecluse.github.io/fatepal/verification/index.md)
 - [时刻与节气复核](https://prcrecluse.github.io/fatepal/zh-cn/verification/index.md)
 - [時刻與節氣核對](https://prcrecluse.github.io/fatepal/zh-tw/verification/index.md)

@@ -1,0 +1,914 @@
+{
+  "study": "1.0.0",
+  "appVersion": "1.2.0",
+  "chartPairs": "1.0.0",
+  "sourceHash": "a53318b5febfc01f37f97406bf299eb55457762cf7c7b1a2d6975d7fececacb5",
+  "caseCount": 144,
+  "excluded": {
+    "topic": "solar",
+    "reason": "A and B already compare civil time with apparent solar time.",
+    "count": 24
+  },
+  "groups": [
+    {
+      "topic": "rollover",
+      "count": 24,
+      "fields": {
+        "instant": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "baziClock": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "pillars": {
+          "civil": 24,
+          "solar": 20,
+          "civilOnly": 4,
+          "solarOnly": 0,
+          "both": 20,
+          "neither": 0
+        },
+        "day": {
+          "civil": 24,
+          "solar": 20,
+          "civilOnly": 4,
+          "solarOnly": 0,
+          "both": 20,
+          "neither": 0
+        },
+        "hour": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ziweiClock": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ziweiDate": {
+          "civil": 24,
+          "solar": 20,
+          "civilOnly": 4,
+          "solarOnly": 0,
+          "both": 20,
+          "neither": 0
+        },
+        "lifeBranch": {
+          "civil": 1,
+          "solar": 1,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 1,
+          "neither": 23
+        },
+        "lifeStars": {
+          "civil": 23,
+          "solar": 19,
+          "civilOnly": 4,
+          "solarOnly": 0,
+          "both": 19,
+          "neither": 1
+        },
+        "bodyBranch": {
+          "civil": 1,
+          "solar": 1,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 1,
+          "neither": 23
+        },
+        "sun": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "moon": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ascendant": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ascendantSign": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "midheaven": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "baziMatches": {
+          "civil": 18,
+          "solar": 14,
+          "civilOnly": 4,
+          "solarOnly": 0,
+          "both": 14,
+          "neither": 6
+        },
+        "ziweiMatches": {
+          "civil": 23,
+          "solar": 19,
+          "civilOnly": 4,
+          "solarOnly": 0,
+          "both": 19,
+          "neither": 1
+        },
+        "westernMatches": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        }
+      }
+    },
+    {
+      "topic": "fold",
+      "count": 24,
+      "fields": {
+        "instant": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "baziClock": {
+          "civil": 0,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 24,
+          "both": 0,
+          "neither": 0
+        },
+        "pillars": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "day": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "hour": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "ziweiClock": {
+          "civil": 0,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 24,
+          "both": 0,
+          "neither": 0
+        },
+        "ziweiDate": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "lifeBranch": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "lifeStars": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "bodyBranch": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "sun": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "moon": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ascendant": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ascendantSign": {
+          "civil": 7,
+          "solar": 7,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 7,
+          "neither": 17
+        },
+        "midheaven": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "baziMatches": {
+          "civil": 0,
+          "solar": 2,
+          "civilOnly": 0,
+          "solarOnly": 2,
+          "both": 0,
+          "neither": 22
+        },
+        "ziweiMatches": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "westernMatches": {
+          "civil": 1,
+          "solar": 1,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 1,
+          "neither": 23
+        }
+      }
+    },
+    {
+      "topic": "hour",
+      "count": 24,
+      "fields": {
+        "instant": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "baziClock": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "pillars": {
+          "civil": 24,
+          "solar": 2,
+          "civilOnly": 22,
+          "solarOnly": 0,
+          "both": 2,
+          "neither": 0
+        },
+        "day": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "hour": {
+          "civil": 24,
+          "solar": 2,
+          "civilOnly": 22,
+          "solarOnly": 0,
+          "both": 2,
+          "neither": 0
+        },
+        "ziweiClock": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ziweiDate": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "lifeBranch": {
+          "civil": 24,
+          "solar": 2,
+          "civilOnly": 22,
+          "solarOnly": 0,
+          "both": 2,
+          "neither": 0
+        },
+        "lifeStars": {
+          "civil": 22,
+          "solar": 2,
+          "civilOnly": 20,
+          "solarOnly": 0,
+          "both": 2,
+          "neither": 2
+        },
+        "bodyBranch": {
+          "civil": 24,
+          "solar": 2,
+          "civilOnly": 22,
+          "solarOnly": 0,
+          "both": 2,
+          "neither": 0
+        },
+        "sun": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "moon": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ascendant": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ascendantSign": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "midheaven": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "baziMatches": {
+          "civil": 11,
+          "solar": 1,
+          "civilOnly": 10,
+          "solarOnly": 0,
+          "both": 1,
+          "neither": 13
+        },
+        "ziweiMatches": {
+          "civil": 24,
+          "solar": 2,
+          "civilOnly": 22,
+          "solarOnly": 0,
+          "both": 2,
+          "neither": 0
+        },
+        "westernMatches": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        }
+      }
+    },
+    {
+      "topic": "minutes",
+      "count": 24,
+      "fields": {
+        "instant": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "baziClock": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "pillars": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "day": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "hour": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ziweiClock": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ziweiDate": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "lifeBranch": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "lifeStars": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "bodyBranch": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "sun": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "moon": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ascendant": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ascendantSign": {
+          "civil": 5,
+          "solar": 5,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 5,
+          "neither": 19
+        },
+        "midheaven": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "baziMatches": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ziweiMatches": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "westernMatches": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        }
+      }
+    },
+    {
+      "topic": "latitude",
+      "count": 24,
+      "fields": {
+        "instant": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "baziClock": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "pillars": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "day": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "hour": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ziweiClock": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ziweiDate": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "lifeBranch": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "lifeStars": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "bodyBranch": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "sun": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "moon": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ascendant": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ascendantSign": {
+          "civil": 12,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 12,
+          "neither": 12
+        },
+        "midheaven": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "baziMatches": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ziweiMatches": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "westernMatches": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        }
+      }
+    },
+    {
+      "topic": "longitude",
+      "count": 24,
+      "fields": {
+        "instant": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "baziClock": {
+          "civil": 0,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 24,
+          "both": 0,
+          "neither": 0
+        },
+        "pillars": {
+          "civil": 0,
+          "solar": 13,
+          "civilOnly": 0,
+          "solarOnly": 13,
+          "both": 0,
+          "neither": 11
+        },
+        "day": {
+          "civil": 0,
+          "solar": 1,
+          "civilOnly": 0,
+          "solarOnly": 1,
+          "both": 0,
+          "neither": 23
+        },
+        "hour": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "ziweiClock": {
+          "civil": 0,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 24,
+          "both": 0,
+          "neither": 0
+        },
+        "ziweiDate": {
+          "civil": 0,
+          "solar": 1,
+          "civilOnly": 0,
+          "solarOnly": 1,
+          "both": 0,
+          "neither": 23
+        },
+        "lifeBranch": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "lifeStars": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "bodyBranch": {
+          "civil": 0,
+          "solar": 12,
+          "civilOnly": 0,
+          "solarOnly": 12,
+          "both": 0,
+          "neither": 12
+        },
+        "sun": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "moon": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        },
+        "ascendant": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "ascendantSign": {
+          "civil": 13,
+          "solar": 13,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 13,
+          "neither": 11
+        },
+        "midheaven": {
+          "civil": 24,
+          "solar": 24,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 24,
+          "neither": 0
+        },
+        "baziMatches": {
+          "civil": 0,
+          "solar": 5,
+          "civilOnly": 0,
+          "solarOnly": 5,
+          "both": 0,
+          "neither": 19
+        },
+        "ziweiMatches": {
+          "civil": 0,
+          "solar": 13,
+          "civilOnly": 0,
+          "solarOnly": 13,
+          "both": 0,
+          "neither": 11
+        },
+        "westernMatches": {
+          "civil": 0,
+          "solar": 0,
+          "civilOnly": 0,
+          "solarOnly": 0,
+          "both": 0,
+          "neither": 24
+        }
+      }
+    }
+  ]
+}
