@@ -1,0 +1,48 @@
+# FatePal 排盘实验室
+
+[English](README.md) · [繁體中文](README.zh-TW.md) · [开发者指南](https://fatepal.ai/developers) · [下载离线版](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
+
+FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对照工具。固定出生时间、时差和坐标，每次只改一个条件，就能看到哪些字段变化。比较结果可以下载成 JSON，三套中文解读各有 13 章，每章都能展开核对依据。
+
+## 同一个生日，为什么两张盘的日柱不同？
+
+样例 **FPX-001** 固定在 2024 年 2 月 29 日 23:55，东八区，东经 120°、北纬 30.25°，关闭真太阳时。把换日设定从午夜改成子初，日柱从癸亥变为甲子，两边时柱都是甲子。紫微的安星日期从 2 月 29 日移到 3 月 1 日，西占上升点仍是 237.9188°。
+
+先核对[子初换日与午夜换日](https://fatepal.ai/learn/calendar/zi-hour-rollover)，再检查两张盘采用的钟点。不同流派对晚子时的处理可能不同。
+
+![同一时刻的两种排盘结果](docs/assets/comparison-zh.png)
+
+## 怎样复算？
+
+下载 [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html) 后在浏览器打开，选择简体中文。点选实验，切换样例编号，勾选「仅看变化」。点「查看 A 盘」或「查看 B 盘」可以继续查盘面、判定条件和章节依据。
+
+开发者使用 Node.js 20 或更高版本和 npm。
+
+```sh
+git clone --branch v1.0.0 --depth 1 https://github.com/PRCrecluse/fatepal.git
+cd fatepal
+npm ci --ignore-scripts
+node src/cli.mjs case FPX-001
+node src/cli.mjs time 2021-11-07T01:30 America/New_York
+```
+
+纽约在这一天回拨时钟，01:30 对应 05:30 UTC 和 06:30 UTC。两者都能成立，需查原始记录。[海外出生时间换算](https://fatepal.ai/learn/calendar/birth-time-zone-conversion)提供跨日和回拨示例。
+
+## 从问题找到样例
+
+| 想核对的问题 | 样例 | 观察结果 |
+| --- | --- | --- |
+| [真太阳时会改变时辰吗？](https://fatepal.ai/learn/calendar/mean-apparent-solar-time) | FPX-025 | 东经 115° 的 01:04 校正后为 00:31:26，时柱从癸丑变为壬子 |
+| [跨过整点时要看哪一柱？](https://fatepal.ai/learn/bazi-basics/hour-pillar) | FPX-073 | 00:59 到 01:00，日柱相同，时柱变化 |
+| [出生时间差 15 分钟，上升星座会变吗？](https://fatepal.ai/learn/ascendant-birth-time) | FPX-099 | 上升点从 268.8755° 移到 272.3361°，跨过射手和摩羯的分界 |
+| [经度如何影响天顶？](https://fatepal.ai/learn/midheaven-longitude) | FPX-145 | 只把东经 111° 改为 126°，太阳和月亮的地心黄经保持相同 |
+
+[168 组对照索引](docs/cases.md) · [147 条规则](docs/rules.md) · [数据说明](data/README.md) · [JSONL](data/pairs.jsonl) · [MCP 接入](docs/agents.md) · [四柱录入校验](https://github.com/PRCrecluse/fatepal-devkit)
+
+运行 `npm test` 验证字段、章节依据与 MCP，再运行 `npm run verify` 对账。`npm run build` 会生成独立的 `dist/index.html`。
+
+## 数据与许可
+
+样例为合成数据，每组只改变一项输入。数据用于核对实现，不能据此推算现实中的发生比例。解读仅供文化研究和自我观察。请勿在公开问题中提交真实出生资料。
+
+FatePal 制作对照实验、时区检查、浏览器界面与开发工具。计算及中文解读规则来自 [OpenFate](https://github.com/openfate-ai)。软件采用 [MIT](LICENSE)，数据与改编解读按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。请保留[版本与改编说明](NOTICE.md)，引用时标明[软件版本](CITATION.cff)和样例编号。

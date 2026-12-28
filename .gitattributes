@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+vendor/** linguist-vendored
+data/pairs.jsonl linguist-generated
+data/rules.json linguist-generated
+docs/cases.md linguist-generated
+docs/rules.md linguist-generated

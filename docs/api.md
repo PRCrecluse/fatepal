@@ -1,0 +1,59 @@
+# FatePal JavaScript API and command line
+
+Requires Node.js 20+ with standard ICU time-zone data and an npm installation using the checked-in lockfile. Run `npm ci --ignore-scripts` in the repository root. The examples import the local source directly.
+
+## Reproduce a chart
+
+```js
+import {chart, compare, evidence, resolveZone} from './src/index.mjs'
+
+const a = {
+  date: '2024-02-29', time: '23:55', offset: 8,
+  longitude: 120, latitude: 30.25, gender: 'female',
+  solar: false, midnight: true
+}
+const pair = compare(a, {...a, midnight: false})
+console.log(pair.left.day, pair.right.day) // 癸亥 甲子
+const report = chart(a)
+const ziwei = report.systems.ziwei
+console.log(evidence(ziwei, ziwei.chapters[0]))
+const local = resolveZone({date:'2021-11-07', time:'01:30'}, 'America/New_York')
+console.log(local.status, local.candidates.map(c => c.chartOffset)) // fold [-4, -5]
+```
+
+| Input | Contract |
+| --- | --- |
+| `date`, `time` | Local Gregorian date, 1901–2098, and 24-hour `HH:mm`. Minute precision. |
+| `offset` | Numeric hours east of UTC at the recorded instant, including any daylight saving. −12 to +14, whole minutes only. For Nepal use 5.75. |
+| `longitude`, `latitude` | East and north positive. Longitude within ±180°, latitude strictly between −90° and +90°. |
+| `gender` | `female` or `male` selects the traditional cycle rule. The example uses a synthetic value. |
+| `solar` | Boolean, defaults to true. Applies apparent solar time to BaZi and Zi Wei. |
+| `midnight` | Boolean, defaults to true. False uses 23:00 for the day change in BaZi and Zi Wei. |
+
+`chart` returns `input`, `summary`, `systems`, `version` and `attribution`. Each system has a chart, 13 chapters and its own rule list. Read the raw status and checks for an individual rule. In the summaries only `match` and `matched` count as matches. A rule ID is unique within its own system.
+
+`compare` accepts two full inputs. It compares exact values at the engines’ published precision across the [summary fields](../data/schema.json). The returned `stable` list does not claim that two full readings are identical.
+
+`resolveZone` returns all UTC candidates, zero for a gap and two for a fold. Pick a candidate only when the record warrants it. An offset the chart adapter cannot express, such as a historical offset with seconds, has `chartOffset: null`. Time-zone results depend on the host's time-zone database. For the deployed cases the numeric offset is always explicit.
+
+`evidence` resolves each chapter pointer relative to that system's chart. It throws if a field is missing. Western calculations use a tropical geocentric chart with whole-sign houses and a 6° major aspect setting. Pattern-specific orbs can differ. Zi Wei uses the pinned Zhongzhou placement profile with the engine's split-halves leap month convention. To avoid mixing global placement settings, run the included Zi Wei adapter in an isolated process if another library reconfigures iztro.
+
+## CLI
+
+```sh
+node src/cli.mjs --help
+node src/cli.mjs list fold
+node src/cli.mjs case FPX-065
+node src/cli.mjs chart examples/leap-day.json
+node src/cli.mjs chart - < examples/fold.json
+node src/cli.mjs compare examples/leap-day.json examples/fold.json
+node src/cli.mjs time 2021-11-07T01:30 America/New_York
+node src/cli.mjs rules
+node src/cli.mjs rule bazi hurting examples/leap-day.json
+```
+
+A successful run exits with 0. Invalid dates, offset values, unknown fields and unknown cases exit with 1. No telemetry or account is required. Reports and JSON exports include the supplied coordinates and time. If you need privacy, keep files local and avoid entering personal records in issue templates, assistant chats or shell history.
+
+## Rebuild
+
+Run `npm test`, `npm run verify` and `npm run build`. The last step generates a standalone `dist/index.html`. After intentionally changing fixtures, use `npm run data` and review the generated indexes and cases before committing. See [the maintenance notes](../CONTRIBUTING.md).

@@ -1,0 +1,37 @@
+{
+  "name": "fatepal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compare BaZi, Zi Wei Dou Shu and Western natal charts across clock, location and day-boundary choices. Offline CLI, browser and reproducible fixtures.",
+  "license": "MIT",
+  "homepage": "https://fatepal.ai/developers",
+  "repository": "github:PRCrecluse/fatepal",
+  "type": "module",
+  "exports": "./src/index.mjs",
+  "bin": {
+    "fatepal": "./src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "data": "node scripts/generate.mjs",
+    "verify": "node scripts/generate.mjs --check",
+    "demo": "node src/cli.mjs case FPX-001"
+  },
+  "dependencies": {
+    "@openfate/bazi-engine": "2.2.0",
+    "@openfate/true-solar-time": "4.0.2",
+    "astronomy-engine": "2.1.19",
+    "dayjs": "1.11.23",
+    "i18next": "26.7.2",
+    "lunar-lite": "0.2.9",
+    "lunar-typescript": "1.8.7",
+    "opencc-js": "1.4.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}

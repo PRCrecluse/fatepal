@@ -1,0 +1,7 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"fatepal-local","version":"1.0.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"find_cases","arguments":{"topic":"fold"}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"compare_case","arguments":{"id":"FPX-001"}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"a","system":"bazi","rule":"hurting"}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"chapter_evidence","arguments":{"id":"FPX-001","side":"b","system":"ziwei","chapter":1}}}

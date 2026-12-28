@@ -1,0 +1,70 @@
+# FatePal Chart Lab
+
+[简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
+
+**FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
+
+[Explore 168 paired cases](docs/cases.md) · [Look up 147 rules](docs/rules.md) · [Use the JavaScript API](docs/api.md) · [Connect an MCP client](docs/agents.md)
+
+## Why can two charts disagree after 23:00?
+
+In [FPX-001](docs/guide.md#fpx-001), the clock reads **23:55 on 29 February 2024**, UTC+08:00. Only the day boundary changes. Both charts use civil time at 120° E, 30.25° N.
+
+| Field | Change day at midnight | Change day at 23:00 |
+| --- | --- | --- |
+| BaZi day pillar | 癸亥 · Gui Hai | 甲子 · Jia Zi |
+| BaZi hour pillar | 甲子 | 甲子 |
+| Zi Wei placement date | 29 February | 1 March |
+| Western Ascendant | 237.9188° | 237.9188° |
+
+The day pillar changes while the hour pillar stays fixed under these rules. The Ascendant uses the same instant and coordinates. [See the minute-by-minute explanation](https://fatepal.ai/en/learn/calendar/zi-hour-rollover).
+
+![FatePal compares both day boundaries at the same time and keeps the underlying inputs visible](docs/assets/comparison.png)
+
+## Quick start
+
+**Without a terminal** download [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html) and open it in a modern browser. Choose an experiment, filter changed fields or open either chart. The comparison view supports English, simplified Chinese and traditional Chinese. The 39 reading chapters are in Chinese.
+
+**With Node.js 20+ and npm** run these commands from a clean directory.
+
+```sh
+git clone --branch v1.0.0 --depth 1 https://github.com/PRCrecluse/fatepal.git
+cd fatepal
+npm ci --ignore-scripts
+node src/cli.mjs case FPX-001
+node src/cli.mjs time 2021-11-07T01:30 America/New_York
+```
+
+The last command returns **05:30 UTC and 06:30 UTC**. A clock reading alone cannot distinguish them. Compare both in [FPX-049](docs/guide.md#fpx-049). To build the browser file yourself, run `npm run build` and open `dist/index.html`.
+
+## What can I test?
+
+| Question | Reproduce | Inspect |
+| --- | --- | --- |
+| Can apparent solar time change an hour pillar? | `node src/cli.mjs case FPX-025` | [Solar correction](https://fatepal.ai/en/learn/calendar/mean-apparent-solar-time) |
+| Can a repeated time be only 30 minutes apart? | `node src/cli.mjs case FPX-065` | [Lord Howe Island](docs/guide.md#fpx-065) |
+| Can 15 minutes change a rising sign? | `node src/cli.mjs case FPX-099` | [Ascendant boundaries](https://fatepal.ai/en/learn/ascendant-birth-time) |
+| How does longitude affect the Midheaven? | `node src/cli.mjs case FPX-145` | [Meridian geometry](https://fatepal.ai/en/learn/midheaven-longitude) |
+| Which evidence supports a particular pattern? | `node src/cli.mjs rule bazi hurting` | [Rule identifiers](docs/rules.md) |
+
+## Data and verification
+
+[Download JSONL](data/pairs.jsonl) · [Dataset card](data/README.md) · [Schema](data/schema.json) · [Checksums and provenance](NOTICE.md)
+
+The **168 synthetic pairs** span seven controlled comparisons. None are user records. In the 24 quarter-hour tests, the Ascendant moved in all 24 and crossed a sign boundary in five. These are designed test cases. They do not estimate the frequency of sign changes in the population.
+
+- `npm test` checks chart fields, all chapter references, rule counts, clock anomalies and the local MCP server.
+- `npm run verify` recomputes all pairs and compares them to the published data and indexes.
+- [How to contribute](CONTRIBUTING.md) explains how to report a difference without sharing a real birth record.
+
+## Related FatePal tools
+
+Use the [developer kit](https://github.com/PRCrecluse/fatepal-devkit) for 48 transcription fixtures. [Check a Four Pillars string](https://github.com/PRCrecluse/fatepal-bazi-check), [resolve a local time](https://github.com/PRCrecluse/fatepal-civil-time) or [trace the four related Zi Wei palaces](https://github.com/PRCrecluse/fatepal-ziwei-palaces). The [input-checking MCP server](https://github.com/PRCrecluse/fatepal-mcp) also supports [BodyGraph connectivity](https://github.com/PRCrecluse/fatepal-bodygraph).
+
+## Scope, credit and citation
+
+FatePal provides the comparison design, browser interface, time-zone checks, synthetic cases, CLI and MCP tools. The three calculation engines and underlying Chinese reading rules come from [OpenFate](https://github.com/openfate-ai). Exact versions, changes and third-party credits are in [NOTICE.md](NOTICE.md).
+
+The [software is MIT licensed](LICENSE). The data, adapted readings and rule catalog carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. Cite the [software release](CITATION.cff) and the case IDs you used.
+
+Chart output describes a particular set of conventions. Cultural interpretations have no established predictive validity. After installation, the calculator runs locally. Keep personal dates and exported reports out of public issues.

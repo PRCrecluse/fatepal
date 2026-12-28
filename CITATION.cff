@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the FatePal release and the FPX case IDs you used. Retain the upstream credits in NOTICE.md for readings and data."
+title: "FatePal Chart Lab"
+type: software
+authors:
+  - name: "FatePal contributors"
+    website: "https://fatepal.ai"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/PRCrecluse/fatepal"
+url: "https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0"
+license: MIT
+abstract: "Offline comparison of BaZi, Zi Wei Dou Shu and Western natal charts using paired synthetic cases, local time zone checks and field-level evidence."
+keywords:
+  - BaZi
+  - Four Pillars
+  - Zi Wei Dou Shu
+  - Western astrology
+  - civil time
+  - synthetic test cases
+  - Model Context Protocol

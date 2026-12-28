@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+import { readFileSync } from 'node:fs'
+import { version, chart, compare, resolveCivilTime, project, source } from './index.mjs'
+import { cases, example } from './cases.mjs'
+
+const help =
+  `FatePal ` +
+  version +
+  ` · offline commands
+  node src/cli.mjs case FPX-001                 Recompute one synthetic pair
+  node src/cli.mjs list [topic]                 List case IDs and their question groups
+  node src/cli.mjs chart [input.json|-]         Full report, default is a synthetic example
+  node src/cli.mjs compare a.json b.json        Diff the summary fields
+  node src/cli.mjs time LOCAL IANA_ZONE         Detect a gap, fold or unique time
+  node src/cli.mjs rules                        List rule IDs by system
+  node src/cli.mjs rule SYSTEM ID [input.json]  Explain one rule for an input
+Systems: bazi, ziwei, western. Use - to read JSON from stdin. See docs/api.md.`
+
+function load(name) {
+  if (!name) return example
+  const raw = readFileSync(name === '-' ? 0 : name, 'utf8')
+  try {
+    return JSON.parse(raw)
+  } catch {
+    throw Error('Expected a single JSON object.')
+  }
+}
+
+function run([cmd, ...args]) {
+  if (!cmd || cmd === '--help' || cmd === '-h') return help
+  const limits = {
+    list: [0, 1],
+    case: [1, 1],
+    chart: [0, 1],
+    compare: [2, 2],
+    time: [2, 2],
+    rules: [0, 0],
+    rule: [2, 3],
+  }
+  if (!Object.hasOwn(limits, cmd) || args.length < limits[cmd][0] || args.length > limits[cmd][1])
+    throw Error(help)
+  switch (cmd) {
+    case 'case': {
+      const pair = cases.find((c) => c.id === args[0])
+      if (!pair) throw Error('Unknown case. Try node src/cli.mjs list')
+      return { ...pair, ...compare(pair.a, pair.b) }
+    }
+    case 'list': {
+      const rows = cases.filter((c) => !args.length || c.topic === args[0])
+      if (!rows.length) throw Error('Unknown topic.')
+      return rows.map(({ id, topic, zone }) => [id, topic, zone].filter(Boolean).join('\t')).join('\n')
+    }
+    case 'time':
+      return resolveCivilTime({ local: args[0], timeZone: args[1] })
+    case 'chart':
+      return chart(load(args[0]))
+    case 'compare':
+      if (args[0] === '-' && args[1] === '-') throw Error('Only one input can use stdin.')
+      return compare(load(args[0]), load(args[1]))
+    case 'rules':
+      return {
+        version,
+        project,
+        source,
+        systems: Object.fromEntries(
+          Object.entries(chart(example).systems).map(([k, v]) => [
+            k,
+            v.patterns.map((p) => ({ id: p.id, name: p.name, group: p.group || p.family })),
+          ]),
+        ),
+      }
+    case 'rule': {
+      const [system, id, file] = args
+      const { systems, attribution, input } = chart(load(file))
+      const rule = Object.hasOwn(systems, system) && systems[system].patterns.find((p) => p.id === id)
+      if (!rule) throw Error('Use a system and ID printed by node src/cli.mjs rules')
+      return { version, system, input, rule, attribution }
+    }
+  }
+}
+
+try {
+  const result = run(process.argv.slice(2))
+  process.stdout.write((typeof result === 'string' ? result : JSON.stringify(result, null, 2)) + '\n')
+} catch (err) {
+  console.error(err.code === 'ENOENT' ? 'File not found.' : err.message)
+  process.exitCode = 1
+}

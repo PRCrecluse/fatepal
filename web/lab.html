@@ -1,0 +1,51 @@
+<section id="lab" lang="en">
+  <div class="intro">
+    <div>
+      <p class="rubric" id="kicker">FATEPAL  /  CHART LAB</p>
+      <h1 id="title">What changes in a chart?</h1>
+      <p id="lede">Change one input at a time. Compare BaZi, Zi Wei Dou Shu and Western astrology side by side.</p>
+    </div>
+    <div class="introLinks"><a id="guide" target="_blank" rel="noreferrer" href="https://fatepal.ai/en/learn/calendar/zi-hour-rollover">Read the guide ↗</a>
+      <button id="savePair">Download JSON ↓</button></div>
+  </div>
+  <div class="workspace">
+    <aside>
+      <div class="pick">
+        <div class="rubric" id="picklabel">7 EXPERIMENTS</div>
+        <select aria-label="Experiment / 实验" id="topicCompact"></select><div id="topics"></div>
+      </div>
+      <div class="caseNav">
+        <div class="rubric" id="caseLabel">SYNTHETIC CASE</div>
+        <div class="caseRow">
+          <button id="back" aria-label="Previous case">←</button>
+          <select id="case" aria-label="Case"></select>
+          <button id="forward" aria-label="Next case">→</button>
+        </div>
+        <p id="conditions"></p>
+        <details><summary id="inspect">View inputs</summary><pre id="caseInputs"></pre></details>
+      </div>
+      <button id="toReader">Use your own inputs →</button>
+    </aside>
+    <div class="results">
+      <div class="focus">
+        <svg id="wheel" viewBox="-130 -130 260 260" fill="none" aria-hidden="true"></svg>
+        <div class="rubric" id="type"></div><h2 id="question"></h2>
+        <div class="focusPair">
+          <div><div id="aTag"></div><strong id="aValue"></strong></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div><div id="bTag"></div><strong id="bValue"></strong></div>
+        </div>
+        <p id="interpret" role="status"></p>
+      </div>
+      <div class="sheet">
+        <div class="sheetTitle"><h2 id="tableTitle">Chart details</h2>
+          <label><input type="checkbox" id="onlyDiff"><span id="toggleLabel">Changes only</span></label>
+        </div>
+        <div id="diff"></div>
+        <div class="labActions"><button id="openA">Read chart A →</button><button id="openB">Read chart B →</button></div>
+        <p id="readerNote">Both reports include the original Chinese readings.</p>
+      </div>
+      <div class="replay"><span id="replayLabel">Replay offline</span><code id="command"></code><a href="https://github.com/PRCrecluse/fatepal#quick-start" target="_blank" rel="noreferrer" id="setup">Set up ↗</a></div>
+    </div>
+  </div>
+</section>
