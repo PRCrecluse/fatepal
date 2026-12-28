@@ -74,3 +74,7 @@ For the geometry, see the bundled iztro [major stars](../../vendor/openfate/ziwe
 ## Reuse
 
 FatePal contributors, 2026. New code is [MIT](../../LICENSE). New synthetic examples, comparison data and explanatory text are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit FatePal contributors for the selected inputs and comparisons. The calculations use the OpenFate engines. Credit OpenFate Engineering and OpenFate for the original rules, readings and data. See [source versions, changes and licenses](../../NOTICE.md) and the [retained vendor notice](../../vendor/openfate/DATASET-LICENSE.md).
+
+## What remains after the extra clock readings?
+
+[Trace the six remaining chart-only rules](../ziwei-six/README.md) and [inspect the palace checks](https://prcrecluse.github.io/fatepal/ziwei-rules/). The placement constraints explain why more examples cannot supply a hit under this pinned profile. The other two decisions still require observations that this fixture set omits.

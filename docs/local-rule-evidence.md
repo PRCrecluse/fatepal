@@ -6,6 +6,8 @@ A Zi Wei Dou Shu rule can accept either of two groups of conditions. One group p
 
 The [local reader](../src/local-rule-evidence.mjs) lets you inspect the original decision and its cited fields for any complete [chart input](api.md#reproduce-a-chart). It runs the installed engines at the supplied minute. You can examine 28 BaZi rules, 83 Zi Wei Dou Shu rules and 36 Western astrology rules. No case ID or connection is needed. The [public case commands and MCP tools](pattern-evidence.md) keep their existing scope.
 
+You can also [check a single pattern through an explicitly enabled stdio client](local-mcp.md). Compare a [Grand Trine miss](https://prcrecluse.github.io/fatepal/local-mcp/#trine) with a [T-Square match](https://prcrecluse.github.io/fatepal/local-mcp/#square) on the same chart. For the limits of the Zi Wei profile, follow [six placement checks and a positive control](https://prcrecluse.github.io/fatepal/ziwei-rules/).
+
 ## Try one clock reading
 
 This [synthetic example](../examples/local-rule-evidence.json) uses 23:12 on 19 August 2026, UTC+05:45, at 85.324° E and 27.7172° N. The settings request apparent solar time and a day boundary at 23:00. Use Node 20 or later in a checkout with the locked dependencies installed. Run this example from the repository root.

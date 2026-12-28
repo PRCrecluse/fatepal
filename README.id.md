@@ -52,6 +52,21 @@ JS
 
 [Coba koreksi waktu pada contoh FPX-025](https://prcrecluse.github.io/fatepal/#case=FPX-025&lang=en) · [Perincian koreksi](docs/guide.md#fpx-025) · [Format masukan](docs/api.md#reproduce-a-chart)
 
+## Apakah 午 pada aturan Zi Wei juga berarti jam Kuda?
+
+Dalam [contoh `blade-at-noon` (bahasa Inggris)](https://prcrecluse.github.io/fatepal/ziwei-rules/#blade-at-noon), 午 menunjukkan cabang Istana Kehidupan. Pada 15 Juni 2026 pukul 00.59, Istana Kehidupan dan bintang 擎羊 sama-sama berada di 午. Hasilnya `matched`. Pukul 01.00, Istana Kehidupan berpindah ke 巳 dan hasilnya menjadi `miss`.
+
+Untuk memeriksa **pilar jam** di titik B, gunakan [`local_chart` di server MCP lokal (panduan bahasa Inggris)](https://prcrecluse.github.io/fatepal/local-mcp/). Masukkan pukul 12.50 seperti semula. Aktifkan `solar` di dalam `input` dan tambahkan `includeClocks: true` di luar `input`. Periksa `clocks.baziClock` (13.01.32) dan `summary.hour` (己未).
+
+Unduh `FatePal-Local-MCP-1.5.0.zip` dari [halaman rilis](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0) dan ekstrak isinya. Buka Bash di folder hasil ekstraksi. Jalankan contoh bawaan dengan `shasum` dan Node.js 20 atau lebih baru. Permintaan nomor 6 mencontohkan penggunaan `includeClocks`.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+Teks asli tiap bab berbahasa Mandarin. Catatan bahasa Inggris ditulis secara terpisah. Periksa apakah aplikasi klien MCP Anda menyimpan atau meneruskan masukan dan hasil perhitungan.
+
 ## Versi, privasi, dan lisensi
 
 Perhitungan ini memakai FatePal Chart Lab **1.5.0**. Antarmuka tersedia dalam bahasa Inggris serta bahasa Mandarin dengan aksara sederhana atau tradisional. Setelah paket terpasang, kode di atas dapat dijalankan tanpa koneksi internet. Gunakan data rekaan saat meminta bantuan. Tanggal lahir dan koordinat pribadi bisa tersimpan di riwayat terminal atau ikut tersalin ke laporan. Contoh ini menguji cara kerja perangkat lunak dan tidak membuktikan ketepatan ramalan.

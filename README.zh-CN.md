@@ -10,6 +10,20 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 [查十神、藏干与纳音](https://prcrecluse.github.io/fatepal/zh-cn/pillars/) · [35 个紫微斗数实例](experiments/ziwei/README.md)
 
+## 如何用 MCP 在本机排八字、查紫微命盘？
+
+[本机版的 7 项工具](https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/)可以核对自定义时刻、八字起运、紫微宫位和西占相位。下载[独立压缩包](https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/FatePal-Local-MCP-1.5.0.zip)，解压后在该目录用 Node.js 20 或更高版本运行 15 个合成示例。
+
+```sh
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+- [纽约的 01:30](https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#fold) 在 2021 年 11 月 7 日出现两次，分别对应 UTC 05:30 和 06:30。记录不够时应保留两种可能。传入时区和时差可以拦截跳时或时差不符的输入。
+- [英文八字笔记第 4 章](https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#comparison)从 09:37 改到 13:37 后文字没变，引用的时干十神却从偏印变成比肩。
+- [紫微命宫](https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#life)在丑，太阳和太阴同坐。[日月同临](https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#lights)的两条检查可以分别查到主星原值。西占的 [T 三角](https://prcrecluse.github.io/fatepal/zh-cn/local-mcp/#square)可以逐边核对与目标角度的差距。
+
+原有 [12 项公开样例工具](docs/agents.md)独立保留。使用自定义输入时请只连可信客户端，客户端可能保存或转发输入和结果。[参数说明](docs/local-mcp.md#本机排盘工具) · [与 OpenFate MCP 的同题复算](experiments/stdio-comparison/README.md#中文摘要)
+
 ## 出生时间调几分钟，哪些解读会变？
 
 [在本机对照两份报告](https://prcrecluse.github.io/fatepal/zh-cn/compare/)，逐章查看 **39 章解读**的文字和依据，再展开 **147 条格局规则**，核对每条判定和未通过的条件。下载页面后可离线计算。导出的报告含两组输入，请妥善保管。
@@ -23,6 +37,10 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 [格局查询](https://prcrecluse.github.io/fatepal/zh-cn/patterns/)支持按简繁中文、英文和别名查找。原有 168 组模拟盘为 106 条规则提供命中例。加入[另选的 81 个时刻](experiments/pattern-coverage/README.md)后，139 条可同时核对命中和明确不符的样本。另有 6 条只有不符例，2 条需要本人经历。这是样本覆盖情况，不能据此判断预测准确率。
 
 [个人输入的本地核对方法](docs/local-rule-evidence.md) · [公开样本的 MCP 复算](docs/pattern-evidence.md) · [中英数据教程](notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb) · [下载 49,392 条原始判定](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Rule-Evidence.zip)
+
+### 为什么有六个紫微格局始终找不到命中例？
+
+[金舆扶驾的一分钟对照](https://prcrecluse.github.io/fatepal/zh-cn/ziwei-rules/#lights-emperor)里，2004 年 6 月 15 日 18:59 紫微坐命，19:00 太阳和太阴夹命时，紫微已经移开。两项条件必须在同一张盘同时成立。[逐条检查六个格局](experiments/ziwei-six/README.zh-CN.md)用到 103,680 组逻辑取值，其中包括实际历法不会出现的组合。结论限于本版安星规则，不能当成命中率。
 
 ## 出生时间只记得大概，哪些结果还可以参考？
 

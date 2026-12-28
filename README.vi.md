@@ -48,6 +48,21 @@ Trong 12 trường mà [chương trình](experiments/window/scan.mjs) theo dõi,
 
 [Tự chọn khoảng giờ](https://prcrecluse.github.io/fatepal/birth-time/) · [Cách dùng hàm `scan`](docs/api.md#how-do-i-compare-a-range-of-times) · [Cách xử lý giờ bị lặp hoặc bị bỏ qua](experiments/window/README.md)
 
+## Dùng MCP trên máy để kiểm tra riêng mốc 23:25
+
+Với [`local_chart` (hướng dẫn bằng tiếng Anh)](https://prcrecluse.github.io/fatepal/local-mcp/), hãy giữ ngày, tọa độ và cách tính giờ như trên. Trong `input`, điền `"23:25"` vào `time`, `7` vào `offset` và `"Asia/Ho_Chi_Minh"` vào `timeZone`. Lúc này `summary.ascendantSign` đã là `Sagittarius`, còn `summary.midheaven` mới đạt 149,7585°. Để xem tên cung của Thiên Đỉnh, hãy đối chiếu với `mcSign` trong kết quả của `scan`.
+
+Tải `FatePal-Local-MCP-1.5.0.zip` từ [trang phát hành](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0), giải nén rồi mở Bash trong thư mục vừa giải nén. Dùng `shasum` và Node.js 20 trở lên để chạy các ví dụ có sẵn. Yêu cầu số 6 minh họa cách gọi `local_chart`.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+Trong [ví dụ Tử Vi về `wealth-seal-lu` (tiếng Anh)](https://prcrecluse.github.io/fatepal/ziwei-rules/#wealth-seal-lu), lúc 08:59, Mệnh và Lộc Tồn cùng ở Dần. Để giáp Lộc Tồn, Thiên Tướng và Thiên Lương phải ở hai cung Sửu và Mão. Trên lá số này, Thiên Tướng ở Mão, còn Thiên Lương ở Thìn nên kết quả là `miss`.
+
+Mỗi chương có nguyên văn tiếng Trung và phần chú giải viết riêng bằng tiếng Anh. Hãy kiểm tra xem ứng dụng khách MCP có lưu hay chuyển tiếp dữ liệu nhập và kết quả hay không.
+
 ## Phiên bản, quyền riêng tư và nguồn
 
 Ví dụ dùng FatePal Chart Lab **1.5.0** và Birth Time Windows **1.0.0**. Giao diện có tiếng Anh, tiếng Trung giản thể và tiếng Trung phồn thể. Sau khi cài đặt, bạn có thể chạy đoạn mã trên ngoại tuyến. Hãy dùng dữ liệu giả lập khi chia sẻ kết quả. Ngày giờ sinh và tọa độ thật có thể còn trong lịch sử dòng lệnh. Các phép đối chiếu này dùng để kiểm tra cách lập lá số và không chứng minh khả năng dự đoán.

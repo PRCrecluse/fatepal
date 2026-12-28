@@ -14,6 +14,21 @@
 
 [BaZi Ten Gods calculator](https://prcrecluse.github.io/fatepal/pillars/) · [35 Zi Wei Dou Shu examples](experiments/ziwei/README.md)
 
+## Can a BaZi or Zi Wei Dou Shu MCP server read a custom chart?
+
+[**FatePal Local MCP**](https://prcrecluse.github.io/fatepal/local-mcp/) has seven opt-in tools for BaZi, Ziwei and Western astrology. Use [the portable ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/FatePal-Local-MCP-1.5.0.zip) with Node.js 20 or later. Unzip it, open a terminal in that folder and replay the 15 synthetic calls.
+
+```sh
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+- [New York, 01:30](https://prcrecluse.github.io/fatepal/local-mcp/#fold) occurs at both 05:30 and 06:30 UTC on 7 November 2021. Resolve the local minute before choosing an offset. An optional named-zone check rejects skipped minutes and inconsistent offsets.
+- [An English BaZi reading](https://prcrecluse.github.io/fatepal/local-mcp/#comparison) keeps its wording when 09:37 becomes 13:37. The hour stem changes from Indirect Resource to Friend. Follow the cited field to see why.
+- [The Zi Wei Life palace](https://prcrecluse.github.io/fatepal/local-mcp/#life) contains the Sun and Moon in the morning example. [The pattern check](https://prcrecluse.github.io/fatepal/local-mcp/#lights) cites the two principal stars separately.
+- [A Western T-Square](https://prcrecluse.github.io/fatepal/local-mcp/#square) places Mars at the apex. The nearest [Grand Trine](https://prcrecluse.github.io/fatepal/local-mcp/#trine) misses even its closest angle by 10.67°.
+
+The [12 public-example tools](docs/agents.md) remain separate. The optional process reads standard input, but a client can log or forward it. Keep personal records out of public issues. [Input reference](docs/local-mcp.md) · [Reproduce the comparison with OpenFate MCP](experiments/stdio-comparison/README.md) · [Checksums](https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/SHA256SUMS)
+
 ## Which birth chart readings change when I adjust the time?
 
 [Compare two reports locally](https://prcrecluse.github.io/fatepal/compare/) across **39 chapters and 147 pattern rules**. Change the time or a chart setting, then inspect the wording, cited fields and failed checks side by side. The downloadable page works offline. Keep any exported inputs private.
@@ -27,6 +42,10 @@
 [Search the pattern index](https://prcrecluse.github.io/fatepal/patterns/) by English or Chinese name. The original 168 pairs cover 106 rules with a positive result. [81 additional clock readings](experiments/pattern-coverage/README.md) bring that total to **139**. Six rules have only negative examples and two require personal observations. These counts measure test coverage. They cannot establish predictive accuracy.
 
 Use [a local input](docs/local-rule-evidence.md) or [replay a public rule](docs/pattern-evidence.md). For analysis, open the [executed notebook](notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb) and [download the 49,392 decisions](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Rule-Evidence.zip) in Hugging Face Datasets format.
+
+### Why do six Zi Wei patterns have no positive example?
+
+[Inspect two charts one minute apart](https://prcrecluse.github.io/fatepal/ziwei-rules/#lights-emperor). At 18:59 on 15 June 2004, Zi Wei sits in Life. At 19:00 the Sun and Moon flank Life, but Zi Wei has moved away. Both conditions would have to hold together. [Check the six necessary conditions](experiments/ziwei-six/README.md) across 103,680 logical combinations under this placement profile. The combinations include configurations that cannot occur in a calendar. They do not measure how often a person has a pattern.
 
 ## What if I only know my approximate birth time?
 

@@ -1,5 +1,8 @@
 // Optional static distribution. Run after npm run build.
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { buildLocalSite } from './local-site.mjs'
+import { buildZiweiConstraints } from './ziwei-constraints.mjs'
 import { buildPatterns } from './patterns.mjs'
 import { buildReader } from './compare-site.mjs'
 import { buildGuides, guideLinks } from './guides.mjs'
@@ -25,7 +28,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root)]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out))]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -127,6 +130,12 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="mcp-minute">Can an MCP server tell the two occurrences of 01:30 apart?</h2>
 <p>Yes. The New York example returns two UTC instants, two offsets and two JSON pointers for the same clock label. Preview the evidence and download the exact stdio request. The server accepts only public examples.</p>
 <p><a href="mcp/">BaZi and Zi Wei Dou Shu MCP examples</a> · <a href="zh-cn/mcp/" lang="zh-CN">八字与紫微斗数 MCP 工具</a> · <a href="zh-tw/mcp/" lang="zh-TW">八字與紫微斗數 MCP 工具</a> · <a href="birth-time/cases/index.json">Case files and SHA-256</a></p>
+<h2 id="local-tools">How can a client check a custom chart?</h2>
+<p>The <a href="local-mcp/">optional local MCP server</a> runs seven tools for supplied times. Try two different UTC offsets for <a href="local-mcp/#fold">01:30 in New York</a>, or check the <a href="local-mcp/#cycle">first BaZi cycle</a> with its source fields. Use a trusted client, which may record or forward data. The twelve public tools above use published examples only.</p>
+<p><a href="zh-cn/local-mcp/" lang="zh-CN">在本机复算八字和紫微命盘</a> · <a href="zh-tw/local-mcp/" lang="zh-TW">在本機重算八字與紫微命盤</a></p>
+<h2 id="placement-checks">Why can two Zi Wei checks pass on different charts?</h2>
+<p>At 18:59 Zi Wei sits in Life. One minute later the Sun and Moon flank Life, but Zi Wei has moved away. <a href="ziwei-rules/#lights-emperor">Follow the two palace diagrams</a> to see why one chart cannot meet both requirements in this profile.</p>
+<p><a href="zh-cn/ziwei-rules/" lang="zh-CN">逐项核对六个紫微格局</a> · <a href="zh-tw/ziwei-rules/" lang="zh-TW">逐項核對六種紫微格局</a></p>
 <h2 id="pillar-experiment">Can a Ten God change while the hour pillar stays fixed?</h2>
 <p>Yes. In FPX-001, the hour pillar stays 甲子. With a midnight boundary the day stem is 癸 and the hour stem 甲 is Hurting Officer. With a 23:00 boundary the day stem is 甲 and the same hour stem reads Friend (Peer). Try <a href="pillars/#FPB-GUI-01">Gui with Jia Zi</a> and <a href="pillars/#FPB-JIA-01">Jia with Jia Zi</a>.</p>
 <p><a href="pillars/">BaZi Ten Gods and hidden stems</a> · <a href="zh-cn/pillars/" lang="zh-CN">十神、藏干与十二长生查询</a> · <a href="zh-tw/pillars/" lang="zh-TW">十神、藏干與十二長生查詢</a> · <a href="${project}/blob/main/experiments/ziwei/README.md">35 Zi Wei comparisons</a></p>
@@ -181,7 +190,16 @@ save(
 - [八字與紫微斗數 MCP 工具，含紐約時鐘回撥範例](${root}zh-tw/mcp/index.md)
 - [17 citable JSON cases, exact URLs and SHA-256](${root}birth-time/cases/index.json)
 - [New York 01:30, observations at /rows/10 and /rows/31](${root}birth-time/cases/FPW-003.json)
-- [Local MCP tools](${project}/blob/main/docs/agents.md)
+- [12 MCP tools restricted to public examples](${project}/blob/main/docs/agents.md)
+- [Seven optional tools for a local birth chart, with fifteen reproducible requests](${root}local-mcp/index.md)
+- [本机排盘、重复时刻与起运时间](${root}zh-cn/local-mcp/index.md)
+- [本機排盤、重複時刻與起運時間](${root}zh-tw/local-mcp/index.md)
+- [Replay the local requests in order](${root}local-mcp/requests.jsonl)
+- [Input schemas for the optional Node.js server](${root}local-mcp/tools.json)
+- [Why six Zi Wei rules cannot match under the pinned placement profile](${root}ziwei-rules/index.md)
+- [紫微斗数安星条件和一分钟对照](${root}zh-cn/ziwei-rules/index.md)
+- [紫微斗數安星條件與一分鐘比對](${root}zh-tw/ziwei-rules/index.md)
+- [Run the same synthetic tasks against two open-source stdio servers](${project}/tree/local-mcp-v${appVersion}/experiments/stdio-comparison)
 - [Worked examples in Chinese](${project}/blob/main/README.zh-CN.md)
 
 ## Time, solar terms and sky positions

@@ -64,6 +64,21 @@ node src/cli.mjs case FPX-025
 
 부산 예시는 [공개 비교 자료 168쌍](data/README.md)과 별도로 만든 가상 입력입니다. 결과는 선택한 계산 규칙에 따라 달라지며 운세 예측의 정확성을 입증하지 않습니다.
 
+## 로컬 MCP에서 1초 차이가 날짜나 시진을 바꿨는지 확인하기
+
+부산 예시에서 보정을 켠 입력을 [`local_chart` 도구(영문 안내)](https://prcrecluse.github.io/fatepal/local-mcp/)의 `input`에 넣어 보세요. `timing.clockDeltaSeconds`는 `1`이지만 `timing.clockSplit`의 `day`와 `hour`는 모두 `false`입니다. 여기서는 보정 후 사주와 자미두수가 같은 날짜와 시진을 쓰는지 비교합니다. 보정 전후의 일주는 위 표에서 확인할 수 있습니다.
+
+[릴리스 페이지](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0)에서 `FatePal-Local-MCP-1.5.0.zip`을 내려받아 압축을 푼 뒤 해당 폴더에서 Bash를 여세요. `shasum`과 Node.js 20 이상으로 동봉된 예시를 실행할 수 있습니다.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+17번 응답의 `result.checks.children`에서 자미두수 규칙 `lights-together`의 세부 조건을 확인해 보세요. 별도 사례인 [`wealth-prison`(영문)](https://prcrecluse.github.io/fatepal/ziwei-rules/#wealth-prison)에서는 04:59에 무곡(武曲)이, 05:00에 염정(廉貞)이 명궁에 있습니다. 두 별이 함께 있지 않아 판정은 두 번 다 `miss`입니다.
+
+각 장에는 중국어 원문과 별도로 작성한 영어 해설이 있습니다. MCP 클라이언트가 입력과 결과를 저장하거나 외부로 전송하는지 확인하세요.
+
 ## 개인정보와 출처
 
 설치 후에는 [명령줄 도구](src/cli.mjs)를 오프라인으로 실행할 수 있습니다. 실제 생년월일과 좌표가 셸 기록에 남지 않도록 주의하고, 입력 정보가 담긴 보고서를 공개 이슈에 올리지 마세요.

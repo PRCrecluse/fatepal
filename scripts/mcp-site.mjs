@@ -85,6 +85,12 @@ export function buildMcpSite(out, root) {
       picks[k],
       r.json,
     ])
+    const localUrl = root + prefix + 'local-mcp/'
+    const localText = [
+      'To use a custom time, try the separate local MCP server. It requires explicit opt-in and a trusted client.',
+      '需要输入自己的时刻时，请另用本机 MCP 服务。只在可信客户端中明确启用。',
+      '若要自行輸入時刻，請另用本機 MCP 服務。僅在可信任的用戶端中手動啟用。',
+    ][i]
     const links = [
       [docs, z.sourceLink],
       [dataset.index, z.catalog],
@@ -159,6 +165,7 @@ export function buildMcpSite(out, root) {
         z.desc,
         'FatePal Chart Lab MCP ' + serverVersion + ' · ' + mdLink(url, z.select),
         edition.map(([, , title], j) => mdLink(pages[j] + 'index.md', title)).join(' · '),
+        mdLink(localUrl + 'index.md', localText),
         '## ' + z.lesson,
         ...z.answers.flatMap(([q, a], k) => [
           '### ' + q,
@@ -244,7 +251,7 @@ ${[...edition.map(([key], j) => [key, pages[j]]), ['x-default', pages[0]]].map((
 <div class="material"><h2>${esc(z.lesson)}</h2><div class="grid">${headings}</div><h3>${esc(z.offlineTitle)}</h3><p>${esc(z.offline)}</p></div>
 <section class="material" id="examples"><h2>${esc(z.jump)}</h2><p>${esc(z.caseIntro)}</p>
 <div class="table-scroll" tabindex="0"><table><thead><tr>${tableHeaders.map((t) => '<th scope="col">' + esc(t) + '</th>').join('')}</tr></thead><tbody>${sampleLinks}</tbody></table></div></section>
-<section class="material footnotes"><h2>${esc(z.inputs)}</h2><div class="sources">${linkLine}</div><p class="dim">${esc(z.policy)}</p></section>
+<section class="material footnotes"><h2>${esc(z.inputs)}</h2><div class="sources">${linkLine}</div><p class="dim">${esc(z.policy)}</p><p>${anchor(localUrl, localText)}</p></section>
 </main><footer><span>FatePal Chart Lab · MCP ${serverVersion}</span>${anchor(url + 'index.md', 'Markdown')}</footer>
 </div>
 <script type="application/json" id="cases">${safe({ z, examples: ranges })}</script>

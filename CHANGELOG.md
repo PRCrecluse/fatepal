@@ -1,5 +1,12 @@
 # Changelog
 
+## Local MCP package for Chart Lab 1.5.0 · 2026-12-28
+
+- Added a [separate, opt-in stdio server](docs/local-mcp.md) and [15 synthetic examples](https://prcrecluse.github.io/fatepal/local-mcp/). It checks named zones, distinguishes both occurrences of a repeated minute, and can require the resolver’s time-zone database version.
+- Preserved 26 chapter rule IDs in the local readings. Added independent choices for exact chart clocks and cycle onset details. Kept explicit nulls where cycle timing cannot be resolved.
+- Published a [side-by-side protocol experiment](experiments/stdio-comparison/README.md) with source pins and a [placement check for six Zi Wei rules](experiments/ziwei-six/README.md). Both experiments use synthetic data.
+- The twelve public example tools, desktop extension and existing datasets are unchanged. The portable package is distributed under a separate release tag.
+
 ## Chart Lab and MCP 1.5.0 · 2026-12-28
 
 - [Compare two readings](docs/reading-comparison.md) chapter by chapter. Track text changes separately from changes in cited values or their assignment to paragraphs. The browser also checks 147 rules for exact local inputs.

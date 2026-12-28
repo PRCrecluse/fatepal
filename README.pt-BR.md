@@ -45,6 +45,21 @@ Confira se `changedInputs` contém apenas `offset`. O BaZi usa a mesma hora civi
 
 [Como o código trata cada relógio](src/engines.mjs) · [Campos da comparação](src/index.mjs) · [Outros exemplos de horários repetidos](docs/guide.md#fpx-049)
 
+## Como conferir as duas ocorrências das 23h30 pelo MCP local?
+
+Baixe `FatePal-Local-MCP-1.5.0.zip` na [página da versão](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0) e descompacte o arquivo. Na pasta extraída, rode os exemplos no Bash com `shasum` e Node.js 20 ou superior. A consulta de número 4 usa um horário repetido em Nova York.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+Para repetir o teste de Cuiabá com [`local_chart` (guia em inglês)](https://prcrecluse.github.io/fatepal/local-mcp/), mantenha o dia 16 nos dois mapas. Acrescente `"timeZone":"America/Cuiaba"` a cada `input`. Com `offset` igual a `-3`, `zoneChecks.input.occurrence` vale `1`. Com `-4`, vale `2`. Guarde as duas possibilidades até encontrar outro registro que esclareça a hora.
+
+No [exemplo de Zi Wei Dou Shu (em inglês)](https://prcrecluse.github.io/fatepal/ziwei-rules/#blade-at-noon), confira o identificador da regra. No mesmo mapa das 00h59, `blade-at-noon` dá `matched` e `horse-and-blade` dá `miss`. O sufixo 午宮式 identifica a primeira variante.
+
+Os capítulos trazem o original em chinês e notas escritas separadamente em inglês. Verifique se o cliente MCP salva ou encaminha as consultas e os resultados.
+
 ## Dados e privacidade
 
 O registro de Cuiabá é fictício e não faz parte da [base pública de comparações](data/README.md). O teste mostra o efeito das escolhas de cálculo. Ele não identifica qual ocorrência foi registrada nem comprova previsões. Depois da instalação, os comandos funcionam sem internet. Evite deixar dados pessoais no histórico do terminal ou em relatórios públicos.

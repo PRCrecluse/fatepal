@@ -1,0 +1,204 @@
+{
+  "versions": {
+    "fatepal": {
+      "version": "1.5.0",
+      "deps": {
+        "@openfate/bazi-engine": "2.2.0",
+        "@openfate/true-solar-time": "4.0.2",
+        "astronomy-engine": "2.1.19",
+        "dayjs": "1.11.23",
+        "i18next": "26.7.2",
+        "lunar-javascript": "1.7.7",
+        "lunar-lite": "0.2.9",
+        "lunar-typescript": "1.8.7",
+        "opencc-js": "1.4.2"
+      }
+    },
+    "openfate": {
+      "version": "0.8.0",
+      "deps": {
+        "@modelcontextprotocol/sdk": "1.32.2",
+        "@openfate/bazi-engine": "2.2.0",
+        "@openfate/true-solar-time": "4.0.2",
+        "astronomy-engine": "2.1.19",
+        "dayjs": "1.11.23",
+        "i18next": "26.7.2",
+        "lunar-lite": "0.2.9",
+        "lunar-typescript": "1.8.7",
+        "zod": "4.6.7"
+      }
+    }
+  },
+  "sources": {
+    "src/local-mcp.mjs": "5e85b513ab697896a040e7e1ed07c90ed2fb75f3829196462b9a3eb5f467cbc0",
+    "src/local-tools.mjs": "cb0b9089d9dfc4b8154680b6c9cf7c187bacc7b9affebdfd3d9bb88860d74d69",
+    "package-lock.json": "cceeb1c7311d302cc518e1509db8129555312cb620f1ee52e601d7221fed0bbc"
+  },
+  "charts": [
+    {
+      "time": "09:37",
+      "midnight": false,
+      "pillars": "乙亥 壬午 丁丑 乙巳",
+      "life": "丑",
+      "body": "亥",
+      "stars": "太陽 · 太陰"
+    },
+    {
+      "time": "23:37",
+      "midnight": false,
+      "pillars": "乙亥 壬午 戊寅 壬子",
+      "life": "午",
+      "body": "午",
+      "stars": "武曲 · 天府"
+    },
+    {
+      "time": "23:37",
+      "midnight": true,
+      "pillars": "乙亥 壬午 丁丑 壬子",
+      "life": "午",
+      "body": "午",
+      "stars": "天機"
+    }
+  ],
+  "chapters": {
+    "bazi": {
+      "sameSource": 13,
+      "orderedValues": 203,
+      "ruleIDs": 0,
+      "editionLinks": 13,
+      "customBothLanguages": 13,
+      "sampleIDRefusals": 13,
+      "chapterSHA256": "79bdabf8243b266185a692135b957016ee302958af3b645944cc6e5d46441625"
+    },
+    "ziwei": {
+      "sameSource": 13,
+      "orderedValues": 98,
+      "ruleIDs": 13,
+      "editionLinks": 13,
+      "customBothLanguages": 13,
+      "sampleIDRefusals": 13,
+      "chapterSHA256": "559ed81ff4a816b5c22c313a0179972a77f482705ec6a2231659622f10903b74"
+    },
+    "western": {
+      "sameSource": 13,
+      "orderedValues": 48,
+      "ruleIDs": 13,
+      "editionLinks": 13,
+      "customBothLanguages": 13,
+      "sampleIDRefusals": 13,
+      "chapterSHA256": "d75d60b615fa2dd060ffaf45360923c405ba2ea64e5274489fbb3f644259ea33"
+    },
+    "manualWork": {
+      "reading": true,
+      "evidence": true
+    },
+    "customLove": {
+      "zh": {
+        "reading": true,
+        "evidence": true,
+        "paths": true,
+        "values": true
+      },
+      "en": {
+        "reading": false,
+        "evidence": true,
+        "paths": true,
+        "values": true
+      }
+    }
+  },
+  "rules": {
+    "ziwei": {
+      "statuses": {
+        "miss": 77,
+        "matched": 4,
+        "needs-input": 2
+      },
+      "references": 596,
+      "ruleSHA256": "0740e074ae8e26c1040cabff21367c2dc15092355c6de544e50625ffa796abea"
+    },
+    "western": {
+      "statuses": {
+        "miss": 29,
+        "matched": 7
+      },
+      "references": 172,
+      "ruleSHA256": "03b63da39546fb2e7dbef22da11679c60fedb24e4cf66042cbf05363add509ff"
+    },
+    "localBaziReview": "review"
+  },
+  "clocks": {
+    "newYork": [
+      {
+        "date": "2024-11-03",
+        "time": "01:30",
+        "status": "fold",
+        "instants": [
+          {
+            "offset": -4,
+            "utc": "2024-11-03T05:30:00Z",
+            "pillars": "甲辰 甲戌 辛未 戊子"
+          },
+          {
+            "offset": -5,
+            "utc": "2024-11-03T06:30:00Z",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          }
+        ],
+        "zoneOnsetReason": "AMBIGUOUS_CIVIL_TIME"
+      },
+      {
+        "date": "2024-03-10",
+        "time": "02:30",
+        "status": "gap",
+        "instants": [],
+        "zoneOnsetReason": "NONEXISTENT_CIVIL_TIME"
+      }
+    ],
+    "onset": [
+      {
+        "status": "CALCULATED",
+        "direction": "forward",
+        "startDate": "2002-12-17 09:37:00",
+        "firstCycle": "癸未",
+        "reason": null
+      },
+      {
+        "status": "UNAVAILABLE",
+        "direction": null,
+        "startDate": null,
+        "firstCycle": null,
+        "reason": "PILLAR_TERM_BOUNDARY_MISMATCH"
+      }
+    ]
+  },
+  "more": {
+    "relationships": [
+      {
+        "status": "available",
+        "rule": "day-hour-no-link"
+      },
+      {
+        "status": "available",
+        "rule": "day-hour-clash"
+      },
+      {
+        "status": "unknown-hour",
+        "rule": "hour-unknown"
+      }
+    ],
+    "reversed": {
+      "pillars": "乙亥 壬午 丁丑 乙巳",
+      "confirmed": [
+        "1995-06-15 09:00:00",
+        "1995-06-15 10:00:00"
+      ]
+    },
+    "venus": {
+      "wholeSign": 3,
+      "equal": 2
+    },
+    "positionsWithoutLocation": 10,
+    "interactions": 9
+  }
+}

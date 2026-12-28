@@ -142,6 +142,12 @@ export function buildPatterns(out, root) {
           '</a>',
       )
       .join('')
+    const placement = root + folders[i] + 'ziwei-rules/'
+    const placementText = [
+      'Why six Zi Wei patterns have no positive example in this profile',
+      '六个紫微格局在这套排盘设定下为何没有命中例',
+      '六種紫微格局在此排盤設定下為何沒有符合的範例',
+    ][i]
     const compare = root + folders[i] + 'compare/'
     const filter = (id, label, all, values, counts = false) =>
       `<label>${label}<select id="${id}"><option value="">${all}</option>${values.map((v) => '<option value="' + v + '">' + t[v] + (counts ? ' (' + rules.filter((r) => r[id] === v).length + ')' : '') + '</option>').join('')}</select></label>`
@@ -282,6 +288,7 @@ export function buildPatterns(out, root) {
   <p id="empty" role="status" hidden>${t.none}</p>
   <div id="cards">${rules.map(card).join('\n')}</div></section>
   <section id="method"><h2>${t.explainTitle}</h2><p>${t.explain}</p><h3>${t.whyPair}</h3><p>${t.findings}</p><h3>${t.how}</h3><p>${t.setup}</p><p>${t.pathHelp}</p><p>${t.angles}</p>
+  <p><a href="${placement}">${placementText}</a></p>
   <nav><a href="${archive}">${t.source}</a><a href="${root}${folders[i]}mcp/">MCP</a><a href="#finder">↑ ${t.top}</a></nav></section>
   <section id="files"><h2>${t.files}</h2><nav>${files}</nav>
   <p class="small">FatePal · OpenFate Engineering · OpenFate · <a href="${index.license}">CC BY 4.0</a> · <a href="${base}NOTICE.md">${t.credit}</a></p></section></main>
@@ -299,6 +306,7 @@ export function buildPatterns(out, root) {
         '## ' + t.whyPair,
         t.findings,
         '[FPX-001](' + url + '#FPX-001) · [FPX-099](' + url + '#FPX-099)',
+        '[' + placementText + '](' + placement + 'index.md)',
         '## ' + t.how,
         t.setup,
         t.pathHelp,

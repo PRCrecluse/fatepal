@@ -10,6 +10,20 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [查詢十神、藏干與納音](https://prcrecluse.github.io/fatepal/zh-tw/pillars/) · [35 個紫微斗數範例](experiments/ziwei/README.md)
 
+## 如何透過 MCP 在本機排八字、查紫微命盤？
+
+[本機版的 7 項工具](https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/)可核對指定時刻、八字起運、紫微宮位和西洋占星相位。下載[獨立壓縮檔](https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/FatePal-Local-MCP-1.5.0.zip)，解壓縮後，在該資料夾用 Node.js 20 或更新版本執行 15 個模擬範例。
+
+```sh
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+- 2021 年 11 月 7 日，[紐約的 01:30](https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/#fold) 出現了兩次，分別對應 UTC 05:30 和 06:30。紀錄不足時請保留兩種可能。同時填入時區和時差，就能辨識被跳過的分鐘或不相符的時差。
+- 把 09:37 改為 13:37，[英文八字筆記第 4 章](https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/#comparison)用字相同，引用的時干十神卻從偏印變成比肩。
+- [紫微命宮](https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/#life)在丑，太陽與太陰同坐。[日月同臨](https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/#lights)的兩項判定可分別查閱主星紀錄。西洋占星的 [T 三角](https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/#square)則能逐一核對與目標角度的差距。
+
+原有的 [12 項公開範例工具](docs/agents.md)維持獨立。若要自行輸入時刻，請只連接可信任的用戶端。用戶端可能儲存或轉送輸入與結果。[參數說明](docs/local-mcp.md#本机排盘工具) · [與 OpenFate MCP 同題試算](experiments/stdio-comparison/README.md#中文摘要)
+
 ## 出生時間只差幾分鐘，哪些解讀會跟著變？
 
 [在本機比對兩份報告](https://prcrecluse.github.io/fatepal/zh-tw/compare/)，逐章核對 **39 章解讀**的文字和依據，再展開 **147 條格局規則**，查看兩張盤分別符合哪些條件。下載網頁後即可離線使用。匯出的報告含兩組輸入資料，請妥善保管。
@@ -23,6 +37,10 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 [格局查詢](https://prcrecluse.github.io/fatepal/zh-tw/patterns/)支援繁簡中文、英文與別名。原有 168 組模擬盤涵蓋 106 條規則的符合範例。加上[另選的 81 個時刻](experiments/pattern-coverage/README.md)，共有 139 條可比對符合與明確不符的範例。另有 6 條只找到不符範例，2 條需要當事人補充經歷。這些數字描述測試涵蓋範圍，無法用來判斷預測準確率。
 
 [在本機核對個人資料](docs/local-rule-evidence.md) · [用 MCP 重算公開範例](docs/pattern-evidence.md) · [中英資料分析教學](notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb) · [下載 49,392 筆原始判定](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Rule-Evidence.zip)
+
+### 為什麼六種紫微格局一直找不到符合的範例？
+
+[金輿扶駕相差一分鐘的兩張命盤](https://prcrecluse.github.io/fatepal/zh-tw/ziwei-rules/#lights-emperor)中，2004 年 6 月 15 日 18:59 紫微坐命。到了 19:00，太陽、太陰夾命時，紫微已移到別宮。兩項條件必須在同一張命盤同時成立。[逐項核對六種格局](experiments/ziwei-six/README.zh-CN.md)共用到 103,680 組邏輯取值，其中包含實際曆法不會出現的組合。結論僅適用於此版安星規則，無法據此估算出現機率。
 
 ## 只記得大概的出生時段，哪些結果仍可參考？
 

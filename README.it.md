@@ -51,6 +51,21 @@ Nell’ultima riga `midnight: false` fa iniziare il nuovo giorno alle 23:00. Il 
 
 [Come verificare i riferimenti della lettura](docs/relationship-reading.md) · [A Roma, un minuto cambia il pilastro dell’ora](docs/places/it.md) · [Confronto interattivo FPX-001 in inglese](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en)
 
+## Come distinguo un dato mancante da una regola non soddisfatta?
+
+Scarica `FatePal-Local-MCP-1.5.0.zip` dalla [pagina della versione](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0) ed estrai i file. Apri Bash nella cartella estratta e prova gli esempi con `shasum` e Node.js 20 o successivo.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+Nella risposta 12 il [server MCP locale (guida in inglese)](https://prcrecluse.github.io/fatepal/local-mcp/) restituisce `unknown-hour`. Per ripetere la prova di Napoli con `local_relationship`, passa solo `{"date":"2024-03-02","gender":"female"}` nel campo `input`. Lascia fuori l’ora finché non trovi un riscontro nell’atto.
+
+Per le regole dello **Zi Wei Dou Shu** guarda `result.status`. Nella risposta 9, per `water-stars` mancano informazioni su come sono andati i singoli anni (`needs-input`). Evita di dedurle dal tema. Nella [verifica di `lights-emperor` (in inglese)](https://prcrecluse.github.io/fatepal/ziwei-rules/#lights-emperor) la regola si può valutare. I due requisiti sono soddisfatti in momenti diversi e ciascun tema dà `miss`.
+
+I capitoli offrono il testo originale cinese e note scritte separatamente in inglese. Controlla se il client MCP salva o inoltra richieste e risultati.
+
 ## Limiti, dati e attribuzione
 
 I dati dell’esempio di Napoli sono fittizi. Le regole descrivono rapporti tra elementi di un singolo tema. Non stabiliscono la compatibilità tra persone e non dimostrano la validità di previsioni. Dopo l’installazione puoi lavorare senza rete. Evita di lasciare dati personali nella cronologia della shell o di allegare un resoconto privato a una segnalazione pubblica.

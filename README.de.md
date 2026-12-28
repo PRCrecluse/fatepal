@@ -67,6 +67,21 @@ JS
 
 Wie sich bei einem festen Zeitpunkt allein der Breitengrad auswirkt, zeigt der [zweite Berliner Versuch](docs/places/de.md). Einen weiteren Fall mit doppelter Uhrzeit können Sie [für New York im Browser öffnen](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) oder in der [Beschreibung zu FPX-049](docs/guide.md#fpx-049) nachlesen.
 
+## Welche der beiden Uhrzeiten hat der lokale MCP-Server verwendet?
+
+Entpacken Sie `FatePal-Local-MCP-1.5.0.zip` von der [Release-Seite](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0). Öffnen Sie im entpackten Ordner eine Bash-Shell. Sie benötigen `shasum` und Node.js ab Version 20. Die Beispielanfrage mit der ID 4 zeigt die Zeitumstellung in New York.
+
+```bash
+shasum -a 256 -c SHA256SUMS
+node fatepal-local.mjs --allow-local-inputs < requests.jsonl
+```
+
+Für Berlin geben Sie bei [`local_resolve_time` (Anleitung auf Englisch)](https://prcrecluse.github.io/fatepal/local-mcp/) `2025-10-26T02:55` als `local` und `Europe/Berlin` als `timeZone` an. Rechnen Sie mit `local_chart` beide Fälle durch. Setzen Sie in `input` jeweils `timeZone` auf `Europe/Berlin` und `offset` auf `2` bzw. `1`. Unter `zoneChecks.input.occurrence` steht dann `1` bzw. `2`. Welche Zeit gemeint war, lässt sich nur mit einem unabhängigen Beleg klären.
+
+Auch bei der [Zi-Wei-Regel 金輿扶駕 (Englisch)](https://prcrecluse.github.io/fatepal/ziwei-rules/#lights-emperor) zählt jede Berechnung für sich. Um 18:59 Uhr ist die erste Bedingung erfüllt, um 19:00 Uhr die zweite. `lights-emperor` verlangt beide gleichzeitig. Daher steht zweimal `miss` im Ergebnis.
+
+Die Kapitel gibt es im chinesischen Original und mit eigenständig verfassten englischen Erläuterungen. Prüfen Sie, ob Ihr MCP-Client Eingaben oder Ergebnisse speichert oder weiterleitet.
+
 ## Version, Datenschutz und Quellen
 
 Die Beispiele verwenden FatePal Chart Lab **1.5.0**. Die Bedienoberfläche gibt es auf Englisch sowie in vereinfachtem und traditionellem Chinesisch. Nach der Einrichtung laufen die Befehle offline. Verwenden Sie für öffentliche Fehlerberichte erfundene Daten und achten Sie darauf, welche Angaben im Befehlsverlauf gespeichert werden. Die Beispielrechnungen prüfen Rechenregeln. Sie erlauben keine Aussage über die Vorhersagekraft astrologischer Deutungen.
