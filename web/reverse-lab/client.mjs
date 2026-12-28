@@ -16,6 +16,7 @@ export function start(t, presets, workerText) {
   const id = name => document.getElementById(name)
   const form = id('conditions'), result = id('result'), live = id('announcer')
   const controls = form.elements
+  const normalize = value => t.format ? value.replace(t.format.decimal, '.') : value
   const defaults = ['pillars','from','to','longitude','offset','timeZone','probe']
   const options = Array.from(document.querySelectorAll('[data-case]'))
   const lookup = id('search'), cancel = id('cancel'), more = id('other-examples')
@@ -79,6 +80,7 @@ export function start(t, presets, workerText) {
     clearError()
     const q = presets[key]
     for (const k of defaults) set(k, q[k] ?? '')
+    if (t.format) set('longitude', String(q.longitude).replace('.', t.format.decimal))
     if ('offset' in q) set('offset',offset(Math.round(q.offset * 3600)).replace('−','-'))
     set('mode',q.timeZone ? 'named' : 'fixed')
     set('solar',String(q.solar))
@@ -101,9 +103,10 @@ export function start(t, presets, workerText) {
     finish()
     clearError()
     const value = k => controls[k].value.trim()
+    const longitude = normalize(value('longitude'))
     const q = {
       pillars: pairs(value('pillars')), from: value('from'), to: value('to'),
-      longitude: Number(value('longitude').replace('−','-')),
+      longitude: Number(longitude.replace('−','-')),
       solar: value('solar') === 'true', midnight: value('midnight') === 'true',
     }
     if (!q.pillars) return fail('PILLARS')
@@ -112,9 +115,9 @@ export function start(t, presets, workerText) {
       if (!el.validity.valid || (k !== 'probe' && !q[k])) return fail(k === 'probe' ? 'PROBE' : 'DATE', k)
     }
     if (value('probe')) q.probe = value('probe')
-    if (!value('longitude') || !/^[+\-−]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value('longitude'))) return fail('CLOCK')
+    if (!longitude || !/^[+\-−]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(longitude)) return fail('CLOCK')
     if (value('mode') === 'named') q.timeZone = value('timeZone')
-    else q.offset = parseOffset(value('offset'))
+    else q.offset = parseOffset(normalize(value('offset')))
     if (!value('solar') || !value('midnight')) return fail('CLOCK')
     let url
     try {

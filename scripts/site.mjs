@@ -139,6 +139,19 @@ const extra = `<section class="reference" id="examples" lang="en">
 <p><a href="houses/">Compare whole-sign and equal houses</a>. In Taipei the same Venus longitude gives house 3 or 2. Move the first cusp and trace every placement.</p>
 <p lang="zh-CN"><a href="zh-cn/reverse-bazi/">四柱反查</a> · <a href="zh-cn/palaces/">紫微斗数单宫查询</a> · <a href="zh-cn/houses/">西占整宫制和等宫制对照</a></p>
 <p lang="zh-TW"><a href="zh-tw/reverse-bazi/">四柱反查</a> · <a href="zh-tw/palaces/">紫微斗數單宮查詢</a> · <a href="zh-tw/houses/">西洋占星整宮制與等宮制比較</a></p>
+<h3 id="regional-studies">Which local time should I use?</h3>
+<p>Start with the city guide to check the recorded time and location. Each example links to three tools in the same language. In Las Palmas, 01:30 never occurred on 31 March 2024. In Berlin, 02:55 occurred twice on 26 October 2025.</p>
+<nav aria-label="Local examples by language" id="regional-tools" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,268px),1fr));gap:16px 26px">
+<div lang="ja" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>日本語</strong> · <a href="ja/guides/">札幌と東京</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="ja/reverse-bazi/">四柱から時刻を逆引き</a></li><li style="padding-block:.3rem"><a href="ja/palaces/">紫微斗数の十二宮</a></li><li style="padding-block:.3rem"><a href="ja/houses/">ハウス方式を比較</a></li></ul></div>
+<div lang="ko" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>한국어</strong> · <a href="ko/guides/">부산과 서울</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="ko/reverse-bazi/">사주로 시간대 찾기</a></li><li style="padding-block:.3rem"><a href="ko/palaces/">자미두수 궁별 확인</a></li><li style="padding-block:.3rem"><a href="ko/houses/">하우스 체계 비교</a></li></ul></div>
+<div lang="id" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>Bahasa Indonesia</strong> · <a href="id/guides/">Jakarta</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="id/reverse-bazi/">Cari waktu dari empat pilar BaZi</a></li><li style="padding-block:.3rem"><a href="id/palaces/">Periksa satu istana Zi Wei Dou Shu</a></li><li style="padding-block:.3rem"><a href="id/houses/">Bandingkan dua sistem rumah</a></li></ul></div>
+<div lang="vi" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>Tiếng Việt</strong> · <a href="vi/guides/">TP.HCM</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="vi/reverse-bazi/">Tra ngược giờ từ tứ trụ</a></li><li style="padding-block:.3rem"><a href="vi/palaces/">Xem từng cung Tử Vi</a></li><li style="padding-block:.3rem"><a href="vi/houses/">So sánh hai hệ nhà</a></li></ul></div>
+<div lang="pt-BR" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>Português do Brasil</strong> · <a href="pt-br/guides/">Cuiabá</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="pt-br/reverse-bazi/">Buscar horários pelos quatro pilares</a></li><li style="padding-block:.3rem"><a href="pt-br/palaces/">Examinar um palácio de Zi Wei Dou Shu</a></li><li style="padding-block:.3rem"><a href="pt-br/houses/">Comparar sistemas de casas</a></li></ul></div>
+<div lang="es" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>Español</strong> · <a href="es/guides/">Las Palmas</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="es/reverse-bazi/">Buscar horas a partir de los cuatro pilares</a></li><li style="padding-block:.3rem"><a href="es/palaces/">Consultar un palacio de Zi Wei Dou Shu</a></li><li style="padding-block:.3rem"><a href="es/houses/">Comparar dos sistemas de casas</a></li></ul></div>
+<div lang="fr" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>Français</strong> · <a href="fr/guides/">Brest</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="fr/reverse-bazi/">Retrouver les heures compatibles avec les quatre piliers</a></li><li style="padding-block:.3rem"><a href="fr/palaces/">Examiner un palais du Zi Wei Dou Shu</a></li><li style="padding-block:.3rem"><a href="fr/houses/">Comparer deux systèmes de maisons</a></li></ul></div>
+<div lang="de" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>Deutsch</strong> · <a href="de/guides/">Berlin</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="de/reverse-bazi/">Uhrzeiten aus den vier Säulen ermitteln</a></li><li style="padding-block:.3rem"><a href="de/palaces/">Einen Zi-Wei-Palast untersuchen</a></li><li style="padding-block:.3rem"><a href="de/houses/">Zwei Häusersysteme vergleichen</a></li></ul></div>
+<div lang="it" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>Italiano</strong> · <a href="it/guides/">Napoli</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="it/reverse-bazi/">Risali agli orari compatibili con i quattro pilastri</a></li><li style="padding-block:.3rem"><a href="it/palaces/">Esamina un palazzo dello Zi Wei Dou Shu</a></li><li style="padding-block:.3rem"><a href="it/houses/">Confronta due sistemi di case</a></li></ul></div>
+</nav>
 <h2 id="local-tools">How can a client check a custom chart?</h2>
 <p>The <a href="local-mcp/">optional local MCP server</a> runs seven tools for supplied times. Try two different UTC offsets for <a href="local-mcp/#fold">01:30 in New York</a>, or check the <a href="local-mcp/#cycle">first BaZi cycle</a> with its source fields. Use a trusted client, which may record or forward data. The twelve public tools above use published examples only.</p>
 <p><a href="zh-cn/local-mcp/" lang="zh-CN">在本机复算八字和紫微命盘</a> · <a href="zh-tw/local-mcp/" lang="zh-TW">在本機重算八字與紫微命盤</a></p>
@@ -197,6 +210,36 @@ save(
 - [八字四柱反查](${root}zh-tw/reverse-bazi/index.md)
 - [紫微斗數單宮查詢](${root}zh-tw/palaces/index.md)
 - [整宮制與等宮制比較](${root}zh-tw/houses/index.md)
+
+## Local time questions in nine languages
+
+- [札幌と東京 · 四柱から時刻を逆引き](${root}ja/reverse-bazi/index.md)
+- [札幌と東京 · 紫微斗数の十二宮](${root}ja/palaces/index.md)
+- [札幌と東京 · ハウス方式を比較](${root}ja/houses/index.md)
+- [부산과 서울 · 사주로 시간대 찾기](${root}ko/reverse-bazi/index.md)
+- [부산과 서울 · 자미두수 궁별 확인](${root}ko/palaces/index.md)
+- [부산과 서울 · 하우스 체계 비교](${root}ko/houses/index.md)
+- [Jakarta · Cari waktu dari empat pilar BaZi](${root}id/reverse-bazi/index.md)
+- [Jakarta · Periksa satu istana Zi Wei Dou Shu](${root}id/palaces/index.md)
+- [Jakarta · Bandingkan dua sistem rumah](${root}id/houses/index.md)
+- [TP.HCM · Tra ngược giờ từ tứ trụ](${root}vi/reverse-bazi/index.md)
+- [TP.HCM · Xem từng cung Tử Vi](${root}vi/palaces/index.md)
+- [TP.HCM · So sánh hai hệ nhà](${root}vi/houses/index.md)
+- [Cuiabá · Buscar horários pelos quatro pilares](${root}pt-br/reverse-bazi/index.md)
+- [Cuiabá · Examinar um palácio de Zi Wei Dou Shu](${root}pt-br/palaces/index.md)
+- [Cuiabá · Comparar sistemas de casas](${root}pt-br/houses/index.md)
+- [Las Palmas · Buscar horas a partir de los cuatro pilares](${root}es/reverse-bazi/index.md)
+- [Las Palmas · Consultar un palacio de Zi Wei Dou Shu](${root}es/palaces/index.md)
+- [Las Palmas · Comparar dos sistemas de casas](${root}es/houses/index.md)
+- [Brest · Retrouver les heures compatibles avec les quatre piliers](${root}fr/reverse-bazi/index.md)
+- [Brest · Examiner un palais du Zi Wei Dou Shu](${root}fr/palaces/index.md)
+- [Brest · Comparer deux systèmes de maisons](${root}fr/houses/index.md)
+- [Berlin · Uhrzeiten aus den vier Säulen ermitteln](${root}de/reverse-bazi/index.md)
+- [Berlin · Einen Zi-Wei-Palast untersuchen](${root}de/palaces/index.md)
+- [Berlin · Zwei Häusersysteme vergleichen](${root}de/houses/index.md)
+- [Napoli · Risali agli orari compatibili con i quattro pilastri](${root}it/reverse-bazi/index.md)
+- [Napoli · Esamina un palazzo dello Zi Wei Dou Shu](${root}it/palaces/index.md)
+- [Napoli · Confronta due sistemi di case](${root}it/houses/index.md)
 
 ## Calculation and documentation
 

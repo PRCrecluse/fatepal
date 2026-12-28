@@ -2,20 +2,21 @@ import { allSamples, asUtc, dated, day, groups, labels, quartet, roles, pathFor 
 
 export const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
-const changeHeading = (w) => w.i ? w.change :
-  '<span class="broad">Transformations</span><abbr class="brief" title="Transformations">Hua 四化</abbr>'
+const changeHeading = (w) => w.i && !w.changeShort ? w.change :
+  `<span class="broad">${w.change}</span><abbr class="brief" title="${w.change}">${w.changeShort || 'Hua 四化'}</abbr>`
 const pad = (i) => String(i).padStart(2, '0')
 export const slots = [3, 4, 5, 6, 2, 7, 1, 8, 0, 11, 10, 9]
 const dot = (key) => `<span class="dot ${key}" aria-hidden="true"></span>`
 const place = (p, l) => l.palace(p) + ' · ' + p.branch
 const changes = (view, p) => view.transformations.filter((v) => v.palaceIndex === p.index)
-export const sampleName = (s, w) => s.id === 'morning' ? w.topic.morning : s.id + ' · ' + w.topic[s.topic]
+export const sampleName = (s, w) => s.id === w.region?.sample.id ? w.region.option : s.id === 'morning' ? w.topic.morning : s.id + ' · ' + w.topic[s.topic]
 
 export function controls(ctx, w) {
   const { state, side } = ctx
   if (!state.id) return `<div class="toolset"><strong>${w.own}</strong>
     <button type="button" class="text-link" id="clear">${w.clear}</button></div>`
-  const list = allSamples.map((s) => `<option value="${s.id}"${s.id === state.id ? ' selected' : ''}>${sampleName(s, w)}</option>`).join('')
+  const available = w.region ? [w.region.sample, ...allSamples] : allSamples
+  const list = available.map((s) => `<option value="${s.id}"${s.id === state.id ? ' selected' : ''}>${sampleName(s, w)}</option>`).join('')
   const choices = !state.b ? '' : `<div class="switch" role="group" aria-label="${w.other}">
     ${['a', 'b'].map((k) => `<button type="button" data-side="${k}" aria-pressed="${k === side}">${k.toUpperCase()}</button>`).join('')}</div>`
   return `<div class="toolset interactive"><label for="preset">${w.example}</label>
@@ -38,7 +39,7 @@ export function facts(ctx, w) {
     [w.day, day(x)],
     [w.placement, tm.placementDate],
     [w.lunar, [lunar.year, lunar.month, lunar.day].join(' / ') + (lunar.isLeap ? ' · ' + w.leap : '')],
-    [w.bureau, active.fiveElementsClass],
+    [w.bureau, w.notation ? l.script(active.fiveElementsClass) : active.fiveElementsClass],
     [w.life, place(active.palaces[active.lifePalaceIndex], l)],
     [w.body, place(active.palaces[active.bodyPalaceIndex], l)],
   ]
@@ -85,7 +86,7 @@ function map(ctx, w, l) {
     const stars = p.majorStars.map((s) => l.script(s.name)).join(' ')
     const title = [l.full(p), p.stem + p.branch, w[role], p.isBody ? w.body : '',
       l.main(p, w.empty)].filter(Boolean).join(' · ')
-    return `<button type="button" disabled data-palace="${i}" class="cell ${role}${!w.i && l.palace(p).length >= 10 ? ' long-label' : ''}" aria-pressed="${role === 'base'}"
+    return `<button type="button" disabled data-palace="${i}" class="cell ${role}${l.palace(p).length >= 10 ? ' long-label' : ''}" aria-pressed="${role === 'base'}"
       title="${esc(title)}" aria-label="${esc(title)}"><span class="branch">${p.branch}</span>
       ${p.isBody ? `<span class="body-mark">${w.bodyMark}</span>` : ''}
       <strong>${l.palace(p)}</strong><span class="natal">${stars || w.emptyShort}</span></button>`
@@ -98,6 +99,7 @@ export function lead(v, w) {
   const l = labels(w.i)
   const here = l.full(v.base)
   const there = l.full(v.opposite)
+  if (w.lead) return w.lead(here, there, v.base.empty)
   return v.base.empty ? w.t(
     `${v.base.english} borrows principal stars from ${v.opposite.english}. Select a palace to trace its stars.`,
     `${here}向${there}借主星。点选任一宫，查看星曜来源。`,
@@ -113,6 +115,7 @@ export function explain(v, w) {
   const l = labels(w.i)
   const home = l.full(v.base)
   const from = l.full(v.opposite)
+  if (w.explain) return w.explain(home, from, l.message(v.reading.names), v.base.empty)
   const names = v.reading.names.map((s) => w.i ? l.script(s) : l.star(s)).join(w.i ? '、' : ' and ')
   if (v.base.empty) return w.t(
     `This palace has no principal stars. Its chapter borrows ${names} from ${v.opposite.english}.`,
@@ -127,7 +130,7 @@ export function explain(v, w) {
 }
 
 function changeList(view, p, l) {
-  return changes(view, p).map((v) => `<span class="change" data-ref="${v.ref}">${l.change(v)}${l.english ? `<small>${v.star}化${v.type}</small>` : ''}</span>`).join('') || '—'
+  return changes(view, p).map((v) => `<span class="change" data-ref="${v.ref}">${l.change(v)}${l.original ? `<small>${v.star}化${v.type}</small>` : ''}</span>`).join('') || '—'
 }
 
 function panel(ctx, w, l) {

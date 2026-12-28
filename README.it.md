@@ -74,8 +74,8 @@ Il confronto e gli esempi sono opera di chi ha contribuito a FatePal. I motori e
 
 ## Tre calcoli da verificare nel browser
 
-- [Risali agli orari compatibili con i quattro pilastri](https://prcrecluse.github.io/fatepal/reverse-bazi/) Il 15 giugno 1995, a 120° di longitudine est e con il fuso UTC+08:00, ogni minuto dalle 09:00 alle 10:59 dà gli stessi quattro pilastri. Le 09:37 sono una delle 120 possibilità.
-- [Esamina un palazzo dello Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/palaces/) Nel tema B di FPX-018, il palazzo della Carriera non ha stelle principali. Wen Chang con Hua Ke si trova comunque in quel palazzo. Tian Ji e Tian Liang sono nel palazzo opposto.
-- [Confronta due sistemi di case](https://prcrecluse.github.io/fatepal/houses/) Nell’esempio di Taipei, la longitudine di Venere resta invariata. Venere si trova in casa 3 con il sistema a segno intero e in casa 2 con le case uguali a partire dall’Ascendente.
+- [Risali agli orari compatibili con i quattro pilastri](https://prcrecluse.github.io/fatepal/it/reverse-bazi/) Il 15 giugno 1995, a 120° di longitudine est e con il fuso UTC+08:00, ogni minuto dalle 09:00 alle 10:59 dà gli stessi quattro pilastri. Le 09:37 sono una delle 120 possibilità.
+- [Esamina un palazzo dello Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/it/palaces/) Nel tema B di FPX-018, il palazzo della Carriera non ha stelle principali. Wen Chang con Hua Ke si trova comunque in quel palazzo. Tian Ji e Tian Liang sono nel palazzo opposto.
+- [Confronta due sistemi di case](https://prcrecluse.github.io/fatepal/it/houses/) Nell’esempio di Taipei, la longitudine di Venere resta invariata. Venere si trova in casa 3 con il sistema a segno intero e in casa 2 con le case uguali a partire dall’Ascendente.
 
-I tre strumenti sono in inglese e usano dati simulati.
+A Napoli, conoscere soltanto la data basta per assegnare una casa alla Luna? Confronta le ipotesi delle 00:00 e delle 23:50. Se manca l’orario, lascia aperta la domanda invece di usare la mezzanotte come valore predefinito. I dati di nascita sono di fantasia.

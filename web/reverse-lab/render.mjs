@@ -69,6 +69,21 @@ function presets(t) {
   </div>`
 }
 
+function localButtons(local) {
+  if (!local) return ''
+  return `<div class="local-actions" data-js hidden>
+    ${go('#local-example',local.title)}
+    <div class="presets">${local.rows.map(({key,button})=>`<button type="button" data-case="${key}" aria-pressed="false">${esc(button)}</button>`).join('')}</div>
+  </div>`
+}
+function localArticle(local,t) {
+  if (!local) return ''
+  return `<article id="local-example"><h3>${esc(local.title)}</h3>
+    ${p(local.lead)}${grid(local.table,local.title)}${p(local.end)}
+    <details><summary>${esc(local.commands)}</summary>${p(t.installed)}
+    <pre tabindex="0"><code>${esc(local.shell)}</code></pre></details>
+    <a href="#lab" data-js hidden>↑ ${esc(t.revise)}</a></article>`
+}
 export const instructions = [
   'node experiments/pillar-reverse/run.mjs < experiments/pillar-reverse/example.json',
   'node experiments/pillar-reverse/verify.mjs',
@@ -94,23 +109,23 @@ const grid = ([head,...rows], title) =>
 const method = t => [[t.details,t.how,t.approach],[t.limits,t.limitBody,t.precision],[t.privacy,t.privacyBody,t.ethics]]
 const p = text => '<p>' + esc(text) + '</p>'
 export function body(ctx) {
-  const { t, i, urls, home, chartHome, source, reference, links, contributors, notices } = ctx
+  const { t, i, urls, home, chartHome, homeLabel, source, reference, links, contributors, notices, local } = ctx
   return `<a class="skip" href="#lab">${t.skip}</a>
   <header><div class="wrap">
-   <div class="top"><a class="brand" href="${esc(chartHome)}">${logo}FatePal</a>
+   <div class="top"><a class="brand" href="${esc(chartHome)}"${homeLabel?` aria-label="${esc(homeLabel)}"`:''}>${logo}FatePal</a>
     <nav aria-label="${t.languages}">${editions.map(([lang,,label],k)=>go(urls[k],label,` lang="${lang}" hreflang="${lang}"`+(k===i?' aria-current="page"':''))).join('')}</nav>
     ${go(source,t.source+' ↗',' class="source"')}</div>
    <div class="hero"><div><p class="kicker">${t.kicker}</p><h1>${t.heading}</h1><p class="lead">${t.lead}</p></div>${dial()}</div>
   </div></header>
   <main class="wrap" id="lab" tabindex="-1">
-    ${presets(t)}
+    ${presets(t)}${localButtons(local)}
     <noscript>${p(t.noScript)}</noscript>
     <p class="sr" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="workspace">
       ${form(t)}
       <section id="result" class="sheet" tabindex="-1" aria-label="${t.live}">${reportHtml(reference.civil,t,true)}</section>
     </div>
-    <section id="examples"><h2>${t.reading}</h2>
+    <section id="examples"><h2>${t.reading}</h2>${localArticle(local,t)}
       <div class="two">${blocks(t,reference).map(([head,lead,rows,end]) =>
         `<article><h3>${head}</h3>${p(lead)}${grid(rows,head)}${p(end)}</article>`).join('')}</div>
     </section>
@@ -123,12 +138,12 @@ export function body(ctx) {
       <details><summary>${t.notices}</summary><pre tabindex="0">${esc(notices)}</pre></details>
     </section>
   </main>
-  <footer class="wrap"><a href="${esc(chartHome)}">FatePal Chart Lab</a>${go(urls[i]+'index.md','Markdown')}
+  <footer class="wrap"><a href="${esc(chartHome)}">${esc(homeLabel||'FatePal Chart Lab')}</a>${go(urls[i]+'index.md','Markdown')}
     ${go(home+'birth-time/',t.window)}</footer>`
 }
 
 export function markdown(ctx) {
-  const {i, t, urls, home, reference, links, contributors} = ctx
+  const {i, t, urls, home, reference, links, contributors, local} = ctx
   const table = ([headers,...rows]) => [headers, headers.map(()=> '---'), ...rows]
     .map(cells => '| ' + cells.join(' | ') + ' |').join('\n')
   const record = reference.civil.matches[0]
@@ -137,6 +152,8 @@ export function markdown(ctx) {
     mdLink(urls[i],t.lab) + ' · ' + editions.map(([,,label],k)=>mdLink(urls[k]+'index.md',label)).join(' · '),
     '## ' + t.settings, t.guide, t.bounds + ' ' + t.probeHint,
     t.how, t.approach, t.tallyTip,
+    ...(local ? ['## '+local.title,local.lead,table(local.table),local.end,
+      '### '+local.commands,t.installed,'```bash\n'+local.shell+'\n```'] : []),
     '## ' + t.sample, t.referenceLead,
     '```json\n' + JSON.stringify(reference.civil.query,null,2) + '\n```',
     '### ' + t.endpoints,

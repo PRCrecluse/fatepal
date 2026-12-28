@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 import { compareHouses, traceBody } from '../experiments/house-comparison/index.mjs'
-import { words, paths } from '../web/house-lab/copy.mjs'
+import { words, paths, registry } from '../web/house-lab/copy.mjs'
 import { inputOf, presets } from '../web/house-lab/report.mjs'
 import { page } from '../web/house-lab/page.mjs'
 import { markdown } from '../web/house-lab/article.mjs'
@@ -49,6 +49,31 @@ function endpoints(rows, obs) {
   return result
 }
 
+// Local teaching cases are separate from the 336 public endpoints.
+function buildRegional(regional, base) {
+  if (!regional) return null
+  const { title, shortcut, paragraphs, cases } = regional
+  const seen = new Set()
+  return {
+    title,
+    shortcut,
+    paragraphs,
+    guide: regional.guide ? [regional.guide, base + 'guides/'] : null,
+    cases: cases.map(({ id, label, wall, row, focus, expected }) => {
+      if (!/^[a-z][a-z0-9-]*$/.test(id) || Object.hasOwn(presets, id) || seen.has(id))
+        throw Error('Review local case ID ' + id)
+      seen.add(id)
+      const input = inputOf(row)
+      const r = compareHouses(input)
+      const t = traceBody(r, focus)
+      const outcome = [t.wholeSign.house, t.equal.house, r.changes.changedCount]
+      if (new Date(wall).toISOString() !== r.chart.instant || expected.join() !== outcome.join())
+        throw Error('Review local calculation ' + id)
+      return { id, label, wall, focus, input, t, count: r.changes.changedCount }
+    }),
+  }
+}
+
 export async function buildHouseLab(out, root = 'https://prcrecluse.github.io/fatepal/') {
   root = new URL(root.endsWith('/') ? root : root + '/').href
   const urls = paths.map((path) => root + path + 'houses/')
@@ -59,28 +84,31 @@ export async function buildHouseLab(out, root = 'https://prcrecluse.github.io/fa
     (await read('LICENSE')).trim() +
     '\n\n' +
     (await read('vendor/openfate/astrology-licenses.txt')).trim()
-  const bundle = await build({
-    absWorkingDir: dir,
-    entryPoints: ['web/house-lab/client.mjs'],
-    write: false,
-    bundle: true,
-    platform: 'browser',
-    format: 'iife',
-    target: 'es2020',
-    minify: true,
-    legalComments: 'none',
-    define: { __HOUSE_CASES__: JSON.stringify(cases) },
-  })
-  const js = bundle.outputFiles[0].text.replace(/\r\n?/g, '\n')
-  if (/<\/script/i.test(js) || /<\/style/i.test(css)) throw Error('Unsafe inline asset')
   const r = compareHouses(inputOf(presets.taipei))
   const t = traceBody(r, 'Venus')
   if (t.wholeSign.house !== 3 || t.equal.house !== 2 || r.changes.changedCount !== 2)
     throw Error('Review the fixed Taipei example')
   for (const [i, url] of urls.entries()) {
     const path = resolve(out, paths[i] + 'houses')
+    const w = words(i)
+    const regional = buildRegional(registry[i].regional, root + paths[i])
+    const bundle = await build({
+      absWorkingDir: dir,
+      entryPoints: ['web/house-lab/client.mjs'],
+      write: false,
+      bundle: true,
+      platform: 'browser',
+      format: 'iife',
+      target: 'es2020',
+      minify: true,
+      legalComments: 'none',
+      define: { __HOUSE_CASES__: JSON.stringify(cases), __HOUSE_WORDS__: JSON.stringify(w) },
+    })
+    const js = bundle.outputFiles[0].text.replace(/\r\n?/g, '\n')
+    if (/<\/script/i.test(js) || /<\/style/i.test(css)) throw Error('Unsafe inline asset')
     const context = {
-      w: words(i),
+      w,
+      regional,
       root,
       urls,
       url,

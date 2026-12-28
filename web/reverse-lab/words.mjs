@@ -1,9 +1,12 @@
 // MIT · FatePal contributors. Each edition uses the same fields and the same calendar.
-export const editions = [
-  ['en', '', 'English'],
-  ['zh-CN', 'zh-cn/', '简体中文'],
-  ['zh-TW', 'zh-tw/', '繁體中文'],
+import { readers } from './locales/index.mjs'
+export const languages = [
+  {lang:'en',chartLanguage:'en',folder:'',label:'English',og:'en_US',home:''},
+  {lang:'zh-CN',chartLanguage:'zh-CN',folder:'zh-cn/',label:'简体中文',og:'zh_CN',home:'zh-cn/'},
+  {lang:'zh-TW',chartLanguage:'zh-TW',folder:'zh-tw/',label:'繁體中文',og:'zh_TW',home:'zh-tw/'},
+  ...readers,
 ]
+export const editions = languages.map(({lang,folder,label}) => [lang,folder,label])
 
 const labels = {
   title: ['BaZi reverse lookup by minute | Four Pillars · FatePal', '八字四柱反查，按分钟核对日期与时辰 | FatePal', '八字四柱反查，逐分鐘核對日期與時辰 | FatePal'],
@@ -211,7 +214,20 @@ const errors = {
   CALCULATION: ['The calculation could not be verified. Review the dates and clock settings.', '本次计算未能核验，请复核日期与时钟设置。', '本次計算未能核對，請確認日期與時鐘設定。'],
 }
 
+function requireCopy(template, copy, lang) {
+  const keys = Object.keys(template)
+  if (!copy || Object.keys(copy).length !== keys.length) throw new Error(lang + ' · key count')
+  for (const k of keys) {
+    if (typeof template[k] === 'object') requireCopy(template[k], copy[k], lang)
+    else if (typeof copy[k] !== 'string' || !copy[k].trim()) throw new Error(lang + ' · ' + k)
+  }
+}
 export function words(index) {
+  const { lang, copy, format } = languages[index]
+  if (copy) {
+    requireCopy(words(0), copy, lang)
+    return format ? { ...copy, format } : copy
+  }
   const pick = data => Object.fromEntries(Object.entries(data).map(([key, values]) => [key, values[index]]))
   return { ...pick(labels), ...pick(help), errors: pick(errors) }
 }

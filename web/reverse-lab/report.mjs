@@ -7,7 +7,7 @@ const time = local => local.slice(11, 16)
 const minute = local => Date.parse(local + ':00Z') / 60000
 const label = ms => new Date(ms * 60000).toISOString().slice(0, 16)
 const stamp = local => esc(local.replace('T', ' '))
-const digits = number => String(number).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+const digits = (number,t) => String(number).replace(/\B(?=(\d{3})+(?!\d))/g, t.format?.group ?? ',')
 export function offset(seconds) {
   const n = Math.abs(seconds)
   return (seconds < 0 ? '−' : '+') + pad(Math.floor(n / 3600)) + ':' +
@@ -51,7 +51,7 @@ function diagram(t, { query, matches }) {
     const shift = 'UTC' + offset(Math.round(item.offset * 3600))
     return '<div class="band" data-interval="' + i + '"><div class="band-line"><span>' +
       localRange(item.first.local, item.last.local) + '</span><span class="quantity">' +
-      digits(item.minutes) + ' ' + t.minutes + '</span></div>' +
+      digits(item.minutes,t) + ' ' + t.minutes + '</span></div>' +
       '<svg aria-hidden="true" viewBox="0 0 ' + total + ' 18" preserveAspectRatio="none">' +
       '<rect y="4" height="10" width="' + total + '" class="rail"/>' +
       '<rect y="4" height="10" x="' + x + '" width="' + item.minutes + '" class="fill"/>' +
@@ -83,7 +83,7 @@ function probeCard(t, probe) {
 function anomalies(t, rows) {
   return '<section class="changes"><h3>'+t.changes+'</h3>' + rows.map(r => {
     const name = r.status === 'fold' ? t.repeat : r.status === 'gap' ? t.skipped : t.irregular
-    return '<div class="change"><h4>' + name + ' · ' + digits(r.minutes) + ' ' + t.minutes +
+    return '<div class="change"><h4>' + name + ' · ' + digits(r.minutes,t) + ' ' + t.minutes +
       '</h4><p>' + localRange(r.from, r.to) + '</p>' +
       r.offsets.map(o => '<p class="micro">UTC' + offset(o.seconds) +
         (o.reason ? ' · ' + esc(t[o.reason]) : '') + '</p>').join('') + '</div>'
@@ -94,12 +94,12 @@ export function reportHtml(r, t, sample = false) {
   const flag = r.status === 'matched' ? '' : r.status === 'incomplete' ? 'amber' : 'muted'
   const help = { 'no-instants': t.skipText, incomplete: t.partialText, none: t.noneText }[r.status]
   const stats = ['matchingMinutes','matchingInstants'].map(k =>
-    '<div><dt>' + t[k] + '</dt><dd data-count="' + k + '">' + digits(c[k]) + '</dd></div>').join('')
+    '<div><dt>' + t[k] + '</dt><dd data-count="' + k + '">' + digits(c[k],t) + '</dd></div>').join('')
   const counters = ['wallMinutes','gapMinutes','foldMinutes','instants','checked','unsupported'].map(k =>
-    '<div><dt>' + t[k] + '</dt><dd data-count="' + k + '">' + digits(c[k]) + '</dd></div>').join('')
+    '<div><dt>' + t[k] + '</dt><dd data-count="' + k + '">' + digits(c[k],t) + '</dd></div>').join('')
   const zone = q.timeZone || 'UTC' + offset(Math.round(q.offset * 3600))
   const longitude = q.longitude === 0 ? '0°' :
-    (q.longitude < 0 ? t.west : t.east).replace('{degrees}', String(Math.abs(q.longitude)))
+    (q.longitude < 0 ? t.west : t.east).replace('{degrees}', String(Math.abs(q.longitude)).replace('.', t.format?.decimal ?? '.'))
   return '<article data-result="' + r.status + '"><div class="row title"><h2>' +
     (sample ? t.sample : t.live) + '</h2>' + badge(t[r.status], flag) + '</div>' +
     '<p class="context">' + esc(q.pillars) + ' <span>·</span> ' + esc(zone) + ' <span>·</span> ' +

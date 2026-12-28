@@ -9,7 +9,7 @@ import { reversePillars, version } from '../experiments/pillar-reverse/index.mjs
 import { appVersion, project, attribution } from '../src/index.mjs'
 import { body, markdown } from '../web/reverse-lab/render.mjs'
 import { esc } from '../web/reverse-lab/report.mjs'
-import { editions, words } from '../web/reverse-lab/words.mjs'
+import { editions, languages, words } from '../web/reverse-lab/words.mjs'
 
 const repo = fileURLToPath(new URL('../',import.meta.url))
 const read = key => readFileSync(join(repo,key),'utf8').replaceAll('\r\n','\n')
@@ -54,6 +54,46 @@ function examples() {
   const presets = Object.fromEntries(Object.entries({...data.examples,civil}).map(([k,r])=>[k,r.query]))
   return {reference,presets}
 }
+// Build the local explanation and both runnable controls from the same verified inputs.
+// Regional assumptions are confined to that edition. The common sample stays the same.
+function localExample(region, queries) {
+  if (!region) return null
+  const table = [region.columns]
+  const calls = []
+  const label = value => region.showDates ? value.slice(5).replace('T',' ') : value.slice(11)
+  for (const { key, change, expected, signature, label:rowLabel } of region.rows) {
+    assert(!Object.hasOwn(queries,key) && /^[a-z][A-Za-z0-9]+$/.test(key))
+    const q = { ...region.query, ...change }
+    const report = reversePillars(q)
+    const c = report.coverage
+    if (signature) {
+      // A skipped span has no matching endpoints. A fold can have two independent tracks.
+      const spans = report.matches.map(m=>[m.first.local,m.last.local,m.minutes,Math.round(m.offset*3600)])
+      const probes = report.probe?.candidates.map(p=>[p.offsetSeconds,p.utc,p.baziClock,p.pillars,p.match]) ?? null
+      assert.deepEqual([report.status,c.matchingMinutes,c.matchingInstants,c.gapMinutes,c.foldMinutes,spans,probes],signature,key)
+    } else {
+      assert.equal(report.status,'matched')
+      assert.equal(report.matches.length,1)
+      assert.equal(report.probe.candidates.length,1)
+      const { first,last,minutes } = report.matches[0], hit = report.probe.candidates[0]
+      assert.deepEqual([first.local,last.local,minutes,hit.offsetSeconds,hit.baziClock,hit.pillars,hit.match],expected,key)
+      assert.equal(c.matchingMinutes,minutes)
+      assert.equal(c.matchingInstants,minutes)
+    }
+    queries[key] = q
+    if (region.counts) {
+      const values = region.counts.map(field=>c[field])
+      assert(values.length===2 && values.every(Number.isSafeInteger))
+      table.push([rowLabel,...values])
+    } else {
+      assert.equal(report.matches.length,1)
+      const { first,last } = report.matches[0]
+      table.push([rowLabel,label(first.local),label(last.local)])
+    }
+    calls.push("node experiments/pillar-reverse/run.mjs <<'JSON'\n"+JSON.stringify(q,null,2)+"\nJSON")
+  }
+  return { ...region, table, shell:calls.join('\n\n') }
+}
 async function bundle(entry) {
   const built = await build({
     absWorkingDir:repo,entryPoints:['web/reverse-lab/'+entry+'.mjs'],
@@ -69,6 +109,8 @@ async function bundle(entry) {
 export async function buildReverseLab(out,root='https://prcrecluse.github.io/fatepal/') {
   const base = root.endsWith('/') ? root : root+'/'
   const urls = editions.map(([,folder])=>base+folder+'reverse-bazi/')
+  assert.equal(new Set(urls).size,editions.length)
+  assert.equal(new Set(languages.map(x=>x.lang)).size,editions.length)
   const {reference,presets} = examples()
   const css=read('web/reverse-lab/style.css')
   const worker=await bundle('worker')
@@ -78,9 +120,14 @@ export async function buildReverseLab(out,root='https://prcrecluse.github.io/fat
   const contributors='FatePal Chart Lab ' + appVersion +
     ' · OpenFate Engineering / OpenFate · BaZi Engine 2.2.0 · True Solar Time 4.0.2 · 6tail / lunar-javascript 1.7.7'
   const documents = editions.map(([lang,folder],i)=>{
-    const url=urls[i],home=base+folder,t=words(i)
+    const edition=languages[i], home=base+(edition.home ?? ''), t=words(i), url=urls[i]
+    // The main chart app selects a language by fragment. Only window pages have locale directories.
+    const chartHome=base+'#lang='+ (edition.chartLanguage ?? 'en')
+    const queries={...presets}
+    const local=localExample(edition.region,queries)
     const links=[
       [source,t.source+' · reversePillars'],[blob+article+'/observations.json',t.publicExamples],
+      ...(local ? [[blob+'README.'+lang+'.md',local.guide]] : []),
       [upstream,'OpenFate MCP 0.8.0'],[blob+'NOTICE.md','FatePal · NOTICE'],
       [blob+'LICENSE','MIT'],[attribution.license,'CC BY 4.0'],
     ]
@@ -91,12 +138,12 @@ export async function buildReverseLab(out,root='https://prcrecluse.github.io/fat
       author:{'@type':'Organization',name:'FatePal',url:'https://fatepal.ai/'},
       isPartOf:{'@type':'WebSite',name:'FatePal Chart Lab',url:base},
       isAccessibleForFree:true,softwareVersion:appVersion,license:blob+'LICENSE',
-      citation:[upstream,blob+article+'/observations.json'],
+      citation:[upstream,blob+article+'/observations.json',...(local?[blob+'README.'+lang+'.md']:[])],
     })
-    const script=`(()=>{${client}\nReverseClient.start(${json(t)},${json(presets)},${json(worker)})})()`
+    const script=`(()=>{${client}\nReverseClient.start(${json(t)},${json(queries)},${json(worker)})})()`
     assert(!/<\/script/i.test(script))
     const policy = `default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; worker-src blob:; script-src ${sha(ld)} ${sha(script)}; style-src ${sha(css)}`
-    const ctx={i,t,urls,home,chartHome:base+"#lang="+lang,source,reference,links,contributors,notices}
+    const ctx={i,t,urls,home,chartHome,homeLabel:edition.homeLabel,source,reference,links,contributors,notices,local}
     const html=`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${policy}">
@@ -107,7 +154,7 @@ ${urls.map((u,k)=>`<link rel="alternate" hreflang="${editions[k][0]}" href="${es
 <link rel="alternate" hreflang="x-default" href="${esc(urls[0])}">
 <link rel="alternate" type="text/markdown" href="${esc(url)}index.md">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FatePal Chart Lab">
-<meta property="og:locale" content="${['en_US','zh_CN','zh_TW'][i]}"><meta property="og:url" content="${esc(url)}">
+<meta property="og:locale" content="${edition.og}"><meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.description)}">
 <style>${css}</style><script type="application/ld+json">${ld}</script>
 </head><body>${body(ctx)}

@@ -1,4 +1,4 @@
-import { signs } from './copy.mjs'
+import { signs } from './bodies.mjs'
 import { icon, nameOf, deg, esc } from './graphics.mjs'
 
 export const presets = {
@@ -20,7 +20,7 @@ const heads = (labels) =>
   `<thead><tr>${labels.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>`
 
 export function stamp(w, r, key) {
-  const label = Object.hasOwn(presets, key) ? w[key] : key
+  const label = Object.hasOwn(presets, key) ? w[key] : (w.localCases[key]?.label ?? key)
   const source = key ? w.sample + ' · ' + label : w.custom
   const when = r.chart.instant.slice(0, 19).replace('T', ' ') + ' UTC'
   const { latitude: lat, longitude: lon } = r.chart.input
@@ -106,17 +106,11 @@ function story(w, r, t, p) {
     b = deg(t.ascendant % 30)
   const from = t.wholeSign.house,
     to = t.equal.house
-  if (t.changed)
-    return [
-      `${name} is ${a} into ${sign}. The equal cusp for house ${from} is further along at ${b} in this sign, so ${name} falls in house ${to}.`,
-      `${name}在${sign}内的度数为 ${a}。等宫制第 ${from} 宫的宫头在同一星座内的 ${b}，还没到这个起点，所以${name}落入第 ${to} 宫。`,
-      `${name}在${sign}內的度數為 ${a}。等宮制第 ${from} 宮的宮頭在同一星座內的 ${b}，尚未到達這個起點，因此${name}落在第 ${to} 宮。`,
-    ][w.i]
-  return [
-    `${name} is ${a} into ${sign}, past the equal cusp at ${b} in this sign. It stays in house ${from}.`,
-    `${name}在${sign}内的度数为 ${a}，已越过同一星座内 ${b} 的等宫制宫头。两种宫制下都落在第 ${from} 宫。`,
-    `${name}在${sign}內的度數為 ${a}，已越過同一星座內 ${b} 的等宮制宮頭。兩種宮制下都落在第 ${from} 宮。`,
-  ][w.i]
+  const values = { name, sign, a, b, from, to }
+  return (t.changed ? w.storyChanged : w.storySame).replace(
+    /\{(\w+)\}/g,
+    (_, field) => values[field],
+  )
 }
 export function explain(w, r, t) {
   const i = r.chart.positions.findIndex((p) => p.body === t.body)

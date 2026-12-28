@@ -1,4 +1,4 @@
-import { locales, names, paths, bodies } from './copy.mjs'
+import { locales, names, registry, bodies } from './copy.mjs'
 import { icon, wheel, esc } from './graphics.mjs'
 import { placements, summary, stamp, explain, cusps, raw } from './report.mjs'
 import { article, source } from './article.mjs'
@@ -13,7 +13,7 @@ function form(w, root) {
      ${field('date', w.date, '2024-04-08', 'type="date" min="1900-01-01" max="2099-12-31"')}
      ${field('time', w.time, '18:00:00', `type="text" aria-description="${w.timeHint}" placeholder="HH:mm:ss" maxlength="64"`)}
    </div>
-   <div class="utc-note"><span id="civil" aria-hidden="true"></span> ${w.utcNote} <a href="${root + paths[w.i]}birth-time/">${w.zoneTool} ↗</a></div>
+   <div class="utc-note"><span id="civil" aria-hidden="true"></span> ${w.utcNote} <a href="${root + w.companion}birth-time/">${w.zoneTool} ↗</a></div>
    <label class="switch" for="located"><input id="located" type="checkbox" role="switch" checked><span aria-hidden="true"></span>${w.location}</label>
    <div id="place" class="pair">
      ${field('latitude', w.latitude, '25.033', 'type="text" maxlength="64" placeholder="−90 … +90"', w.north)}
@@ -98,6 +98,7 @@ export function page(ctx) {
       ['method', w.method],
       ['instant', w.alone],
       ['study', w.studyId],
+      ...(ctx.regional ? [['regional', ctx.regional.title]] : []),
     ].map(([fragment, name]) => ({ '@type': 'WebPageElement', name, url: url + '#' + fragment })),
   }).replaceAll('<', '\\u003c')
   const csp = `default-src 'none'; style-src ${digest(css)}; script-src ${digest(ld)} ${digest(js)}; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data:`
@@ -114,13 +115,15 @@ export function page(ctx) {
 <link rel="canonical" href="${url}">${urls.map((u, i) => `<link rel="alternate" hreflang="${locales[i]}" href="${u}">`).join('')}
 <link rel="alternate" hreflang="x-default" href="${urls[0]}"><link rel="alternate" type="text/markdown" href="${url}index.md">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}">
-<meta property="og:url" content="${url}"><meta property="og:locale" content="${['en_US', 'zh_CN', 'zh_TW'][w.i]}">
+<meta property="og:url" content="${url}"><meta property="og:locale" content="${registry[w.i].og}">
 <style>${css}</style><script type="application/ld+json">${ld}</script></head>
-<body>
+<body${registry[w.i].longLabels ? ' class="long-labels"' : ''}>
 <a class="skip" href="#chart">${w.skip}</a>
 <header><div class="wrap top">
   <a class="brand" href="${root}">${icon('star')}FatePal <span>Chart Lab</span></a>
-  <nav aria-label="${w.languages}">${names.map((name, i) => `<a href="${urls[i]}" lang="${locales[i]}" hreflang="${locales[i]}"${i === w.i ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
+  <div class="languages${urls.length > 6 ? ' many' : ''}">
+  <button class="js" id="language-toggle" type="button" aria-controls="languages" aria-expanded="false" aria-label="${w.languages} · ${names[w.i]}">${names[w.i]} ${icon('more')}</button>
+  <nav id="languages" aria-label="${w.languages}">${names.map((name, i) => `<a href="${urls[i]}" lang="${locales[i]}" hreflang="${locales[i]}"${i === w.i ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav></div>
   <a class="github" href="${source}">GitHub ${icon('up')}</a>
 </div></header>
 <main>
@@ -129,6 +132,7 @@ export function page(ctx) {
      <p class="eyebrow">${icon('star')}${w.kicker}</p>
      <h1>${w.h1}</h1><p class="intro">${w.intro}</p>
      ${form(w, root)}
+     ${ctx.regional ? `<a class="local-shortcut" href="#regional">${esc(ctx.regional.shortcut)} ↓</a>` : ''}
    </div>${chart(w, r, t)}</div>
    <p class="sr" id="announce" role="status" aria-live="polite" aria-atomic="true"></p>
  </section>

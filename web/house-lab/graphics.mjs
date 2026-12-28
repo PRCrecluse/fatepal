@@ -1,4 +1,4 @@
-import { bodies } from './copy.mjs'
+import { bodies } from './bodies.mjs'
 
 // SVG geometry is for display only. Placements come from the engine.
 const strokes = {
@@ -44,7 +44,11 @@ function sector(a, outer, inner) {
 }
 function label(a, r, text, cls) {
   const [x, y] = points(a, r)
-  return `<text x="${x}" y="${y}" class="${cls}" dy=".35em">${text}</text>`
+  const fit =
+    cls === 'sign' && String(text).length === 3
+      ? ' textLength="25.5" lengthAdjust="spacingAndGlyphs"'
+      : ''
+  return `<text x="${x}" y="${y}" class="${cls}" dy=".35em"${fit}>${text}</text>`
 }
 function track(list, selected, origin, outer, inner, cls) {
   return `<g class="${cls}">${list.map((c) => `<path d="${sector(c.longitude - origin, outer, inner)}" class="${selected === c.house ? 'hot' : ''}"/>`).join('')}</g>`

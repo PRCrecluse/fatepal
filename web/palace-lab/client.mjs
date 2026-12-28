@@ -22,6 +22,13 @@ function draw(focus = '', changed = false) {
     $('tools').innerHTML = controls(ctx, w)
     $('clock').innerHTML = recipe(ctx, w)
     $('open').textContent = state.id ? w.enter : w.edit
+    if (w.region) {
+      const active = state.id === w.region.sample.id
+      $('regional').hidden = !state.id
+      $('try-region').textContent = active ? w.region.back : w.region.start
+      if (active !== ($('regional').dataset.active === 'yes')) $('regional-note').open = active
+      $('regional').dataset.active = active ? 'yes' : 'no'
+    }
   }
   $('output').innerHTML = render(ctx, w)
   if (keep) $('comparison').open = true
@@ -61,6 +68,23 @@ $('tools').addEventListener('click', (event) => {
   if (!key || key === side) return
   side = key
   draw(`[data-side="${side}"]`, true)
+})
+
+if (w.region) $('try-region').addEventListener('click', () => {
+  const id = state.id === w.region.sample.id ? firstCase : w.region.sample.id
+  replace(sample(id), 'b', defaultPalace(id), '#preset')
+  $('lab').scrollIntoView({ block: 'start' })
+})
+
+const picker = $('languages')
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && picker.open) {
+    picker.open = false
+    picker.querySelector('summary').focus()
+  }
+})
+for (const event of ['click', 'focusin']) document.addEventListener(event, (e) => {
+  if (picker.open && !picker.contains(e.target)) picker.open = false
 })
 
 function filterFields() {
@@ -115,9 +139,9 @@ dialog.innerHTML = `<form id="chart-form" method="dialog" autocomplete="off" nov
   <div class="input-row">${input('date', w.date, 'type="date" min="1901-01-01" max="2098-12-31"')}
     ${input('time', w.time, 'type="time" step="60"')}</div>
   <div class="input-row">
-    ${choice('method', w.t('Time reference', '时差依据', '時差依據'), opt('offset', w.offset) + opt('zone', w.zone))}
+    ${choice('method', w.timeReference, opt('offset', w.offset) + opt('zone', w.zone))}
     <div id="offset-row">${input('offset', w.offset, 'placeholder="+08:00" maxlength="20" spellcheck="false"')}</div>
-    <div id="zone-row" hidden>${input('zone', w.zone, 'placeholder="Asia/Shanghai" maxlength="96" spellcheck="false" autocapitalize="off"')}</div>
+    <div id="zone-row" hidden>${input('zone', w.zone, `placeholder="${w.region?.sample.zone || 'Asia/Shanghai'}" maxlength="96" spellcheck="false" autocapitalize="off"`)}</div>
   </div>
   <p id="method-help"></p>
   <div class="input-row">${input('longitude', w.longitude, 'maxlength="20" spellcheck="false"')}

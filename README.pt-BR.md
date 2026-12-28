@@ -68,8 +68,8 @@ Os colaboradores do FatePal criaram os testes e a comparação. Os motores de c�
 
 ## Três cálculos para conferir no navegador
 
-- [Buscar horários pelos quatro pilares](https://prcrecluse.github.io/fatepal/reverse-bazi/) A 120° de longitude leste, com o relógio em UTC+08:00, todos os minutos das 09:00 às 10:59 de 15 de junho de 1995 produzem os mesmos quatro pilares. 09:37 é uma das possibilidades.
-- [Examinar um palácio de Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/palaces/) No mapa B de FPX-018, o palácio da Carreira não tem estrela principal. Wen Chang com Hua Ke continua ali. Tian Ji e Tian Liang ficam no palácio oposto.
-- [Comparar sistemas de casas](https://prcrecluse.github.io/fatepal/houses/) No exemplo de Taipé, a longitude de Vênus permanece a mesma. Vênus ocupa a casa 3 no sistema de signos inteiros e a casa 2 no de casas iguais a partir do Ascendente.
+- [Buscar horários pelos quatro pilares](https://prcrecluse.github.io/fatepal/pt-br/reverse-bazi/) A 120° de longitude leste, com o relógio em UTC+08:00, todos os minutos das 09:00 às 10:59 de 15 de junho de 1995 produzem os mesmos quatro pilares. 09:37 é uma das possibilidades.
+- [Examinar um palácio de Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/pt-br/palaces/) No mapa B de FPX-018, o palácio da Carreira não tem estrela principal. Wen Chang com Hua Ke continua ali. Tian Ji e Tian Liang ficam no palácio oposto.
+- [Comparar sistemas de casas](https://prcrecluse.github.io/fatepal/pt-br/houses/) No exemplo de Taipé, a longitude de Vênus permanece a mesma. Vênus ocupa a casa 3 no sistema de signos inteiros e a casa 2 no de casas iguais a partir do Ascendente.
 
-Os três links abrem ferramentas em inglês com dados simulados.
+Em Cuiabá, o relógio marcou 23h30 duas vezes em 16 de fevereiro de 2019. Compare os dois instantes antes de escolher um mapa. No exemplo de astrologia ocidental, Mercúrio passa da casa 5 para a 4 por signos inteiros e permanece na 4 por casas iguais. Todos os dados são fictícios.

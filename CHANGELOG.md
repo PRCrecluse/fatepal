@@ -1,5 +1,11 @@
 # Changelog
 
+## Chart studies 1.1.0 for Chart Lab 1.5.0 · 2026-12-28
+
+- All three calculators now include local examples in Japanese, Korean, Indonesian, Vietnamese, Brazilian Portuguese, Spanish, French, German and Italian. The English and Chinese pages remain available. Each of the 36 pages has a Markdown companion.
+- The Las Palmas example explains a skipped minute. Berlin and Cuiabá let readers inspect both UTC instants for a repeated time. Naples keeps an unknown time separate from the two hypothetical inputs.
+- The 1.5.0 app, local MCP tools, existing sample inputs and calculation engines are unchanged.
+
 ## Chart studies 1.0.0 for Chart Lab 1.5.0 · 2026-12-28
 
 - Added [minute-level Four Pillars search](experiments/pillar-reverse/README.md), including named-zone folds, clock gaps, two day boundaries and forward checks.

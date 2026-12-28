@@ -1,8 +1,28 @@
-export const languages = ['en', 'zh-CN', 'zh-TW']
-export const names = ['English', '简体中文', '繁體中文']
-export const paths = ['', 'zh-cn/', 'zh-tw/']
+import ja from './locales/ja.mjs'
+import ko from './locales/ko.mjs'
+import id from './locales/id.mjs'
+import vi from './locales/vi.mjs'
+import ptBR from './locales/pt-BR.mjs'
+import es from './locales/es.mjs'
+import fr from './locales/fr.mjs'
+import de from './locales/de.mjs'
+import it from './locales/it.mjs'
+
+// Add each independent dictionary once. Keep translated tools separate from the three existing guide routes.
+const packs = [ja, ko, id, vi, ptBR, es, fr, de, it]
+const core = [
+  { lang: 'en', name: 'English' }, { lang: 'zh-CN', name: '简体中文' }, { lang: 'zh-TW', name: '繁體中文' },
+]
+const locales = [...core, ...packs]
+export const languages = locales.map((p) => p.lang)
+export const names = locales.map((p) => p.name)
+export const paths = languages.map((lang) => lang === 'en' ? '' : lang.toLowerCase() + '/')
+export const regionalSamples = packs.flatMap((p) => p.region ? [p.region.sample] : [])
+export const notation = (i) => locales[i].notation
 
 export function words(i) {
+  if (!locales[i]) throw Error('Unknown language')
+  if (i >= core.length) return { i, ...locales[i] }
   const t = (...s) => s[i]
   const topic = {
     rollover: t('Day start', '换日时刻', '換日時間'),
@@ -15,7 +35,8 @@ export function words(i) {
     morning: t('09:37 · Travel', '09:37 · 迁移宫', '09:37 · 遷移宮'),
   }
   return {
-    i, t, topic,
+    i, t, topic, timeReference: t('Time reference', '时差依据', '時差依據'),
+    guidePath: paths[i],
     title: t('Zi Wei Dou Shu chart calculator and 12 palaces', '紫微斗数排盘与十二宫查询', '紫微斗數排盤與十二宮查詢'),
     description: t(
       'Calculate a Zi Wei Dou Shu chart in your browser. Inspect all 12 palaces, opposite and trine placements, borrowed stars, brightness and transformations.',

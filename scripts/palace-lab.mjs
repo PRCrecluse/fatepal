@@ -28,6 +28,7 @@ const mark = `<svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34"
 const down = '<svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17"><path d="M10 1v12M4 8l6 6 6-6M2 17h16" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>'
 
 function lessons(w) {
+  if (w.lessons) return w.lessons
   return [
     [
       w.t('Can an empty palace have a transformation?', '空宫为什么也有四化？', '空宮為什麼也有四化？'),
@@ -64,14 +65,15 @@ function lessons(w) {
   ]
 }
 function references(w, root) {
-  const home = root + paths[w.i]
+  const home = root + (w.guidePath || '')
   return [
-    [w.engine, source], [w.guide, link + 'docs/ziwei-palace' + (w.i ? '.zh-CN' : '') + '.md'],
+    [w.engine, source], [w.guide, link + 'docs/ziwei-palace' + (w.guidePath ? '.zh-CN' : '') + '.md'],
     [w.ruleGuide, home + 'ziwei-rules/'], [w.mcp, home + 'local-mcp/'],
     ['MIT', link + 'LICENSE'], ['CC BY 4.0', cc], ['NOTICE', link + 'NOTICE.md'],
   ]
 }
 function conventions(w) {
+  if (w.conventions) return w.conventions
   return w.t(
     'This profile uses Zhongzhou placement and splits leap months in halves. Other schools may use different rules. To check the example, run these commands at the root of the project with Node.js 20 or later and its locked dependencies installed.',
     '本例采用中州派安星，闰月分上下半月处理。其他流派的口径可能不同。复算时使用 Node.js 20 或更高版本，装好锁定依赖后在项目根目录执行。',
@@ -109,13 +111,17 @@ ${urls.map((u, j) => `<link rel="alternate" hreflang="${languages[j]}" href="${u
 <style>${css}</style><script type="application/ld+json">${ld}</script></head>
 <body><a href="#lab" class="skip">${w.skip}</a>
 <header><div class="wrap top"><a class="brand" href="${root}">${mark}FatePal</a>
-<nav aria-label="${w.language}">${languagesNav}</nav><a class="repo" href="${project}">GitHub ↗</a></div>
+<details id="languages"><summary><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="4" ry="8.5"/><path d="M1 10h18"/></svg><span class="sr">${w.language} </span>${names[i]}</summary>
+<nav aria-label="${w.language}">${languagesNav}</nav></details><a class="repo" href="${project}">GitHub ↗</a></div>
 <div class="wrap intro"><div><h1>${w.h1}</h1><p id="headline">${lead(ctx.view, w)}</p></div>
 <div class="hero-actions interactive"><button type="button" id="open" class="gold" aria-haspopup="dialog">${w.enter}</button>
 <button type="button" id="save" title="${w.offlineNote}">${down}${w.offline}</button></div></div></header>
 <main class="wrap" id="lab" tabindex="-1">
 <p class="static no-js">${w.noJS}</p>
 <div class="toolbar"><div id="tools">${controls(ctx, w)}</div><div id="clock">${recipe(ctx, w)}</div></div>
+${w.region ? `<aside id="regional"><details id="regional-note"><summary>${w.region.question}</summary>
+<p>${w.region.answer}</p></details>
+<button type="button" class="interactive text-link" id="try-region">${w.region.start}</button></aside>` : ''}
 <div class="sr" role="status" aria-live="polite" id="live"></div>
 <div id="output">${render(ctx, w)}</div>
 <section class="lesson" id="guide"><h2>${w.methods}</h2>
@@ -142,8 +148,9 @@ function markdown({ ctx, w, root, urls }) {
     groups.forEach((g, k) => {
       const ref = p.pointer + '/' + g
       if (!p[g].length) rows.push([w.group[k], '[]', '—', '—', ref])
-      p[g].forEach((s, n) => rows.push([w.group[k], l.star(s.name), s.brightness || '—',
-        s.transformation || '—', ref + '/' + n]))
+      p[g].forEach((s, n) => rows.push([w.group[k], l.star(s.name),
+        (w.notation ? l.script(s.brightness) : s.brightness) || '—',
+        (w.notation && s.transformation ? l.type(s.transformation) : s.transformation) || '—', ref + '/' + n]))
     })
     return ['### ' + w[roles[j]] + ' · ' + l.full(p) + ' · ' + p.stem + p.branch,
       w.age + ' · ' + p.decadeAges.join('–'), table(rows)].join('\n\n')
@@ -159,6 +166,7 @@ function markdown({ ctx, w, root, urls }) {
     '## ' + w.four, w.nativeNote, ...details,
     w.source + ' · ' + v.reading.sourcePointer, w.rule + ' · ' + v.reading.rule,
     '## ' + w.compare, table([[w.side, 'A', 'B'], ...pairRows(ctx, w)]),
+    ...(w.region ? ['## ' + w.region.question, w.region.answer] : []),
     '## ' + w.methods, ...lessons(w).map(([q, a]) => '### ' + q + '\n\n' + a),
     '## ' + w.reproducible, conventions(w), '~~~sh\n' + command + '\n~~~',
     '## ' + w.fields, w.rawNote, table([[w.field, w.value], ...v.evidence.fields.map((f) => [f.pointer, JSON.stringify(f.value)])]),
@@ -171,6 +179,21 @@ function markdown({ ctx, w, root, urls }) {
 export async function buildPalaceLab(out, root = 'https://prcrecluse.github.io/fatepal/') {
   const base = new URL(root.endsWith('/') ? root : root + '/').href
   const urls = paths.map((path) => base + path + 'palaces/')
+  assert.equal(new Set(urls).size, languages.length)
+  const baseline = words(0)
+  for (const i of languages.keys()) {
+    const w = words(i)
+    for (const key of Object.keys(baseline)) {
+      if (typeof baseline[key] === 'string' && key !== 'guidePath')
+        assert.ok(typeof w[key] === 'string' && w[key].trim(), languages[i] + '.' + key)
+    }
+    for (const key of Object.keys(baseline.topic)) assert.ok(w.topic[key]?.trim(), languages[i] + '.' + key)
+    assert.equal(w.group.length, groups.length)
+    if (w.notation) {
+      assert.ok(w.lead && w.explain && w.conventions && w.lessons?.length)
+      for (const [q, a] of w.lessons) assert.ok(q && a)
+    }
+  }
   const bundle = await build({
     absWorkingDir: dir, entryPoints: ['web/palace-lab/client.mjs'],
     bundle: true, format: 'iife', platform: 'browser', write: false, metafile: true,

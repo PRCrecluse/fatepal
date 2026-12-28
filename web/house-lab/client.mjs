@@ -1,10 +1,10 @@
 // No URL state, browser storage, network requests, clipboard writes or geolocation.
 import { compareHouses, traceBody } from '../../experiments/house-comparison/index.mjs'
-import { locales, words, bodies } from './copy.mjs'
+import { bodies } from './bodies.mjs'
 import { wheel, nameOf, deg } from './graphics.mjs'
 import { inputOf, presets, placements, summary, stamp, explain, raw, cusps } from './report.mjs'
 
-const w = words(locales.indexOf(document.documentElement.lang))
+const w = __HOUSE_WORDS__
 const cases = __HOUSE_CASES__
 const by = (id) => document.getElementById(id)
 const all = (css) => document.querySelectorAll(css)
@@ -121,7 +121,7 @@ function compute(q, key = '') {
     (report.changes?.changed.find((x) => x.body === 'Venus')?.body ??
       report.changes?.changed[0]?.body ??
       'Venus')
-  displayBody(initial)
+  displayBody(w.localCases[key]?.focus ?? initial)
   by('announce').textContent =
     (has ? w.changed + ' ' + n + ' / 10' : w.sky) + '. ' + by('announce').textContent
   markSample(key)
@@ -136,7 +136,7 @@ function load(key, scroll = false) {
     ? presets[key]
     : Object.hasOwn(cases, key)
       ? cases[key]
-      : null
+      : w.localCases[key]?.row
   if (!row) {
     stale()
     fail('sample')
@@ -155,7 +155,8 @@ function load(key, scroll = false) {
 }
 // Restrict decimal notation, including the minus sign used in the help text.
 function coordinate(id, limit) {
-  const s = by(id).value.trim().replace(/^−/, '-')
+  const source = by(id).value.trim().replace(/^−/, '-')
+  const s = w.decimalComma ? source.replace(',', '.') : source
   if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return null
   const value = Number(s)
   return Number.isFinite(value) && Math.abs(value) <= limit ? value : null
@@ -218,6 +219,29 @@ by('select-json').addEventListener('click', () => {
   const selection = window.getSelection()
   selection.removeAllRanges()
   selection.addRange(range)
+})
+const langToggle = by('language-toggle')
+const languages = by('languages')
+function toggleLanguage(open) {
+  langToggle.setAttribute('aria-expanded', String(open))
+  languages.classList.toggle('expanded', open)
+}
+langToggle.addEventListener('click', () =>
+  toggleLanguage(langToggle.getAttribute('aria-expanded') !== 'true'),
+)
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.languages')) toggleLanguage(false)
+})
+document.addEventListener('focusin', (event) => {
+  if (languages.classList.contains('expanded') && !event.target.closest('.languages'))
+    toggleLanguage(false)
+})
+matchMedia('(max-width:960px)').addEventListener('change', () => toggleLanguage(false))
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && languages.classList.contains('expanded')) {
+    toggleLanguage(false)
+    langToggle.focus()
+  }
 })
 window.addEventListener('pagehide', () => load('taipei'))
 window.addEventListener('pageshow', (e) => {

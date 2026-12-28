@@ -1,4 +1,5 @@
 // Shared by the static example and the offline browser. Keep the full natal root in memory only.
+import { notation, regionalSamples } from './copy.mjs'
 import { cases } from '../../src/cases.mjs'
 import { offsetText } from '../../src/index.mjs'
 import { createZiweiPalaceReader } from '../../src/ziwei-palace.mjs'
@@ -43,7 +44,23 @@ Object.assign(simple, {
   廟: '庙', 金四局: '金四局',
 })
 const latin = (name) => minor[name] || aux[name] || starName(name)
+// Use Pinyin together with the exact characters when a Latin-script locale requests it.
+// Keep values in the evidence table untouched, even where the display uses a modern spelling.
+const roman = (name) => name === '華蓋' ? 'Hua Gai' : latin(name)
+function localLabels(style) {
+  const { palace, full, separator } = style
+  const script = style.script ?? ((name) => name)
+  const star = style.star ?? ((name) => roman(name) + ' ' + name)
+  const main = (p, fallback) => p.majorStars.map((s) => star(s.name)).join(separator) || fallback
+  const type = style.type ?? ((k) => 'Hua ' + ({ 祿: 'Lu', 權: 'Quan', 科: 'Ke', 忌: 'Ji' })[k])
+  const change = style.change ?? ((t) => style.pinyin ? roman(t.star) + ' · ' + type(t.type) : script(t.star) + type(t.type))
+  const message = (names) => names.map(style.phrase ?? (style.pinyin ? roman : script)).join(separator)
+  return { script, palace, full, star, main, type, change, message, original: style.original || style.pinyin }
+}
+
 export function labels(i) {
+  const style = notation(i)
+  if (style) return localLabels(style)
   const script = (name) => i === 1 ? simple[name] || name : name
   const palace = (p) => i === 0 ? p.english : script(p.name)
   const full = (p) => {
@@ -55,7 +72,7 @@ export function labels(i) {
   const main = (p, fallback) => p.majorStars.map((s) => star(s.name)).join(i ? '、' : ' · ') || fallback
   const type = (k) => i ? '化' + script(k) : 'Hua ' + ({ 祿: 'Lu', 權: 'Quan', 科: 'Ke', 忌: 'Ji' })[k]
   const change = (t) => i ? script(t.star) + type(t.type) : latin(t.star) + ' · ' + type(t.type)
-  return { script, palace, full, star, main, type, change, english: i === 0 }
+  return { script, palace, full, star, main, type, change, original: i === 0 }
 }
 
 function prepare(input) {
@@ -74,7 +91,7 @@ function prepare(input) {
 }
 
 export function sample(id) {
-  const item = allSamples.find((v) => v.id === id)
+  const item = allSamples.find((v) => v.id === id) || regionalSamples.find((v) => v.id === id)
   if (!item) throw Error('Unknown example')
   const a = prepare(item.a)
   try {
