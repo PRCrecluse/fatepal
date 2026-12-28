@@ -6,6 +6,10 @@
 
 FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。想知道兩份命盤為什麼不同，先固定其他條件，只改動一項設定。你可以逐欄查看差異，或開啟其中一張命盤，查閱各章引用的星曜、宮位與干支。
 
+[**產生個人命盤報告**](https://prcrecluse.github.io/fatepal/zh-tw/personal-report/) · [輸入時間與地點排出三張命盤](https://prcrecluse.github.io/fatepal/#view=reader&lang=zh-TW) · [用原始碼重算](docs/personal-report.md)
+
+回想一次工作交接、一個約定或一天裡的空檔。報告會從三張命盤分別提問，提出另一種可能，並列出引用的欄位。可填入一個時間，也可保留兩組設定做比較。資料在裝置上計算，亦可[用本機 MCP 讀取報告](docs/local-personal-report.md)。
+
 [逐欄篩選三盤對照資料](https://prcrecluse.github.io/fatepal/zh-tw/data/) · [48 筆四柱輸入檢查](https://prcrecluse.github.io/fatepal/zh-tw/data/four-pillars/) · [重現步驟](docs/data-pages.md)
 
 [查詢十神、藏干與納音](https://prcrecluse.github.io/fatepal/zh-tw/pillars/) · [35 個紫微斗數範例](experiments/ziwei/README.md)
@@ -17,6 +21,14 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 - [整宮制與等宮制比較](https://prcrecluse.github.io/fatepal/zh-tw/houses/)　臺北範例中，金星的黃經維持在 4.42743609°。把第一宮宮頭從上升星座的起點改為上升點，金星就從第 3 宮改落第 2 宮。
 
 請參閱[計算步驟](docs/chart-studies.zh-TW.md)，以模擬資料重算三個範例。
+
+## 為什麼只查整點會找不到這組四柱？
+
+2024 年 2 月 4 日，採東經 120°、UTC+08:00、鐘錶時間及子初換日，曆表記載的立春時刻為 16:27:07。每分鐘取第 0 秒，**16:28 至 16:59** 這 32 筆都符合甲辰 丙寅 戊戌 庚申。只查整點會全部漏掉。[核對這段時間與前後一分鐘](experiments/clock-resolution/README.zh-TW.md)，或從[兩種取時和兩種換日設定](experiments/clock-settings/README.md)查出日柱改變的原因。
+
+[三組 Hugging Face 測試資料](huggingface/studies/README.md)分別收錄 73 筆反查請求、1,500 筆紫微宮位紀錄及 2,880 筆行星落宮比較。
+
+[本機 MCP 的三項工具](docs/local-chart-studies.md)可直接反查四柱、核對紫微十二宮及比較宮制。以原始碼啟動時，可分別啟用這三項工具與個人報告，兩者都啟用時共 11 項。已發布的本機套件保留 7 項，公開範例服務保留 12 項。
 
 ## 如何透過 MCP 在本機排八字、查紫微命盤？
 

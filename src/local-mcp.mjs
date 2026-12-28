@@ -94,15 +94,41 @@ function session(appVersion, tools, runTool) {
   }
 }
 
+// Both optional groups are excluded from the seven-tool release.
+function extrasRequested() {
+  const options = process.argv.slice(3)
+  return (
+    process.argv[2] === '--allow-local-inputs' &&
+    options.length > 0 && options.length <= 2 &&
+    new Set(options).size === options.length &&
+    options.every((v) => v === '--allow-personal-reports' || v === '--allow-chart-studies')
+  )
+}
+const optionalTools = typeof FATEPAL_SEVEN_TOOL_KIT === 'undefined' && (async () => {
+  const options = process.argv.slice(3)
+  const base = options.includes('--allow-personal-reports')
+    ? await import('./local-personal-report.mjs')
+    : await import('./local-tools.mjs')
+  if (!options.includes('--allow-chart-studies')) return base
+  const { withChartStudies } = await import('./local-chart-studies.mjs')
+  return withChartStudies(base)
+})
 async function main() {
-  if (process.argv.length !== 3 || process.argv[2] !== '--allow-local-inputs') {
+  if (
+    (typeof FATEPAL_SEVEN_TOOL_KIT !== 'undefined' || !extrasRequested()) &&
+    (process.argv.length !== 3 || process.argv[2] !== '--allow-local-inputs')
+  ) {
     process.stderr.write(
       'Local tools are off. Enable only with a trusted client using --allow-local-inputs.\n',
     )
     process.exitCode = 2
     return
   }
-  const { tools, runTool } = await import('./local-tools.mjs')
+  const { tools, runTool } =
+    (typeof FATEPAL_SEVEN_TOOL_KIT === 'undefined' &&
+      extrasRequested() &&
+      (await optionalTools())) ||
+    (await import('./local-tools.mjs'))
   const { appVersion } = await import('./index.mjs')
   const handle = session(appVersion, tools, runTool)
   const buffer = Buffer.alloc(maxBytes)

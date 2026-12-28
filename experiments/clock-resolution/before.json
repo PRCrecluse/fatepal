@@ -1,0 +1,10 @@
+{
+  "pillars": "癸卯 乙丑 戊戌 庚申",
+  "from": "2024-01-01T00:00",
+  "to": "2024-12-31T23:59",
+  "longitude": 120,
+  "offset": 8,
+  "solar": false,
+  "midnight": false,
+  "probe": "2024-02-04T16:35"
+}

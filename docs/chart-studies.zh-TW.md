@@ -1,5 +1,7 @@
 # 用三個範例核對命盤
 
+[整點反查漏掉的 32 分鐘](../experiments/clock-resolution/README.zh-TW.md)可逐分鐘排盤核對。另見[三組 Hugging Face 測試資料](../huggingface/studies/README.md)。
+
 [English](chart-studies.md) · [简体中文](chart-studies.zh-CN.md) · [專案首頁](../README.zh-TW.md)
 
 以下使用模擬資料。您可以直接開啟線上工具，也可以先在專案根目錄使用 Node.js 20 或更新版本執行 `npm ci --ignore-scripts`，之後就能離線重算。請勿在公開範例中填入個人的出生資料。

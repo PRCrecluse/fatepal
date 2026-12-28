@@ -6,6 +6,10 @@
 
 FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对照工具。固定出生时间、时差和坐标，每次只改一个条件，就能看到哪些字段变化。比较结果可以下载成 JSON，三套中文解读各有 13 章，每章都能展开核对依据。
 
+[**生成个人命盘报告**](https://prcrecluse.github.io/fatepal/zh-cn/personal-report/) · [输入时间和地点排三盘](https://prcrecluse.github.io/fatepal/#view=reader&lang=zh-CN) · [从源码复算](docs/personal-report.md)
+
+选一次工作交接、一份约定或一天里的空闲时间。报告会从三张盘分别提问，给出另一种可能，并列出引用字段。可以只填一种时间，也可保留两套条件做对照。资料在本机计算，还可以[用本机 MCP 读取报告](docs/local-personal-report.md)。
+
 [逐项筛选三盘对照数据](https://prcrecluse.github.io/fatepal/zh-cn/data/) · [48 条四柱录入校验](https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/) · [复算步骤](docs/data-pages.md)
 
 [查十神、藏干与纳音](https://prcrecluse.github.io/fatepal/zh-cn/pillars/) · [35 个紫微斗数实例](experiments/ziwei/README.md)
@@ -17,6 +21,14 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 - [整宫制与等宫制对照](https://prcrecluse.github.io/fatepal/zh-cn/houses/)　台北示例中，金星的黄经保持 4.42743609°。把第一宫宫头从上升星座起点改到上升点，金星便从第 3 宫变到第 2 宫。
 
 用[复算说明](docs/chart-studies.zh-CN.md)核对三个合成案例。
+
+## 为什么按整点反查四柱会查不到？
+
+2024 年 2 月 4 日，在东经 120°、UTC+08:00、钟表时间、子初换日的条件下，历表给出的立春时刻为 16:27:07。每分钟取第 0 秒，甲辰 丙寅 戊戌 庚申在 **16:28 至 16:59** 命中 32 次，整点取样会全部错过。[复核区间和两侧的分钟](experiments/clock-resolution/README.zh-CN.md)，或用[两种取时、两种换日](experiments/clock-settings/README.md)查出日柱改变的原因。
+
+[三组 Hugging Face 测试数据](huggingface/studies/README.md)分别收录 73 个反查请求、1,500 条紫微宫位记录和 2,880 项行星落宫对照。
+
+[本机 MCP 三项工具](docs/local-chart-studies.md)可以直接反查四柱、核对紫微十二宫和对照宫制。源码可分别启用三项工具和个人报告，两组都选时共有 11 项。已发布的本机包保留 7 项，公开示例服务保留 12 项。
 
 ## 如何用 MCP 在本机排八字、查紫微命盘？
 

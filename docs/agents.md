@@ -1,5 +1,9 @@
 # Local MCP server for chart comparisons
 
+To ask a question about one known birth minute or two alternative settings, use the [optional personal report tool](local-personal-report.md). It requires a separate opt-in from a source checkout. The example server below accepts synthetic inputs only.
+
+To reverse four pillars, inspect all twelve Zi Wei palaces or compare house systems from a local client, [enable the three chart studies](local-chart-studies.md). Read the privacy note before sharing exact times with a client.
+
 FatePal Chart Lab MCP 1.5.0 exposes twelve read-only tools over stdio. They operate on 168 synthetic pairs, 48 Four Pillars checks and 17 birth time ranges. All three datasets are at version 1.0.0. The server accepts published IDs, fixed options, rule IDs, clock minutes within a sample and observation numbers. Personal birth details, file paths, network destinations and free-form prompts are outside its input schema.
 
 For a supplied time, use the [separate local server](local-mcp.md). It accepts custom inputs only when explicitly enabled. It adds no tools to this server or to the desktop extension. Start with [15 synthetic examples](https://prcrecluse.github.io/fatepal/local-mcp/) and use a trusted client. The client may retain or forward your requests and results.

@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildReverseLab } from './reverse-lab.mjs'
 import { buildPalaceLab } from './palace-lab.mjs'
+import { buildReportSite } from './report-site.mjs'
 import { buildHouseLab } from './house-lab.mjs'
 import { buildLocalSite } from './local-site.mjs'
 import { buildZiweiConstraints } from './ziwei-constraints.mjs'
@@ -31,7 +32,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root)]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root), ...await buildReportSite(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -100,6 +101,9 @@ const tr = ids
   })
   .join('')
 const extra = `<section class="reference" id="examples" lang="en">
+<h2 id="personal-report">Can I compare two chart readings for the same question?</h2>
+<p>Choose a handover, a promise or a break in the day. In FPX-018 the switch from midnight to 23:00 changes the stars used for the Career reading. Wen Chang still carries Hua Ke in both charts. Inspect the evidence and save the report as Markdown or JSON.</p>
+<p><a href="personal-report/">Create a personal report</a> · <a lang="zh-CN" href="zh-cn/personal-report/">生成个人命盘报告</a> · <a lang="zh-TW" href="zh-tw/personal-report/">產生個人命盤報告</a> · <a href="${project}/blob/main/docs/local-personal-report.md">Try the optional local MCP tool</a></p>
 <h2>Seven worked chart comparisons</h2>
 <p>Each FatePal pair changes one input. FPX-001 compares midnight with a 23:00 day boundary at 23:55 on 29 February 2024, UTC+08:00. The day pillar changes from 癸亥 to 甲子. The hour pillar stays 甲子. The same moment and coordinates give the same Western Ascendant, 237.9188°.</p>
 <div class="table" tabindex="0" role="region" aria-label="Case results"><table><thead><tr><th>Case</th><th>Method</th><th>Field</th><th>A</th><th>B</th></tr></thead><tbody>${tr}</tbody></table></div>
@@ -127,12 +131,15 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="solar-experiments">Can true solar time change the hour pillar?</h2>
 <p>For the 24 pairs of repeated local times, the hour pillars agree in all 24 using civil time. Recalculate both sides with apparent solar time and the hour pillars differ in 12 pairs. The Life palace branch in Zi Wei Dou Shu differs in the same 12 pairs.</p>
 <p><a href="solar-time/">Explore 144 comparisons</a> · <a href="zh-cn/solar-time/" lang="zh-CN">真太阳时与时柱对照</a> · <a href="zh-tw/solar-time/" lang="zh-TW">真太陽時與時柱對照</a></p>
+<p>For the other 24 cases, swap clocks with each day boundary held fixed. In FPX-036, 23:04 becomes 22:29:46 in BaZi and 22:29:47 in Zi Wei. Only the 23:00 boundary changes the day between the two settings. <a href="${project}/blob/main/experiments/clock-settings/README.md">Reproduce all four settings</a>.</p>
 <h2 id="birth-time">Which chart fields change if my birth time is approximate?</h2>
 <p>Across 22:45 to 23:15 in the Shanghai example, six of twelve labels stay fixed with a 23:00 day boundary. Nine stay fixed if the day starts at midnight. Move a minute at a time to compare 39 reading chapters, or try a daylight saving gap and a repeated local hour.</p>
 <p><a href="birth-time/">Birth time range calculator</a> · <a href="zh-cn/birth-time/" lang="zh-CN">出生时间范围对照</a> · <a href="zh-tw/birth-time/" lang="zh-TW">出生時段比對</a> · <a href="birth-time/#FPW-016">One second across the day boundary</a></p>
 <h2 id="mcp-minute">Can an MCP server tell the two occurrences of 01:30 apart?</h2>
 <p>Yes. The New York example returns two UTC instants, two offsets and two JSON pointers for the same clock label. Preview the evidence and download the exact stdio request. The server accepts only public examples.</p>
 <p><a href="mcp/">BaZi and Zi Wei Dou Shu MCP examples</a> · <a href="zh-cn/mcp/" lang="zh-CN">八字与紫微斗数 MCP 工具</a> · <a href="zh-tw/mcp/" lang="zh-TW">八字與紫微斗數 MCP 工具</a> · <a href="birth-time/cases/index.json">Case files and SHA-256</a></p>
+<h2 id="minute-search">Can a search over whole hours miss the correct Four Pillars?</h2>
+<p>On 4 February 2024 at UTC+08:00, the calendar places Lichun at 16:27:07. Sampling civil time at second zero of each minute gives 甲辰 丙寅 戊戌 庚申 from 16:28 to 16:59. All 32 samples fall between hourly checks. <a href="${project}/blob/main/experiments/clock-resolution/README.md">Check each endpoint</a> or <a href="${project}/blob/main/huggingface/studies/README.md">build the three Hugging Face test splits</a>.</p>
 <h2 id="chart-studies">Can I recover a minute or explain a missing placement?</h2>
 <p><a href="reverse-bazi/">Reverse the Four Pillars</a>. At UTC+08:00 on 15 June 1995, 09:00 and 09:37 produce the same four pillars. Search every minute and verify the ends of the interval.</p>
 <p><a href="palaces/">Inspect a Zi Wei palace</a>. FPX-018 B has no principal star in Career. Follow Wen Chang and its transformation, then check which stars belong to the opposite palace.</p>
@@ -176,11 +183,17 @@ const top = `<title>${title}</title>
 <meta property="og:description" content="${description}"><meta property="og:image" content="${root}comparison.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>.reference{margin:24px auto 36px;width:min(1140px,92%);font-size:15px;line-height:1.75;color:#354f45}.reference h2{margin-top:26px;font-weight:500}.reference p{margin:10px 0;max-width:920px}.reference table{margin:7px 0;background:#fffefb}.reference table th,.reference table td{border-bottom:1px solid #e2e4da;padding:10px 16px;color:#19463b}.reference thead{background:#e9eee5}.reference .table{border-radius:12px}@media print{.reference{display:none}}</style>`
+<style>.reports-entry{margin-top:10px;font-size:14px;line-height:1.65}
+.reports-entry a{color:#175748;display:none;text-decoration:underline;text-underline-offset:4px}
+html[lang="en"] .reports-entry a[lang="en"],html[lang="zh-CN"] .reports-entry a[lang="zh-CN"],html[lang="zh-TW"] .reports-entry a[lang="zh-TW"]{display:inline-block}
+@media print{.reports-entry{display:none}}
+.reference{margin:24px auto 36px;width:min(1140px,92%);font-size:15px;line-height:1.75;color:#354f45}.reference h2{margin-top:26px;font-weight:500}.reference p{margin:10px 0;max-width:920px}.reference table{margin:7px 0;background:#fffefb}.reference table th,.reference table td{border-bottom:1px solid #e2e4da;padding:10px 16px;color:#19463b}.reference thead{background:#e9eee5}.reference .table{border-radius:12px}@media print{.reference{display:none}}</style>`
 const html = read('dist/index.html')
   .replace('<html lang="zh-CN">', '<html lang="en">')
   .replace(/<title>.*?<\/title>\s*<meta name="description".*?>/, () => top)
   .replace('<footer>', () => extra + '<footer>')
+  .replace(/<p id="lede">[^<]*<\/p>/, (lead) => lead +
+    '<div class="reports-entry"><a lang="en" href="personal-report/">Create a personal chart report →</a><a lang="zh-CN" href="zh-cn/personal-report/">生成个人命盘报告 →</a><a lang="zh-TW" href="zh-tw/personal-report/">產生個人命盤報告 →</a></div>')
   .replace(
     '<body>',
     '<body><noscript><style>header,#lab,#reader{display:none}</style><h1 style="width:92%;max-width:1140px;margin:30px auto">FatePal Chart Lab</h1></noscript>',
@@ -198,6 +211,18 @@ save(
   `# FatePal Chart Lab
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
+
+## Personal reports and clock settings
+
+- [Personal chart report](${root}personal-report/index.md)
+- [个人命盘报告](${root}zh-cn/personal-report/index.md)
+- [個人命盤報告](${root}zh-tw/personal-report/index.md)
+- [Inspect the report API and example inputs](${project}/blob/main/docs/personal-report.md)
+- [Four Pillars, Zi Wei palaces and house systems via local MCP](${project}/blob/main/docs/local-chart-studies.md)
+- [Local reports via an explicit MCP option](${project}/blob/main/docs/local-personal-report.md)
+- [FPX-036 and FPX-048 under four clock settings](${project}/blob/main/experiments/clock-settings/README.md)
+- [The 32 minutes an hourly search can miss](${project}/blob/main/experiments/clock-resolution/README.md)
+- [Chart Studies for Hugging Face Datasets](${project}/blob/main/huggingface/studies/README.md)
 
 ## Three chart studies
 

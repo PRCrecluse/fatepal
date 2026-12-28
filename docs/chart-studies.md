@@ -1,5 +1,7 @@
 # Three ways to check a chart in FatePal
 
+[Check the 32-minute interval](../experiments/clock-resolution/README.md) where an hourly search returns no match. For the three studies as test splits, see [Chart Studies for Hugging Face](../huggingface/studies/README.md).
+
 [简体中文](chart-studies.zh-CN.md) · [繁體中文](chart-studies.zh-TW.md) · [Project](../README.md)
 
 The examples below use synthetic times. They distinguish three different questions. Can several inputs give the same result? Where is a cited star on the original chart? Which convention changes a house number?

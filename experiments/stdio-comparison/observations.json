@@ -30,7 +30,7 @@
     }
   },
   "sources": {
-    "src/local-mcp.mjs": "5e85b513ab697896a040e7e1ed07c90ed2fb75f3829196462b9a3eb5f467cbc0",
+    "src/local-mcp.mjs": "17ec075fcc05dd7ef8112cdc06661152b3c1c7a1055408f8042013014ef54aba",
     "src/local-tools.mjs": "cb0b9089d9dfc4b8154680b6c9cf7c187bacc7b9affebdfd3d9bb88860d74d69",
     "package-lock.json": "cceeb1c7311d302cc518e1509db8129555312cb620f1ee52e601d7221fed0bbc"
   },

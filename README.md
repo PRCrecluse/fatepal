@@ -6,6 +6,10 @@
 
 **FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu (Ziwei) and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
 
+[**Create a personal chart report**](https://prcrecluse.github.io/fatepal/personal-report/) · [Calculate all three charts](https://prcrecluse.github.io/fatepal/#view=reader&lang=en) · [Reproduce the report from source](docs/personal-report.md)
+
+Pick a question about work, an agreement or the pace of a day. A report compares the three charts, offers an alternative explanation and shows the fields each reading uses. Keep one birth time or compare two settings on your device. [Connect a local MCP client](docs/local-personal-report.md) to read the result as Markdown and structured data.
+
 [Explore 168 paired cases](docs/cases.md) · [Look up 147 rules](docs/rules.md) · [Use the JavaScript API](docs/api.md) · [Connect an MCP client](docs/agents.md)
 
 [Open FPX-001 in the browser](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en) · [Compare the New York clock rollback](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) · [Watch a rising sign change](https://prcrecluse.github.io/fatepal/#case=FPX-099&lang=en)
@@ -21,6 +25,18 @@
 - [Whole-sign and equal houses](https://prcrecluse.github.io/fatepal/houses/) In the Taipei example, Venus moves from house 3 to house 2 when the first cusp shifts from the start of the rising sign to the Ascendant. The planet stays at 4.42743609°.
 
 Run the [three reproducible checks](docs/chart-studies.md) from a source checkout. All examples use synthetic inputs.
+
+## Can a Four Pillars search miss all matching minutes?
+
+Yes. On 4 February 2024 at UTC+08:00, with civil time, 120° E and a 23:00 day boundary, sampling at second zero of each minute gives 甲辰 丙寅 戊戌 庚申 from **16:28 through 16:59**. All 32 samples fall between hourly checks. The calendar marks the transition at 16:27:07. [Verify both endpoints and their neighbors](experiments/clock-resolution/README.md). For a different kind of boundary, [compare civil time and apparent solar time using two day starts](experiments/clock-settings/README.md).
+
+The [Chart Studies dataset](huggingface/studies/README.md) lets you check 73 reverse queries, 1,500 Zi Wei palace records and 2,880 planet placements separately with Hugging Face Datasets.
+
+For a [BaZi or Zi Wei MCP client](docs/local-chart-studies.md), run the three studies directly from source. With both optional groups enabled you get 11 tools. The downloadable local package keeps its seven tools and the public server keeps its 12 example tools.
+
+```sh
+node src/local-mcp.mjs --allow-local-inputs --allow-chart-studies < examples/local-chart-studies.jsonl
+```
 
 ## Can a BaZi or Zi Wei Dou Shu MCP server read a custom chart?
 

@@ -1,0 +1,778 @@
+{
+  "profile": "clock-resolution/1",
+  "source": {
+    "package": "@openfate/bazi-mcp",
+    "version": "0.8.0",
+    "project": "https://github.com/openfate-ai/openfate-mcp",
+    "commit": "610e1ede20f245992b64cdfe11660e7d6a124d74",
+    "engine": "@openfate/bazi-engine@2.2.0",
+    "attribution": "OpenFate.ai · OpenFate Engineering",
+    "codeLicense": "MIT",
+    "hostTimeZone": "UTC",
+    "node": "26.13.1",
+    "typescript": "5.9.3"
+  },
+  "note": "The three complete JSON-RPC exchanges retain original IDs. SHA-256 covers each original one-line UTF-8 response including LF. The 34-row index includes the 16:35 exchange.",
+  "exchanges": {
+    "before": {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "reverse_bazi_to_solar_times",
+          "arguments": {
+            "bazi": "癸卯 乙丑 戊戌 庚申",
+            "startYear": 2024,
+            "endYear": 2024,
+            "dayBoundaryMode": "ZI_HOUR_23",
+            "limit": 100
+          }
+        },
+        "id": 3
+      },
+      "reply": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"data\": {\n    \"matches\": [\n      {\n        \"solarDateTime\": \"2024-02-04 15:00:00\",\n        \"pillars\": {\n          \"year\": \"癸卯\",\n          \"month\": \"乙丑\",\n          \"day\": \"戊戌\",\n          \"hour\": \"庚申\"\n        }\n      },\n      {\n        \"solarDateTime\": \"2024-02-04 16:00:00\",\n        \"pillars\": {\n          \"year\": \"癸卯\",\n          \"month\": \"乙丑\",\n          \"day\": \"戊戌\",\n          \"hour\": \"庚申\"\n        }\n      }\n    ],\n    \"note\": \"Reverse lookup is based on clock-time pillars. For final chart accuracy, recalculate with birth longitude, timezone, and True Solar Time.\"\n  },\n  \"attribution\": {\n    \"brand\": \"OpenFate.ai\",\n    \"url\": \"https://openfate.ai\",\n    \"engine\": \"@openfate/bazi-engine\",\n    \"trueSolarTimeEngine\": \"@openfate/true-solar-time\",\n    \"languages\": [\n      \"English\",\n      \"简体中文\",\n      \"繁體中文\",\n      \"日本語\"\n    ]\n  }\n}"
+            }
+          ],
+          "structuredContent": {
+            "data": {
+              "matches": [
+                {
+                  "solarDateTime": "2024-02-04 15:00:00",
+                  "pillars": {
+                    "year": "癸卯",
+                    "month": "乙丑",
+                    "day": "戊戌",
+                    "hour": "庚申"
+                  }
+                },
+                {
+                  "solarDateTime": "2024-02-04 16:00:00",
+                  "pillars": {
+                    "year": "癸卯",
+                    "month": "乙丑",
+                    "day": "戊戌",
+                    "hour": "庚申"
+                  }
+                }
+              ],
+              "note": "Reverse lookup is based on clock-time pillars. For final chart accuracy, recalculate with birth longitude, timezone, and True Solar Time."
+            },
+            "attribution": {
+              "brand": "OpenFate.ai",
+              "url": "https://openfate.ai",
+              "engine": "@openfate/bazi-engine",
+              "trueSolarTimeEngine": "@openfate/true-solar-time",
+              "languages": [
+                "English",
+                "简体中文",
+                "繁體中文",
+                "日本語"
+              ]
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 3
+      },
+      "responseSHA256": "336e1829a1293bae8d44150368f243b18d04d3c9482ca2b91c15c626be2dc8b3"
+    },
+    "after": {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "reverse_bazi_to_solar_times",
+          "arguments": {
+            "bazi": "甲辰 丙寅 戊戌 庚申",
+            "startYear": 2024,
+            "endYear": 2024,
+            "dayBoundaryMode": "ZI_HOUR_23",
+            "limit": 100
+          }
+        },
+        "id": 4
+      },
+      "reply": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"data\": {\n    \"matches\": [],\n    \"note\": \"Reverse lookup is based on clock-time pillars. For final chart accuracy, recalculate with birth longitude, timezone, and True Solar Time.\"\n  },\n  \"attribution\": {\n    \"brand\": \"OpenFate.ai\",\n    \"url\": \"https://openfate.ai\",\n    \"engine\": \"@openfate/bazi-engine\",\n    \"trueSolarTimeEngine\": \"@openfate/true-solar-time\",\n    \"languages\": [\n      \"English\",\n      \"简体中文\",\n      \"繁體中文\",\n      \"日本語\"\n    ]\n  }\n}"
+            }
+          ],
+          "structuredContent": {
+            "data": {
+              "matches": [],
+              "note": "Reverse lookup is based on clock-time pillars. For final chart accuracy, recalculate with birth longitude, timezone, and True Solar Time."
+            },
+            "attribution": {
+              "brand": "OpenFate.ai",
+              "url": "https://openfate.ai",
+              "engine": "@openfate/bazi-engine",
+              "trueSolarTimeEngine": "@openfate/true-solar-time",
+              "languages": [
+                "English",
+                "简体中文",
+                "繁體中文",
+                "日本語"
+              ]
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 4
+      },
+      "responseSHA256": "917e9b8d7519aae74f5c5bb39cb22dee9fe66d8d5114938166c6c14d860b253a"
+    },
+    "forward": {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "calculate_bazi_chart",
+          "arguments": {
+            "year": 2024,
+            "month": 2,
+            "day": 4,
+            "hour": 16,
+            "minute": 35,
+            "second": 0,
+            "gender": "female",
+            "timezone": 8,
+            "dstOffset": 0,
+            "longitude": 120,
+            "enableTrueSolarTime": false,
+            "dayBoundaryMode": "ZI_HOUR_23",
+            "calendarType": "solar"
+          }
+        },
+        "id": 19
+      },
+      "reply": {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"data\": {\n    \"chart\": {\n      \"pillars\": {\n        \"year\": {\n          \"stem\": \"甲\",\n          \"branch\": \"辰\",\n          \"element\": \"wood\",\n          \"ganZhi\": \"甲辰\",\n          \"stemPolarity\": \"yang\",\n          \"stemTenGod\": \"七杀\",\n          \"branchElement\": \"earth\",\n          \"hiddenStems\": [\n            {\n              \"stem\": \"戊\",\n              \"element\": \"earth\",\n              \"polarity\": \"yang\",\n              \"tenGod\": \"比肩\",\n              \"isMain\": true\n            },\n            {\n              \"stem\": \"乙\",\n              \"element\": \"wood\",\n              \"polarity\": \"yin\",\n              \"tenGod\": \"正官\",\n              \"isMain\": false\n            },\n            {\n              \"stem\": \"癸\",\n              \"element\": \"water\",\n              \"polarity\": \"yin\",\n              \"tenGod\": \"正财\",\n              \"isMain\": false\n            }\n          ],\n          \"naYin\": \"覆灯火\",\n          \"xun\": \"甲辰\",\n          \"voidBranches\": [\n            \"寅\",\n            \"卯\"\n          ],\n          \"growthStage\": \"冠带\"\n        },\n        \"month\": {\n          \"stem\": \"丙\",\n          \"branch\": \"寅\",\n          \"element\": \"fire\",\n          \"ganZhi\": \"丙寅\",\n          \"stemPolarity\": \"yang\",\n          \"stemTenGod\": \"偏印\",\n          \"branchElement\": \"wood\",\n          \"hiddenStems\": [\n            {\n              \"stem\": \"甲\",\n              \"element\": \"wood\",\n              \"polarity\": \"yang\",\n              \"tenGod\": \"七杀\",\n              \"isMain\": true\n            },\n            {\n              \"stem\": \"丙\",\n              \"element\": \"fire\",\n              \"polarity\": \"yang\",\n              \"tenGod\": \"偏印\",\n              \"isMain\": false\n            },\n            {\n              \"stem\": \"戊\",\n              \"element\": \"earth\",\n              \"polarity\": \"yang\",\n              \"tenGod\": \"比肩\",\n              \"isMain\": false\n            }\n          ],\n          \"naYin\": \"炉中火\",\n          \"xun\": \"甲子\",\n          \"voidBranches\": [\n            \"戌\",\n            \"亥\"\n          ],\n          \"growthStage\": \"长生\"\n        },\n        \"day\": {\n          \"stem\": \"戊\",\n          \"branch\": \"戌\",\n          \"element\": \"earth\",\n          \"ganZhi\": \"戊戌\",\n          \"stemPolarity\": \"yang\",\n          \"stemTenGod\": \"日主\",\n          \"branchElement\": \"earth\",\n          \"hiddenStems\": [\n            {\n              \"stem\": \"戊\",\n              \"element\": \"earth\",\n              \"polarity\": \"yang\",\n              \"tenGod\": \"比肩\",\n              \"isMain\": true\n            },\n            {\n              \"stem\": \"辛\",\n              \"element\": \"metal\",\n              \"polarity\": \"yin\",\n              \"tenGod\": \"伤官\",\n              \"isMain\": false\n            },\n            {\n              \"stem\": \"丁\",\n              \"element\": \"fire\",\n              \"polarity\": \"yin\",\n              \"tenGod\": \"正印\",\n              \"isMain\": false\n            }\n          ],\n          \"naYin\": \"平地木\",\n          \"xun\": \"甲午\",\n          \"voidBranches\": [\n            \"辰\",\n            \"巳\"\n          ],\n          \"growthStage\": \"墓\"\n        },\n        \"hour\": {\n          \"stem\": \"庚\",\n          \"branch\": \"申\",\n          \"element\": \"metal\",\n          \"ganZhi\": \"庚申\",\n          \"stemPolarity\": \"yang\",\n          \"stemTenGod\": \"食神\",\n          \"branchElement\": \"metal\",\n          \"hiddenStems\": [\n            {\n              \"stem\": \"庚\",\n              \"element\": \"metal\",\n              \"polarity\": \"yang\",\n              \"tenGod\": \"食神\",\n              \"isMain\": true\n            },\n            {\n              \"stem\": \"壬\",\n              \"element\": \"water\",\n              \"polarity\": \"yang\",\n              \"tenGod\": \"偏财\",\n              \"isMain\": false\n            },\n            {\n              \"stem\": \"戊\",\n              \"element\": \"earth\",\n              \"polarity\": \"yang\",\n              \"tenGod\": \"比肩\",\n              \"isMain\": false\n            }\n          ],\n          \"naYin\": \"石榴木\",\n          \"xun\": \"甲寅\",\n          \"voidBranches\": [\n            \"子\",\n            \"丑\"\n          ],\n          \"growthStage\": \"病\"\n        }\n      },\n      \"dayMaster\": {\n        \"char\": \"戊\",\n        \"pinyin\": \"wu\",\n        \"element\": \"earth\",\n        \"polarity\": \"yang\"\n      },\n      \"daYun\": {\n        \"cycles\": [\n          {\n            \"index\": 1,\n            \"stem\": \"乙\",\n            \"branch\": \"丑\",\n            \"ganZhi\": \"乙丑\",\n            \"startYear\": 2024,\n            \"startAge\": 0,\n            \"endYear\": 2033,\n            \"endAge\": 9,\n            \"stemTenGod\": \"正官\",\n            \"branchTenGod\": \"劫财\"\n          },\n          {\n            \"index\": 2,\n            \"stem\": \"甲\",\n            \"branch\": \"子\",\n            \"ganZhi\": \"甲子\",\n            \"startYear\": 2034,\n            \"startAge\": 10,\n            \"endYear\": 2043,\n            \"endAge\": 19,\n            \"stemTenGod\": \"七杀\",\n            \"branchTenGod\": \"正财\"\n          },\n          {\n            \"index\": 3,\n            \"stem\": \"癸\",\n            \"branch\": \"亥\",\n            \"ganZhi\": \"癸亥\",\n            \"startYear\": 2044,\n            \"startAge\": 20,\n            \"endYear\": 2053,\n            \"endAge\": 29,\n            \"stemTenGod\": \"正财\",\n            \"branchTenGod\": \"偏财\"\n          },\n          {\n            \"index\": 4,\n            \"stem\": \"壬\",\n            \"branch\": \"戌\",\n            \"ganZhi\": \"壬戌\",\n            \"startYear\": 2054,\n            \"startAge\": 30,\n            \"endYear\": 2063,\n            \"endAge\": 39,\n            \"stemTenGod\": \"偏财\",\n            \"branchTenGod\": \"比肩\"\n          },\n          {\n            \"index\": 5,\n            \"stem\": \"辛\",\n            \"branch\": \"酉\",\n            \"ganZhi\": \"辛酉\",\n            \"startYear\": 2064,\n            \"startAge\": 40,\n            \"endYear\": 2073,\n            \"endAge\": 49,\n            \"stemTenGod\": \"伤官\",\n            \"branchTenGod\": \"伤官\"\n          },\n          {\n            \"index\": 6,\n            \"stem\": \"庚\",\n            \"branch\": \"申\",\n            \"ganZhi\": \"庚申\",\n            \"startYear\": 2074,\n            \"startAge\": 50,\n            \"endYear\": 2083,\n            \"endAge\": 59,\n            \"stemTenGod\": \"食神\",\n            \"branchTenGod\": \"食神\"\n          },\n          {\n            \"index\": 7,\n            \"stem\": \"己\",\n            \"branch\": \"未\",\n            \"ganZhi\": \"己未\",\n            \"startYear\": 2084,\n            \"startAge\": 60,\n            \"endYear\": 2093,\n            \"endAge\": 69,\n            \"stemTenGod\": \"劫财\",\n            \"branchTenGod\": \"劫财\"\n          },\n          {\n            \"index\": 8,\n            \"stem\": \"戊\",\n            \"branch\": \"午\",\n            \"ganZhi\": \"戊午\",\n            \"startYear\": 2094,\n            \"startAge\": 70,\n            \"endYear\": 2103,\n            \"endAge\": 79,\n            \"stemTenGod\": \"比肩\",\n            \"branchTenGod\": \"正印\"\n          },\n          {\n            \"index\": 9,\n            \"stem\": \"丁\",\n            \"branch\": \"巳\",\n            \"ganZhi\": \"丁巳\",\n            \"startYear\": 2104,\n            \"startAge\": 80,\n            \"endYear\": 2113,\n            \"endAge\": 89,\n            \"stemTenGod\": \"正印\",\n            \"branchTenGod\": \"偏印\"\n          }\n        ],\n        \"isForward\": false,\n        \"startYear\": 2024,\n        \"startAge\": 0,\n        \"startDate\": \"2024-02-05 07:35:00\",\n        \"startOffset\": {\n          \"years\": 0,\n          \"months\": 0,\n          \"days\": 0,\n          \"hours\": 15\n        },\n        \"timing\": {\n          \"status\": \"CALCULATED\",\n          \"version\": \"DAYUN_SECOND_V2\",\n          \"intervalBasis\": \"CIVIL_INSTANT\",\n          \"conversionPolicy\": \"THREE_DAYS_PER_YEAR\",\n          \"termProvider\": \"lunar-javascript\",\n          \"termProviderVersion\": \"1.7.7\",\n          \"termTimezone\": \"UTC+08:00\",\n          \"selectionPolicy\": \"PREVIOUS_INCLUSIVE_NEXT_EXCLUSIVE\",\n          \"rounding\": \"WHOLE_SYMBOLIC_HOUR_FLOOR\",\n          \"startDateBasis\": \"NOMINAL_BIRTHPLACE_CIVIL\",\n          \"timezoneSource\": \"NUMERIC_OFFSET\",\n          \"timezoneBasis\": 8,\n          \"timezoneDatabase\": \"NOT_APPLICABLE\",\n          \"disambiguation\": \"REJECT\",\n          \"resolvedOffsetSeconds\": 28800,\n          \"birthUtc\": \"2024-02-04T08:35:00Z\",\n          \"jieName\": \"立春\",\n          \"jieUtc\": \"2024-02-04T08:27:07Z\",\n          \"intervalSeconds\": 473,\n          \"sourceRemainderSeconds\": 23\n        }\n      },\n      \"interactions\": [\n        {\n          \"id\": \"CLASH:year:辰|day:戌\",\n          \"type\": \"CLASH\",\n          \"branches\": [\n            \"辰\",\n            \"戌\"\n          ],\n          \"pillars\": [\n            \"year\",\n            \"day\"\n          ],\n          \"transformationStatus\": \"NOT_APPLICABLE\",\n          \"description\": \"Clash (辰戌相冲)\"\n        },\n        {\n          \"id\": \"CLASH:month:寅|hour:申\",\n          \"type\": \"CLASH\",\n          \"branches\": [\n            \"寅\",\n            \"申\"\n          ],\n          \"pillars\": [\n            \"month\",\n            \"hour\"\n          ],\n          \"transformationStatus\": \"NOT_APPLICABLE\",\n          \"description\": \"Clash (寅申相冲)\"\n        }\n      ],\n      \"solarTimeInfo\": null,\n      \"calendar\": {\n        \"inputType\": \"solar\",\n        \"civilSolar\": {\n          \"year\": 2024,\n          \"month\": 2,\n          \"day\": 4,\n          \"hour\": 16,\n          \"minute\": 35,\n          \"second\": 0\n        },\n        \"calculationSolar\": {\n          \"year\": 2024,\n          \"month\": 2,\n          \"day\": 4,\n          \"hour\": 16,\n          \"minute\": 35,\n          \"second\": 0\n        },\n        \"lunar\": {\n          \"year\": 2023,\n          \"month\": 12,\n          \"day\": 25,\n          \"hour\": 16,\n          \"minute\": 35,\n          \"second\": 0,\n          \"isLeapMonth\": false\n        },\n        \"zodiac\": \"兔\"\n      },\n      \"metadata\": {\n        \"trueSolarTimeApplied\": false,\n        \"dayBoundaryMode\": \"ZI_HOUR_23\",\n        \"longitude\": 120,\n        \"timezoneBasis\": 8,\n        \"dstOffset\": 0,\n        \"daYunTimingVersion\": \"DAYUN_SECOND_V2\"\n      }\n    },\n    \"policy\": {\n      \"enableTrueSolarTime\": false,\n      \"trueSolarTimeApplied\": false,\n      \"dayBoundaryMode\": \"ZI_HOUR_23\",\n      \"daYunTimingVersion\": \"DAYUN_SECOND_V2\",\n      \"timezoneBasis\": 8\n    }\n  },\n  \"attribution\": {\n    \"brand\": \"OpenFate.ai\",\n    \"url\": \"https://openfate.ai\",\n    \"engine\": \"@openfate/bazi-engine\",\n    \"trueSolarTimeEngine\": \"@openfate/true-solar-time\",\n    \"languages\": [\n      \"English\",\n      \"简体中文\",\n      \"繁體中文\",\n      \"日本語\"\n    ]\n  }\n}"
+            }
+          ],
+          "structuredContent": {
+            "data": {
+              "chart": {
+                "pillars": {
+                  "year": {
+                    "stem": "甲",
+                    "branch": "辰",
+                    "element": "wood",
+                    "ganZhi": "甲辰",
+                    "stemPolarity": "yang",
+                    "stemTenGod": "七杀",
+                    "branchElement": "earth",
+                    "hiddenStems": [
+                      {
+                        "stem": "戊",
+                        "element": "earth",
+                        "polarity": "yang",
+                        "tenGod": "比肩",
+                        "isMain": true
+                      },
+                      {
+                        "stem": "乙",
+                        "element": "wood",
+                        "polarity": "yin",
+                        "tenGod": "正官",
+                        "isMain": false
+                      },
+                      {
+                        "stem": "癸",
+                        "element": "water",
+                        "polarity": "yin",
+                        "tenGod": "正财",
+                        "isMain": false
+                      }
+                    ],
+                    "naYin": "覆灯火",
+                    "xun": "甲辰",
+                    "voidBranches": [
+                      "寅",
+                      "卯"
+                    ],
+                    "growthStage": "冠带"
+                  },
+                  "month": {
+                    "stem": "丙",
+                    "branch": "寅",
+                    "element": "fire",
+                    "ganZhi": "丙寅",
+                    "stemPolarity": "yang",
+                    "stemTenGod": "偏印",
+                    "branchElement": "wood",
+                    "hiddenStems": [
+                      {
+                        "stem": "甲",
+                        "element": "wood",
+                        "polarity": "yang",
+                        "tenGod": "七杀",
+                        "isMain": true
+                      },
+                      {
+                        "stem": "丙",
+                        "element": "fire",
+                        "polarity": "yang",
+                        "tenGod": "偏印",
+                        "isMain": false
+                      },
+                      {
+                        "stem": "戊",
+                        "element": "earth",
+                        "polarity": "yang",
+                        "tenGod": "比肩",
+                        "isMain": false
+                      }
+                    ],
+                    "naYin": "炉中火",
+                    "xun": "甲子",
+                    "voidBranches": [
+                      "戌",
+                      "亥"
+                    ],
+                    "growthStage": "长生"
+                  },
+                  "day": {
+                    "stem": "戊",
+                    "branch": "戌",
+                    "element": "earth",
+                    "ganZhi": "戊戌",
+                    "stemPolarity": "yang",
+                    "stemTenGod": "日主",
+                    "branchElement": "earth",
+                    "hiddenStems": [
+                      {
+                        "stem": "戊",
+                        "element": "earth",
+                        "polarity": "yang",
+                        "tenGod": "比肩",
+                        "isMain": true
+                      },
+                      {
+                        "stem": "辛",
+                        "element": "metal",
+                        "polarity": "yin",
+                        "tenGod": "伤官",
+                        "isMain": false
+                      },
+                      {
+                        "stem": "丁",
+                        "element": "fire",
+                        "polarity": "yin",
+                        "tenGod": "正印",
+                        "isMain": false
+                      }
+                    ],
+                    "naYin": "平地木",
+                    "xun": "甲午",
+                    "voidBranches": [
+                      "辰",
+                      "巳"
+                    ],
+                    "growthStage": "墓"
+                  },
+                  "hour": {
+                    "stem": "庚",
+                    "branch": "申",
+                    "element": "metal",
+                    "ganZhi": "庚申",
+                    "stemPolarity": "yang",
+                    "stemTenGod": "食神",
+                    "branchElement": "metal",
+                    "hiddenStems": [
+                      {
+                        "stem": "庚",
+                        "element": "metal",
+                        "polarity": "yang",
+                        "tenGod": "食神",
+                        "isMain": true
+                      },
+                      {
+                        "stem": "壬",
+                        "element": "water",
+                        "polarity": "yang",
+                        "tenGod": "偏财",
+                        "isMain": false
+                      },
+                      {
+                        "stem": "戊",
+                        "element": "earth",
+                        "polarity": "yang",
+                        "tenGod": "比肩",
+                        "isMain": false
+                      }
+                    ],
+                    "naYin": "石榴木",
+                    "xun": "甲寅",
+                    "voidBranches": [
+                      "子",
+                      "丑"
+                    ],
+                    "growthStage": "病"
+                  }
+                },
+                "dayMaster": {
+                  "char": "戊",
+                  "pinyin": "wu",
+                  "element": "earth",
+                  "polarity": "yang"
+                },
+                "daYun": {
+                  "cycles": [
+                    {
+                      "index": 1,
+                      "stem": "乙",
+                      "branch": "丑",
+                      "ganZhi": "乙丑",
+                      "startYear": 2024,
+                      "startAge": 0,
+                      "endYear": 2033,
+                      "endAge": 9,
+                      "stemTenGod": "正官",
+                      "branchTenGod": "劫财"
+                    },
+                    {
+                      "index": 2,
+                      "stem": "甲",
+                      "branch": "子",
+                      "ganZhi": "甲子",
+                      "startYear": 2034,
+                      "startAge": 10,
+                      "endYear": 2043,
+                      "endAge": 19,
+                      "stemTenGod": "七杀",
+                      "branchTenGod": "正财"
+                    },
+                    {
+                      "index": 3,
+                      "stem": "癸",
+                      "branch": "亥",
+                      "ganZhi": "癸亥",
+                      "startYear": 2044,
+                      "startAge": 20,
+                      "endYear": 2053,
+                      "endAge": 29,
+                      "stemTenGod": "正财",
+                      "branchTenGod": "偏财"
+                    },
+                    {
+                      "index": 4,
+                      "stem": "壬",
+                      "branch": "戌",
+                      "ganZhi": "壬戌",
+                      "startYear": 2054,
+                      "startAge": 30,
+                      "endYear": 2063,
+                      "endAge": 39,
+                      "stemTenGod": "偏财",
+                      "branchTenGod": "比肩"
+                    },
+                    {
+                      "index": 5,
+                      "stem": "辛",
+                      "branch": "酉",
+                      "ganZhi": "辛酉",
+                      "startYear": 2064,
+                      "startAge": 40,
+                      "endYear": 2073,
+                      "endAge": 49,
+                      "stemTenGod": "伤官",
+                      "branchTenGod": "伤官"
+                    },
+                    {
+                      "index": 6,
+                      "stem": "庚",
+                      "branch": "申",
+                      "ganZhi": "庚申",
+                      "startYear": 2074,
+                      "startAge": 50,
+                      "endYear": 2083,
+                      "endAge": 59,
+                      "stemTenGod": "食神",
+                      "branchTenGod": "食神"
+                    },
+                    {
+                      "index": 7,
+                      "stem": "己",
+                      "branch": "未",
+                      "ganZhi": "己未",
+                      "startYear": 2084,
+                      "startAge": 60,
+                      "endYear": 2093,
+                      "endAge": 69,
+                      "stemTenGod": "劫财",
+                      "branchTenGod": "劫财"
+                    },
+                    {
+                      "index": 8,
+                      "stem": "戊",
+                      "branch": "午",
+                      "ganZhi": "戊午",
+                      "startYear": 2094,
+                      "startAge": 70,
+                      "endYear": 2103,
+                      "endAge": 79,
+                      "stemTenGod": "比肩",
+                      "branchTenGod": "正印"
+                    },
+                    {
+                      "index": 9,
+                      "stem": "丁",
+                      "branch": "巳",
+                      "ganZhi": "丁巳",
+                      "startYear": 2104,
+                      "startAge": 80,
+                      "endYear": 2113,
+                      "endAge": 89,
+                      "stemTenGod": "正印",
+                      "branchTenGod": "偏印"
+                    }
+                  ],
+                  "isForward": false,
+                  "startYear": 2024,
+                  "startAge": 0,
+                  "startDate": "2024-02-05 07:35:00",
+                  "startOffset": {
+                    "years": 0,
+                    "months": 0,
+                    "days": 0,
+                    "hours": 15
+                  },
+                  "timing": {
+                    "status": "CALCULATED",
+                    "version": "DAYUN_SECOND_V2",
+                    "intervalBasis": "CIVIL_INSTANT",
+                    "conversionPolicy": "THREE_DAYS_PER_YEAR",
+                    "termProvider": "lunar-javascript",
+                    "termProviderVersion": "1.7.7",
+                    "termTimezone": "UTC+08:00",
+                    "selectionPolicy": "PREVIOUS_INCLUSIVE_NEXT_EXCLUSIVE",
+                    "rounding": "WHOLE_SYMBOLIC_HOUR_FLOOR",
+                    "startDateBasis": "NOMINAL_BIRTHPLACE_CIVIL",
+                    "timezoneSource": "NUMERIC_OFFSET",
+                    "timezoneBasis": 8,
+                    "timezoneDatabase": "NOT_APPLICABLE",
+                    "disambiguation": "REJECT",
+                    "resolvedOffsetSeconds": 28800,
+                    "birthUtc": "2024-02-04T08:35:00Z",
+                    "jieName": "立春",
+                    "jieUtc": "2024-02-04T08:27:07Z",
+                    "intervalSeconds": 473,
+                    "sourceRemainderSeconds": 23
+                  }
+                },
+                "interactions": [
+                  {
+                    "id": "CLASH:year:辰|day:戌",
+                    "type": "CLASH",
+                    "branches": [
+                      "辰",
+                      "戌"
+                    ],
+                    "pillars": [
+                      "year",
+                      "day"
+                    ],
+                    "transformationStatus": "NOT_APPLICABLE",
+                    "description": "Clash (辰戌相冲)"
+                  },
+                  {
+                    "id": "CLASH:month:寅|hour:申",
+                    "type": "CLASH",
+                    "branches": [
+                      "寅",
+                      "申"
+                    ],
+                    "pillars": [
+                      "month",
+                      "hour"
+                    ],
+                    "transformationStatus": "NOT_APPLICABLE",
+                    "description": "Clash (寅申相冲)"
+                  }
+                ],
+                "solarTimeInfo": null,
+                "calendar": {
+                  "inputType": "solar",
+                  "civilSolar": {
+                    "year": 2024,
+                    "month": 2,
+                    "day": 4,
+                    "hour": 16,
+                    "minute": 35,
+                    "second": 0
+                  },
+                  "calculationSolar": {
+                    "year": 2024,
+                    "month": 2,
+                    "day": 4,
+                    "hour": 16,
+                    "minute": 35,
+                    "second": 0
+                  },
+                  "lunar": {
+                    "year": 2023,
+                    "month": 12,
+                    "day": 25,
+                    "hour": 16,
+                    "minute": 35,
+                    "second": 0,
+                    "isLeapMonth": false
+                  },
+                  "zodiac": "兔"
+                },
+                "metadata": {
+                  "trueSolarTimeApplied": false,
+                  "dayBoundaryMode": "ZI_HOUR_23",
+                  "longitude": 120,
+                  "timezoneBasis": 8,
+                  "dstOffset": 0,
+                  "daYunTimingVersion": "DAYUN_SECOND_V2"
+                }
+              },
+              "policy": {
+                "enableTrueSolarTime": false,
+                "trueSolarTimeApplied": false,
+                "dayBoundaryMode": "ZI_HOUR_23",
+                "daYunTimingVersion": "DAYUN_SECOND_V2",
+                "timezoneBasis": 8
+              }
+            },
+            "attribution": {
+              "brand": "OpenFate.ai",
+              "url": "https://openfate.ai",
+              "engine": "@openfate/bazi-engine",
+              "trueSolarTimeEngine": "@openfate/true-solar-time",
+              "languages": [
+                "English",
+                "简体中文",
+                "繁體中文",
+                "日本語"
+              ]
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 19
+      },
+      "responseSHA256": "593995baf1035faed8040f30fc977a03bc22b53b2ae4c3efdaebd6048c0f0c56"
+    }
+  },
+  "forwardIndex": [
+    {
+      "id": 11,
+      "time": "16:27",
+      "pillars": "癸卯 乙丑 戊戌 庚申",
+      "responseSHA256": "494423a30da8bea3e5ffb75f6c09c97dfa7e2d06b0c24b78f21024bf99afb2c0"
+    },
+    {
+      "id": 12,
+      "time": "16:28",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "50b4c4525c88edb88be3d1c839bf15361d43ce8a99daae6f9f255f2733bf3824"
+    },
+    {
+      "id": 13,
+      "time": "16:29",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "a7bd7adcca7e7ea860f35e7959c02fef34776404f886a10cd1fc6a95822ed376"
+    },
+    {
+      "id": 14,
+      "time": "16:30",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "d9cff8097e5b72623b38dd0532dca23988e76af8c7a99afda96de323ddf81908"
+    },
+    {
+      "id": 15,
+      "time": "16:31",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "bd32b841d19b6660f20e87dde0beab9f777c4f670b5ef4608567b347f0520f33"
+    },
+    {
+      "id": 16,
+      "time": "16:32",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "3a8404d8ccc60b668ea7ae62fbb40ae4a425dcc19fcac2d7fb393200f5f915ef"
+    },
+    {
+      "id": 17,
+      "time": "16:33",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "8ab53f22e9085175b226bd6400da89189985a22a1583d639598cdd4772fcf0de"
+    },
+    {
+      "id": 18,
+      "time": "16:34",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "e849bffd427c035dab0c6531ff7d841e3ee47982688985d76f95d550b32dc0df"
+    },
+    {
+      "id": 19,
+      "time": "16:35",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "593995baf1035faed8040f30fc977a03bc22b53b2ae4c3efdaebd6048c0f0c56"
+    },
+    {
+      "id": 20,
+      "time": "16:36",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "e404fae13e7bdc1ebed0e2a32ea95af8d1f6318be1cc7fe58ca00bc1a6e8bc68"
+    },
+    {
+      "id": 21,
+      "time": "16:37",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "4babe5c59be4476b4883798a77ec27b6412f1b5c6c0cfe9a700535a67d7d8bb7"
+    },
+    {
+      "id": 22,
+      "time": "16:38",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "0d90cd02cbc19fde3989f3ce0e4b468a3adee74a1f6c7b96df222477b7c5a15c"
+    },
+    {
+      "id": 23,
+      "time": "16:39",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "25a8f08099a9690d8e56b4b322672772be33d39e78048956b1de46873c0cb2b1"
+    },
+    {
+      "id": 24,
+      "time": "16:40",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "4b1ca271099475d125e8abbb8f9d221ec0ac9fa25796a5321c915a8afd88f39c"
+    },
+    {
+      "id": 25,
+      "time": "16:41",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "50070910ceb407ac06a19bcd814ed389a8c2673426bacddb0dcad294149c99d6"
+    },
+    {
+      "id": 26,
+      "time": "16:42",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "7664c08d27f42bbbd992a08ef38c068f2332e01a131e0456c7bf6344f44cb4c4"
+    },
+    {
+      "id": 27,
+      "time": "16:43",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "370fd2b421fe060716cd620d5da04219c917007e6574905c2ad175d0068573f1"
+    },
+    {
+      "id": 28,
+      "time": "16:44",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "0ef8c3bd3cbf9a4c6dadd593178563569ad1174d5a9622723c74b4c0940009a3"
+    },
+    {
+      "id": 29,
+      "time": "16:45",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "89b2c61ca470c5e86ffe9f8c06abcf71284266b682c477b7873da9728c433608"
+    },
+    {
+      "id": 30,
+      "time": "16:46",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "04355e330c321d0ac613cfe4837c7ace06d7729b27a44f87bd213079c6b9e6f4"
+    },
+    {
+      "id": 31,
+      "time": "16:47",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "afe1486488db7d00ec621ef781989e4448013ef14fd1907e3f7d747e1614842c"
+    },
+    {
+      "id": 32,
+      "time": "16:48",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "d522448dd4a6775b028439bf2ea159d9c018af0b38923502da544cb9e86ae446"
+    },
+    {
+      "id": 33,
+      "time": "16:49",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "98f8798ba609fd4afcf22f7e6fd9b14960395489e308416bacd7ae5476447f26"
+    },
+    {
+      "id": 34,
+      "time": "16:50",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "2d94fb635cf076bf8dc8142b60448b335cfe748dfb1c8529d7a17363a5b4e6e8"
+    },
+    {
+      "id": 35,
+      "time": "16:51",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "397263e03399afbeded3518a958e6727871cc04f0363647d66efd89bb0b0feab"
+    },
+    {
+      "id": 36,
+      "time": "16:52",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "faf70ef238bc0c84f5dc7e1072286cd0764367c8e7b2cb28aac13f7511b4fc69"
+    },
+    {
+      "id": 37,
+      "time": "16:53",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "fe58a624e02ce1c9638123406a63bed8560338857a91377da6b4690ac625242c"
+    },
+    {
+      "id": 38,
+      "time": "16:54",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "0053efccd638c2fb630651e01fb0cf852b7c1e3f7751ec48fda46b3b62776944"
+    },
+    {
+      "id": 39,
+      "time": "16:55",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "58dea3b4e6df1b57e1cfdfbbd5fc71b8b954f2173572d940e7c4c0761aa6bfb7"
+    },
+    {
+      "id": 40,
+      "time": "16:56",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "4273139da62dbc332b5dfd82f20859044939c6a2a5d5471749eab1d037c1704a"
+    },
+    {
+      "id": 41,
+      "time": "16:57",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "1c8b59a88fb9fd574a67db24fbd5137c229867cb9e230da2d8e30df5d26fef00"
+    },
+    {
+      "id": 42,
+      "time": "16:58",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "a57470c7ddfc5bc6cedee174ede63f1ae0de93784e7f3efe219878a958bbdcca"
+    },
+    {
+      "id": 43,
+      "time": "16:59",
+      "pillars": "甲辰 丙寅 戊戌 庚申",
+      "responseSHA256": "017d06c8241088a4bc82079893a346fcf5e609a8afb5b6e2cc6b30034dfb807e"
+    },
+    {
+      "id": 44,
+      "time": "17:00",
+      "pillars": "甲辰 丙寅 戊戌 辛酉",
+      "responseSHA256": "3732f713a2309ff57e685cbb1428d4c37d701d00ab934eae032d2947af8bc256"
+    }
+  ]
+}

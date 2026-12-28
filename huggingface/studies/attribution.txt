@@ -1,0 +1,36 @@
+FatePal Chart Studies · Synthetic regression data
+
+Data, original explanations and adaptations are licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Credit FatePal contributors, OpenFate Engineering, OpenFate and Donald Cross.
+Keep the source references and indicate your changes when redistributing.
+The Python verifier and build scripts are MIT. The included LICENSE covers code.
+
+数据、原创说明与改编内容采用 CC BY 4.0。再分发时请保留上述署名、来源与许可，注明所作修改。代码采用 MIT。
+資料、原創說明與改寫內容採用 CC BY 4.0。再次散布時請保留上述署名、來源與授權，註明所作修改。程式碼採用 MIT。
+
+FatePal contributors designed synthetic inputs and the clock, palace and house experiments.
+This dataset replays the searches, exposes interval and rejection evidence, groups identical
+sets of palace fields and chapter references, and compares the house assignments with
+geometric margins while retaining the original Chart Pairs endpoint identifiers.
+No personal records, ephemeris kernels or third-party runtime packages are distributed.
+
+Source revision and changes
+https://github.com/PRCrecluse/fatepal/tree/b8580eaa779272a4f7c72bfa2cb2d83906bee807
+https://github.com/PRCrecluse/fatepal/blob/b8580eaa779272a4f7c72bfa2cb2d83906bee807/NOTICE.md
+FatePal Chart Pairs 1.0.0 and Birth Time Windows 1.0.0 were generated using OpenFate engines.
+FatePal contributors supplied the reference rows in verification/rows.jsonl using Skyfield and DE421.
+See provenance.json for the pinned versions and input checksums and FIELDS.md for the calculation conventions.
+
+OpenFate Engineering and OpenFate supply the calculation engines and original reading rules.
+BaZi 2.2.0 · https://github.com/openfate-ai/bazi-engine/tree/185d5177e1c4403110de3fc3e3b1d46e50220309
+https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0
+Zi Wei 0.3.0 · https://github.com/openfate-ai/ziwei-engine/tree/94618605bd2cd21cc8cee7aaba0dfdf28e14fa42
+https://github.com/openfate-ai/ziwei-engine/releases/tag/corpus-v1.0.0
+Western 0.3.0 · https://github.com/openfate-ai/astrology-engine/tree/665ff8193a59697414b33fb12a11a54989b194b6
+https://github.com/openfate-ai/astrology-engine/releases/tag/corpus-v1.0.0
+
+The pinned checkout retains dependency notices, including SylarLong and contributors for
+iztro 2.5.8, OpenFate for true-solar-time 4.0.2 and Donald Cross for Astronomy Engine 2.1.19.
+https://github.com/PRCrecluse/fatepal/blob/b8580eaa779272a4f7c72bfa2cb2d83906bee807/vendor/openfate/ziwei-engine/NOTICE.md
+https://github.com/PRCrecluse/fatepal/blob/b8580eaa779272a4f7c72bfa2cb2d83906bee807/vendor/openfate/astrology-licenses.txt

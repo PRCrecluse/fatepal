@@ -1,0 +1,116 @@
+---
+pretty_name: FatePal Chart Studies
+language:
+- en
+- zh
+license: cc-by-4.0
+size_categories:
+- 1K<n<10K
+tags:
+- synthetic
+- regression-testing
+- civil-time
+- four-pillars
+- zi-wei-dou-shu
+- western-astrology
+- explainability
+- parquet
+configs:
+- config_name: pillar_reverse
+  default: true
+  data_files:
+  - split: test
+    path: pillar_reverse.parquet
+- config_name: ziwei_borrowing
+  data_files:
+  - split: test
+    path: ziwei_borrowing.parquet
+- config_name: house_placements
+  data_files:
+  - split: test
+    path: house_placements.parquet
+---
+
+# FatePal Chart Studies
+
+Can two occurrences of 01:30 give different Four Pillars? Can an empty palace have its own transformation? How close can a planet be to changing houses? These regression cases preserve the inputs or public case IDs and the evidence needed to check each answer.
+
+同样是 01:30，四柱会不同吗？空宫能有本宫四化吗？一颗行星离宫头有多近？每个合成案例都保留了复核所需的输入或公开编号和计算依据。
+
+同樣是 01:30，四柱可能不同嗎？空宮也會有本宮的四化嗎？行星離宮頭有多近？每個模擬案例都保留了複核所需的輸入或公開編號，以及計算依據。
+
+[Field guide · 字段说明 · 欄位說明](FIELDS.md) · [Offline checks · 离线核验 · 離線驗證](verify.py) · [Sources · 来源 · 來源](provenance.json) · [Credit · 署名](attribution.txt) · [SHA-256](SHA256SUMS)
+
+| Configuration · 配置 · 設定 | `test` | One row · 每行 · 每筆 | Key · 键 · 鍵 |
+| --- | ---: | --- | --- |
+| `pillar_reverse` | 73 | One search or rejected request · 一次反查或拒绝 · 一次反查或遭拒的請求 | `query_json` |
+| `ziwei_borrowing` | 1,500 | One palace in a distinct evidence set · 一组证据中的一宫 · 一組證據中的一宮 | `chart_sha256` + `palace_index` |
+| `house_placements` | 2,880 | One body at one instant and location · 同一时地的一颗星体 · 同一時地的一顆星體 | `utc` + `latitude` + `longitude` + `body` |
+
+Each configuration has a single `test` split. The JSONL and Parquet files contain the same rows. Hub repository ID · 数据集标识 · 資料集識別碼 `@@REPO_ID@@`
+
+## Three checks you can repeat
+
+**1. Which occurrence counts?** In New York on 2024-11-03, the civil clock repeats 01:30. Both occurrences match `甲辰 甲戌 辛未 己丑` in `fold`. With apparent solar time in `apparentFold`, 05:30 UTC gives 00:50:27 and 戊子. At 06:30 UTC the clock reads 01:50:27 and the hour pillar is 己丑. Only the second occurrence matches. In `gap`, the 02:30 probe has no candidate even though other minutes match. There are 21 rejected requests. Historical offsets with seconds give `incomplete` and keep unsupported matches null.
+
+**2. Where does the transformation belong?** In `FPX-018-B` Career, palace 8, the local minor star Wen Chang carries Ke (文昌化科). The chapter borrows Tian Ji and Tian Liang (天機、天梁) from palace 2. Tian Ji's Quan (化權) stays there. Of 125 distinct sets of palace evidence, the 1,500 selections include 256 with no principal stars. Of those, 255 retain other stars and 6 have local transformations.
+
+**3. Which cusp matters?** In `FPX-051-A` Saturn is at 330.513410°. The equal-house seventh cusp is at 330.514891°, just 0.001481° ahead. The whole-sign seventh house starts at 330°. Saturn is in house 7 by whole sign and house 6 by equal houses. Across 288 distinct inputs, we checked 2,880 placements and 1,375 changed. The saved Skyfield and DE421 references cover the Sun, Moon and Ascendant. The other 8 bodies use the engine and geometric checks.
+
+## 简体中文
+
+**1. 回拨时该算哪一次？** 纽约在 2024-11-03 有两次 01:30。`fold` 按民用时间计算，两次都符合 `甲辰 甲戌 辛未 己丑`。`apparentFold` 改按真太阳时计算，05:30 UTC 对应 00:50:27，时柱戊子。06:30 UTC 对应 01:50:27，时柱己丑。只有后一次符合。`gap` 的 02:30 没有对应时刻，区间内其他分钟仍有命中。另有 21 条请求因参数无效被拒绝。历史偏移量精确到秒而引擎无法处理时，状态为 `incomplete`，该次是否符合保留为空值。
+
+**2. 四化落在哪一宫？** `FPX-018-B` 的官禄宫索引为 8。本宫辅星文昌化科，章节向对宫借天机、天梁两颗主星的名字。天机化权仍在索引为 2 的对宫。按十二宫证据去重后，125 组共 1,500 宫，其中 256 宫没有主星。这些空宫中，255 宫仍有其他星曜，6 宫有本宫四化。
+
+**3. 哪一道宫头改变了落宫？** `FPX-051-A` 的土星黄经为 330.513410°。等宫制的第七宫宫头在 330.514891°，土星还差 0.001481° 才进入第七宫。整宫制的第七宫从 330° 开始，因此土星在整宫制落第 7 宫，在等宫制落第 6 宫。288 组不同的时地输入共 2,880 次落宫，其中 1,375 次不同。已保存的 Skyfield 与 DE421 参考值覆盖太阳、月亮和上升点，其余 8 颗星体用原引擎和几何公式核对。
+
+## 繁體中文
+
+**1. 時鐘撥回時該算哪一次？** 紐約在 2024-11-03 有兩次 01:30。`fold` 依當地民用時間計算，兩次都符合 `甲辰 甲戌 辛未 己丑`。`apparentFold` 改用真太陽時，05:30 UTC 對應 00:50:27，時柱為戊子。06:30 UTC 對應 01:50:27，時柱為己丑。只有後一次符合。`gap` 中的 02:30 沒有對應的時刻，區間內仍有其他分鐘符合。另有 21 筆請求因參數無效遭拒。歷史時差含秒數而引擎無法處理時，狀態為 `incomplete`，該次是否符合會保留空值。
+
+**2. 四化落在哪一宮？** `FPX-018-B` 的官祿宮索引為 8。本宮輔星文昌化科，章節向對宮借天機、天梁兩顆主星的名字。天機化權仍在索引為 2 的對宮。依十二宮的證據去除重複資料後，125 組共 1,500 宮，其中 256 宮沒有主星。這些空宮中，255 宮仍有其他星曜，6 宮有本宮四化。
+
+**3. 哪一道宮頭改變了落宮？** `FPX-051-A` 的土星黃經為 330.513410°。等宮制的第七宮宮頭在 330.514891°，土星還差 0.001481° 才進入第七宮。整宮制的第七宮從 330° 開始，因此土星在整宮制落第 7 宮，在等宮制落第 6 宮。288 組不同的時間與地點組合共 2,880 筆落宮資料，其中 1,375 筆結果不同。已儲存的 Skyfield 與 DE421 參考值涵蓋太陽、月亮和上升點，其餘 8 顆星體依原引擎與幾何公式核對。
+
+## Run offline · 离线复核 · 離線複核
+
+From the unpacked dataset folder, use Python 3.10+ for checksums and structural checks. The optional commands use a local [studies-v1.0.0 source tree](https://github.com/PRCrecluse/fatepal/tree/b8580eaa779272a4f7c72bfa2cb2d83906bee807) with its locked dependencies installed and Node.js 20+.
+
+在解压目录运行。首条命令只需 Python 标准库。其余命令使用本地源码和已装好的锁定依赖。每个配置只有测试集，JSONL 与 Parquet 内容相同，只计一次。
+
+請在解壓縮後的目錄執行。第一行只需 Python 標準函式庫。其餘指令需備妥本機原始碼與指定版本的相依套件。每個設定只有測試集，JSONL 與 Parquet 內容相同，只計一次。
+
+```sh
+python3 verify.py
+# Set SOURCE to the local checkout.
+python3 verify.py --source "$SOURCE"
+python3 verify.py --request apparentFold | node "$SOURCE/experiments/pillar-reverse/run.mjs"
+node "$SOURCE/examples/ziwei-palace.mjs" --full Career FPX-018 b
+node "$SOURCE/experiments/house-comparison/run.mjs" --case FPX-051-A --trace Saturn
+```
+
+```python
+import json
+from pathlib import Path
+
+def rows(name):
+    return [json.loads(line) for line in Path(name + ".jsonl").read_bytes().splitlines()]
+
+r = next(r for r in rows("pillar_reverse") if r["id"] == "apparentFold")
+print([(x["utc"], x["match"]) for x in r["probe_candidates"]])
+z = [r for r in rows("ziwei_borrowing") if "FPX-018-B" in r["aliases"]]
+print([(r["palace"], r["source_names"], r["local_change_refs"]) for r in z if r["palace"] == "Career"])
+h = rows("house_placements")
+print(sum(r["changed"] for r in h), sum(len(r["aliases"]) for r in h if r["changed"]))
+```
+
+## Limits and reuse · 范围与复用 · 範圍與再利用
+
+These synthetic cases emphasize clock transitions and changes in convention. The selected windows and repeated inputs bias the counts. Use `aliases` to recover the original endpoint counts. `FPW` windows and `FPX` pairs have separate identifiers. The checks test implementations. They provide no evidence of predictive accuracy. Never use the search to identify someone.
+
+样本为刻意选取的合成案例，偏向时钟切换与规则差异。用 `aliases` 还原原端点计数。`FPW` 时段和 `FPX` 成对样本分别编号。结果只用于核对实现，不能推断人群比例或预测能力，请勿用于识别个人。
+
+這批模擬案例刻意納入時鐘切換與規則差異。可用 `aliases` 還原原始端點的計數。`FPW` 時段與 `FPX` 成對範例各自編號。結果僅供核對程式實作，無法推論母體比例或預測能力，請勿用來識別個人。
+
+Credit FatePal contributors, OpenFate Engineering, OpenFate and Donald Cross. Data and adapted explanations · 数据与改编说明 · 資料與改寫說明 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code · 代码 · 程式碼 [MIT](LICENSE). State your changes when redistributing.

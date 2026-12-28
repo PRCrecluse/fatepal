@@ -4,6 +4,8 @@ Which field moved? Start with the observable value, then identify the calculatio
 
 | Question | Change | What to inspect | Reproduce |
 | --- | --- | --- | --- |
+| [Can an hourly search miss an entire match?](clock-resolution/README.md) | Search each whole minute around the start of spring | Inspect both sides of 16:28 on 4 February 2024 | `node experiments/clock-resolution/verify.mjs` |
+| [Does the day change on both clocks?](clock-settings/README.md) | Cross two clocks with two day starts for 24 cases | Follow FPX-036 and FPX-048 | `node experiments/clock-settings/replay.mjs` |
 | [Which labels change within a birth time range?](window/README.md) | Every whole minute and both sides of a repeated time | 17 windows, 1,841 observations, 71 intervals. Inspect both clocks and the first changed chapter | `node experiments/window/run.mjs` |
 | [Can a second cross a day or hour boundary?](window/reference/README.md) | A common astronomical clock and two engine conventions | In FPW-016 the two clocks read 22:59:59 and 23:00:00 | `python3 -B experiments/window/reference/check.py` |
 | [Can the same 甲子 hour have a different Ten God?](pillars/README.md) | The day starts at midnight or 23:00 | FPX-001 keeps 甲子. With a different day stem, 甲 becomes a different role. | `node experiments/pillars/run.mjs 癸 甲子` |

@@ -1,5 +1,7 @@
 # 用三个例子复核一张命盘
 
+[整点反查漏掉的 32 分钟](../experiments/clock-resolution/README.zh-CN.md)可用正排逐分钟核对。另见[三组 Hugging Face 测试数据](../huggingface/studies/README.md)。
+
 [English](chart-studies.md) · [繁體中文](chart-studies.zh-TW.md) · [项目首页](../README.zh-CN.md)
 
 以下均为模拟资料。可直接打开在线计算器，也可以先在仓库根目录用 Node.js 20 或更高版本运行 `npm ci --ignore-scripts`，再逐项离线复算。请勿把私人出生资料放进公开样例。

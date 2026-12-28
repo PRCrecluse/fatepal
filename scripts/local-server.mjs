@@ -15,6 +15,7 @@ const dir = resolve('dist', label)
 const base = project + '/blob/' + release + '/'
 const built = await build({
   entryPoints: ['src/local-mcp.mjs'],
+  define: { FATEPAL_SEVEN_TOOL_KIT: 'true' },
   bundle: true,
   write: false,
   metafile: true,
@@ -31,6 +32,8 @@ assert.deepEqual(
   ['node:events'],
 )
 assert(!('src/mcp.mjs' in built.metafile.inputs))
+assert(!Object.keys(built.metafile.inputs).some((path) => /personal-report|opencc-js/.test(path)))
+assert(!Object.keys(built.metafile.inputs).some((path) => /local-chart-studies|pillar-reverse|house-comparison|ziwei-palace/.test(path)))
 const sources = [
   'vendor/openfate/LICENSE',
   'vendor/openfate/DATASET-LICENSE.md',

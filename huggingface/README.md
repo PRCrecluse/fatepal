@@ -1,5 +1,7 @@
 # Build FatePal for Hugging Face
 
+[Chart Studies](studies/README.md) covers 73 reverse requests, 1,500 Zi Wei palace records and 2,880 planet placements. Run its [independent builder](studies/build.py) from the pinned calculation sources, then load its three test splits separately.
+
 For **147 pattern rules**, use the [Rule Evidence builder](rule-evidence/README.md) to generate a separate dataset. The [executed notebook](../notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb) follows 455 changes across 63 pairs. It reads a local ZIP or extracted directory. The [rule explorer](https://prcrecluse.github.io/fatepal/patterns/) shows the two original decisions for every pair.
 
 For a minute-by-minute lookup, [run the Python reader](../docs/python-birth-windows.md). The New York examples return two rows for the repeated 01:30 in autumn and no rows for a skipped 02:30 in spring.

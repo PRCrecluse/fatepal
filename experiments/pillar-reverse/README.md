@@ -10,6 +10,8 @@ That minute was supplied as a test. The four pairs alone offer no reason to pref
 
 Use Node.js 20 or newer from a FatePal source checkout with its locked dependencies installed. For a fresh checkout, run `npm ci --ignore-scripts` once. The experiment itself works offline. It is a standalone command and adds no MCP tools.
 
+For a separate stdio interface, [enable local chart studies](../../docs/local-chart-studies.md) from source. Its reverse tool accepts at most 44,640 local minutes per call. Use this CLI for longer intervals.
+
 ```sh
 node experiments/pillar-reverse/run.mjs < experiments/pillar-reverse/example.json
 node --test test/pillar-reverse.test.mjs

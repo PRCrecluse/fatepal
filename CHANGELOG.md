@@ -1,5 +1,12 @@
 # Changelog
 
+## Personal reports 1.0.0 for Chart Lab 1.5.0 · 2026-12-28
+
+- [Explore one question in three charts](docs/personal-report.md). Read a synthetic example without JavaScript or create a report locally, compare settings and inspect the selected chapters. English, Simplified Chinese and Traditional Chinese are available.
+- Added [three local studies](docs/local-chart-studies.md) for minute intervals, Zi Wei palaces and house systems, plus a [source-only MCP option](docs/local-personal-report.md). The 12 sample tools, seven-tool offline package and default local server retain their old behavior.
+- Added [minute-level checks at a solar term](experiments/clock-resolution/README.md) and a [four-way clock comparison](experiments/clock-settings/README.md).
+- The [Chart Studies exporter](huggingface/studies/README.md) produces three independently testable configurations. Restored the CFF format identifier to 1.2.0 in the software citation. The cited application remains 1.5.0.
+
 ## Chart studies 1.1.0 for Chart Lab 1.5.0 · 2026-12-28
 
 - All three calculators now include local examples in Japanese, Korean, Indonesian, Vietnamese, Brazilian Portuguese, Spanish, French, German and Italian. The English and Chinese pages remain available. Each of the 36 pages has a Markdown companion.
