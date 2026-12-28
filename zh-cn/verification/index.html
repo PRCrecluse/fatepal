@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一时刻，为何排出两个月柱？ · FatePal</title><meta name="description" content="纽约时钟回拨，当天的两个 01:30 都在立冬之后。直接拿当地时间查表，两次都得到戊戌月。把出生和交节时刻换算到同一时区，两次都是己亥月。"><link rel="canonical" href="https://prcrecluse.github.io/fatepal/zh-cn/verification/">
+<link rel="alternate" hreflang="en" href="https://prcrecluse.github.io/fatepal/verification/">
+<link rel="alternate" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/verification/">
+<link rel="alternate" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/verification/">
+<link rel="alternate" hreflang="x-default" href="https://prcrecluse.github.io/fatepal/verification/">
+<link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/zh-cn/verification/index.md"><link rel="alternate" type="application/x-ndjson" href="https://prcrecluse.github.io/fatepal/verification/rows.jsonl">
+<meta property="og:title" content="同一时刻，为何排出两个月柱？ · FatePal"><meta property="og:type" content="article"><meta property="og:url" content="https://prcrecluse.github.io/fatepal/zh-cn/verification/">
+<meta property="og:description" content="纽约时钟回拨，当天的两个 01:30 都在立冬之后。直接拿当地时间查表，两次都得到戊戌月。把出生和交节时刻换算到同一时区，两次都是己亥月。"><meta property="og:site_name" content="FatePal">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://prcrecluse.github.io/fatepal/zh-cn/verification/#page","url":"https://prcrecluse.github.io/fatepal/zh-cn/verification/","name":"同一时刻，为何排出两个月柱？ · FatePal","inLanguage":"zh-CN","description":"纽约时钟回拨，当天的两个 01:30 都在立冬之后。直接拿当地时间查表，两次都得到戊戌月。把出生和交节时刻换算到同一时区，两次都是己亥月。","mainEntity":{"@id":"https://prcrecluse.github.io/fatepal/zh-cn/verification/#dataset"}},{"@type":"Dataset","@id":"https://prcrecluse.github.io/fatepal/zh-cn/verification/#dataset","name":"FatePal · 时钟与星历复核","url":"https://prcrecluse.github.io/fatepal/zh-cn/verification/","description":"纽约时钟回拨，当天的两个 01:30 都在立冬之后。直接拿当地时间查表，两次都得到戊戌月。把出生和交节时刻换算到同一时区，两次都是己亥月。","creator":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"datePublished":"2026-12-28","version":"1.1.0","license":"https://creativecommons.org/licenses/by/4.0/","inLanguage":"zh-CN","isAccessibleForFree":true,"isBasedOn":"https://prcrecluse.github.io/fatepal/zh-cn/data/","measurementTechnique":"Skyfield 1.55, JPL DE421, Python zoneinfo and a sexagenary day anchor.","distribution":[{"@type":"DataDownload","contentUrl":"https://prcrecluse.github.io/fatepal/verification/rows.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","contentUrl":"https://prcrecluse.github.io/fatepal/verification/rows.jsonl","encodingFormat":"application/x-ndjson"},{"@type":"DataDownload","contentUrl":"https://prcrecluse.github.io/fatepal/verification/results.json","encodingFormat":"application/json"}]},{"@type":"TechArticle","@id":"https://prcrecluse.github.io/fatepal/zh-cn/verification/#method","headline":"同一时刻，为何排出两个月柱？","inLanguage":"zh-CN","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"datePublished":"2026-12-28","mainEntityOfPage":"https://prcrecluse.github.io/fatepal/zh-cn/verification/","citation":["https://github.com/PRCrecluse/fatepal/blob/v1.1.0/verification/README.md","https://www.hko.gov.hk/en/gts/time/24solarterms.htm","https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm","https://github.com/PRCrecluse/fatepal/blob/v1.1.0/verification/check.py","https://fatepal.ai/learn/calendar/birth-time-zone-conversion"],"about":{"@id":"https://prcrecluse.github.io/fatepal/zh-cn/verification/#dataset"}}]}</script><style>:root {
+  --paper: #f8f7f2;
+  --sheet: #fffefb;
+  --ink: #143f35;
+  --muted: #47645b;
+  --gold: #875b24;
+  --line: #d6dcd2;
+  --light: #e9efe7;
+  --sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft JhengHei', Arial,
+    sans-serif;
+  --serif: Georgia, 'Songti SC', 'Songti TC', serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.55 var(--sans);
+  scroll-padding-top: 24px;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+body {
+  min-width: 0;
+}
+header,
+.wrap,
+footer {
+  width: min(1140px, 92%);
+  margin: auto;
+}
+a {
+  color: #1b604f;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+  text-decoration-color: #779388;
+}
+a:hover {
+  color: #805123;
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 3px solid #a0692a;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.skip {
+  position: absolute;
+  top: -200px;
+  padding: 12px;
+  background: white;
+  z-index: 4;
+}
+.skip:focus {
+  top: 0;
+}
+header,
+.brand,
+nav,
+.choices,
+.files,
+.tools,
+.cta,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+header,
+footer {
+  justify-content: space-between;
+  min-height: 74px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+header .brand {
+  gap: 9px;
+  text-decoration: none;
+  font: 700 27px/1 var(--serif);
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+header .brand {
+  flex-wrap: nowrap;
+}
+header svg {
+  width: 35px;
+  height: 35px;
+}
+header a,
+nav a {
+  text-decoration: none;
+}
+nav a:hover,
+nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+[aria-current] {
+  font-weight: 650;
+  color: var(--ink);
+}
+header nav {
+  gap: 24px;
+}
+.choices {
+  gap: 13px;
+}
+nav {
+  font-size: 14px;
+}
+main {
+  margin: 30px auto 0;
+}
+.crumb {
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.crumb a {
+  color: var(--muted);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(32px, 5.6vw, 82px);
+  align-items: center;
+  margin: 28px 0 46px;
+}
+.eyebrow,
+.num {
+  font: 650 11px/1.5 var(--sans);
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3 {
+  font: 400 clamp(38px, 4.2vw, 56px)/1.08 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1 {
+  margin: 9px 0 18px;
+}
+h2 {
+  font-size: clamp(27px, 3vw, 35px);
+  margin: 8px 0 12px;
+}
+h3 {
+  font-size: 24px;
+  line-height: 1.24;
+  margin: 8px 0;
+}
+:lang(zh) :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.34;
+  font-weight: 550;
+}
+:lang(zh) h1 {
+  font-size: clamp(31px, 3.8vw, 48px);
+}
+:lang(zh) h2 {
+  font-size: clamp(25px, 2.6vw, 33px);
+}
+:lang(zh) h3 {
+  font-size: 21px;
+}
+:lang(zh) p {
+  line-height: 1.8;
+}
+p {
+  color: #304e46;
+  line-height: 1.66;
+  max-width: 76ch;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.62;
+}
+.files {
+  margin: 23px 0 13px;
+  gap: 10px;
+  font-size: 14px;
+}
+.files a,
+a.button,
+.tools button {
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #b9c7bd;
+  background: var(--sheet);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 550;
+}
+.files a:first-child,
+a.button {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.files a:hover,
+a.button:hover,
+.tools button:hover {
+  background: var(--light);
+  color: var(--ink);
+}
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.figure {
+  align-self: stretch;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.figure h2 {
+  font: 600 15px/1.45 var(--sans);
+  letter-spacing: 0;
+  margin: 0 0 2px;
+}
+.figure table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: separate;
+  border-spacing: 3px;
+  margin: 9px -3px 6px;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.figure th {
+  font-weight: 500;
+  padding: 1px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.figure th:first-child {
+  width: 36%;
+  text-align: left;
+}
+.figure tbody th {
+  font-size: 13px;
+  color: var(--ink);
+}
+.figure td {
+  font-weight: 550;
+  color: #143e34;
+  border-radius: 4px;
+  padding: 4px 0;
+  background: #f2f3ee;
+}
+.figure .mid {
+  background: #bad9c5;
+}
+.figure .high {
+  background: #27644f;
+  color: white;
+}
+.figure .low {
+  background: #e0ece1;
+}
+.figure tr:hover th {
+  font-weight: 650;
+}
+.figure .legend {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.bar {
+  height: 13px;
+  background: #e9ede7;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: #33735c;
+}
+.bar .review {
+  background: #af7636;
+}
+.figure table.barlist th {
+  width: 46%;
+}
+.figure table.barlist td {
+  padding: 4px 0;
+  background: transparent;
+}
+.barlist td:last-child {
+  width: 9%;
+  text-align: right;
+}
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+section {
+  margin-block: 42px;
+}
+.row {
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 13px;
+}
+.row h2 {
+  margin: 0;
+}
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding-block: 13px;
+  font-size: 14px;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+}
+article {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+article p {
+  font-size: 15px;
+  flex-grow: 1;
+}
+article:target,
+:is(section, aside):target h2,
+tr:target {
+  background: #f8edce;
+}
+.cta {
+  gap: 16px;
+  font-size: 13px;
+  margin-top: 13px;
+}
+.cta a {
+  font-weight: 500;
+}
+code,
+pre,
+.mono {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+pre {
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.65;
+  padding: 20px;
+  background: #143e34;
+  border-radius: 10px;
+  color: #faf9f2;
+  margin-block: 18px;
+}
+code {
+  font-size: 0.93em;
+}
+.info {
+  max-width: 860px;
+}
+.info p + p {
+  margin-top: 12px;
+}
+.tools {
+  margin: 18px 0 12px;
+  gap: 10px;
+  font-size: 14px;
+}
+.tools label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tools label:first-child {
+  flex: auto;
+  min-width: 0;
+}
+.tools input,
+.tools select,
+.tools button {
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #bbcabf;
+  background: var(--sheet);
+  border-radius: 7px;
+  padding: 9px 12px;
+  color: var(--ink);
+  height: 41px;
+  max-width: 100%;
+  min-width: 0;
+}
+.tools button,
+.tools output {
+  align-self: end;
+}
+.tools output {
+  font-variant-numeric: tabular-nums;
+  line-height: 41px;
+  padding: 0 2px;
+  min-width: 66px;
+  text-align: right;
+}
+.scroll {
+  max-height: 540px;
+  overflow: auto;
+  scroll-padding-top: 54px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+}
+.records {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 720px;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+.records :is(td, th) {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e4e8df;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.records thead th {
+  background: var(--light);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  vertical-align: middle;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.records th:first-child {
+  white-space: nowrap;
+}
+.records tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--sheet);
+  font-weight: 550;
+  box-shadow: 1px 0 #e4e8df;
+}
+.records thead th:first-child {
+  left: 0;
+  z-index: 2;
+}
+.records tbody tr:is(:target, :hover) > * {
+  background: #f7f1df;
+}
+.records .mono {
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.records .wide {
+  min-width: 145px;
+}
+.records .raw {
+  min-width: 190px;
+}
+.records .sm {
+  font-size: 12px;
+  line-height: 1.75;
+}
+.records .nobr {
+  white-space: nowrap;
+}
+.records td small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.cite {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 26px 0;
+  margin-bottom: 26px;
+}
+.hash {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+footer {
+  align-items: center;
+  border-bottom: 0;
+  padding-bottom: 26px;
+}
+footer small {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 940px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .figure {
+    padding: 16px;
+  }
+  .notes {
+    column-gap: 28px;
+  }
+  header nav {
+    gap: 13px;
+  }
+  .files a {
+    padding: 9px 11px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+}
+@media (max-width: 780px) {
+  header {
+    padding-block: 14px;
+    gap: 12px;
+  }
+  header nav.choices {
+    width: auto;
+    order: 2;
+  }
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  header .brand {
+    font-size: 24px;
+  }
+  header svg {
+    width: 29px;
+    height: 29px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    margin: 18px 0 28px;
+    gap: 22px;
+  }
+  .notes {
+    grid-template-columns: 1fr;
+  }
+  .tools label:first-child {
+    flex-basis: 100%;
+  }
+  .tools label {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1;
+  }
+  .tools input {
+    width: 100%;
+  }
+  .wrap,
+  .figure,
+  .hero > div,
+  .notes article {
+    min-width: 0;
+  }
+  .files {
+    margin-top: 15px;
+  }
+  .quick {
+    gap: 8px 14px;
+  }
+  section {
+    margin-block: 29px;
+  }
+  main {
+    margin-top: 20px;
+  }
+  h1 {
+    margin: 6px 0 13px;
+  }
+  article {
+    padding-block: 18px;
+  }
+  .records td,
+  .records th {
+    padding: 8px;
+  }
+  .choices {
+    font-size: 12px;
+  }
+  .figure {
+    padding: 15px;
+  }
+  .hero h1 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 450px) {
+  .tools output {
+    text-align: left;
+  }
+  .tools label,
+  .tools label:first-child {
+    flex: auto;
+    flex-basis: 100%;
+  }
+  .files,
+  .tools {
+    gap: 7px;
+  }
+  .files a {
+    font-size: 13px;
+  }
+  .figure th:first-child {
+    width: 35%;
+  }
+  .figure tbody th {
+    font-size: 12px;
+  }
+  .figure th,
+  .figure .legend {
+    font-size: 11px;
+  }
+  header nav {
+    font-size: 12px;
+    gap: 9px;
+  }
+  header .choices {
+    gap: 8px;
+  }
+  header .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .figure {
+    padding: 13px;
+  }
+  .figure td {
+    font-size: 12px;
+  }
+  .records {
+    font-size: 12px;
+  }
+  .row {
+    gap: 6px;
+  }
+  .cta {
+    gap: 8px 11px;
+  }
+}
+@media print {
+  .tools,
+  header nav,
+  .quick,
+  footer,
+  .files,
+  .skip {
+    display: none;
+  }
+  .hero,
+  .notes {
+    display: block;
+  }
+  .scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .records {
+    min-width: 0;
+    font-size: 9px;
+  }
+  .records :is(td, th) {
+    padding: 3px;
+    position: static !important;
+  }
+  tr,
+  article,
+  .figure {
+    break-inside: avoid;
+  }
+  pre {
+    overflow: visible;
+    white-space: pre-wrap;
+    color: black;
+  }
+  .records .raw,
+  .records .wide {
+    min-width: 0;
+  }
+  .records .mono {
+    font-size: 9px;
+  }
+  .figure td {
+    color: black !important;
+  }
+  a {
+    text-decoration: none;
+    color: black;
+  }
+}
+
+.lead span,
+.analysis p span {
+  white-space: nowrap;
+}
+:lang(zh) .hero h1 span {
+  display: inline-block;
+}
+.hero > * {
+  min-width: 0;
+}
+.timeline {
+  background: #143f35;
+  color: #fffcf5;
+  padding: clamp(19px, 3.1vw, 40px);
+  border-radius: 18px;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.timeline h2 {
+  font-size: clamp(23px, 2.8vw, 31px);
+  font-weight: 500;
+  line-height: 1.23;
+  margin-bottom: 22px;
+}
+.timeline .eyebrow {
+  color: #e7c790;
+}
+.timeline article {
+  border: none;
+  position: relative;
+  padding: 0 0 21px 26px;
+}
+.timeline article::before {
+  position: absolute;
+  content: '';
+  left: 5px;
+  top: 12px;
+  bottom: -10px;
+  border-left: 1px solid #aacabc88;
+}
+.timeline article:last-of-type::before {
+  display: none;
+}
+.timeline article::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #e4c487;
+  background: #143f35;
+  top: 8px;
+  left: 0;
+}
+.timeline article:first-of-type::after {
+  background: #e4c487;
+}
+.timeline time {
+  display: inline-block;
+  font: 600 19px/1.32 var(--sans);
+  color: #fff7df;
+}
+.timeline div {
+  font-size: 15px;
+  color: #d8ede4;
+}
+.timeline figcaption {
+  font-size: 13px;
+  color: #d5e4de;
+  border-top: 1px solid #9bb8ae55;
+  padding-top: 14px;
+}
+.analysis h2 {
+  margin: 0 0 18px;
+}
+.analysis p + p,
+.method p + p {
+  margin-top: 16px;
+}
+.analysis p {
+  max-width: 83ch;
+}
+.analysis a {
+  font-weight: 600;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(20px, 4.5vw, 70px);
+  align-items: start;
+}
+.metrics {
+  border-top: 1px solid #cad8cf;
+  border-spacing: 0;
+  width: 100%;
+  text-align: right;
+  font: 500 15px/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.metrics th,
+.metrics td {
+  padding: 12px 7px;
+  border-bottom: 1px solid #dae1d8;
+}
+.metrics th:first-child {
+  text-align: left;
+}
+.metrics td {
+  white-space: nowrap;
+}
+.metrics thead {
+  background: var(--light);
+}
+.metrics tr:nth-child(5) th,
+.metrics tr:nth-child(5) td {
+  border-top: 1px solid #71968a;
+}
+.grid .scope {
+  font-weight: 550;
+}
+#records p {
+  max-width: 88ch;
+  margin-bottom: 20px;
+}
+#records td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#records td:nth-child(n + 5),
+#records thead th:nth-child(n + 5) {
+  text-align: right;
+}
+#records tr td.mark {
+  background: #ffefd0;
+  color: #63370b;
+  font-weight: 650;
+}
+#records .scroll {
+  max-height: min(62vh, 610px);
+  scroll-padding-top: 58px;
+}
+#records .records {
+  min-width: 1000px;
+}
+#records tr:target td,
+#records tr:target th {
+  background: #e4eee6;
+}
+#records tr:target td.mark {
+  background: #fbdd9b;
+}
+#records .tools {
+  margin-bottom: 16px;
+}
+#records output {
+  min-width: 79px;
+}
+#records select {
+  width: 100%;
+}
+#records #empty {
+  padding: 18px 0;
+  color: var(--gold);
+}
+.method code {
+  overflow-wrap: anywhere;
+}
+:lang(zh) .timeline h2 {
+  font-size: clamp(23px, 2.8vw, 30px);
+}
+@media (max-width: 940px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .timeline article {
+    border: none;
+    padding-bottom: 16px;
+  }
+  .timeline time {
+    font-size: 17px;
+  }
+  .metrics {
+    font-size: 13px;
+  }
+  .metrics td,
+  .metrics th {
+    padding: 10px 3px;
+  }
+}
+@media (max-width: 400px) {
+  .metrics {
+    font-size: 12px;
+  }
+  .metrics td,
+  .metrics th {
+    padding: 10px 2px;
+  }
+  .metrics th {
+    max-width: 74px;
+    overflow-wrap: anywhere;
+  }
+  .metrics th:first-child {
+    max-width: 62px;
+  }
+}
+</style></head>
+<body><a class="skip" href="#records">逐条查看复核结果</a>
+<header><a class="brand" href="https://prcrecluse.github.io/fatepal/#lang=zh-CN"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="17"/><path d="M20 1Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="#b58a46" stroke="none"/><circle cx="20" cy="20" r="11"/></svg>FatePal</a>
+<nav><a href="https://prcrecluse.github.io/fatepal/#lang=zh-CN">排盘实验室 ↗</a> <a href="https://prcrecluse.github.io/fatepal/zh-cn/data/">168 组对照</a> <a href="https://github.com/PRCrecluse/fatepal">GitHub ↗</a></nav><nav class="choices" aria-label="简体中文"><a href="https://prcrecluse.github.io/fatepal/verification/" lang="en" hreflang="en">English</a> <a href="https://prcrecluse.github.io/fatepal/zh-cn/verification/" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a> <a href="https://prcrecluse.github.io/fatepal/zh-tw/verification/" lang="zh-TW" hreflang="zh-TW">繁體中文</a></nav></header>
+<div class="wrap"><main>
+<div class="crumb"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/">168 组对照</a><span>/</span>时间与位置复核</div>
+<div class="hero"><div>
+<div class="eyebrow">FatePal · 时钟与星历复核 · 1.1.0</div><h1><span>同一时刻，</span><span>为何排出两个月柱？</span></h1><p class="lead">纽约时钟回拨，当天的两个 01:30 都在立冬之后。直接拿当地时间查表，两次都得到<span>戊戌月</span>。把出生和交节时刻换算到同一时区，两次都是<span>己亥月</span>。</p>
+<div class="files"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-049&amp;lang=zh-CN">打开 FPX-049 ↗</a> <a href="https://prcrecluse.github.io/fatepal/verification/rows.csv">下载 336 条记录 ↓</a></div>
+</div><figure class="timeline"><p class="eyebrow">2021-11-07 · UTC</p><h2>一个钟点，两个瞬间</h2>
+<article><time datetime="2021-11-07T04:58:46Z">04:58:46 UTC</time><div>立冬 · 太阳黄经 225°</div></article>
+<article><time datetime="2021-11-07T05:30:00Z">05:30:00 UTC</time><div>A · 纽约 01:30 · UTC−04:00</div></article>
+<article><time datetime="2021-11-07T06:30:00Z">06:30:00 UTC</time><div>B · 纽约 01:30 · UTC−05:00</div></article>
+<figcaption>交节时刻按参考星历取整到秒。两个 UTC 时刻来自 FPX-049。</figcaption></figure></div>
+<nav class="quick"><a href="#months">报告按哪个月柱解读？</a> <a href="#results">对照指标</a> <a href="#records">逐条查看复核结果</a> <a href="#method">复现检查</a> <a href="https://prcrecluse.github.io/fatepal/zh-cn/verification/index.md">Markdown</a></nav>
+<section id="months" class="analysis"><h2>报告按哪个月柱解读？</h2><p>FatePal Chart Pairs 1.0.0 保留了原算法使用的排盘时间，八字报告按<span>戊戌月</span>解读。内置节气表以 UTC+08:00 表示交节时刻。直接拿当地的 01:30 查表，会落在 12:58:47 之前。把纽约的两个时刻换算到表的时区后，分别是 13:30 和 14:30，均已交节。</p><p>洛杉矶的 FPX-053 也有同样的差异。共 336 条输入，4 条的月柱不同，其余三柱均一致。这 4 条的秒级起运时间不可用，引擎保留旧算法的估算值。更换月柱口径时，需要一并重算关联解读。</p><p>用 Skyfield 和 JPL DE421 推算，太阳黄经约在 04:58:46 UTC 到达 225°，内置表为 04:58:47 UTC。本例的月柱差异来自两种时间口径，这 1 秒不足以改变判定。</p>
+<p><a href="https://prcrecluse.github.io/fatepal/#case=FPX-049&amp;lang=zh-CN">FPX-049 · 纽约 ↗</a> &nbsp; · &nbsp; <a href="https://prcrecluse.github.io/fatepal/#case=FPX-053&amp;lang=zh-CN">FPX-053 · 洛杉矶 ↗</a></p></section>
+<hr class="rule"><section id="results" class="analysis"><h2>两套计算相差多少？</h2>
+<div class="grid"><table class="metrics" aria-label="对照指标"><thead><tr><th scope="col">项目</th><th scope="col">条数</th><th scope="col">中位数</th><th scope="col">P95</th><th scope="col">最大值</th></tr></thead><tbody>
+<tr><th scope="row">太阳</th><td>336</td><td>0.408″</td><td>0.675″</td><td>1.296″</td></tr>
+<tr><th scope="row">月亮</th><td>336</td><td>0.463″</td><td>1.469″</td><td>2.729″</td></tr>
+<tr><th scope="row">上升点</th><td>336</td><td>2.589″</td><td>8.050″</td><td>13.022″</td></tr>
+<tr><th scope="row">天顶</th><td>336</td><td>2.677″</td><td>8.769″</td><td>10.177″</td></tr>
+<tr><th scope="row">八字真太阳时</th><td>24</td><td>1.178 秒</td><td>2.675 秒</td><td>3.315 秒</td></tr>
+<tr><th scope="row">紫微真太阳时</th><td>24</td><td>1.086 秒</td><td>1.898 秒</td><td>2.315 秒</td></tr>
+</tbody></table><div><p>表中是绝对差。1 度等于 3,600 角秒（″），最后两行是时间差，单位为秒。P95 采用线性插值计算第 95 百分位。每组的两条输入都计入，包含重复的瞬间。</p><p class="scope">336 条输入的 UTC 时刻、日柱、时柱、紫微安星日期和上升星座全部吻合。24 组重复钟点的两个时差都符合对应时区规则。24 条启用真太阳时的输入中，11 条的紫微取时比八字晚 1 秒，在这些样例中没有跨时辰。</p><p>复核只涉及合成样例中列出的字段和约定。全盘细节、所有日期和解读的预测效果都不在验证范围。样例专门选取临界情形，比例不能外推到真实人群。</p></div></div></section>
+<hr class="rule"><section id="records"><h2>逐条查看复核结果</h2><p>下表为带符号的差值，等于发布值减参考值。横线表示未启用真太阳时。点击编号可查看原始对照。</p>
+<form id="filter" class="tools" hidden><label>案例编号或时区<input type="search" id="filterText" maxlength="80" placeholder="FPX-049" autocomplete="off"></label>
+<label>筛选<select id="filterGroup"><option value="">全部输入</option><option value="month">月柱不同</option><option value="second">取时相差 1 秒</option><option value="fold">回拨时刻</option><option value="solar">真太阳时</option></select></label>
+<button type="reset">重置</button><output id="total" for="filterText filterGroup" aria-live="polite">336 / 336</output></form>
+<p id="empty" hidden>没有匹配结果，请清除筛选。</p>
+<div class="scroll" id="scroll" role="region" tabindex="0" aria-label="逐条查看复核结果"><table class="records"><thead><tr><th scope="col">编号</th><th scope="col">UTC</th><th scope="col">原四柱</th><th scope="col">按瞬间</th><th scope="col">日 ″</th><th scope="col">月 ″</th><th scope="col">上升 ″</th><th scope="col">天顶 ″</th><th scope="col">紫微 − 八字（秒）</th></tr></thead><tbody><tr id="FPX-001-A" data-keys="FPX-001-A  rollover 2024-02-29T15:55:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-001">FPX-001-A</a></th><td>2024-02-29 15:55:00</td><td>甲辰 丙寅 癸亥 甲子</td><td>甲辰 丙寅 癸亥 甲子</td><td>+0.200</td><td>+0.199</td><td>-0.178</td><td>+0.016</td><td>—</td></tr>
+<tr id="FPX-001-B" data-keys="FPX-001-B  rollover 2024-02-29T15:55:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-001">FPX-001-B</a></th><td>2024-02-29 15:55:00</td><td>甲辰 丙寅 甲子 甲子</td><td>甲辰 丙寅 甲子 甲子</td><td>+0.200</td><td>+0.199</td><td>-0.178</td><td>+0.016</td><td>—</td></tr>
+<tr id="FPX-002-A" data-keys="FPX-002-A  rollover 2000-02-29T15:08:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-002">FPX-002-A</a></th><td>2000-02-29 15:08:00</td><td>庚辰 戊寅 丁巳 壬子</td><td>庚辰 戊寅 丁巳 壬子</td><td>+0.253</td><td>-0.109</td><td>-4.016</td><td>-4.784</td><td>—</td></tr>
+<tr id="FPX-002-B" data-keys="FPX-002-B  rollover 2000-02-29T15:08:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-002">FPX-002-B</a></th><td>2000-02-29 15:08:00</td><td>庚辰 戊寅 戊午 壬子</td><td>庚辰 戊寅 戊午 壬子</td><td>+0.253</td><td>-0.109</td><td>-4.016</td><td>-4.784</td><td>—</td></tr>
+<tr id="FPX-003-A" data-keys="FPX-003-A  rollover 2004-02-29T15:21:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-003">FPX-003-A</a></th><td>2004-02-29 15:21:00</td><td>甲申 丙寅 戊寅 甲子</td><td>甲申 丙寅 戊寅 甲子</td><td>+0.675</td><td>-0.077</td><td>+5.281</td><td>+6.530</td><td>—</td></tr>
+<tr id="FPX-003-B" data-keys="FPX-003-B  rollover 2004-02-29T15:21:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-003">FPX-003-B</a></th><td>2004-02-29 15:21:00</td><td>甲申 丙寅 己卯 甲子</td><td>甲申 丙寅 己卯 甲子</td><td>+0.675</td><td>-0.077</td><td>+5.281</td><td>+6.530</td><td>—</td></tr>
+<tr id="FPX-004-A" data-keys="FPX-004-A  rollover 2020-02-29T15:34:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-004">FPX-004-A</a></th><td>2020-02-29 15:34:00</td><td>庚子 戊寅 壬寅 壬子</td><td>庚子 戊寅 壬寅 壬子</td><td>-0.433</td><td>+0.464</td><td>+2.628</td><td>+3.194</td><td>—</td></tr>
+<tr id="FPX-004-B" data-keys="FPX-004-B  rollover 2020-02-29T15:34:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-004">FPX-004-B</a></th><td>2020-02-29 15:34:00</td><td>庚子 戊寅 癸卯 壬子</td><td>庚子 戊寅 癸卯 壬子</td><td>-0.433</td><td>+0.464</td><td>+2.628</td><td>+3.194</td><td>—</td></tr>
+<tr id="FPX-005-A" data-keys="FPX-005-A  rollover 2003-05-06T15:47:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-005">FPX-005-A</a></th><td>2003-05-06 15:47:00</td><td>癸未 丁巳 己卯 丙子</td><td>癸未 丁巳 己卯 丙子</td><td>-0.134</td><td>-0.817</td><td>+5.731</td><td>+5.344</td><td>—</td></tr>
+<tr id="FPX-005-B" data-keys="FPX-005-B  rollover 2003-05-06T15:47:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-005">FPX-005-B</a></th><td>2003-05-06 15:47:00</td><td>癸未 丁巳 庚辰 丙子</td><td>癸未 丁巳 庚辰 丙子</td><td>-0.134</td><td>-0.817</td><td>+5.731</td><td>+5.344</td><td>—</td></tr>
+<tr id="FPX-006-A" data-keys="FPX-006-A  rollover 2004-06-07T15:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-006">FPX-006-A</a></th><td>2004-06-07 15:00:00</td><td>甲申 庚午 丁巳 壬子</td><td>甲申 庚午 丁巳 壬子</td><td>-0.322</td><td>-0.098</td><td>+8.713</td><td>+6.480</td><td>—</td></tr>
+<tr id="FPX-006-B" data-keys="FPX-006-B  rollover 2004-06-07T15:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-006">FPX-006-B</a></th><td>2004-06-07 15:00:00</td><td>甲申 庚午 戊午 壬子</td><td>甲申 庚午 戊午 壬子</td><td>-0.322</td><td>-0.098</td><td>+8.713</td><td>+6.480</td><td>—</td></tr>
+<tr id="FPX-007-A" data-keys="FPX-007-A  rollover 2005-07-08T15:13:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-007">FPX-007-A</a></th><td>2005-07-08 15:13:00</td><td>乙酉 癸未 癸巳 甲子</td><td>乙酉 癸未 癸巳 甲子</td><td>-0.463</td><td>-0.151</td><td>+13.022</td><td>+8.131</td><td>—</td></tr>
+<tr id="FPX-007-B" data-keys="FPX-007-B  rollover 2005-07-08T15:13:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-007">FPX-007-B</a></th><td>2005-07-08 15:13:00</td><td>乙酉 癸未 甲午 甲子</td><td>乙酉 癸未 甲午 甲子</td><td>-0.463</td><td>-0.151</td><td>+13.022</td><td>+8.131</td><td>—</td></tr>
+<tr id="FPX-008-A" data-keys="FPX-008-A  rollover 2006-08-09T15:26:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-008">FPX-008-A</a></th><td>2006-08-09 15:26:00</td><td>丙戌 丙申 庚午 戊子</td><td>丙戌 丙申 庚午 戊子</td><td>-0.234</td><td>-0.188</td><td>-3.193</td><td>-2.785</td><td>—</td></tr>
+<tr id="FPX-008-B" data-keys="FPX-008-B  rollover 2006-08-09T15:26:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-008">FPX-008-B</a></th><td>2006-08-09 15:26:00</td><td>丙戌 丙申 辛未 戊子</td><td>丙戌 丙申 辛未 戊子</td><td>-0.234</td><td>-0.188</td><td>-3.193</td><td>-2.785</td><td>—</td></tr>
+<tr id="FPX-009-A" data-keys="FPX-009-A  rollover 2007-09-10T15:39:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-009">FPX-009-A</a></th><td>2007-09-10 15:39:00</td><td>丁亥 己酉 丁未 壬子</td><td>丁亥 己酉 丁未 壬子</td><td>-0.291</td><td>-1.427</td><td>+2.159</td><td>+2.599</td><td>—</td></tr>
+<tr id="FPX-009-B" data-keys="FPX-009-B  rollover 2007-09-10T15:39:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-009">FPX-009-B</a></th><td>2007-09-10 15:39:00</td><td>丁亥 己酉 戊申 壬子</td><td>丁亥 己酉 戊申 壬子</td><td>-0.291</td><td>-1.427</td><td>+2.159</td><td>+2.599</td><td>—</td></tr>
+<tr id="FPX-010-A" data-keys="FPX-010-A  rollover 2008-10-11T15:52:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-010">FPX-010-A</a></th><td>2008-10-11 15:52:00</td><td>戊子 壬戌 甲申 丙子</td><td>戊子 壬戌 甲申 丙子</td><td>-0.616</td><td>+0.303</td><td>+6.309</td><td>+7.923</td><td>—</td></tr>
+<tr id="FPX-010-B" data-keys="FPX-010-B  rollover 2008-10-11T15:52:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-010">FPX-010-B</a></th><td>2008-10-11 15:52:00</td><td>戊子 壬戌 乙酉 丙子</td><td>戊子 壬戌 乙酉 丙子</td><td>-0.616</td><td>+0.303</td><td>+6.309</td><td>+7.923</td><td>—</td></tr>
+<tr id="FPX-011-A" data-keys="FPX-011-A  rollover 2009-11-12T15:05:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-011">FPX-011-A</a></th><td>2009-11-12 15:05:00</td><td>己丑 乙亥 辛酉 庚子</td><td>己丑 乙亥 辛酉 庚子</td><td>-0.649</td><td>-1.193</td><td>-2.034</td><td>-2.664</td><td>—</td></tr>
+<tr id="FPX-011-B" data-keys="FPX-011-B  rollover 2009-11-12T15:05:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-011">FPX-011-B</a></th><td>2009-11-12 15:05:00</td><td>己丑 乙亥 壬戌 庚子</td><td>己丑 乙亥 壬戌 庚子</td><td>-0.649</td><td>-1.193</td><td>-2.034</td><td>-2.664</td><td>—</td></tr>
+<tr id="FPX-012-A" data-keys="FPX-012-A  rollover 2010-12-13T15:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-012">FPX-012-A</a></th><td>2010-12-13 15:18:00</td><td>庚寅 戊子 丁酉 壬子</td><td>庚寅 戊子 丁酉 壬子</td><td>+0.442</td><td>-0.590</td><td>+1.483</td><td>+1.843</td><td>—</td></tr>
+<tr id="FPX-012-B" data-keys="FPX-012-B  rollover 2010-12-13T15:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-012">FPX-012-B</a></th><td>2010-12-13 15:18:00</td><td>庚寅 戊子 戊戌 壬子</td><td>庚寅 戊子 戊戌 壬子</td><td>+0.442</td><td>-0.590</td><td>+1.483</td><td>+1.843</td><td>—</td></tr>
+<tr id="FPX-013-A" data-keys="FPX-013-A  rollover 2011-01-14T15:31:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-013">FPX-013-A</a></th><td>2011-01-14 15:31:00</td><td>庚寅 己丑 己巳 丙子</td><td>庚寅 己丑 己巳 丙子</td><td>+0.154</td><td>-0.414</td><td>+1.860</td><td>+2.044</td><td>—</td></tr>
+<tr id="FPX-013-B" data-keys="FPX-013-B  rollover 2011-01-14T15:31:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-013">FPX-013-B</a></th><td>2011-01-14 15:31:00</td><td>庚寅 己丑 庚午 丙子</td><td>庚寅 己丑 庚午 丙子</td><td>+0.154</td><td>-0.414</td><td>+1.860</td><td>+2.044</td><td>—</td></tr>
+<tr id="FPX-014-A" data-keys="FPX-014-A  rollover 2012-02-15T15:44:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-014">FPX-014-A</a></th><td>2012-02-15 15:44:00</td><td>壬辰 壬寅 丙午 庚子</td><td>壬辰 壬寅 丙午 庚子</td><td>+0.533</td><td>+0.256</td><td>+5.472</td><td>+6.736</td><td>—</td></tr>
+<tr id="FPX-014-B" data-keys="FPX-014-B  rollover 2012-02-15T15:44:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-014">FPX-014-B</a></th><td>2012-02-15 15:44:00</td><td>壬辰 壬寅 丁未 庚子</td><td>壬辰 壬寅 丁未 庚子</td><td>+0.533</td><td>+0.256</td><td>+5.472</td><td>+6.736</td><td>—</td></tr>
+<tr id="FPX-015-A" data-keys="FPX-015-A  rollover 2013-03-16T15:57:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-015">FPX-015-A</a></th><td>2013-03-16 15:57:00</td><td>癸巳 乙卯 辛巳 庚子</td><td>癸巳 乙卯 辛巳 庚子</td><td>+0.386</td><td>-1.349</td><td>-2.463</td><td>-3.309</td><td>—</td></tr>
+<tr id="FPX-015-B" data-keys="FPX-015-B  rollover 2013-03-16T15:57:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-015">FPX-015-B</a></th><td>2013-03-16 15:57:00</td><td>癸巳 乙卯 壬午 庚子</td><td>癸巳 乙卯 壬午 庚子</td><td>+0.386</td><td>-1.349</td><td>-2.463</td><td>-3.309</td><td>—</td></tr>
+<tr id="FPX-016-A" data-keys="FPX-016-A  rollover 2014-04-17T15:10:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-016">FPX-016-A</a></th><td>2014-04-17 15:10:00</td><td>甲午 戊辰 戊午 甲子</td><td>甲午 戊辰 戊午 甲子</td><td>-0.450</td><td>-0.070</td><td>+3.132</td><td>+3.487</td><td>—</td></tr>
+<tr id="FPX-016-B" data-keys="FPX-016-B  rollover 2014-04-17T15:10:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-016">FPX-016-B</a></th><td>2014-04-17 15:10:00</td><td>甲午 戊辰 己未 甲子</td><td>甲午 戊辰 己未 甲子</td><td>-0.450</td><td>-0.070</td><td>+3.132</td><td>+3.487</td><td>—</td></tr>
+<tr id="FPX-017-A" data-keys="FPX-017-A  rollover 2015-05-18T15:23:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-017">FPX-017-A</a></th><td>2015-05-18 15:23:00</td><td>乙未 辛巳 甲午 丙子</td><td>乙未 辛巳 甲午 丙子</td><td>+0.222</td><td>-0.165</td><td>+10.585</td><td>+9.353</td><td>—</td></tr>
+<tr id="FPX-017-B" data-keys="FPX-017-B  rollover 2015-05-18T15:23:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-017">FPX-017-B</a></th><td>2015-05-18 15:23:00</td><td>乙未 辛巳 乙未 丙子</td><td>乙未 辛巳 乙未 丙子</td><td>+0.222</td><td>-0.165</td><td>+10.585</td><td>+9.353</td><td>—</td></tr>
+<tr id="FPX-018-A" data-keys="FPX-018-A  rollover 2016-06-19T15:36:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-018">FPX-018-A</a></th><td>2016-06-19 15:36:00</td><td>丙申 甲午 壬申 壬子</td><td>丙申 甲午 壬申 壬子</td><td>-0.448</td><td>-0.064</td><td>+4.462</td><td>+2.778</td><td>—</td></tr>
+<tr id="FPX-018-B" data-keys="FPX-018-B  rollover 2016-06-19T15:36:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-018">FPX-018-B</a></th><td>2016-06-19 15:36:00</td><td>丙申 甲午 癸酉 壬子</td><td>丙申 甲午 癸酉 壬子</td><td>-0.448</td><td>-0.064</td><td>+4.462</td><td>+2.778</td><td>—</td></tr>
+<tr id="FPX-019-A" data-keys="FPX-019-A  rollover 2017-07-20T15:49:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-019">FPX-019-A</a></th><td>2017-07-20 15:49:00</td><td>丁酉 丁未 戊申 甲子</td><td>丁酉 丁未 戊申 甲子</td><td>-0.430</td><td>-0.576</td><td>-7.215</td><td>-5.225</td><td>—</td></tr>
+<tr id="FPX-019-B" data-keys="FPX-019-B  rollover 2017-07-20T15:49:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-019">FPX-019-B</a></th><td>2017-07-20 15:49:00</td><td>丁酉 丁未 己酉 甲子</td><td>丁酉 丁未 己酉 甲子</td><td>-0.430</td><td>-0.576</td><td>-7.215</td><td>-5.225</td><td>—</td></tr>
+<tr id="FPX-020-A" data-keys="FPX-020-A  rollover 2018-08-02T15:02:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-020">FPX-020-A</a></th><td>2018-08-02 15:02:00</td><td>戊戌 己未 丙寅 庚子</td><td>戊戌 己未 丙寅 庚子</td><td>-0.342</td><td>-0.168</td><td>-1.355</td><td>-1.196</td><td>—</td></tr>
+<tr id="FPX-020-B" data-keys="FPX-020-B  rollover 2018-08-02T15:02:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-020">FPX-020-B</a></th><td>2018-08-02 15:02:00</td><td>戊戌 己未 丁卯 庚子</td><td>戊戌 己未 丁卯 庚子</td><td>-0.342</td><td>-0.168</td><td>-1.355</td><td>-1.196</td><td>—</td></tr>
+<tr id="FPX-021-A" data-keys="FPX-021-A  rollover 2019-09-03T15:15:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-021">FPX-021-A</a></th><td>2019-09-03 15:15:00</td><td>己亥 壬申 癸卯 甲子</td><td>己亥 壬申 癸卯 甲子</td><td>-0.252</td><td>+0.290</td><td>+2.098</td><td>+2.168</td><td>—</td></tr>
+<tr id="FPX-021-B" data-keys="FPX-021-B  rollover 2019-09-03T15:15:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-021">FPX-021-B</a></th><td>2019-09-03 15:15:00</td><td>己亥 壬申 甲辰 甲子</td><td>己亥 壬申 甲辰 甲子</td><td>-0.252</td><td>+0.290</td><td>+2.098</td><td>+2.168</td><td>—</td></tr>
+<tr id="FPX-022-A" data-keys="FPX-022-A  rollover 2020-10-04T15:28:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-022">FPX-022-A</a></th><td>2020-10-04 15:28:00</td><td>庚子 乙酉 庚辰 戊子</td><td>庚子 乙酉 庚辰 戊子</td><td>-0.476</td><td>+0.743</td><td>+1.991</td><td>+2.498</td><td>—</td></tr>
+<tr id="FPX-022-B" data-keys="FPX-022-B  rollover 2020-10-04T15:28:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-022">FPX-022-B</a></th><td>2020-10-04 15:28:00</td><td>庚子 乙酉 辛巳 戊子</td><td>庚子 乙酉 辛巳 戊子</td><td>-0.476</td><td>+0.743</td><td>+1.991</td><td>+2.498</td><td>—</td></tr>
+<tr id="FPX-023-A" data-keys="FPX-023-A  rollover 2021-11-05T15:41:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-023">FPX-023-A</a></th><td>2021-11-05 15:41:00</td><td>辛丑 戊戌 丁巳 壬子</td><td>辛丑 戊戌 丁巳 壬子</td><td>-0.264</td><td>+1.398</td><td>+1.271</td><td>+1.660</td><td>—</td></tr>
+<tr id="FPX-023-B" data-keys="FPX-023-B  rollover 2021-11-05T15:41:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-023">FPX-023-B</a></th><td>2021-11-05 15:41:00</td><td>辛丑 戊戌 戊午 壬子</td><td>辛丑 戊戌 戊午 壬子</td><td>-0.264</td><td>+1.398</td><td>+1.271</td><td>+1.660</td><td>—</td></tr>
+<tr id="FPX-024-A" data-keys="FPX-024-A  rollover 2022-12-06T15:54:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-024">FPX-024-A</a></th><td>2022-12-06 15:54:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.486</td><td>+0.785</td><td>+0.143</td><td>+0.023</td><td>—</td></tr>
+<tr id="FPX-024-B" data-keys="FPX-024-B  rollover 2022-12-06T15:54:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-024">FPX-024-B</a></th><td>2022-12-06 15:54:00</td><td>壬寅 辛亥 甲午 甲子</td><td>壬寅 辛亥 甲午 甲子</td><td>+0.486</td><td>+0.785</td><td>+0.143</td><td>+0.023</td><td>—</td></tr>
+<tr id="FPX-025-A" data-keys="FPX-025-A  solar 2024-02-28T17:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-025">FPX-025-A</a></th><td>2024-02-28 17:04:00</td><td>甲辰 丙寅 癸亥 癸丑</td><td>甲辰 丙寅 癸亥 癸丑</td><td>+0.001</td><td>+0.301</td><td>-0.123</td><td>+0.100</td><td>—</td></tr>
+<tr id="FPX-025-B" data-keys="FPX-025-B  solar 2024-02-28T17:04:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-025">FPX-025-B</a></th><td>2024-02-28 17:04:00</td><td>甲辰 丙寅 癸亥 壬子</td><td>甲辰 丙寅 癸亥 壬子</td><td>+0.001</td><td>+0.301</td><td>-0.123</td><td>+0.100</td><td>0</td></tr>
+<tr id="FPX-026-A" data-keys="FPX-026-A  solar 2000-02-28T19:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-026">FPX-026-A</a></th><td>2000-02-28 19:04:00</td><td>庚辰 戊寅 丁巳 壬寅</td><td>庚辰 戊寅 丁巳 壬寅</td><td>+0.085</td><td>+0.019</td><td>-4.532</td><td>-5.054</td><td>—</td></tr>
+<tr id="FPX-026-B" data-keys="FPX-026-B  solar 2000-02-28T19:04:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-026">FPX-026-B</a></th><td>2000-02-28 19:04:00</td><td>庚辰 戊寅 丁巳 辛丑</td><td>庚辰 戊寅 丁巳 辛丑</td><td>+0.085</td><td>+0.019</td><td>-4.532</td><td>-5.054</td><td class="mark">1</td></tr>
+<tr id="FPX-027-A" data-keys="FPX-027-A  solar 2004-02-28T21:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-027">FPX-027-A</a></th><td>2004-02-28 21:04:00</td><td>甲申 丙寅 戊寅 乙卯</td><td>甲申 丙寅 戊寅 乙卯</td><td>+0.652</td><td>+0.291</td><td>+5.746</td><td>+6.676</td><td>—</td></tr>
+<tr id="FPX-027-B" data-keys="FPX-027-B  solar 2004-02-28T21:04:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-027">FPX-027-B</a></th><td>2004-02-28 21:04:00</td><td>甲申 丙寅 戊寅 癸丑</td><td>甲申 丙寅 戊寅 癸丑</td><td>+0.652</td><td>+0.291</td><td>+5.746</td><td>+6.676</td><td>0</td></tr>
+<tr id="FPX-028-A" data-keys="FPX-028-A  solar 2020-02-28T23:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-028">FPX-028-A</a></th><td>2020-02-28 23:04:00</td><td>庚子 戊寅 壬寅 甲辰</td><td>庚子 戊寅 壬寅 甲辰</td><td>-0.538</td><td>+0.804</td><td>+3.962</td><td>+2.866</td><td>—</td></tr>
+<tr id="FPX-028-B" data-keys="FPX-028-B  solar 2020-02-28T23:04:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-028">FPX-028-B</a></th><td>2020-02-28 23:04:00</td><td>庚子 戊寅 壬寅 癸卯</td><td>庚子 戊寅 壬寅 癸卯</td><td>-0.538</td><td>+0.804</td><td>+3.962</td><td>+2.866</td><td class="mark">1</td></tr>
+<tr id="FPX-029-A" data-keys="FPX-029-A  solar 2003-05-06T01:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-029">FPX-029-A</a></th><td>2003-05-06 01:04:00</td><td>癸未 丁巳 己卯 己巳</td><td>癸未 丁巳 己卯 己巳</td><td>-0.156</td><td>-0.624</td><td>+4.724</td><td>+5.825</td><td>—</td></tr>
+<tr id="FPX-029-B" data-keys="FPX-029-B  solar 2003-05-06T01:04:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-029">FPX-029-B</a></th><td>2003-05-06 01:04:00</td><td>癸未 丁巳 己卯 己巳</td><td>癸未 丁巳 己卯 己巳</td><td>-0.156</td><td>-0.624</td><td>+4.724</td><td>+5.825</td><td>0</td></tr>
+<tr id="FPX-030-A" data-keys="FPX-030-A  solar 2004-06-07T03:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-030">FPX-030-A</a></th><td>2004-06-07 03:04:00</td><td>甲申 庚午 丁巳 丙午</td><td>甲申 庚午 丁巳 丙午</td><td>-0.107</td><td>-0.504</td><td>+5.661</td><td>+6.399</td><td>—</td></tr>
+<tr id="FPX-030-B" data-keys="FPX-030-B  solar 2004-06-07T03:04:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-030">FPX-030-B</a></th><td>2004-06-07 03:04:00</td><td>甲申 庚午 丁巳 乙巳</td><td>甲申 庚午 丁巳 乙巳</td><td>-0.107</td><td>-0.504</td><td>+5.661</td><td>+6.399</td><td>0</td></tr>
+<tr id="FPX-031-A" data-keys="FPX-031-A  solar 2005-07-08T05:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-031">FPX-031-A</a></th><td>2005-07-08 05:04:00</td><td>乙酉 癸未 癸巳 己未</td><td>乙酉 癸未 癸巳 己未</td><td>-0.571</td><td>-0.156</td><td>+7.539</td><td>+8.453</td><td>—</td></tr>
+<tr id="FPX-031-B" data-keys="FPX-031-B  solar 2005-07-08T05:04:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-031">FPX-031-B</a></th><td>2005-07-08 05:04:00</td><td>乙酉 癸未 癸巳 戊午</td><td>乙酉 癸未 癸巳 戊午</td><td>-0.571</td><td>-0.156</td><td>+7.539</td><td>+8.453</td><td>0</td></tr>
+<tr id="FPX-032-A" data-keys="FPX-032-A  solar 2006-08-09T07:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-032">FPX-032-A</a></th><td>2006-08-09 07:04:00</td><td>丙戌 丙申 庚午 甲申</td><td>丙戌 丙申 庚午 甲申</td><td>-0.535</td><td>-0.138</td><td>-2.611</td><td>-3.041</td><td>—</td></tr>
+<tr id="FPX-032-B" data-keys="FPX-032-B  solar 2006-08-09T07:04:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-032">FPX-032-B</a></th><td>2006-08-09 07:04:00</td><td>丙戌 丙申 庚午 甲申</td><td>丙戌 丙申 庚午 甲申</td><td>-0.535</td><td>-0.138</td><td>-2.611</td><td>-3.041</td><td>0</td></tr>
+<tr id="FPX-033-A" data-keys="FPX-033-A  solar 2007-09-10T09:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-033">FPX-033-A</a></th><td>2007-09-10 09:04:00</td><td>丁亥 己酉 丁未 己酉</td><td>丁亥 己酉 丁未 己酉</td><td>-0.434</td><td>-1.308</td><td>+2.343</td><td>+2.384</td><td>—</td></tr>
+<tr id="FPX-033-B" data-keys="FPX-033-B  solar 2007-09-10T09:04:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-033">FPX-033-B</a></th><td>2007-09-10 09:04:00</td><td>丁亥 己酉 丁未 丁未</td><td>丁亥 己酉 丁未 丁未</td><td>-0.434</td><td>-1.308</td><td>+2.343</td><td>+2.384</td><td class="mark">1</td></tr>
+<tr id="FPX-034-A" data-keys="FPX-034-A  solar 2008-10-11T11:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-034">FPX-034-A</a></th><td>2008-10-11 11:04:00</td><td>戊子 壬戌 甲申 甲戌</td><td>戊子 壬戌 甲申 甲戌</td><td>-0.700</td><td>+0.090</td><td>+9.848</td><td>+6.735</td><td>—</td></tr>
+<tr id="FPX-034-B" data-keys="FPX-034-B  solar 2008-10-11T11:04:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-034">FPX-034-B</a></th><td>2008-10-11 11:04:00</td><td>戊子 壬戌 甲申 癸酉</td><td>戊子 壬戌 甲申 癸酉</td><td>-0.700</td><td>+0.090</td><td>+9.848</td><td>+6.735</td><td class="mark">1</td></tr>
+<tr id="FPX-035-A" data-keys="FPX-035-A  solar 2009-11-12T13:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-035">FPX-035-A</a></th><td>2009-11-12 13:04:00</td><td>己丑 乙亥 辛酉 己亥</td><td>己丑 乙亥 辛酉 己亥</td><td>-0.466</td><td>-1.051</td><td>-2.123</td><td>-2.677</td><td>—</td></tr>
+<tr id="FPX-035-B" data-keys="FPX-035-B  solar 2009-11-12T13:04:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-035">FPX-035-B</a></th><td>2009-11-12 13:04:00</td><td>己丑 乙亥 辛酉 己亥</td><td>己丑 乙亥 辛酉 己亥</td><td>-0.466</td><td>-1.051</td><td>-2.123</td><td>-2.677</td><td>0</td></tr>
+<tr id="FPX-036-A" data-keys="FPX-036-A  solar 2010-12-13T15:04:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-036">FPX-036-A</a></th><td>2010-12-13 15:04:00</td><td>庚寅 戊子 丁酉 壬子</td><td>庚寅 戊子 丁酉 壬子</td><td>+0.392</td><td>-0.581</td><td>+1.668</td><td>+1.682</td><td>—</td></tr>
+<tr id="FPX-036-B" data-keys="FPX-036-B  solar 2010-12-13T15:04:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-036">FPX-036-B</a></th><td>2010-12-13 15:04:00</td><td>庚寅 戊子 丁酉 辛亥</td><td>庚寅 戊子 丁酉 辛亥</td><td>+0.392</td><td>-0.581</td><td>+1.668</td><td>+1.682</td><td class="mark">1</td></tr>
+<tr id="FPX-037-A" data-keys="FPX-037-A  solar 2011-01-13T17:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-037">FPX-037-A</a></th><td>2011-01-13 17:32:00</td><td>庚寅 己丑 己巳 乙丑</td><td>庚寅 己丑 己巳 乙丑</td><td>+0.086</td><td>-0.462</td><td>+1.863</td><td>+2.022</td><td>—</td></tr>
+<tr id="FPX-037-B" data-keys="FPX-037-B  solar 2011-01-13T17:32:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-037">FPX-037-B</a></th><td>2011-01-13 17:32:00</td><td>庚寅 己丑 己巳 乙丑</td><td>庚寅 己丑 己巳 乙丑</td><td>+0.086</td><td>-0.462</td><td>+1.863</td><td>+2.022</td><td class="mark">1</td></tr>
+<tr id="FPX-038-A" data-keys="FPX-038-A  solar 2012-02-14T19:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-038">FPX-038-A</a></th><td>2012-02-14 19:32:00</td><td>壬辰 壬寅 丙午 庚寅</td><td>壬辰 壬寅 丙午 庚寅</td><td>+0.698</td><td>-0.116</td><td>+6.213</td><td>+7.304</td><td>—</td></tr>
+<tr id="FPX-038-B" data-keys="FPX-038-B  solar 2012-02-14T19:32:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-038">FPX-038-B</a></th><td>2012-02-14 19:32:00</td><td>壬辰 壬寅 丙午 庚寅</td><td>壬辰 壬寅 丙午 庚寅</td><td>+0.698</td><td>-0.116</td><td>+6.213</td><td>+7.304</td><td class="mark">1</td></tr>
+<tr id="FPX-039-A" data-keys="FPX-039-A  solar 2013-03-15T21:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-039">FPX-039-A</a></th><td>2013-03-15 21:32:00</td><td>癸巳 乙卯 辛巳 辛卯</td><td>癸巳 乙卯 辛巳 辛卯</td><td>+0.450</td><td>-1.309</td><td>-3.298</td><td>-3.011</td><td>—</td></tr>
+<tr id="FPX-039-B" data-keys="FPX-039-B  solar 2013-03-15T21:32:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-039">FPX-039-B</a></th><td>2013-03-15 21:32:00</td><td>癸巳 乙卯 辛巳 庚寅</td><td>癸巳 乙卯 辛巳 庚寅</td><td>+0.450</td><td>-1.309</td><td>-3.298</td><td>-3.011</td><td class="mark">1</td></tr>
+<tr id="FPX-040-A" data-keys="FPX-040-A  solar 2014-04-16T23:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-040">FPX-040-A</a></th><td>2014-04-16 23:32:00</td><td>甲午 戊辰 戊午 丙辰</td><td>甲午 戊辰 戊午 丙辰</td><td>-0.457</td><td>-0.180</td><td>+4.153</td><td>+3.081</td><td>—</td></tr>
+<tr id="FPX-040-B" data-keys="FPX-040-B  solar 2014-04-16T23:32:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-040">FPX-040-B</a></th><td>2014-04-16 23:32:00</td><td>甲午 戊辰 戊午 乙卯</td><td>甲午 戊辰 戊午 乙卯</td><td>-0.457</td><td>-0.180</td><td>+4.153</td><td>+3.081</td><td class="mark">1</td></tr>
+<tr id="FPX-041-A" data-keys="FPX-041-A  solar 2015-05-18T01:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-041">FPX-041-A</a></th><td>2015-05-18 01:32:00</td><td>乙未 辛巳 甲午 己巳</td><td>乙未 辛巳 甲午 己巳</td><td>+0.484</td><td>-0.480</td><td>+7.802</td><td>+9.809</td><td>—</td></tr>
+<tr id="FPX-041-B" data-keys="FPX-041-B  solar 2015-05-18T01:32:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-041">FPX-041-B</a></th><td>2015-05-18 01:32:00</td><td>乙未 辛巳 甲午 己巳</td><td>乙未 辛巳 甲午 己巳</td><td>+0.484</td><td>-0.480</td><td>+7.802</td><td>+9.809</td><td>0</td></tr>
+<tr id="FPX-042-A" data-keys="FPX-042-A  solar 2016-06-19T03:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-042">FPX-042-A</a></th><td>2016-06-19 03:32:00</td><td>丙申 甲午 壬申 丙午</td><td>丙申 甲午 壬申 丙午</td><td>-0.507</td><td>-0.041</td><td>+2.505</td><td>+2.640</td><td>—</td></tr>
+<tr id="FPX-042-B" data-keys="FPX-042-B  solar 2016-06-19T03:32:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-042">FPX-042-B</a></th><td>2016-06-19 03:32:00</td><td>丙申 甲午 壬申 乙巳</td><td>丙申 甲午 壬申 乙巳</td><td>-0.507</td><td>-0.041</td><td>+2.505</td><td>+2.640</td><td>0</td></tr>
+<tr id="FPX-043-A" data-keys="FPX-043-A  solar 2017-07-20T05:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-043">FPX-043-A</a></th><td>2017-07-20 05:32:00</td><td>丁酉 丁未 戊申 己未</td><td>丁酉 丁未 戊申 己未</td><td>-0.390</td><td>-0.522</td><td>-4.551</td><td>-5.246</td><td>—</td></tr>
+<tr id="FPX-043-B" data-keys="FPX-043-B  solar 2017-07-20T05:32:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-043">FPX-043-B</a></th><td>2017-07-20 05:32:00</td><td>丁酉 丁未 戊申 己未</td><td>丁酉 丁未 戊申 己未</td><td>-0.390</td><td>-0.522</td><td>-4.551</td><td>-5.246</td><td>0</td></tr>
+<tr id="FPX-044-A" data-keys="FPX-044-A  solar 2018-08-02T07:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-044">FPX-044-A</a></th><td>2018-08-02 07:32:00</td><td>戊戌 己未 丙寅 丙申</td><td>戊戌 己未 丙寅 丙申</td><td>-0.429</td><td>-0.632</td><td>-1.015</td><td>-1.469</td><td>—</td></tr>
+<tr id="FPX-044-B" data-keys="FPX-044-B  solar 2018-08-02T07:32:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-044">FPX-044-B</a></th><td>2018-08-02 07:32:00</td><td>戊戌 己未 丙寅 丙申</td><td>戊戌 己未 丙寅 丙申</td><td>-0.429</td><td>-0.632</td><td>-1.015</td><td>-1.469</td><td>0</td></tr>
+<tr id="FPX-045-A" data-keys="FPX-045-A  solar 2019-09-03T09:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-045">FPX-045-A</a></th><td>2019-09-03 09:32:00</td><td>己亥 壬申 癸卯 辛酉</td><td>己亥 壬申 癸卯 辛酉</td><td>-0.591</td><td>+0.352</td><td>+2.137</td><td>+2.111</td><td>—</td></tr>
+<tr id="FPX-045-B" data-keys="FPX-045-B  solar 2019-09-03T09:32:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-045">FPX-045-B</a></th><td>2019-09-03 09:32:00</td><td>己亥 壬申 癸卯 庚申</td><td>己亥 壬申 癸卯 庚申</td><td>-0.591</td><td>+0.352</td><td>+2.137</td><td>+2.111</td><td class="mark">1</td></tr>
+<tr id="FPX-046-A" data-keys="FPX-046-A  solar 2020-10-04T11:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-046">FPX-046-A</a></th><td>2020-10-04 11:32:00</td><td>庚子 乙酉 庚辰 丙戌</td><td>庚子 乙酉 庚辰 丙戌</td><td>-0.456</td><td>+0.854</td><td>+3.108</td><td>+2.110</td><td>—</td></tr>
+<tr id="FPX-046-B" data-keys="FPX-046-B  solar 2020-10-04T11:32:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-046">FPX-046-B</a></th><td>2020-10-04 11:32:00</td><td>庚子 乙酉 庚辰 乙酉</td><td>庚子 乙酉 庚辰 乙酉</td><td>-0.456</td><td>+0.854</td><td>+3.108</td><td>+2.110</td><td>0</td></tr>
+<tr id="FPX-047-A" data-keys="FPX-047-A  solar 2021-11-05T13:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-047">FPX-047-A</a></th><td>2021-11-05 13:32:00</td><td>辛丑 戊戌 丁巳 辛亥</td><td>辛丑 戊戌 丁巳 辛亥</td><td>-0.069</td><td>+1.435</td><td>+1.324</td><td>+1.474</td><td>—</td></tr>
+<tr id="FPX-047-B" data-keys="FPX-047-B  solar 2021-11-05T13:32:00Z" data-groups="solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-047">FPX-047-B</a></th><td>2021-11-05 13:32:00</td><td>辛丑 戊戌 丁巳 辛亥</td><td>辛丑 戊戌 丁巳 辛亥</td><td>-0.069</td><td>+1.435</td><td>+1.324</td><td>+1.474</td><td>0</td></tr>
+<tr id="FPX-048-A" data-keys="FPX-048-A  solar 2022-12-06T15:32:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-048">FPX-048-A</a></th><td>2022-12-06 15:32:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.494</td><td>+1.053</td><td>+0.054</td><td>+0.059</td><td>—</td></tr>
+<tr id="FPX-048-B" data-keys="FPX-048-B  solar 2022-12-06T15:32:00Z" data-groups="second solar"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-048">FPX-048-B</a></th><td>2022-12-06 15:32:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.494</td><td>+1.053</td><td>+0.054</td><td>+0.059</td><td class="mark">1</td></tr>
+<tr id="FPX-049-A" data-keys="FPX-049-A America/New_York fold 2021-11-07T05:30:00Z" data-groups="month fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-049">FPX-049-A</a></th><td>2021-11-07 05:30:00</td><td>辛丑 戊戌 己未 乙丑</td><td class="mark">辛丑 己亥 己未 乙丑</td><td>-0.273</td><td>+1.192</td><td>+1.185</td><td>+1.393</td><td>—</td></tr>
+<tr id="FPX-049-B" data-keys="FPX-049-B America/New_York fold 2021-11-07T06:30:00Z" data-groups="month fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-049">FPX-049-B</a></th><td>2021-11-07 06:30:00</td><td>辛丑 戊戌 己未 乙丑</td><td class="mark">辛丑 己亥 己未 乙丑</td><td>-0.365</td><td>+1.208</td><td>+1.186</td><td>+1.246</td><td>—</td></tr>
+<tr id="FPX-050-A" data-keys="FPX-050-A America/New_York fold 2022-11-06T05:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-050">FPX-050-A</a></th><td>2022-11-06 05:30:00</td><td>壬寅 庚戌 癸亥 癸丑</td><td>壬寅 庚戌 癸亥 癸丑</td><td>-0.574</td><td>+1.056</td><td>+0.045</td><td>-0.080</td><td>—</td></tr>
+<tr id="FPX-050-B" data-keys="FPX-050-B America/New_York fold 2022-11-06T06:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-050">FPX-050-B</a></th><td>2022-11-06 06:30:00</td><td>壬寅 庚戌 癸亥 癸丑</td><td>壬寅 庚戌 癸亥 癸丑</td><td>-0.452</td><td>+0.804</td><td>-0.157</td><td>-0.054</td><td>—</td></tr>
+<tr id="FPX-051-A" data-keys="FPX-051-A America/New_York fold 2023-11-05T05:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-051">FPX-051-A</a></th><td>2023-11-05 05:30:00</td><td>癸卯 壬戌 丁卯 辛丑</td><td>癸卯 壬戌 丁卯 辛丑</td><td>-0.787</td><td>-0.011</td><td>-0.525</td><td>-0.503</td><td>—</td></tr>
+<tr id="FPX-051-B" data-keys="FPX-051-B America/New_York fold 2023-11-05T06:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-051">FPX-051-B</a></th><td>2023-11-05 06:30:00</td><td>癸卯 壬戌 丁卯 辛丑</td><td>癸卯 壬戌 丁卯 辛丑</td><td>-0.995</td><td>+0.089</td><td>-0.202</td><td>-0.354</td><td>—</td></tr>
+<tr id="FPX-052-A" data-keys="FPX-052-A America/New_York fold 2024-11-03T05:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-052">FPX-052-A</a></th><td>2024-11-03 05:30:00</td><td>甲辰 甲戌 辛未 己丑</td><td>甲辰 甲戌 辛未 己丑</td><td>+0.192</td><td>+1.151</td><td>-0.592</td><td>-0.744</td><td>—</td></tr>
+<tr id="FPX-052-B" data-keys="FPX-052-B America/New_York fold 2024-11-03T06:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-052">FPX-052-B</a></th><td>2024-11-03 06:30:00</td><td>甲辰 甲戌 辛未 己丑</td><td>甲辰 甲戌 辛未 己丑</td><td>+0.384</td><td>+1.346</td><td>-0.892</td><td>-1.009</td><td>—</td></tr>
+<tr id="FPX-053-A" data-keys="FPX-053-A America/Los_Angeles fold 2021-11-07T08:30:00Z" data-groups="month fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-053">FPX-053-A</a></th><td>2021-11-07 08:30:00</td><td>辛丑 戊戌 己未 乙丑</td><td class="mark">辛丑 己亥 己未 乙丑</td><td>-0.197</td><td>+1.370</td><td>+1.067</td><td>+1.347</td><td>—</td></tr>
+<tr id="FPX-053-B" data-keys="FPX-053-B America/Los_Angeles fold 2021-11-07T09:30:00Z" data-groups="month fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-053">FPX-053-B</a></th><td>2021-11-07 09:30:00</td><td>辛丑 戊戌 己未 乙丑</td><td class="mark">辛丑 己亥 己未 乙丑</td><td>-0.297</td><td>+1.217</td><td>+1.300</td><td>+1.393</td><td>—</td></tr>
+<tr id="FPX-054-A" data-keys="FPX-054-A America/Los_Angeles fold 2022-11-06T08:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-054">FPX-054-A</a></th><td>2022-11-06 08:30:00</td><td>壬寅 庚戌 癸亥 癸丑</td><td>壬寅 庚戌 癸亥 癸丑</td><td>-0.577</td><td>+0.909</td><td>+0.150</td><td>+0.014</td><td>—</td></tr>
+<tr id="FPX-054-B" data-keys="FPX-054-B America/Los_Angeles fold 2022-11-06T09:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-054">FPX-054-B</a></th><td>2022-11-06 09:30:00</td><td>壬寅 庚戌 癸亥 癸丑</td><td>壬寅 庚戌 癸亥 癸丑</td><td>-0.464</td><td>+0.913</td><td>-0.175</td><td>+0.024</td><td>—</td></tr>
+<tr id="FPX-055-A" data-keys="FPX-055-A America/Los_Angeles fold 2023-11-05T08:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-055">FPX-055-A</a></th><td>2023-11-05 08:30:00</td><td>癸卯 壬戌 丁卯 辛丑</td><td>癸卯 壬戌 丁卯 辛丑</td><td>-0.701</td><td>-0.025</td><td>-0.334</td><td>-0.537</td><td>—</td></tr>
+<tr id="FPX-055-B" data-keys="FPX-055-B America/Los_Angeles fold 2023-11-05T09:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-055">FPX-055-B</a></th><td>2023-11-05 09:30:00</td><td>癸卯 壬戌 丁卯 辛丑</td><td>癸卯 壬戌 丁卯 辛丑</td><td>-0.919</td><td>+0.081</td><td>-0.433</td><td>-0.394</td><td>—</td></tr>
+<tr id="FPX-056-A" data-keys="FPX-056-A America/Los_Angeles fold 2024-11-03T08:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-056">FPX-056-A</a></th><td>2024-11-03 08:30:00</td><td>甲辰 甲戌 辛未 己丑</td><td>甲辰 甲戌 辛未 己丑</td><td>+0.400</td><td>+1.247</td><td>-0.758</td><td>-0.742</td><td>—</td></tr>
+<tr id="FPX-056-B" data-keys="FPX-056-B America/Los_Angeles fold 2024-11-03T09:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-056">FPX-056-B</a></th><td>2024-11-03 09:30:00</td><td>甲辰 甲戌 辛未 己丑</td><td>甲辰 甲戌 辛未 己丑</td><td>+0.223</td><td>+1.301</td><td>-0.668</td><td>-0.793</td><td>—</td></tr>
+<tr id="FPX-057-A" data-keys="FPX-057-A Europe/London fold 2021-10-31T00:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-057">FPX-057-A</a></th><td>2021-10-31 00:30:00</td><td>辛丑 戊戌 壬子 辛丑</td><td>辛丑 戊戌 壬子 辛丑</td><td>-0.093</td><td>+0.908</td><td>+0.893</td><td>+1.550</td><td>—</td></tr>
+<tr id="FPX-057-B" data-keys="FPX-057-B Europe/London fold 2021-10-31T01:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-057">FPX-057-B</a></th><td>2021-10-31 01:30:00</td><td>辛丑 戊戌 壬子 辛丑</td><td>辛丑 戊戌 壬子 辛丑</td><td>+0.039</td><td>+1.135</td><td>+0.958</td><td>+1.382</td><td>—</td></tr>
+<tr id="FPX-058-A" data-keys="FPX-058-A Europe/London fold 2022-10-30T00:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-058">FPX-058-A</a></th><td>2022-10-30 00:30:00</td><td>壬寅 庚戌 丙辰 己丑</td><td>壬寅 庚戌 丙辰 己丑</td><td>-1.296</td><td>+1.651</td><td>+0.010</td><td>-0.061</td><td>—</td></tr>
+<tr id="FPX-058-B" data-keys="FPX-058-B Europe/London fold 2022-10-30T01:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-058">FPX-058-B</a></th><td>2022-10-30 01:30:00</td><td>壬寅 庚戌 丙辰 己丑</td><td>壬寅 庚戌 丙辰 己丑</td><td>-1.067</td><td>+1.780</td><td>-0.035</td><td>-0.114</td><td>—</td></tr>
+<tr id="FPX-059-A" data-keys="FPX-059-A Europe/London fold 2023-10-29T00:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-059">FPX-059-A</a></th><td>2023-10-29 00:30:00</td><td>癸卯 壬戌 庚申 丁丑</td><td>癸卯 壬戌 庚申 丁丑</td><td>-0.450</td><td>+2.576</td><td>-0.259</td><td>-0.255</td><td>—</td></tr>
+<tr id="FPX-059-B" data-keys="FPX-059-B Europe/London fold 2023-10-29T01:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-059">FPX-059-B</a></th><td>2023-10-29 01:30:00</td><td>癸卯 壬戌 庚申 丁丑</td><td>癸卯 壬戌 庚申 丁丑</td><td>-0.394</td><td>+2.729</td><td>-0.302</td><td>-0.415</td><td>—</td></tr>
+<tr id="FPX-060-A" data-keys="FPX-060-A Europe/London fold 2024-10-27T00:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-060">FPX-060-A</a></th><td>2024-10-27 00:30:00</td><td>甲辰 甲戌 甲子 乙丑</td><td>甲辰 甲戌 甲子 乙丑</td><td>-0.507</td><td>+1.659</td><td>-0.786</td><td>-1.237</td><td>—</td></tr>
+<tr id="FPX-060-B" data-keys="FPX-060-B Europe/London fold 2024-10-27T01:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-060">FPX-060-B</a></th><td>2024-10-27 01:30:00</td><td>甲辰 甲戌 甲子 乙丑</td><td>甲辰 甲戌 甲子 乙丑</td><td>-0.433</td><td>+1.512</td><td>-0.922</td><td>-1.055</td><td>—</td></tr>
+<tr id="FPX-061-A" data-keys="FPX-061-A Europe/Berlin fold 2021-10-31T00:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-061">FPX-061-A</a></th><td>2021-10-31 00:30:00</td><td>辛丑 戊戌 壬子 辛丑</td><td>辛丑 戊戌 壬子 辛丑</td><td>-0.093</td><td>+0.908</td><td>+0.873</td><td>+1.345</td><td>—</td></tr>
+<tr id="FPX-061-B" data-keys="FPX-061-B Europe/Berlin fold 2021-10-31T01:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-061">FPX-061-B</a></th><td>2021-10-31 01:30:00</td><td>辛丑 戊戌 壬子 辛丑</td><td>辛丑 戊戌 壬子 辛丑</td><td>+0.039</td><td>+1.135</td><td>+0.748</td><td>+1.341</td><td>—</td></tr>
+<tr id="FPX-062-A" data-keys="FPX-062-A Europe/Berlin fold 2022-10-30T00:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-062">FPX-062-A</a></th><td>2022-10-30 00:30:00</td><td>壬寅 庚戌 丙辰 己丑</td><td>壬寅 庚戌 丙辰 己丑</td><td>-1.296</td><td>+1.651</td><td>-0.057</td><td>-0.073</td><td>—</td></tr>
+<tr id="FPX-062-B" data-keys="FPX-062-B Europe/Berlin fold 2022-10-30T01:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-062">FPX-062-B</a></th><td>2022-10-30 01:30:00</td><td>壬寅 庚戌 丙辰 己丑</td><td>壬寅 庚戌 丙辰 己丑</td><td>-1.067</td><td>+1.780</td><td>-0.181</td><td>+0.121</td><td>—</td></tr>
+<tr id="FPX-063-A" data-keys="FPX-063-A Europe/Berlin fold 2023-10-29T00:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-063">FPX-063-A</a></th><td>2023-10-29 00:30:00</td><td>癸卯 壬戌 庚申 丁丑</td><td>癸卯 壬戌 庚申 丁丑</td><td>-0.450</td><td>+2.576</td><td>-0.251</td><td>-0.182</td><td>—</td></tr>
+<tr id="FPX-063-B" data-keys="FPX-063-B Europe/Berlin fold 2023-10-29T01:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-063">FPX-063-B</a></th><td>2023-10-29 01:30:00</td><td>癸卯 壬戌 庚申 丁丑</td><td>癸卯 壬戌 庚申 丁丑</td><td>-0.394</td><td>+2.729</td><td>-0.451</td><td>-0.182</td><td>—</td></tr>
+<tr id="FPX-064-A" data-keys="FPX-064-A Europe/Berlin fold 2024-10-27T00:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-064">FPX-064-A</a></th><td>2024-10-27 00:30:00</td><td>甲辰 甲戌 甲子 乙丑</td><td>甲辰 甲戌 甲子 乙丑</td><td>-0.507</td><td>+1.659</td><td>-0.738</td><td>-1.240</td><td>—</td></tr>
+<tr id="FPX-064-B" data-keys="FPX-064-B Europe/Berlin fold 2024-10-27T01:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-064">FPX-064-B</a></th><td>2024-10-27 01:30:00</td><td>甲辰 甲戌 甲子 乙丑</td><td>甲辰 甲戌 甲子 乙丑</td><td>-0.433</td><td>+1.512</td><td>-0.890</td><td>-0.956</td><td>—</td></tr>
+<tr id="FPX-065-A" data-keys="FPX-065-A Australia/Lord_Howe fold 2021-04-03T14:45:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-065">FPX-065-A</a></th><td>2021-04-03 14:45:00</td><td>辛丑 辛卯 壬午 辛丑</td><td>辛丑 辛卯 壬午 辛丑</td><td>+0.274</td><td>+1.115</td><td>+1.947</td><td>+2.441</td><td>—</td></tr>
+<tr id="FPX-065-B" data-keys="FPX-065-B Australia/Lord_Howe fold 2021-04-03T15:15:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-065">FPX-065-B</a></th><td>2021-04-03 15:15:00</td><td>辛丑 辛卯 壬午 辛丑</td><td>辛丑 辛卯 壬午 辛丑</td><td>+0.519</td><td>+1.237</td><td>+2.067</td><td>+2.550</td><td>—</td></tr>
+<tr id="FPX-066-A" data-keys="FPX-066-A Australia/Lord_Howe fold 2022-04-02T14:45:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-066">FPX-066-A</a></th><td>2022-04-02 14:45:00</td><td>壬寅 癸卯 丙戌 己丑</td><td>壬寅 癸卯 丙戌 己丑</td><td>+0.075</td><td>+1.180</td><td>+1.110</td><td>+1.452</td><td>—</td></tr>
+<tr id="FPX-066-B" data-keys="FPX-066-B Australia/Lord_Howe fold 2022-04-02T15:15:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-066">FPX-066-B</a></th><td>2022-04-02 15:15:00</td><td>壬寅 癸卯 丙戌 己丑</td><td>壬寅 癸卯 丙戌 己丑</td><td>+0.229</td><td>+0.866</td><td>+0.943</td><td>+1.403</td><td>—</td></tr>
+<tr id="FPX-067-A" data-keys="FPX-067-A Australia/Lord_Howe fold 2023-04-01T14:45:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-067">FPX-067-A</a></th><td>2023-04-01 14:45:00</td><td>癸卯 乙卯 庚寅 丁丑</td><td>癸卯 乙卯 庚寅 丁丑</td><td>-0.044</td><td>+1.326</td><td>+0.215</td><td>+0.111</td><td>—</td></tr>
+<tr id="FPX-067-B" data-keys="FPX-067-B Australia/Lord_Howe fold 2023-04-01T15:15:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-067">FPX-067-B</a></th><td>2023-04-01 15:15:00</td><td>癸卯 乙卯 庚寅 丁丑</td><td>癸卯 乙卯 庚寅 丁丑</td><td>-0.261</td><td>+1.112</td><td>+0.316</td><td>+0.419</td><td>—</td></tr>
+<tr id="FPX-068-A" data-keys="FPX-068-A Australia/Lord_Howe fold 2024-04-06T14:45:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-068">FPX-068-A</a></th><td>2024-04-06 14:45:00</td><td>甲辰 戊辰 辛丑 己丑</td><td>甲辰 戊辰 辛丑 己丑</td><td>-0.301</td><td>-0.087</td><td>-0.041</td><td>+0.113</td><td>—</td></tr>
+<tr id="FPX-068-B" data-keys="FPX-068-B Australia/Lord_Howe fold 2024-04-06T15:15:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-068">FPX-068-B</a></th><td>2024-04-06 15:15:00</td><td>甲辰 戊辰 辛丑 己丑</td><td>甲辰 戊辰 辛丑 己丑</td><td>-0.311</td><td>+0.063</td><td>+0.060</td><td>-0.057</td><td>—</td></tr>
+<tr id="FPX-069-A" data-keys="FPX-069-A Pacific/Auckland fold 2021-04-03T13:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-069">FPX-069-A</a></th><td>2021-04-03 13:30:00</td><td>辛丑 辛卯 壬午 辛丑</td><td>辛丑 辛卯 壬午 辛丑</td><td>+0.384</td><td>+1.311</td><td>+1.871</td><td>+2.495</td><td>—</td></tr>
+<tr id="FPX-069-B" data-keys="FPX-069-B Pacific/Auckland fold 2021-04-03T14:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-069">FPX-069-B</a></th><td>2021-04-03 14:30:00</td><td>辛丑 辛卯 壬午 辛丑</td><td>辛丑 辛卯 壬午 辛丑</td><td>+0.511</td><td>+1.251</td><td>+1.826</td><td>+2.480</td><td>—</td></tr>
+<tr id="FPX-070-A" data-keys="FPX-070-A Pacific/Auckland fold 2022-04-02T13:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-070">FPX-070-A</a></th><td>2022-04-02 13:30:00</td><td>壬寅 癸卯 丙戌 己丑</td><td>壬寅 癸卯 丙戌 己丑</td><td>+0.056</td><td>+1.036</td><td>+1.178</td><td>+1.575</td><td>—</td></tr>
+<tr id="FPX-070-B" data-keys="FPX-070-B Pacific/Auckland fold 2022-04-02T14:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-070">FPX-070-B</a></th><td>2022-04-02 14:30:00</td><td>壬寅 癸卯 丙戌 己丑</td><td>壬寅 癸卯 丙戌 己丑</td><td>-0.001</td><td>+1.144</td><td>+1.150</td><td>+1.361</td><td>—</td></tr>
+<tr id="FPX-071-A" data-keys="FPX-071-A Pacific/Auckland fold 2023-04-01T13:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-071">FPX-071-A</a></th><td>2023-04-01 13:30:00</td><td>癸卯 乙卯 庚寅 丁丑</td><td>癸卯 乙卯 庚寅 丁丑</td><td>-0.036</td><td>+1.433</td><td>+0.292</td><td>+0.296</td><td>—</td></tr>
+<tr id="FPX-071-B" data-keys="FPX-071-B Pacific/Auckland fold 2023-04-01T14:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-071">FPX-071-B</a></th><td>2023-04-01 14:30:00</td><td>癸卯 乙卯 庚寅 丁丑</td><td>癸卯 乙卯 庚寅 丁丑</td><td>-0.115</td><td>+1.200</td><td>+0.072</td><td>+0.359</td><td>—</td></tr>
+<tr id="FPX-072-A" data-keys="FPX-072-A Pacific/Auckland fold 2024-04-06T13:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-072">FPX-072-A</a></th><td>2024-04-06 13:30:00</td><td>甲辰 戊辰 辛丑 己丑</td><td>甲辰 戊辰 辛丑 己丑</td><td>-0.094</td><td>-0.110</td><td>+0.123</td><td>+0.061</td><td>—</td></tr>
+<tr id="FPX-072-B" data-keys="FPX-072-B Pacific/Auckland fold 2024-04-06T14:30:00Z" data-groups="fold"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-072">FPX-072-B</a></th><td>2024-04-06 14:30:00</td><td>甲辰 戊辰 辛丑 己丑</td><td>甲辰 戊辰 辛丑 己丑</td><td>-0.116</td><td>+0.106</td><td>+0.130</td><td>+0.184</td><td>—</td></tr>
+<tr id="FPX-073-A" data-keys="FPX-073-A  hour 2024-02-28T16:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-073">FPX-073-A</a></th><td>2024-02-28 16:59:00</td><td>甲辰 丙寅 癸亥 壬子</td><td>甲辰 丙寅 癸亥 壬子</td><td>+0.313</td><td>+0.459</td><td>-0.133</td><td>-0.027</td><td>—</td></tr>
+<tr id="FPX-073-B" data-keys="FPX-073-B  hour 2024-02-28T17:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-073">FPX-073-B</a></th><td>2024-02-28 17:00:00</td><td>甲辰 丙寅 癸亥 癸丑</td><td>甲辰 丙寅 癸亥 癸丑</td><td>+0.322</td><td>+0.499</td><td>+0.086</td><td>-0.191</td><td>—</td></tr>
+<tr id="FPX-074-A" data-keys="FPX-074-A  hour 2000-02-28T18:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-074">FPX-074-A</a></th><td>2000-02-28 18:59:00</td><td>庚辰 戊寅 丁巳 辛丑</td><td>庚辰 戊寅 丁巳 辛丑</td><td>+0.040</td><td>+0.001</td><td>-4.626</td><td>-5.038</td><td>—</td></tr>
+<tr id="FPX-074-B" data-keys="FPX-074-B  hour 2000-02-28T19:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-074">FPX-074-B</a></th><td>2000-02-28 19:00:00</td><td>庚辰 戊寅 丁巳 壬寅</td><td>庚辰 戊寅 丁巳 壬寅</td><td>+0.049</td><td>+0.005</td><td>-4.630</td><td>-5.166</td><td>—</td></tr>
+<tr id="FPX-075-A" data-keys="FPX-075-A  hour 2004-02-28T20:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-075">FPX-075-A</a></th><td>2004-02-28 20:59:00</td><td>甲申 丙寅 戊寅 甲寅</td><td>甲申 丙寅 戊寅 甲寅</td><td>+0.605</td><td>+0.120</td><td>+7.372</td><td>+6.067</td><td>—</td></tr>
+<tr id="FPX-075-B" data-keys="FPX-075-B  hour 2004-02-28T21:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-075">FPX-075-B</a></th><td>2004-02-28 21:00:00</td><td>甲申 丙寅 戊寅 乙卯</td><td>甲申 丙寅 戊寅 乙卯</td><td>+0.614</td><td>+0.082</td><td>+7.306</td><td>+5.890</td><td>—</td></tr>
+<tr id="FPX-076-A" data-keys="FPX-076-A  hour 2020-02-28T22:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-076">FPX-076-A</a></th><td>2020-02-28 22:59:00</td><td>庚子 戊寅 壬寅 癸卯</td><td>庚子 戊寅 壬寅 癸卯</td><td>-0.581</td><td>+0.617</td><td>+4.547</td><td>+2.870</td><td>—</td></tr>
+<tr id="FPX-076-B" data-keys="FPX-076-B  hour 2020-02-28T23:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-076">FPX-076-B</a></th><td>2020-02-28 23:00:00</td><td>庚子 戊寅 壬寅 甲辰</td><td>庚子 戊寅 壬寅 甲辰</td><td>-0.573</td><td>+0.655</td><td>+4.437</td><td>+2.765</td><td>—</td></tr>
+<tr id="FPX-077-A" data-keys="FPX-077-A  hour 2003-05-06T00:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-077">FPX-077-A</a></th><td>2003-05-06 00:59:00</td><td>癸未 丁巳 己卯 戊辰</td><td>癸未 丁巳 己卯 戊辰</td><td>-0.285</td><td>-0.444</td><td>+4.846</td><td>+5.949</td><td>—</td></tr>
+<tr id="FPX-077-B" data-keys="FPX-077-B  hour 2003-05-06T01:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-077">FPX-077-B</a></th><td>2003-05-06 01:00:00</td><td>癸未 丁巳 己卯 己巳</td><td>癸未 丁巳 己卯 己巳</td><td>-0.187</td><td>-0.335</td><td>+4.710</td><td>+5.984</td><td>—</td></tr>
+<tr id="FPX-078-A" data-keys="FPX-078-A  hour 2004-06-07T02:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-078">FPX-078-A</a></th><td>2004-06-07 02:59:00</td><td>甲申 庚午 丁巳 乙巳</td><td>甲申 庚午 丁巳 乙巳</td><td>-0.031</td><td>-0.516</td><td>+5.863</td><td>+6.345</td><td>—</td></tr>
+<tr id="FPX-078-B" data-keys="FPX-078-B  hour 2004-06-07T03:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-078">FPX-078-B</a></th><td>2004-06-07 03:00:00</td><td>甲申 庚午 丁巳 丙午</td><td>甲申 庚午 丁巳 丙午</td><td>-0.262</td><td>-0.443</td><td>+5.653</td><td>+6.553</td><td>—</td></tr>
+<tr id="FPX-079-A" data-keys="FPX-079-A  hour 2005-07-08T04:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-079">FPX-079-A</a></th><td>2005-07-08 04:59:00</td><td>乙酉 癸未 癸巳 戊午</td><td>乙酉 癸未 癸巳 戊午</td><td>-0.529</td><td>-0.137</td><td>+7.580</td><td>+8.491</td><td>—</td></tr>
+<tr id="FPX-079-B" data-keys="FPX-079-B  hour 2005-07-08T05:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-079">FPX-079-B</a></th><td>2005-07-08 05:00:00</td><td>乙酉 癸未 癸巳 己未</td><td>乙酉 癸未 癸巳 己未</td><td>-0.393</td><td>-0.285</td><td>+7.790</td><td>+8.674</td><td>—</td></tr>
+<tr id="FPX-080-A" data-keys="FPX-080-A  hour 2006-08-09T06:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-080">FPX-080-A</a></th><td>2006-08-09 06:59:00</td><td>丙戌 丙申 庚午 癸未</td><td>丙戌 丙申 庚午 癸未</td><td>-0.436</td><td>-0.027</td><td>-2.644</td><td>-2.985</td><td>—</td></tr>
+<tr id="FPX-080-B" data-keys="FPX-080-B  hour 2006-08-09T07:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-080">FPX-080-B</a></th><td>2006-08-09 07:00:00</td><td>丙戌 丙申 庚午 甲申</td><td>丙戌 丙申 庚午 甲申</td><td>-0.312</td><td>-0.193</td><td>-2.593</td><td>-3.113</td><td>—</td></tr>
+<tr id="FPX-081-A" data-keys="FPX-081-A  hour 2007-09-10T08:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-081">FPX-081-A</a></th><td>2007-09-10 08:59:00</td><td>丁亥 己酉 丁未 戊申</td><td>丁亥 己酉 丁未 戊申</td><td>-0.523</td><td>-1.311</td><td>+3.094</td><td>+2.173</td><td>—</td></tr>
+<tr id="FPX-081-B" data-keys="FPX-081-B  hour 2007-09-10T09:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-081">FPX-081-B</a></th><td>2007-09-10 09:00:00</td><td>丁亥 己酉 丁未 己酉</td><td>丁亥 己酉 丁未 己酉</td><td>-0.433</td><td>-1.239</td><td>+3.014</td><td>+2.300</td><td>—</td></tr>
+<tr id="FPX-082-A" data-keys="FPX-082-A  hour 2008-10-11T10:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-082">FPX-082-A</a></th><td>2008-10-11 10:59:00</td><td>戊子 壬戌 甲申 癸酉</td><td>戊子 壬戌 甲申 癸酉</td><td>-0.580</td><td>+0.342</td><td>+8.760</td><td>+6.989</td><td>—</td></tr>
+<tr id="FPX-082-B" data-keys="FPX-082-B  hour 2008-10-11T11:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-082">FPX-082-B</a></th><td>2008-10-11 11:00:00</td><td>戊子 壬戌 甲申 甲戌</td><td>戊子 壬戌 甲申 甲戌</td><td>-0.532</td><td>+0.293</td><td>+8.884</td><td>+6.936</td><td>—</td></tr>
+<tr id="FPX-083-A" data-keys="FPX-083-A  hour 2009-11-12T12:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-083">FPX-083-A</a></th><td>2009-11-12 12:59:00</td><td>己丑 乙亥 辛酉 戊戌</td><td>己丑 乙亥 辛酉 戊戌</td><td>-0.488</td><td>-1.253</td><td>-2.172</td><td>-2.757</td><td>—</td></tr>
+<tr id="FPX-083-B" data-keys="FPX-083-B  hour 2009-11-12T13:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-083">FPX-083-B</a></th><td>2009-11-12 13:00:00</td><td>己丑 乙亥 辛酉 己亥</td><td>己丑 乙亥 辛酉 己亥</td><td>-0.484</td><td>-1.141</td><td>-2.217</td><td>-2.899</td><td>—</td></tr>
+<tr id="FPX-084-A" data-keys="FPX-084-A  hour 2010-12-13T14:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-084">FPX-084-A</a></th><td>2010-12-13 14:59:00</td><td>庚寅 戊子 丁酉 辛亥</td><td>庚寅 戊子 丁酉 辛亥</td><td>+0.502</td><td>-0.529</td><td>+1.503</td><td>+1.840</td><td>—</td></tr>
+<tr id="FPX-084-B" data-keys="FPX-084-B  hour 2010-12-13T15:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-084">FPX-084-B</a></th><td>2010-12-13 15:00:00</td><td>庚寅 戊子 丁酉 壬子</td><td>庚寅 戊子 丁酉 壬子</td><td>+0.480</td><td>-0.683</td><td>+1.556</td><td>+1.616</td><td>—</td></tr>
+<tr id="FPX-085-A" data-keys="FPX-085-A  hour 2011-01-13T16:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-085">FPX-085-A</a></th><td>2011-01-13 16:59:00</td><td>庚寅 己丑 己巳 甲子</td><td>庚寅 己丑 己巳 甲子</td><td>+0.245</td><td>-0.492</td><td>+1.863</td><td>+2.088</td><td>—</td></tr>
+<tr id="FPX-085-B" data-keys="FPX-085-B  hour 2011-01-13T17:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-085">FPX-085-B</a></th><td>2011-01-13 17:00:00</td><td>庚寅 己丑 己巳 乙丑</td><td>庚寅 己丑 己巳 乙丑</td><td>+0.218</td><td>-0.201</td><td>+1.846</td><td>+1.847</td><td>—</td></tr>
+<tr id="FPX-086-A" data-keys="FPX-086-A  hour 2012-02-14T18:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-086">FPX-086-A</a></th><td>2012-02-14 18:59:00</td><td>壬辰 壬寅 丙午 己丑</td><td>壬辰 壬寅 丙午 己丑</td><td>+0.549</td><td>-0.243</td><td>+5.939</td><td>+7.378</td><td>—</td></tr>
+<tr id="FPX-086-B" data-keys="FPX-086-B  hour 2012-02-14T19:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-086">FPX-086-B</a></th><td>2012-02-14 19:00:00</td><td>壬辰 壬寅 丙午 庚寅</td><td>壬辰 壬寅 丙午 庚寅</td><td>+0.542</td><td>-0.014</td><td>+5.863</td><td>+7.193</td><td>—</td></tr>
+<tr id="FPX-087-A" data-keys="FPX-087-A  hour 2013-03-15T20:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-087">FPX-087-A</a></th><td>2013-03-15 20:59:00</td><td>癸巳 乙卯 辛巳 庚寅</td><td>癸巳 乙卯 辛巳 庚寅</td><td>+0.562</td><td>-1.230</td><td>-4.027</td><td>-2.716</td><td>—</td></tr>
+<tr id="FPX-087-B" data-keys="FPX-087-B  hour 2013-03-15T21:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-087">FPX-087-B</a></th><td>2013-03-15 21:00:00</td><td>癸巳 乙卯 辛巳 辛卯</td><td>癸巳 乙卯 辛巳 辛卯</td><td>+0.591</td><td>-1.184</td><td>-3.757</td><td>-2.705</td><td>—</td></tr>
+<tr id="FPX-088-A" data-keys="FPX-088-A  hour 2014-04-16T22:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-088">FPX-088-A</a></th><td>2014-04-16 22:59:00</td><td>甲午 戊辰 戊午 乙卯</td><td>甲午 戊辰 戊午 乙卯</td><td>-0.418</td><td>-0.257</td><td>+3.747</td><td>+3.242</td><td>—</td></tr>
+<tr id="FPX-088-B" data-keys="FPX-088-B  hour 2014-04-16T23:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-088">FPX-088-B</a></th><td>2014-04-16 23:00:00</td><td>甲午 戊辰 戊午 丙辰</td><td>甲午 戊辰 戊午 丙辰</td><td>-0.343</td><td>-0.237</td><td>+3.794</td><td>+3.229</td><td>—</td></tr>
+<tr id="FPX-089-A" data-keys="FPX-089-A  hour 2015-05-18T00:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-089">FPX-089-A</a></th><td>2015-05-18 00:59:00</td><td>乙未 辛巳 甲午 戊辰</td><td>乙未 辛巳 甲午 戊辰</td><td>+0.444</td><td>-0.538</td><td>+8.148</td><td>+10.167</td><td>—</td></tr>
+<tr id="FPX-089-B" data-keys="FPX-089-B  hour 2015-05-18T01:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-089">FPX-089-B</a></th><td>2015-05-18 01:00:00</td><td>乙未 辛巳 甲午 己巳</td><td>乙未 辛巳 甲午 己巳</td><td>+0.194</td><td>-0.281</td><td>+8.040</td><td>+10.177</td><td>—</td></tr>
+<tr id="FPX-090-A" data-keys="FPX-090-A  hour 2016-06-19T02:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-090">FPX-090-A</a></th><td>2016-06-19 02:59:00</td><td>丙申 甲午 壬申 乙巳</td><td>丙申 甲午 壬申 乙巳</td><td>-0.633</td><td>-0.078</td><td>+2.329</td><td>+2.770</td><td>—</td></tr>
+<tr id="FPX-090-B" data-keys="FPX-090-B  hour 2016-06-19T03:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-090">FPX-090-B</a></th><td>2016-06-19 03:00:00</td><td>丙申 甲午 壬申 丙午</td><td>丙申 甲午 壬申 丙午</td><td>-0.498</td><td>+0.114</td><td>+2.477</td><td>+2.808</td><td>—</td></tr>
+<tr id="FPX-091-A" data-keys="FPX-091-A  hour 2017-07-20T04:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-091">FPX-091-A</a></th><td>2017-07-20 04:59:00</td><td>丁酉 丁未 戊申 戊午</td><td>丁酉 丁未 戊申 戊午</td><td>-0.462</td><td>-0.566</td><td>-4.486</td><td>-5.215</td><td>—</td></tr>
+<tr id="FPX-091-B" data-keys="FPX-091-B  hour 2017-07-20T05:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-091">FPX-091-B</a></th><td>2017-07-20 05:00:00</td><td>丁酉 丁未 戊申 己未</td><td>丁酉 丁未 戊申 己未</td><td>-0.329</td><td>-0.494</td><td>-4.591</td><td>-5.235</td><td>—</td></tr>
+<tr id="FPX-092-A" data-keys="FPX-092-A  hour 2018-08-02T06:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-092">FPX-092-A</a></th><td>2018-08-02 06:59:00</td><td>戊戌 己未 丙寅 乙未</td><td>戊戌 己未 丙寅 乙未</td><td>-0.344</td><td>-0.333</td><td>-1.196</td><td>-1.471</td><td>—</td></tr>
+<tr id="FPX-092-B" data-keys="FPX-092-B  hour 2018-08-02T07:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-092">FPX-092-B</a></th><td>2018-08-02 07:00:00</td><td>戊戌 己未 丙寅 丙申</td><td>戊戌 己未 丙寅 丙申</td><td>-0.575</td><td>-0.356</td><td>-0.984</td><td>-1.235</td><td>—</td></tr>
+<tr id="FPX-093-A" data-keys="FPX-093-A  hour 2019-09-03T08:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-093">FPX-093-A</a></th><td>2019-09-03 08:59:00</td><td>己亥 壬申 癸卯 庚申</td><td>己亥 壬申 癸卯 庚申</td><td>-0.249</td><td>+0.346</td><td>+2.668</td><td>+2.066</td><td>—</td></tr>
+<tr id="FPX-093-B" data-keys="FPX-093-B  hour 2019-09-03T09:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-093">FPX-093-B</a></th><td>2019-09-03 09:00:00</td><td>己亥 壬申 癸卯 辛酉</td><td>己亥 壬申 癸卯 辛酉</td><td>-0.511</td><td>+0.257</td><td>+2.608</td><td>+2.158</td><td>—</td></tr>
+<tr id="FPX-094-A" data-keys="FPX-094-A  hour 2020-10-04T10:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-094">FPX-094-A</a></th><td>2020-10-04 10:59:00</td><td>庚子 乙酉 庚辰 乙酉</td><td>庚子 乙酉 庚辰 乙酉</td><td>-0.571</td><td>+0.826</td><td>+3.184</td><td>+2.432</td><td>—</td></tr>
+<tr id="FPX-094-B" data-keys="FPX-094-B  hour 2020-10-04T11:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-094">FPX-094-B</a></th><td>2020-10-04 11:00:00</td><td>庚子 乙酉 庚辰 丙戌</td><td>庚子 乙酉 庚辰 丙戌</td><td>-0.513</td><td>+0.794</td><td>+3.030</td><td>+2.153</td><td>—</td></tr>
+<tr id="FPX-095-A" data-keys="FPX-095-A  hour 2021-11-05T12:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-095">FPX-095-A</a></th><td>2021-11-05 12:59:00</td><td>辛丑 戊戌 丁巳 庚戌</td><td>辛丑 戊戌 丁巳 庚戌</td><td>-0.121</td><td>+1.636</td><td>+1.331</td><td>+1.731</td><td>—</td></tr>
+<tr id="FPX-095-B" data-keys="FPX-095-B  hour 2021-11-05T13:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-095">FPX-095-B</a></th><td>2021-11-05 13:00:00</td><td>辛丑 戊戌 丁巳 辛亥</td><td>辛丑 戊戌 丁巳 辛亥</td><td>-0.109</td><td>+1.412</td><td>+1.174</td><td>+1.633</td><td>—</td></tr>
+<tr id="FPX-096-A" data-keys="FPX-096-A  hour 2022-12-06T14:59:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-096">FPX-096-A</a></th><td>2022-12-06 14:59:00</td><td>壬寅 辛亥 癸巳 癸亥</td><td>壬寅 辛亥 癸巳 癸亥</td><td>+0.327</td><td>+0.996</td><td>+0.047</td><td>-0.016</td><td>—</td></tr>
+<tr id="FPX-096-B" data-keys="FPX-096-B  hour 2022-12-06T15:00:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-096">FPX-096-B</a></th><td>2022-12-06 15:00:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.310</td><td>+0.906</td><td>+0.119</td><td>+0.262</td><td>—</td></tr>
+<tr id="FPX-097-A" data-keys="FPX-097-A  minutes 2024-02-28T16:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-097">FPX-097-A</a></th><td>2024-02-28 16:22:00</td><td>甲辰 丙寅 癸亥 壬子</td><td>甲辰 丙寅 癸亥 壬子</td><td>+0.317</td><td>+0.239</td><td>-0.037</td><td>+0.024</td><td>—</td></tr>
+<tr id="FPX-097-B" data-keys="FPX-097-B  minutes 2024-02-28T16:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-097">FPX-097-B</a></th><td>2024-02-28 16:37:00</td><td>甲辰 丙寅 癸亥 壬子</td><td>甲辰 丙寅 癸亥 壬子</td><td>+0.101</td><td>+0.226</td><td>-0.205</td><td>+0.135</td><td>—</td></tr>
+<tr id="FPX-098-A" data-keys="FPX-098-A  minutes 2000-02-28T17:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-098">FPX-098-A</a></th><td>2000-02-28 17:22:00</td><td>庚辰 戊寅 丁巳 辛丑</td><td>庚辰 戊寅 丁巳 辛丑</td><td>+0.253</td><td>+0.125</td><td>-4.130</td><td>-5.041</td><td>—</td></tr>
+<tr id="FPX-098-B" data-keys="FPX-098-B  minutes 2000-02-28T17:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-098">FPX-098-B</a></th><td>2000-02-28 17:37:00</td><td>庚辰 戊寅 丁巳 辛丑</td><td>庚辰 戊寅 丁巳 辛丑</td><td>+0.027</td><td>+0.147</td><td>-4.013</td><td>-5.171</td><td>—</td></tr>
+<tr id="FPX-099-A" data-keys="FPX-099-A  minutes 2004-02-28T18:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-099">FPX-099-A</a></th><td>2004-02-28 18:22:00</td><td>甲申 丙寅 戊寅 癸丑</td><td>甲申 丙寅 戊寅 癸丑</td><td>+0.592</td><td>+0.167</td><td>+5.630</td><td>+6.584</td><td>—</td></tr>
+<tr id="FPX-099-B" data-keys="FPX-099-B  minutes 2004-02-28T18:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-099">FPX-099-B</a></th><td>2004-02-28 18:37:00</td><td>甲申 丙寅 戊寅 癸丑</td><td>甲申 丙寅 戊寅 癸丑</td><td>+0.729</td><td>+0.171</td><td>+5.619</td><td>+6.732</td><td>—</td></tr>
+<tr id="FPX-100-A" data-keys="FPX-100-A  minutes 2020-02-28T19:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-100">FPX-100-A</a></th><td>2020-02-28 19:22:00</td><td>庚子 戊寅 壬寅 壬寅</td><td>庚子 戊寅 壬寅 壬寅</td><td>-0.293</td><td>+0.985</td><td>+3.031</td><td>+3.126</td><td>—</td></tr>
+<tr id="FPX-100-B" data-keys="FPX-100-B  minutes 2020-02-28T19:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-100">FPX-100-B</a></th><td>2020-02-28 19:37:00</td><td>庚子 戊寅 壬寅 壬寅</td><td>庚子 戊寅 壬寅 壬寅</td><td>-0.525</td><td>+1.003</td><td>+3.045</td><td>+3.159</td><td>—</td></tr>
+<tr id="FPX-101-A" data-keys="FPX-101-A  minutes 2003-05-05T20:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-101">FPX-101-A</a></th><td>2003-05-05 20:22:00</td><td>癸未 丙辰 己卯 丙寅</td><td>癸未 丙辰 己卯 丙寅</td><td>-0.361</td><td>-0.339</td><td>+7.523</td><td>+5.135</td><td>—</td></tr>
+<tr id="FPX-101-B" data-keys="FPX-101-B  minutes 2003-05-05T20:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-101">FPX-101-B</a></th><td>2003-05-05 20:37:00</td><td>癸未 丙辰 己卯 丙寅</td><td>癸未 丙辰 己卯 丙寅</td><td>-0.337</td><td>-0.557</td><td>+7.375</td><td>+5.126</td><td>—</td></tr>
+<tr id="FPX-102-A" data-keys="FPX-102-A  minutes 2004-06-06T21:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-102">FPX-102-A</a></th><td>2004-06-06 21:22:00</td><td>甲申 庚午 丁巳 癸卯</td><td>甲申 庚午 丁巳 癸卯</td><td>-0.219</td><td>-0.377</td><td>+6.555</td><td>+7.123</td><td>—</td></tr>
+<tr id="FPX-102-B" data-keys="FPX-102-B  minutes 2004-06-06T21:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-102">FPX-102-B</a></th><td>2004-06-06 21:37:00</td><td>甲申 庚午 丁巳 癸卯</td><td>甲申 庚午 丁巳 癸卯</td><td>-0.088</td><td>-0.491</td><td>+6.214</td><td>+7.202</td><td>—</td></tr>
+<tr id="FPX-103-A" data-keys="FPX-103-A  minutes 2005-07-07T22:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-103">FPX-103-A</a></th><td>2005-07-07 22:22:00</td><td>乙酉 癸未 癸巳 乙卯</td><td>乙酉 癸未 癸巳 乙卯</td><td>-0.700</td><td>-0.264</td><td>+7.741</td><td>+9.513</td><td>—</td></tr>
+<tr id="FPX-103-B" data-keys="FPX-103-B  minutes 2005-07-07T22:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-103">FPX-103-B</a></th><td>2005-07-07 22:37:00</td><td>乙酉 癸未 癸巳 乙卯</td><td>乙酉 癸未 癸巳 乙卯</td><td>-0.466</td><td>-0.136</td><td>+7.644</td><td>+9.405</td><td>—</td></tr>
+<tr id="FPX-104-A" data-keys="FPX-104-A  minutes 2006-08-08T23:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-104">FPX-104-A</a></th><td>2006-08-08 23:22:00</td><td>丙戌 丙申 庚午 庚辰</td><td>丙戌 丙申 庚午 庚辰</td><td>-0.305</td><td>-0.219</td><td>-2.636</td><td>-2.529</td><td>—</td></tr>
+<tr id="FPX-104-B" data-keys="FPX-104-B  minutes 2006-08-08T23:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-104">FPX-104-B</a></th><td>2006-08-08 23:37:00</td><td>丙戌 丙申 庚午 庚辰</td><td>丙戌 丙申 庚午 庚辰</td><td>-0.241</td><td>+0.032</td><td>-2.495</td><td>-2.749</td><td>—</td></tr>
+<tr id="FPX-105-A" data-keys="FPX-105-A  minutes 2007-09-10T00:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-105">FPX-105-A</a></th><td>2007-09-10 00:22:00</td><td>丁亥 己酉 丁未 甲辰</td><td>丁亥 己酉 丁未 甲辰</td><td>-0.296</td><td>-1.464</td><td>+1.880</td><td>+2.136</td><td>—</td></tr>
+<tr id="FPX-105-B" data-keys="FPX-105-B  minutes 2007-09-10T00:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-105">FPX-105-B</a></th><td>2007-09-10 00:37:00</td><td>丁亥 己酉 丁未 甲辰</td><td>丁亥 己酉 丁未 甲辰</td><td>-0.381</td><td>-1.590</td><td>+1.890</td><td>+2.238</td><td>—</td></tr>
+<tr id="FPX-106-A" data-keys="FPX-106-A  minutes 2008-10-11T01:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-106">FPX-106-A</a></th><td>2008-10-11 01:22:00</td><td>戊子 壬戌 甲申 己巳</td><td>戊子 壬戌 甲申 己巳</td><td>-0.655</td><td>+0.427</td><td>+6.256</td><td>+7.913</td><td>—</td></tr>
+<tr id="FPX-106-B" data-keys="FPX-106-B  minutes 2008-10-11T01:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-106">FPX-106-B</a></th><td>2008-10-11 01:37:00</td><td>戊子 壬戌 甲申 己巳</td><td>戊子 壬戌 甲申 己巳</td><td>-0.649</td><td>+0.445</td><td>+6.173</td><td>+8.042</td><td>—</td></tr>
+<tr id="FPX-107-A" data-keys="FPX-107-A  minutes 2009-11-12T02:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-107">FPX-107-A</a></th><td>2009-11-12 02:22:00</td><td>己丑 乙亥 辛酉 癸巳</td><td>己丑 乙亥 辛酉 癸巳</td><td>-0.302</td><td>-1.305</td><td>-2.588</td><td>-2.486</td><td>—</td></tr>
+<tr id="FPX-107-B" data-keys="FPX-107-B  minutes 2009-11-12T02:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-107">FPX-107-B</a></th><td>2009-11-12 02:37:00</td><td>己丑 乙亥 辛酉 癸巳</td><td>己丑 乙亥 辛酉 癸巳</td><td>-0.586</td><td>-1.310</td><td>-2.449</td><td>-2.461</td><td>—</td></tr>
+<tr id="FPX-108-A" data-keys="FPX-108-A  minutes 2010-12-13T03:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-108">FPX-108-A</a></th><td>2010-12-13 03:22:00</td><td>庚寅 戊子 丁酉 丙午</td><td>庚寅 戊子 丁酉 丙午</td><td>+0.374</td><td>-0.565</td><td>+2.590</td><td>+1.629</td><td>—</td></tr>
+<tr id="FPX-108-B" data-keys="FPX-108-B  minutes 2010-12-13T03:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-108">FPX-108-B</a></th><td>2010-12-13 03:37:00</td><td>庚寅 戊子 丁酉 丙午</td><td>庚寅 戊子 丁酉 丙午</td><td>+0.405</td><td>-0.544</td><td>+2.598</td><td>+1.687</td><td>—</td></tr>
+<tr id="FPX-109-A" data-keys="FPX-109-A  minutes 2011-01-14T04:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-109">FPX-109-A</a></th><td>2011-01-14 04:22:00</td><td>庚寅 己丑 己巳 庚午</td><td>庚寅 己丑 己巳 庚午</td><td>+0.128</td><td>-0.546</td><td>+2.761</td><td>+1.800</td><td>—</td></tr>
+<tr id="FPX-109-B" data-keys="FPX-109-B  minutes 2011-01-14T04:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-109">FPX-109-B</a></th><td>2011-01-14 04:37:00</td><td>庚寅 己丑 己巳 庚午</td><td>庚寅 己丑 己巳 庚午</td><td>+0.091</td><td>-0.351</td><td>+2.553</td><td>+2.109</td><td>—</td></tr>
+<tr id="FPX-110-A" data-keys="FPX-110-A  minutes 2012-02-15T05:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-110">FPX-110-A</a></th><td>2012-02-15 05:22:00</td><td>壬辰 壬寅 丙午 乙未</td><td>壬辰 壬寅 丙午 乙未</td><td>+0.617</td><td>+0.169</td><td>+6.146</td><td>+7.221</td><td>—</td></tr>
+<tr id="FPX-110-B" data-keys="FPX-110-B  minutes 2012-02-15T05:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-110">FPX-110-B</a></th><td>2012-02-15 05:37:00</td><td>壬辰 壬寅 丙午 乙未</td><td>壬辰 壬寅 丙午 乙未</td><td>+0.525</td><td>+0.017</td><td>+5.916</td><td>+7.401</td><td>—</td></tr>
+<tr id="FPX-111-A" data-keys="FPX-111-A  minutes 2013-03-16T06:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-111">FPX-111-A</a></th><td>2013-03-16 06:22:00</td><td>癸巳 乙卯 辛巳 乙未</td><td>癸巳 乙卯 辛巳 乙未</td><td>+0.666</td><td>-1.244</td><td>-2.315</td><td>-3.042</td><td>—</td></tr>
+<tr id="FPX-111-B" data-keys="FPX-111-B  minutes 2013-03-16T06:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-111">FPX-111-B</a></th><td>2013-03-16 06:37:00</td><td>癸巳 乙卯 辛巳 乙未</td><td>癸巳 乙卯 辛巳 乙未</td><td>+0.395</td><td>-1.405</td><td>-2.442</td><td>-2.964</td><td>—</td></tr>
+<tr id="FPX-112-A" data-keys="FPX-112-A  minutes 2014-04-17T07:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-112">FPX-112-A</a></th><td>2014-04-17 07:22:00</td><td>甲午 戊辰 戊午 庚申</td><td>甲午 戊辰 戊午 庚申</td><td>-0.292</td><td>-0.041</td><td>+2.912</td><td>+3.204</td><td>—</td></tr>
+<tr id="FPX-112-B" data-keys="FPX-112-B  minutes 2014-04-17T07:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-112">FPX-112-B</a></th><td>2014-04-17 07:37:00</td><td>甲午 戊辰 戊午 庚申</td><td>甲午 戊辰 戊午 庚申</td><td>-0.238</td><td>-0.208</td><td>+2.934</td><td>+2.877</td><td>—</td></tr>
+<tr id="FPX-113-A" data-keys="FPX-113-A  minutes 2015-05-18T08:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-113">FPX-113-A</a></th><td>2015-05-18 08:22:00</td><td>乙未 辛巳 甲午 壬申</td><td>乙未 辛巳 甲午 壬申</td><td>+0.406</td><td>-0.230</td><td>+8.078</td><td>+9.062</td><td>—</td></tr>
+<tr id="FPX-113-B" data-keys="FPX-113-B  minutes 2015-05-18T08:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-113">FPX-113-B</a></th><td>2015-05-18 08:37:00</td><td>乙未 辛巳 甲午 壬申</td><td>乙未 辛巳 甲午 壬申</td><td>+0.265</td><td>-0.269</td><td>+8.033</td><td>+9.181</td><td>—</td></tr>
+<tr id="FPX-114-A" data-keys="FPX-114-A  minutes 2016-06-19T09:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-114">FPX-114-A</a></th><td>2016-06-19 09:22:00</td><td>丙申 甲午 壬申 己酉</td><td>丙申 甲午 壬申 己酉</td><td>-0.492</td><td>+0.141</td><td>+2.464</td><td>+3.070</td><td>—</td></tr>
+<tr id="FPX-114-B" data-keys="FPX-114-B  minutes 2016-06-19T09:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-114">FPX-114-B</a></th><td>2016-06-19 09:37:00</td><td>丙申 甲午 壬申 己酉</td><td>丙申 甲午 壬申 己酉</td><td>-0.630</td><td>-0.010</td><td>+2.397</td><td>+3.363</td><td>—</td></tr>
+<tr id="FPX-115-A" data-keys="FPX-115-A  minutes 2017-07-20T10:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-115">FPX-115-A</a></th><td>2017-07-20 10:22:00</td><td>丁酉 丁未 戊申 辛酉</td><td>丁酉 丁未 戊申 辛酉</td><td>-0.333</td><td>-0.345</td><td>-5.482</td><td>-5.609</td><td>—</td></tr>
+<tr id="FPX-115-B" data-keys="FPX-115-B  minutes 2017-07-20T10:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-115">FPX-115-B</a></th><td>2017-07-20 10:37:00</td><td>丁酉 丁未 戊申 辛酉</td><td>丁酉 丁未 戊申 辛酉</td><td>-0.498</td><td>-0.370</td><td>-5.784</td><td>-5.353</td><td>—</td></tr>
+<tr id="FPX-116-A" data-keys="FPX-116-A  minutes 2018-08-02T11:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-116">FPX-116-A</a></th><td>2018-08-02 11:22:00</td><td>戊戌 己未 丙寅 戊戌</td><td>戊戌 己未 丙寅 戊戌</td><td>-0.451</td><td>-0.496</td><td>-1.404</td><td>-1.212</td><td>—</td></tr>
+<tr id="FPX-116-B" data-keys="FPX-116-B  minutes 2018-08-02T11:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-116">FPX-116-B</a></th><td>2018-08-02 11:37:00</td><td>戊戌 己未 丙寅 戊戌</td><td>戊戌 己未 丙寅 戊戌</td><td>-0.328</td><td>-0.213</td><td>-1.583</td><td>-1.336</td><td>—</td></tr>
+<tr id="FPX-117-A" data-keys="FPX-117-A  minutes 2019-09-03T12:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-117">FPX-117-A</a></th><td>2019-09-03 12:22:00</td><td>己亥 壬申 癸卯 壬戌</td><td>己亥 壬申 癸卯 壬戌</td><td>-0.379</td><td>+0.385</td><td>+2.947</td><td>+1.818</td><td>—</td></tr>
+<tr id="FPX-117-B" data-keys="FPX-117-B  minutes 2019-09-03T12:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-117">FPX-117-B</a></th><td>2019-09-03 12:37:00</td><td>己亥 壬申 癸卯 壬戌</td><td>己亥 壬申 癸卯 壬戌</td><td>-0.340</td><td>+0.178</td><td>+2.844</td><td>+1.998</td><td>—</td></tr>
+<tr id="FPX-118-A" data-keys="FPX-118-A  minutes 2020-10-04T13:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-118">FPX-118-A</a></th><td>2020-10-04 13:22:00</td><td>庚子 乙酉 庚辰 丁亥</td><td>庚子 乙酉 庚辰 丁亥</td><td>-0.562</td><td>+0.658</td><td>+2.281</td><td>+2.481</td><td>—</td></tr>
+<tr id="FPX-118-B" data-keys="FPX-118-B  minutes 2020-10-04T13:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-118">FPX-118-B</a></th><td>2020-10-04 13:37:00</td><td>庚子 乙酉 庚辰 丁亥</td><td>庚子 乙酉 庚辰 丁亥</td><td>-0.414</td><td>+0.915</td><td>+2.413</td><td>+2.389</td><td>—</td></tr>
+<tr id="FPX-119-A" data-keys="FPX-119-A  minutes 2021-11-05T14:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-119">FPX-119-A</a></th><td>2021-11-05 14:22:00</td><td>辛丑 戊戌 丁巳 辛亥</td><td>辛丑 戊戌 丁巳 辛亥</td><td>-0.165</td><td>+1.607</td><td>+1.321</td><td>+1.730</td><td>—</td></tr>
+<tr id="FPX-119-B" data-keys="FPX-119-B  minutes 2021-11-05T14:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-119">FPX-119-B</a></th><td>2021-11-05 14:37:00</td><td>辛丑 戊戌 丁巳 辛亥</td><td>辛丑 戊戌 丁巳 辛亥</td><td>+0.022</td><td>+1.415</td><td>+1.203</td><td>+1.554</td><td>—</td></tr>
+<tr id="FPX-120-A" data-keys="FPX-120-A  minutes 2022-12-06T15:22:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-120">FPX-120-A</a></th><td>2022-12-06 15:22:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.662</td><td>+0.796</td><td>+0.024</td><td>+0.226</td><td>—</td></tr>
+<tr id="FPX-120-B" data-keys="FPX-120-B  minutes 2022-12-06T15:37:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-120">FPX-120-B</a></th><td>2022-12-06 15:37:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.410</td><td>+1.013</td><td>-0.073</td><td>+0.263</td><td>—</td></tr>
+<tr id="FPX-121-A" data-keys="FPX-121-A  latitude 2024-02-28T16:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-121">FPX-121-A</a></th><td>2024-02-28 16:18:00</td><td>甲辰 丙寅 癸亥 壬子</td><td>甲辰 丙寅 癸亥 壬子</td><td>+0.279</td><td>+0.402</td><td>-0.095</td><td>+0.071</td><td>—</td></tr>
+<tr id="FPX-121-B" data-keys="FPX-121-B  latitude 2024-02-28T16:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-121">FPX-121-B</a></th><td>2024-02-28 16:18:00</td><td>甲辰 丙寅 癸亥 壬子</td><td>甲辰 丙寅 癸亥 壬子</td><td>+0.279</td><td>+0.402</td><td>-0.077</td><td>+0.071</td><td>—</td></tr>
+<tr id="FPX-122-A" data-keys="FPX-122-A  latitude 2000-02-28T17:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-122">FPX-122-A</a></th><td>2000-02-28 17:18:00</td><td>庚辰 戊寅 丁巳 辛丑</td><td>庚辰 戊寅 丁巳 辛丑</td><td>+0.218</td><td>+0.120</td><td>-4.410</td><td>-4.977</td><td>—</td></tr>
+<tr id="FPX-122-B" data-keys="FPX-122-B  latitude 2000-02-28T17:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-122">FPX-122-B</a></th><td>2000-02-28 17:18:00</td><td>庚辰 戊寅 丁巳 辛丑</td><td>庚辰 戊寅 丁巳 辛丑</td><td>+0.218</td><td>+0.120</td><td>-3.848</td><td>-4.977</td><td>—</td></tr>
+<tr id="FPX-123-A" data-keys="FPX-123-A  latitude 2004-02-28T18:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-123">FPX-123-A</a></th><td>2004-02-28 18:18:00</td><td>甲申 丙寅 戊寅 癸丑</td><td>甲申 丙寅 戊寅 癸丑</td><td>+0.555</td><td>+0.258</td><td>+5.789</td><td>+6.811</td><td>—</td></tr>
+<tr id="FPX-123-B" data-keys="FPX-123-B  latitude 2004-02-28T18:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-123">FPX-123-B</a></th><td>2004-02-28 18:18:00</td><td>甲申 丙寅 戊寅 癸丑</td><td>甲申 丙寅 戊寅 癸丑</td><td>+0.555</td><td>+0.258</td><td>+5.258</td><td>+6.811</td><td>—</td></tr>
+<tr id="FPX-124-A" data-keys="FPX-124-A  latitude 2020-02-28T19:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-124">FPX-124-A</a></th><td>2020-02-28 19:18:00</td><td>庚子 戊寅 壬寅 壬寅</td><td>庚子 戊寅 壬寅 壬寅</td><td>-0.327</td><td>+0.686</td><td>+3.050</td><td>+3.193</td><td>—</td></tr>
+<tr id="FPX-124-B" data-keys="FPX-124-B  latitude 2020-02-28T19:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-124">FPX-124-B</a></th><td>2020-02-28 19:18:00</td><td>庚子 戊寅 壬寅 壬寅</td><td>庚子 戊寅 壬寅 壬寅</td><td>-0.327</td><td>+0.686</td><td>+2.928</td><td>+3.193</td><td>—</td></tr>
+<tr id="FPX-125-A" data-keys="FPX-125-A  latitude 2003-05-05T20:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-125">FPX-125-A</a></th><td>2003-05-05 20:18:00</td><td>癸未 丙辰 己卯 丙寅</td><td>癸未 丙辰 己卯 丙寅</td><td>-0.392</td><td>-0.437</td><td>+6.256</td><td>+4.961</td><td>—</td></tr>
+<tr id="FPX-125-B" data-keys="FPX-125-B  latitude 2003-05-05T20:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-125">FPX-125-B</a></th><td>2003-05-05 20:18:00</td><td>癸未 丙辰 己卯 丙寅</td><td>癸未 丙辰 己卯 丙寅</td><td>-0.392</td><td>-0.437</td><td>+9.304</td><td>+4.961</td><td>—</td></tr>
+<tr id="FPX-126-A" data-keys="FPX-126-A  latitude 2004-06-06T21:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-126">FPX-126-A</a></th><td>2004-06-06 21:18:00</td><td>甲申 庚午 丁巳 癸卯</td><td>甲申 庚午 丁巳 癸卯</td><td>-0.373</td><td>-0.367</td><td>+6.586</td><td>+7.124</td><td>—</td></tr>
+<tr id="FPX-126-B" data-keys="FPX-126-B  latitude 2004-06-06T21:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-126">FPX-126-B</a></th><td>2004-06-06 21:18:00</td><td>甲申 庚午 丁巳 癸卯</td><td>甲申 庚午 丁巳 癸卯</td><td>-0.373</td><td>-0.367</td><td>+6.185</td><td>+7.124</td><td>—</td></tr>
+<tr id="FPX-127-A" data-keys="FPX-127-A  latitude 2005-07-07T22:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-127">FPX-127-A</a></th><td>2005-07-07 22:18:00</td><td>乙酉 癸未 癸巳 乙卯</td><td>乙酉 癸未 癸巳 乙卯</td><td>-0.522</td><td>-0.246</td><td>+8.146</td><td>+9.601</td><td>—</td></tr>
+<tr id="FPX-127-B" data-keys="FPX-127-B  latitude 2005-07-07T22:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-127">FPX-127-B</a></th><td>2005-07-07 22:18:00</td><td>乙酉 癸未 癸巳 乙卯</td><td>乙酉 癸未 癸巳 乙卯</td><td>-0.522</td><td>-0.246</td><td>+6.603</td><td>+9.601</td><td>—</td></tr>
+<tr id="FPX-128-A" data-keys="FPX-128-A  latitude 2006-08-08T23:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-128">FPX-128-A</a></th><td>2006-08-08 23:18:00</td><td>丙戌 丙申 庚午 庚辰</td><td>丙戌 丙申 庚午 庚辰</td><td>-0.442</td><td>-0.205</td><td>-3.006</td><td>-2.723</td><td>—</td></tr>
+<tr id="FPX-128-B" data-keys="FPX-128-B  latitude 2006-08-08T23:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-128">FPX-128-B</a></th><td>2006-08-08 23:18:00</td><td>丙戌 丙申 庚午 庚辰</td><td>丙戌 丙申 庚午 庚辰</td><td>-0.442</td><td>-0.205</td><td>-2.321</td><td>-2.723</td><td>—</td></tr>
+<tr id="FPX-129-A" data-keys="FPX-129-A  latitude 2007-09-10T00:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-129">FPX-129-A</a></th><td>2007-09-10 00:18:00</td><td>丁亥 己酉 丁未 甲辰</td><td>丁亥 己酉 丁未 甲辰</td><td>-0.297</td><td>-1.394</td><td>+2.409</td><td>+1.985</td><td>—</td></tr>
+<tr id="FPX-129-B" data-keys="FPX-129-B  latitude 2007-09-10T00:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-129">FPX-129-B</a></th><td>2007-09-10 00:18:00</td><td>丁亥 己酉 丁未 甲辰</td><td>丁亥 己酉 丁未 甲辰</td><td>-0.297</td><td>-1.394</td><td>+1.718</td><td>+1.985</td><td>—</td></tr>
+<tr id="FPX-130-A" data-keys="FPX-130-A  latitude 2008-10-11T01:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-130">FPX-130-A</a></th><td>2008-10-11 01:18:00</td><td>戊子 壬戌 甲申 己巳</td><td>戊子 壬戌 甲申 己巳</td><td>-0.489</td><td>+0.395</td><td>+6.733</td><td>+7.661</td><td>—</td></tr>
+<tr id="FPX-130-B" data-keys="FPX-130-B  latitude 2008-10-11T01:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-130">FPX-130-B</a></th><td>2008-10-11 01:18:00</td><td>戊子 壬戌 甲申 己巳</td><td>戊子 壬戌 甲申 己巳</td><td>-0.489</td><td>+0.395</td><td>+5.367</td><td>+7.661</td><td>—</td></tr>
+<tr id="FPX-131-A" data-keys="FPX-131-A  latitude 2009-11-12T02:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-131">FPX-131-A</a></th><td>2009-11-12 02:18:00</td><td>己丑 乙亥 辛酉 癸巳</td><td>己丑 乙亥 辛酉 癸巳</td><td>-0.323</td><td>-1.199</td><td>-2.531</td><td>-2.561</td><td>—</td></tr>
+<tr id="FPX-131-B" data-keys="FPX-131-B  latitude 2009-11-12T02:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-131">FPX-131-B</a></th><td>2009-11-12 02:18:00</td><td>己丑 乙亥 辛酉 癸巳</td><td>己丑 乙亥 辛酉 癸巳</td><td>-0.323</td><td>-1.199</td><td>-2.312</td><td>-2.561</td><td>—</td></tr>
+<tr id="FPX-132-A" data-keys="FPX-132-A  latitude 2010-12-13T03:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-132">FPX-132-A</a></th><td>2010-12-13 03:18:00</td><td>庚寅 戊子 丁酉 丙午</td><td>庚寅 戊子 丁酉 丙午</td><td>+0.462</td><td>-0.715</td><td>+2.051</td><td>+1.864</td><td>—</td></tr>
+<tr id="FPX-132-B" data-keys="FPX-132-B  latitude 2010-12-13T03:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-132">FPX-132-B</a></th><td>2010-12-13 03:18:00</td><td>庚寅 戊子 丁酉 丙午</td><td>庚寅 戊子 丁酉 丙午</td><td>+0.462</td><td>-0.715</td><td>+3.302</td><td>+1.864</td><td>—</td></tr>
+<tr id="FPX-133-A" data-keys="FPX-133-A  latitude 2011-01-14T04:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-133">FPX-133-A</a></th><td>2011-01-14 04:18:00</td><td>庚寅 己丑 己巳 庚午</td><td>庚寅 己丑 己巳 庚午</td><td>+0.234</td><td>-0.426</td><td>+2.304</td><td>+1.851</td><td>—</td></tr>
+<tr id="FPX-133-B" data-keys="FPX-133-B  latitude 2011-01-14T04:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-133">FPX-133-B</a></th><td>2011-01-14 04:18:00</td><td>庚寅 己丑 己巳 庚午</td><td>庚寅 己丑 己巳 庚午</td><td>+0.234</td><td>-0.426</td><td>+2.938</td><td>+1.851</td><td>—</td></tr>
+<tr id="FPX-134-A" data-keys="FPX-134-A  latitude 2012-02-15T05:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-134">FPX-134-A</a></th><td>2012-02-15 05:18:00</td><td>壬辰 壬寅 丙午 乙未</td><td>壬辰 壬寅 丙午 乙未</td><td>+0.641</td><td>+0.028</td><td>+6.368</td><td>+7.112</td><td>—</td></tr>
+<tr id="FPX-134-B" data-keys="FPX-134-B  latitude 2012-02-15T05:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-134">FPX-134-B</a></th><td>2012-02-15 05:18:00</td><td>壬辰 壬寅 丙午 乙未</td><td>壬辰 壬寅 丙午 乙未</td><td>+0.641</td><td>+0.028</td><td>+5.799</td><td>+7.112</td><td>—</td></tr>
+<tr id="FPX-135-A" data-keys="FPX-135-A  latitude 2013-03-16T06:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-135">FPX-135-A</a></th><td>2013-03-16 06:18:00</td><td>癸巳 乙卯 辛巳 乙未</td><td>癸巳 乙卯 辛巳 乙未</td><td>+0.546</td><td>-1.258</td><td>-2.702</td><td>-2.894</td><td>—</td></tr>
+<tr id="FPX-135-B" data-keys="FPX-135-B  latitude 2013-03-16T06:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-135">FPX-135-B</a></th><td>2013-03-16 06:18:00</td><td>癸巳 乙卯 辛巳 乙未</td><td>癸巳 乙卯 辛巳 乙未</td><td>+0.546</td><td>-1.258</td><td>-2.116</td><td>-2.894</td><td>—</td></tr>
+<tr id="FPX-136-A" data-keys="FPX-136-A  latitude 2014-04-17T07:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-136">FPX-136-A</a></th><td>2014-04-17 07:18:00</td><td>甲午 戊辰 戊午 庚申</td><td>甲午 戊辰 戊午 庚申</td><td>-0.235</td><td>-0.059</td><td>+3.431</td><td>+2.954</td><td>—</td></tr>
+<tr id="FPX-136-B" data-keys="FPX-136-B  latitude 2014-04-17T07:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-136">FPX-136-B</a></th><td>2014-04-17 07:18:00</td><td>甲午 戊辰 戊午 庚申</td><td>甲午 戊辰 戊午 庚申</td><td>-0.235</td><td>-0.059</td><td>+2.530</td><td>+2.954</td><td>—</td></tr>
+<tr id="FPX-137-A" data-keys="FPX-137-A  latitude 2015-05-18T08:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-137">FPX-137-A</a></th><td>2015-05-18 08:18:00</td><td>乙未 辛巳 甲午 壬申</td><td>乙未 辛巳 甲午 壬申</td><td>+0.324</td><td>-0.227</td><td>+9.214</td><td>+9.054</td><td>—</td></tr>
+<tr id="FPX-137-B" data-keys="FPX-137-B  latitude 2015-05-18T08:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-137">FPX-137-B</a></th><td>2015-05-18 08:18:00</td><td>乙未 辛巳 甲午 壬申</td><td>乙未 辛巳 甲午 壬申</td><td>+0.324</td><td>-0.227</td><td>+7.119</td><td>+9.054</td><td>—</td></tr>
+<tr id="FPX-138-A" data-keys="FPX-138-A  latitude 2016-06-19T09:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-138">FPX-138-A</a></th><td>2016-06-19 09:18:00</td><td>丙申 甲午 壬申 己酉</td><td>丙申 甲午 壬申 己酉</td><td>-0.672</td><td>+0.241</td><td>+2.787</td><td>+3.146</td><td>—</td></tr>
+<tr id="FPX-138-B" data-keys="FPX-138-B  latitude 2016-06-19T09:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-138">FPX-138-B</a></th><td>2016-06-19 09:18:00</td><td>丙申 甲午 壬申 己酉</td><td>丙申 甲午 壬申 己酉</td><td>-0.672</td><td>+0.241</td><td>+2.378</td><td>+3.146</td><td>—</td></tr>
+<tr id="FPX-139-A" data-keys="FPX-139-A  latitude 2017-07-20T10:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-139">FPX-139-A</a></th><td>2017-07-20 10:18:00</td><td>丁酉 丁未 戊申 辛酉</td><td>丁酉 丁未 戊申 辛酉</td><td>-0.505</td><td>-0.613</td><td>-5.494</td><td>-5.464</td><td>—</td></tr>
+<tr id="FPX-139-B" data-keys="FPX-139-B  latitude 2017-07-20T10:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-139">FPX-139-B</a></th><td>2017-07-20 10:18:00</td><td>丁酉 丁未 戊申 辛酉</td><td>丁酉 丁未 戊申 辛酉</td><td>-0.505</td><td>-0.613</td><td>-5.289</td><td>-5.464</td><td>—</td></tr>
+<tr id="FPX-140-A" data-keys="FPX-140-A  latitude 2018-08-02T11:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-140">FPX-140-A</a></th><td>2018-08-02 11:18:00</td><td>戊戌 己未 丙寅 戊戌</td><td>戊戌 己未 丙寅 戊戌</td><td>-0.604</td><td>-0.277</td><td>-1.397</td><td>-1.073</td><td>—</td></tr>
+<tr id="FPX-140-B" data-keys="FPX-140-B  latitude 2018-08-02T11:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-140">FPX-140-B</a></th><td>2018-08-02 11:18:00</td><td>戊戌 己未 丙寅 戊戌</td><td>戊戌 己未 丙寅 戊戌</td><td>-0.604</td><td>-0.277</td><td>-1.792</td><td>-1.073</td><td>—</td></tr>
+<tr id="FPX-141-A" data-keys="FPX-141-A  latitude 2019-09-03T12:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-141">FPX-141-A</a></th><td>2019-09-03 12:18:00</td><td>己亥 壬申 癸卯 壬戌</td><td>己亥 壬申 癸卯 壬戌</td><td>-0.413</td><td>+0.447</td><td>+2.477</td><td>+1.959</td><td>—</td></tr>
+<tr id="FPX-141-B" data-keys="FPX-141-B  latitude 2019-09-03T12:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-141">FPX-141-B</a></th><td>2019-09-03 12:18:00</td><td>己亥 壬申 癸卯 壬戌</td><td>己亥 壬申 癸卯 壬戌</td><td>-0.413</td><td>+0.447</td><td>+3.646</td><td>+1.959</td><td>—</td></tr>
+<tr id="FPX-142-A" data-keys="FPX-142-A  latitude 2020-10-04T13:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-142">FPX-142-A</a></th><td>2020-10-04 13:18:00</td><td>庚子 乙酉 庚辰 丁亥</td><td>庚子 乙酉 庚辰 丁亥</td><td>-0.433</td><td>+0.781</td><td>+2.266</td><td>+2.432</td><td>—</td></tr>
+<tr id="FPX-142-B" data-keys="FPX-142-B  latitude 2020-10-04T13:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-142">FPX-142-B</a></th><td>2020-10-04 13:18:00</td><td>庚子 乙酉 庚辰 丁亥</td><td>庚子 乙酉 庚辰 丁亥</td><td>-0.433</td><td>+0.781</td><td>+2.044</td><td>+2.432</td><td>—</td></tr>
+<tr id="FPX-143-A" data-keys="FPX-143-A  latitude 2021-11-05T14:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-143">FPX-143-A</a></th><td>2021-11-05 14:18:00</td><td>辛丑 戊戌 丁巳 辛亥</td><td>辛丑 戊戌 丁巳 辛亥</td><td>-0.215</td><td>+1.441</td><td>+1.422</td><td>+1.462</td><td>—</td></tr>
+<tr id="FPX-143-B" data-keys="FPX-143-B  latitude 2021-11-05T14:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-143">FPX-143-B</a></th><td>2021-11-05 14:18:00</td><td>辛丑 戊戌 丁巳 辛亥</td><td>辛丑 戊戌 丁巳 辛亥</td><td>-0.215</td><td>+1.441</td><td>+1.203</td><td>+1.462</td><td>—</td></tr>
+<tr id="FPX-144-A" data-keys="FPX-144-A  latitude 2022-12-06T15:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-144">FPX-144-A</a></th><td>2022-12-06 15:18:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.369</td><td>+0.773</td><td>+0.243</td><td>+0.074</td><td>—</td></tr>
+<tr id="FPX-144-B" data-keys="FPX-144-B  latitude 2022-12-06T15:18:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-144">FPX-144-B</a></th><td>2022-12-06 15:18:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.369</td><td>+0.773</td><td>-0.057</td><td>+0.074</td><td>—</td></tr>
+<tr id="FPX-145-A" data-keys="FPX-145-A  longitude 2024-02-28T16:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-145">FPX-145-A</a></th><td>2024-02-28 16:09:00</td><td>甲辰 丙寅 癸亥 壬子</td><td>甲辰 丙寅 癸亥 壬子</td><td>+0.193</td><td>+0.307</td><td>-0.216</td><td>-0.096</td><td>—</td></tr>
+<tr id="FPX-145-B" data-keys="FPX-145-B  longitude 2024-02-28T16:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-145">FPX-145-B</a></th><td>2024-02-28 16:09:00</td><td>甲辰 丙寅 癸亥 壬子</td><td>甲辰 丙寅 癸亥 壬子</td><td>+0.193</td><td>+0.307</td><td>-0.059</td><td>-0.064</td><td>—</td></tr>
+<tr id="FPX-146-A" data-keys="FPX-146-A  longitude 2000-02-28T17:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-146">FPX-146-A</a></th><td>2000-02-28 17:09:00</td><td>庚辰 戊寅 丁巳 辛丑</td><td>庚辰 戊寅 丁巳 辛丑</td><td>+0.137</td><td>+0.110</td><td>-4.075</td><td>-4.943</td><td>—</td></tr>
+<tr id="FPX-146-B" data-keys="FPX-146-B  longitude 2000-02-28T17:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-146">FPX-146-B</a></th><td>2000-02-28 17:09:00</td><td>庚辰 戊寅 丁巳 辛丑</td><td>庚辰 戊寅 丁巳 辛丑</td><td>+0.137</td><td>+0.110</td><td>-3.945</td><td>-4.989</td><td>—</td></tr>
+<tr id="FPX-147-A" data-keys="FPX-147-A  longitude 2004-02-28T18:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-147">FPX-147-A</a></th><td>2004-02-28 18:09:00</td><td>甲申 丙寅 戊寅 癸丑</td><td>甲申 丙寅 戊寅 癸丑</td><td>+0.472</td><td>+0.100</td><td>+5.470</td><td>+6.722</td><td>—</td></tr>
+<tr id="FPX-147-B" data-keys="FPX-147-B  longitude 2004-02-28T18:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-147">FPX-147-B</a></th><td>2004-02-28 18:09:00</td><td>甲申 丙寅 戊寅 癸丑</td><td>甲申 丙寅 戊寅 癸丑</td><td>+0.472</td><td>+0.100</td><td>+5.563</td><td>+6.806</td><td>—</td></tr>
+<tr id="FPX-148-A" data-keys="FPX-148-A  longitude 2020-02-28T19:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-148">FPX-148-A</a></th><td>2020-02-28 19:09:00</td><td>庚子 戊寅 壬寅 壬寅</td><td>庚子 戊寅 壬寅 壬寅</td><td>-0.403</td><td>+0.724</td><td>+2.928</td><td>+3.127</td><td>—</td></tr>
+<tr id="FPX-148-B" data-keys="FPX-148-B  longitude 2020-02-28T19:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-148">FPX-148-B</a></th><td>2020-02-28 19:09:00</td><td>庚子 戊寅 壬寅 壬寅</td><td>庚子 戊寅 壬寅 壬寅</td><td>-0.403</td><td>+0.724</td><td>+2.883</td><td>+2.889</td><td>—</td></tr>
+<tr id="FPX-149-A" data-keys="FPX-149-A  longitude 2003-05-05T20:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-149">FPX-149-A</a></th><td>2003-05-05 20:09:00</td><td>癸未 丙辰 己卯 丙寅</td><td>癸未 丙辰 己卯 丙寅</td><td>-0.190</td><td>-0.498</td><td>+7.916</td><td>+4.782</td><td>—</td></tr>
+<tr id="FPX-149-B" data-keys="FPX-149-B  longitude 2003-05-05T20:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-149">FPX-149-B</a></th><td>2003-05-05 20:09:00</td><td>癸未 丙辰 己卯 丙寅</td><td>癸未 丙辰 己卯 丙寅</td><td>-0.190</td><td>-0.498</td><td>+7.343</td><td>+5.026</td><td>—</td></tr>
+<tr id="FPX-150-A" data-keys="FPX-150-A  longitude 2004-06-06T21:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-150">FPX-150-A</a></th><td>2004-06-06 21:09:00</td><td>甲申 庚午 丁巳 癸卯</td><td>甲申 庚午 丁巳 癸卯</td><td>-0.092</td><td>-0.480</td><td>+6.917</td><td>+6.842</td><td>—</td></tr>
+<tr id="FPX-150-B" data-keys="FPX-150-B  longitude 2004-06-06T21:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-150">FPX-150-B</a></th><td>2004-06-06 21:09:00</td><td>甲申 庚午 丁巳 癸卯</td><td>甲申 庚午 丁巳 癸卯</td><td>-0.092</td><td>-0.480</td><td>+6.314</td><td>+7.205</td><td>—</td></tr>
+<tr id="FPX-151-A" data-keys="FPX-151-A  longitude 2005-07-07T22:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-151">FPX-151-A</a></th><td>2005-07-07 22:09:00</td><td>乙酉 癸未 癸巳 乙卯</td><td>乙酉 癸未 癸巳 乙卯</td><td>-0.662</td><td>-0.381</td><td>+7.775</td><td>+9.843</td><td>—</td></tr>
+<tr id="FPX-151-B" data-keys="FPX-151-B  longitude 2005-07-07T22:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-151">FPX-151-B</a></th><td>2005-07-07 22:09:00</td><td>乙酉 癸未 癸巳 乙卯</td><td>乙酉 癸未 癸巳 乙卯</td><td>-0.662</td><td>-0.381</td><td>+7.394</td><td>+9.630</td><td>—</td></tr>
+<tr id="FPX-152-A" data-keys="FPX-152-A  longitude 2006-08-08T23:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-152">FPX-152-A</a></th><td>2006-08-08 23:09:00</td><td>丙戌 丙申 庚午 庚辰</td><td>丙戌 丙申 庚午 庚辰</td><td>-0.481</td><td>-0.195</td><td>-2.453</td><td>-2.730</td><td>—</td></tr>
+<tr id="FPX-152-B" data-keys="FPX-152-B  longitude 2006-08-08T23:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-152">FPX-152-B</a></th><td>2006-08-08 23:09:00</td><td>丙戌 丙申 庚午 庚辰</td><td>丙戌 丙申 庚午 庚辰</td><td>-0.481</td><td>-0.195</td><td>-2.436</td><td>-2.799</td><td>—</td></tr>
+<tr id="FPX-153-A" data-keys="FPX-153-A  longitude 2007-09-10T00:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-153">FPX-153-A</a></th><td>2007-09-10 00:09:00</td><td>丁亥 己酉 丁未 甲辰</td><td>丁亥 己酉 丁未 甲辰</td><td>-0.390</td><td>-1.483</td><td>+1.846</td><td>+2.186</td><td>—</td></tr>
+<tr id="FPX-153-B" data-keys="FPX-153-B  longitude 2007-09-10T00:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-153">FPX-153-B</a></th><td>2007-09-10 00:09:00</td><td>丁亥 己酉 丁未 甲辰</td><td>丁亥 己酉 丁未 甲辰</td><td>-0.390</td><td>-1.483</td><td>+1.888</td><td>+1.960</td><td>—</td></tr>
+<tr id="FPX-154-A" data-keys="FPX-154-A  longitude 2008-10-11T01:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-154">FPX-154-A</a></th><td>2008-10-11 01:09:00</td><td>戊子 壬戌 甲申 己巳</td><td>戊子 壬戌 甲申 己巳</td><td>-0.565</td><td>+0.283</td><td>+6.055</td><td>+7.485</td><td>—</td></tr>
+<tr id="FPX-154-B" data-keys="FPX-154-B  longitude 2008-10-11T01:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-154">FPX-154-B</a></th><td>2008-10-11 01:09:00</td><td>戊子 壬戌 甲申 己巳</td><td>戊子 壬戌 甲申 己巳</td><td>-0.565</td><td>+0.283</td><td>+6.273</td><td>+7.816</td><td>—</td></tr>
+<tr id="FPX-155-A" data-keys="FPX-155-A  longitude 2009-11-12T02:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-155">FPX-155-A</a></th><td>2009-11-12 02:09:00</td><td>己丑 乙亥 辛酉 癸巳</td><td>己丑 乙亥 辛酉 癸巳</td><td>-0.369</td><td>-1.311</td><td>-2.377</td><td>-2.554</td><td>—</td></tr>
+<tr id="FPX-155-B" data-keys="FPX-155-B  longitude 2009-11-12T02:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-155">FPX-155-B</a></th><td>2009-11-12 02:09:00</td><td>己丑 乙亥 辛酉 癸巳</td><td>己丑 乙亥 辛酉 癸巳</td><td>-0.369</td><td>-1.311</td><td>-2.475</td><td>-2.610</td><td>—</td></tr>
+<tr id="FPX-156-A" data-keys="FPX-156-A  longitude 2010-12-13T03:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-156">FPX-156-A</a></th><td>2010-12-13 03:09:00</td><td>庚寅 戊子 丁酉 丙午</td><td>庚寅 戊子 丁酉 丙午</td><td>+0.299</td><td>-0.509</td><td>+2.491</td><td>+1.689</td><td>—</td></tr>
+<tr id="FPX-156-B" data-keys="FPX-156-B  longitude 2010-12-13T03:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-156">FPX-156-B</a></th><td>2010-12-13 03:09:00</td><td>庚寅 戊子 丁酉 丙午</td><td>庚寅 戊子 丁酉 丙午</td><td>+0.299</td><td>-0.509</td><td>+2.746</td><td>+1.658</td><td>—</td></tr>
+<tr id="FPX-157-A" data-keys="FPX-157-A  longitude 2011-01-14T04:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-157">FPX-157-A</a></th><td>2011-01-14 04:09:00</td><td>庚寅 己丑 己巳 庚午</td><td>庚寅 己丑 己巳 庚午</td><td>+0.111</td><td>-0.543</td><td>+2.997</td><td>+1.908</td><td>—</td></tr>
+<tr id="FPX-157-B" data-keys="FPX-157-B  longitude 2011-01-14T04:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-157">FPX-157-B</a></th><td>2011-01-14 04:09:00</td><td>庚寅 己丑 己巳 庚午</td><td>庚寅 己丑 己巳 庚午</td><td>+0.111</td><td>-0.543</td><td>+2.643</td><td>+2.004</td><td>—</td></tr>
+<tr id="FPX-158-A" data-keys="FPX-158-A  longitude 2012-02-15T05:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-158">FPX-158-A</a></th><td>2012-02-15 05:09:00</td><td>壬辰 壬寅 丙午 乙未</td><td>壬辰 壬寅 丙午 乙未</td><td>+0.696</td><td>+0.086</td><td>+6.494</td><td>+7.003</td><td>—</td></tr>
+<tr id="FPX-158-B" data-keys="FPX-158-B  longitude 2012-02-15T05:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-158">FPX-158-B</a></th><td>2012-02-15 05:09:00</td><td>壬辰 壬寅 丙午 乙未</td><td>壬辰 壬寅 丙午 乙未</td><td>+0.696</td><td>+0.086</td><td>+6.029</td><td>+7.439</td><td>—</td></tr>
+<tr id="FPX-159-A" data-keys="FPX-159-A  longitude 2013-03-16T06:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-159">FPX-159-A</a></th><td>2013-03-16 06:09:00</td><td>癸巳 乙卯 辛巳 乙未</td><td>癸巳 乙卯 辛巳 乙未</td><td>+0.638</td><td>-1.177</td><td>-2.540</td><td>-3.087</td><td>—</td></tr>
+<tr id="FPX-159-B" data-keys="FPX-159-B  longitude 2013-03-16T06:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-159">FPX-159-B</a></th><td>2013-03-16 06:09:00</td><td>癸巳 乙卯 辛巳 乙未</td><td>癸巳 乙卯 辛巳 乙未</td><td>+0.638</td><td>-1.177</td><td>-2.473</td><td>-3.093</td><td>—</td></tr>
+<tr id="FPX-160-A" data-keys="FPX-160-A  longitude 2014-04-17T07:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-160">FPX-160-A</a></th><td>2014-04-17 07:09:00</td><td>甲午 戊辰 戊午 庚申</td><td>甲午 戊辰 戊午 庚申</td><td>-0.195</td><td>-0.301</td><td>+2.967</td><td>+3.009</td><td>—</td></tr>
+<tr id="FPX-160-B" data-keys="FPX-160-B  longitude 2014-04-17T07:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-160">FPX-160-B</a></th><td>2014-04-17 07:09:00</td><td>甲午 戊辰 戊午 庚申</td><td>甲午 戊辰 戊午 庚申</td><td>-0.195</td><td>-0.301</td><td>+2.866</td><td>+2.934</td><td>—</td></tr>
+<tr id="FPX-161-A" data-keys="FPX-161-A  longitude 2015-05-18T08:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-161">FPX-161-A</a></th><td>2015-05-18 08:09:00</td><td>乙未 辛巳 甲午 壬申</td><td>乙未 辛巳 甲午 壬申</td><td>+0.409</td><td>-0.282</td><td>+8.098</td><td>+8.618</td><td>—</td></tr>
+<tr id="FPX-161-B" data-keys="FPX-161-B  longitude 2015-05-18T08:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-161">FPX-161-B</a></th><td>2015-05-18 08:09:00</td><td>乙未 辛巳 甲午 壬申</td><td>乙未 辛巳 甲午 壬申</td><td>+0.409</td><td>-0.282</td><td>+8.101</td><td>+9.064</td><td>—</td></tr>
+<tr id="FPX-162-A" data-keys="FPX-162-A  longitude 2016-06-19T09:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-162">FPX-162-A</a></th><td>2016-06-19 09:09:00</td><td>丙申 甲午 壬申 己酉</td><td>丙申 甲午 壬申 己酉</td><td>-0.445</td><td>-0.005</td><td>+2.262</td><td>+2.942</td><td>—</td></tr>
+<tr id="FPX-162-B" data-keys="FPX-162-B  longitude 2016-06-19T09:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-162">FPX-162-B</a></th><td>2016-06-19 09:09:00</td><td>丙申 甲午 壬申 己酉</td><td>丙申 甲午 壬申 己酉</td><td>-0.445</td><td>-0.005</td><td>+2.338</td><td>+3.140</td><td>—</td></tr>
+<tr id="FPX-163-A" data-keys="FPX-163-A  longitude 2017-07-20T10:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-163">FPX-163-A</a></th><td>2017-07-20 10:09:00</td><td>丁酉 丁未 戊申 辛酉</td><td>丁酉 丁未 戊申 辛酉</td><td>-0.262</td><td>-0.421</td><td>-5.006</td><td>-5.904</td><td>—</td></tr>
+<tr id="FPX-163-B" data-keys="FPX-163-B  longitude 2017-07-20T10:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-163">FPX-163-B</a></th><td>2017-07-20 10:09:00</td><td>丁酉 丁未 戊申 辛酉</td><td>丁酉 丁未 戊申 辛酉</td><td>-0.262</td><td>-0.421</td><td>-5.717</td><td>-5.428</td><td>—</td></tr>
+<tr id="FPX-164-A" data-keys="FPX-164-A  longitude 2018-08-02T11:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-164">FPX-164-A</a></th><td>2018-08-02 11:09:00</td><td>戊戌 己未 丙寅 戊戌</td><td>戊戌 己未 丙寅 戊戌</td><td>-0.317</td><td>-0.443</td><td>-1.397</td><td>-1.322</td><td>—</td></tr>
+<tr id="FPX-164-B" data-keys="FPX-164-B  longitude 2018-08-02T11:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-164">FPX-164-B</a></th><td>2018-08-02 11:09:00</td><td>戊戌 己未 丙寅 戊戌</td><td>戊戌 己未 丙寅 戊戌</td><td>-0.317</td><td>-0.443</td><td>-1.425</td><td>-0.999</td><td>—</td></tr>
+<tr id="FPX-165-A" data-keys="FPX-165-A  longitude 2019-09-03T12:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-165">FPX-165-A</a></th><td>2019-09-03 12:09:00</td><td>己亥 壬申 癸卯 壬戌</td><td>己亥 壬申 癸卯 壬戌</td><td>-0.581</td><td>+0.185</td><td>+2.905</td><td>+1.891</td><td>—</td></tr>
+<tr id="FPX-165-B" data-keys="FPX-165-B  longitude 2019-09-03T12:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-165">FPX-165-B</a></th><td>2019-09-03 12:09:00</td><td>己亥 壬申 癸卯 壬戌</td><td>己亥 壬申 癸卯 壬戌</td><td>-0.581</td><td>+0.185</td><td>+2.905</td><td>+1.846</td><td>—</td></tr>
+<tr id="FPX-166-A" data-keys="FPX-166-A  longitude 2020-10-04T13:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-166">FPX-166-A</a></th><td>2020-10-04 13:09:00</td><td>庚子 乙酉 庚辰 丁亥</td><td>庚子 乙酉 庚辰 丁亥</td><td>-0.595</td><td>+0.700</td><td>+2.425</td><td>+2.282</td><td>—</td></tr>
+<tr id="FPX-166-B" data-keys="FPX-166-B  longitude 2020-10-04T13:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-166">FPX-166-B</a></th><td>2020-10-04 13:09:00</td><td>庚子 乙酉 庚辰 丁亥</td><td>庚子 乙酉 庚辰 丁亥</td><td>-0.595</td><td>+0.700</td><td>+2.311</td><td>+2.419</td><td>—</td></tr>
+<tr id="FPX-167-A" data-keys="FPX-167-A  longitude 2021-11-05T14:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-167">FPX-167-A</a></th><td>2021-11-05 14:09:00</td><td>辛丑 戊戌 丁巳 辛亥</td><td>辛丑 戊戌 丁巳 辛亥</td><td>-0.327</td><td>+1.332</td><td>+1.200</td><td>+1.784</td><td>—</td></tr>
+<tr id="FPX-167-B" data-keys="FPX-167-B  longitude 2021-11-05T14:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-167">FPX-167-B</a></th><td>2021-11-05 14:09:00</td><td>辛丑 戊戌 丁巳 辛亥</td><td>辛丑 戊戌 丁巳 辛亥</td><td>-0.327</td><td>+1.332</td><td>+1.113</td><td>+1.427</td><td>—</td></tr>
+<tr id="FPX-168-A" data-keys="FPX-168-A  longitude 2022-12-06T15:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-168">FPX-168-A</a></th><td>2022-12-06 15:09:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.519</td><td>+0.827</td><td>+0.243</td><td>+0.155</td><td>—</td></tr>
+<tr id="FPX-168-B" data-keys="FPX-168-B  longitude 2022-12-06T15:09:00Z" data-groups=""><th scope="row"><a href="https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-168">FPX-168-B</a></th><td>2022-12-06 15:09:00</td><td>壬寅 辛亥 癸巳 甲子</td><td>壬寅 辛亥 癸巳 甲子</td><td>+0.519</td><td>+0.827</td><td>+0.091</td><td>-0.043</td><td>—</td></tr></tbody></table></div>
+<div class="files"><a href="https://prcrecluse.github.io/fatepal/verification/rows.csv">rows.csv</a> <a href="https://prcrecluse.github.io/fatepal/verification/rows.jsonl">rows.jsonl</a> <a href="https://prcrecluse.github.io/fatepal/verification/results.json">results.json</a> <a href="https://prcrecluse.github.io/fatepal/verification/SHA256SUMS">SHA256SUMS</a></div></section>
+<section class="info method" id="method"><h2>复现检查</h2><p>独立 Python 脚本还原 UTC 时刻，通过 tzdata 核对时区，并用 Skyfield 读取 DE421 星历。在当地坐标系中，计算黄道与东方地平、上中天子午圈的交点。日柱以 2024 年 8 月 28 日甲子日为基准。方法文档列出了时间和角度定义、来源及依赖版本。</p><p>在 v1.1.0 源码目录下，使用独立的 Python 3.12 虚拟环境</p><pre tabindex="0"><code>python3 -m pip install -r verification/requirements.txt
+python3 verification/check.py</code></pre></section>
+<section class="cite"><h2>来源与引用</h2><p><strong>FatePal contributors · Chart Lab 1.1.0 · Chart Pairs 1.0.0.</strong> 引用时请标明软件版本、Chart Pairs 1.0.0、案例编号及 A 或 B，保留 OpenFate 署名并注明改动。</p><div class="cta"><a href="https://github.com/PRCrecluse/fatepal/blob/v1.1.0/verification/README.md">复核方法</a> <a href="https://www.hko.gov.hk/en/gts/time/24solarterms.htm">二十四节气</a> <a href="https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm">干支表</a> <a href="https://github.com/PRCrecluse/fatepal/blob/v1.1.0/verification/check.py">源代码</a> <a href="https://fatepal.ai/learn/calendar/birth-time-zone-conversion">时区说明</a> <a href="https://rhodesmill.org/skyfield/planets.html">Skyfield · DE421</a> <a href="https://github.com/PRCrecluse/fatepal/blob/v1.1.0/NOTICE.md">OpenFate</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></section>
+</main><footer><a href="https://prcrecluse.github.io/fatepal/#lang=zh-CN">FatePal · 排盘实验室 ↗</a><small>FatePal · 时钟与星历复核 · 2026-12-28</small></footer></div>
+<script>// Progressive enhancement. The full table and downloads also work without JS.
+{
+  const el = (id) => document.getElementById(id)
+  const form = el('filter')
+  const rows = Array.from(document.querySelectorAll('#records tbody tr'))
+  const search = el('filterText')
+  const group = el('filterGroup')
+  function filter() {
+    let n = 0
+    const query = search.value.trim().toLowerCase()
+    for (const row of rows) {
+      const keep =
+        row.dataset.keys.toLowerCase().includes(query) &&
+        (!group.value || row.dataset.groups.split(' ').includes(group.value))
+      row.hidden = !keep
+      if (keep) n++
+    }
+    el('total').textContent = n + ' / ' + rows.length
+    el('scroll').scrollTop = 0
+    el('empty').hidden = n > 0
+    el('scroll').hidden = !n
+  }
+  function locate() {
+    const key = location.hash.slice(1)
+    if (!/^FPX-\d{3}-[AB]$/.test(key) || !el(key)) return
+    form.reset()
+    el(key).scrollIntoView({ block: 'center' })
+  }
+  form.hidden = false
+  form.addEventListener('input', filter)
+  form.addEventListener('submit', (e) => e.preventDefault())
+  form.addEventListener('reset', (event) => {
+    event.preventDefault()
+    search.value = ''
+    group.value = ''
+    filter()
+  })
+  window.addEventListener('hashchange', locate)
+  filter()
+  locate()
+}
+</script></body></html>

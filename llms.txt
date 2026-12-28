@@ -10,6 +10,15 @@
 - [Local MCP tools](https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md)
 - [Worked examples in Chinese](https://github.com/PRCrecluse/fatepal/blob/main/README.zh-CN.md)
 
+## Time, solar terms and sky positions
+
+- [Clock conventions and independent position checks](https://prcrecluse.github.io/fatepal/verification/index.md)
+- [时刻与节气复核](https://prcrecluse.github.io/fatepal/zh-cn/verification/index.md)
+- [時刻與節氣核對](https://prcrecluse.github.io/fatepal/zh-tw/verification/index.md)
+- [Signed differences for all 336 sides](https://prcrecluse.github.io/fatepal/verification/rows.jsonl)
+- [Nine localized city examples](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md)
+- [Read both datasets with Hugging Face Datasets](https://github.com/PRCrecluse/fatepal/blob/main/docs/huggingface.md)
+
 ## Dataset
 
 - [FatePal Chart Pairs 1.0.0](https://prcrecluse.github.io/fatepal/data/)

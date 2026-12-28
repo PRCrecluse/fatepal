@@ -6,6 +6,8 @@
 
 [pairs.jsonl](https://prcrecluse.github.io/fatepal/pairs.jsonl) · [pairs.parquet](https://prcrecluse.github.io/fatepal/pairs.parquet)
 
+[核對節氣與 336 筆輸入](https://prcrecluse.github.io/fatepal/zh-tw/verification/)
+
 ## 各欄位有幾組出現變化？
 
 | 實驗 | 日柱 | 時柱 | 上升星座 | 天頂 |

@@ -6,6 +6,8 @@
 
 [pairs.jsonl](https://prcrecluse.github.io/fatepal/pairs.jsonl) · [pairs.parquet](https://prcrecluse.github.io/fatepal/pairs.parquet)
 
+[核对节气与 336 条输入](https://prcrecluse.github.io/fatepal/zh-cn/verification/)
+
 ## 每个字段有几组发生了变化？
 
 | 实验 | 日柱 | 时柱 | 上升星座 | 天顶 |

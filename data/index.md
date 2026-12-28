@@ -6,6 +6,8 @@ Compare 168 synthetic pairs across three chart systems. Each pair changes one ti
 
 [pairs.jsonl](https://prcrecluse.github.io/fatepal/pairs.jsonl) · [pairs.parquet](https://prcrecluse.github.io/fatepal/pairs.parquet)
 
+[Clock conventions and 336 independent checks](https://prcrecluse.github.io/fatepal/verification/)
+
 ## How often did each field change?
 
 | Experiment | Day | Hour | Rising sign | MC |
