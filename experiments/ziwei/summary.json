@@ -1,0 +1,355 @@
+{
+  "study": "1.0.0",
+  "engine": "iztro 2.5.8",
+  "algorithm": "default",
+  "table": "default",
+  "clock": "local civil",
+  "gender": "female",
+  "inputs": {
+    "A": {
+      "date": "1995-06-15",
+      "clock": "09:30",
+      "hourIndex": 5
+    },
+    "B": {
+      "date": "1995-06-15",
+      "clock": "11:30",
+      "hourIndex": 6
+    },
+    "C": {
+      "date": "1995-06-16",
+      "clock": "09:30",
+      "hourIndex": 5
+    }
+  },
+  "annualDates": [
+    "2026-06-15",
+    "2027-06-15"
+  ],
+  "annualHourIndex": 5,
+  "cases": 35,
+  "contrasts": {
+    "hour": {
+      "from": "A",
+      "to": "B",
+      "majorStars": {
+        "branchOnly": 0,
+        "palaceOnly": 14,
+        "both": 0,
+        "neither": 0
+      },
+      "minorStars": {
+        "branchOnly": 2,
+        "palaceOnly": 8,
+        "both": 4,
+        "neither": 0
+      },
+      "stemMarkerPairs": {
+        "branchOnly": 2,
+        "palaceOnly": 36,
+        "both": 2,
+        "neither": 0
+      }
+    },
+    "date": {
+      "from": "A",
+      "to": "C",
+      "majorStars": {
+        "branchOnly": 0,
+        "palaceOnly": 0,
+        "both": 14,
+        "neither": 0
+      },
+      "minorStars": {
+        "branchOnly": 0,
+        "palaceOnly": 0,
+        "both": 0,
+        "neither": 14
+      },
+      "stemMarkerPairs": {
+        "branchOnly": 0,
+        "palaceOnly": 0,
+        "both": 34,
+        "neither": 6
+      }
+    }
+  },
+  "minorStarTrace": {
+    "Wen Chang": {
+      "A": {
+        "branch": "巳",
+        "palace": "Career"
+      },
+      "B": {
+        "branch": "辰",
+        "palace": "Career"
+      },
+      "C": {
+        "branch": "巳",
+        "palace": "Career"
+      }
+    },
+    "Wen Qu": {
+      "A": {
+        "branch": "酉",
+        "palace": "Wealth"
+      },
+      "B": {
+        "branch": "戌",
+        "palace": "Spouse"
+      },
+      "C": {
+        "branch": "酉",
+        "palace": "Wealth"
+      }
+    },
+    "Zuo Fu": {
+      "A": {
+        "branch": "申",
+        "palace": "Health"
+      },
+      "B": {
+        "branch": "申",
+        "palace": "Wealth"
+      },
+      "C": {
+        "branch": "申",
+        "palace": "Health"
+      }
+    },
+    "You Bi": {
+      "A": {
+        "branch": "午",
+        "palace": "Friends"
+      },
+      "B": {
+        "branch": "午",
+        "palace": "Travel"
+      },
+      "C": {
+        "branch": "午",
+        "palace": "Friends"
+      }
+    },
+    "Tian Kui": {
+      "A": {
+        "branch": "子",
+        "palace": "Siblings"
+      },
+      "B": {
+        "branch": "子",
+        "palace": "Life"
+      },
+      "C": {
+        "branch": "子",
+        "palace": "Siblings"
+      }
+    },
+    "Tian Yue": {
+      "A": {
+        "branch": "申",
+        "palace": "Health"
+      },
+      "B": {
+        "branch": "申",
+        "palace": "Wealth"
+      },
+      "C": {
+        "branch": "申",
+        "palace": "Health"
+      }
+    },
+    "Lu Cun": {
+      "A": {
+        "branch": "卯",
+        "palace": "Wellbeing"
+      },
+      "B": {
+        "branch": "卯",
+        "palace": "Property"
+      },
+      "C": {
+        "branch": "卯",
+        "palace": "Wellbeing"
+      }
+    },
+    "Tian Ma": {
+      "A": {
+        "branch": "巳",
+        "palace": "Career"
+      },
+      "B": {
+        "branch": "巳",
+        "palace": "Friends"
+      },
+      "C": {
+        "branch": "巳",
+        "palace": "Career"
+      }
+    },
+    "Huo Xing": {
+      "A": {
+        "branch": "寅",
+        "palace": "Parents"
+      },
+      "B": {
+        "branch": "卯",
+        "palace": "Property"
+      },
+      "C": {
+        "branch": "寅",
+        "palace": "Parents"
+      }
+    },
+    "Ling Xing": {
+      "A": {
+        "branch": "卯",
+        "palace": "Wellbeing"
+      },
+      "B": {
+        "branch": "辰",
+        "palace": "Career"
+      },
+      "C": {
+        "branch": "卯",
+        "palace": "Wellbeing"
+      }
+    },
+    "Qing Yang": {
+      "A": {
+        "branch": "辰",
+        "palace": "Property"
+      },
+      "B": {
+        "branch": "辰",
+        "palace": "Career"
+      },
+      "C": {
+        "branch": "辰",
+        "palace": "Property"
+      }
+    },
+    "Tuo Luo": {
+      "A": {
+        "branch": "寅",
+        "palace": "Parents"
+      },
+      "B": {
+        "branch": "寅",
+        "palace": "Wellbeing"
+      },
+      "C": {
+        "branch": "寅",
+        "palace": "Parents"
+      }
+    },
+    "Di Kong": {
+      "A": {
+        "branch": "午",
+        "palace": "Friends"
+      },
+      "B": {
+        "branch": "巳",
+        "palace": "Friends"
+      },
+      "C": {
+        "branch": "午",
+        "palace": "Friends"
+      }
+    },
+    "Di Jie": {
+      "A": {
+        "branch": "辰",
+        "palace": "Property"
+      },
+      "B": {
+        "branch": "巳",
+        "palace": "Friends"
+      },
+      "C": {
+        "branch": "辰",
+        "palace": "Property"
+      }
+    }
+  },
+  "glossary": {
+    "major": {
+      "紫微": "Zi Wei",
+      "天机": "Tian Ji",
+      "太阳": "Tai Yang",
+      "武曲": "Wu Qu",
+      "天同": "Tian Tong",
+      "廉贞": "Lian Zhen",
+      "天府": "Tian Fu",
+      "太阴": "Tai Yin",
+      "贪狼": "Tan Lang",
+      "巨门": "Ju Men",
+      "天相": "Tian Xiang",
+      "天梁": "Tian Liang",
+      "七杀": "Qi Sha",
+      "破军": "Po Jun"
+    },
+    "minor": {
+      "文昌": "Wen Chang",
+      "文曲": "Wen Qu",
+      "左辅": "Zuo Fu",
+      "右弼": "You Bi",
+      "天魁": "Tian Kui",
+      "天钺": "Tian Yue",
+      "禄存": "Lu Cun",
+      "天马": "Tian Ma",
+      "火星": "Huo Xing",
+      "铃星": "Ling Xing",
+      "擎羊": "Qing Yang",
+      "陀罗": "Tuo Luo",
+      "地空": "Di Kong",
+      "地劫": "Di Jie"
+    },
+    "palaces": {
+      "命宫": "Life",
+      "兄弟": "Siblings",
+      "夫妻": "Spouse",
+      "子女": "Children",
+      "财帛": "Wealth",
+      "疾厄": "Health",
+      "迁移": "Travel",
+      "仆役": "Friends",
+      "官禄": "Career",
+      "田宅": "Property",
+      "福德": "Wellbeing",
+      "父母": "Parents"
+    },
+    "branches": {
+      "子": "Zi",
+      "丑": "Chou",
+      "寅": "Yin",
+      "卯": "Mao",
+      "辰": "Chen",
+      "巳": "Si",
+      "午": "Wu",
+      "未": "Wei",
+      "申": "Shen",
+      "酉": "You",
+      "戌": "Xu",
+      "亥": "Hai"
+    },
+    "stems": {
+      "甲": "Jia",
+      "乙": "Yi",
+      "丙": "Bing",
+      "丁": "Ding",
+      "戊": "Wu",
+      "己": "Ji",
+      "庚": "Geng",
+      "辛": "Xin",
+      "壬": "Ren",
+      "癸": "Gui"
+    },
+    "marks": {
+      "禄": "Lu",
+      "权": "Quan",
+      "科": "Ke",
+      "忌": "Ji"
+    }
+  }
+}

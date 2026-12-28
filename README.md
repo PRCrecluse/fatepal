@@ -10,6 +10,8 @@
 
 [Filter by changed field and download Parquet](https://prcrecluse.github.io/fatepal/data/) · [Check 48 Four Pillars inputs](https://prcrecluse.github.io/fatepal/data/four-pillars/)
 
+[BaZi Ten Gods calculator](https://prcrecluse.github.io/fatepal/pillars/) · [35 Zi Wei Dou Shu examples](experiments/ziwei/README.md)
+
 ## Why can two charts disagree after 23:00?
 
 In [FPX-001](docs/guide.md#fpx-001), the clock reads **23:55 on 29 February 2024**, UTC+08:00. Only the day boundary changes. Both charts use civil time at 120° E, 30.25° N.
@@ -70,6 +72,16 @@ Open the [chart reader](https://prcrecluse.github.io/fatepal/#view=reader&lang=e
 | Which aspect is closest to exact? | Mercury and Jupiter are 59.5664° apart, 0.4336° from an exact sextile. | [Inspect separation and orb](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=western&chapter=aspect) |
 
 [English reading guide](docs/english.md) · [JavaScript and CLI](docs/api.md#english-field-notes) · [Ask an MCP client](docs/agents.md#reading-a-chapter-in-english)
+
+## Can the same hour pillar give different Ten Gods?
+
+Yes. In FPX-001 the hour is 甲子 in both charts. Change the day stem from [Gui 癸](https://prcrecluse.github.io/fatepal/pillars/#FPB-GUI-01) to [Jia 甲](https://prcrecluse.github.io/fatepal/pillars/#FPB-JIA-01) and its visible 甲 changes from Hurting Officer to Friend (Peer). The hidden 癸 changes from Friend to Direct Resource. All 24 day-boundary pairs kept the hour pillar and changed its visible role.
+
+[Enter four pillars locally](https://prcrecluse.github.io/fatepal/pillars/#four) or [reproduce all 600 dated examples](experiments/pillars/README.md). The calculator separates Ten Gods, hidden stems, the 12 growth stages and Na Yin.
+
+## Can Zi Wei stars change palaces without changing branches?
+
+In the June 15, 1995 example, shifting from 09:30 to 11:30 keeps all 14 major stars on their original branches and changes every palace label. Tian Ji stays at Mao 卯, moving from Wellbeing to Property. Keep 09:30 and move to June 16 and all 14 stars change branches. [Check 35 Zi Wei Dou Shu cases](experiments/ziwei/README.md), including the Sun brightness difference between iztro versions.
 
 ## Quick start
 

@@ -6,6 +6,8 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 [逐项筛选三盘对照数据](https://prcrecluse.github.io/fatepal/zh-cn/data/) · [48 条四柱录入校验](https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/) · [复算步骤](docs/data-pages.md)
 
+[查十神、藏干与纳音](https://prcrecluse.github.io/fatepal/zh-cn/pillars/) · [35 个紫微斗数实例](experiments/ziwei/README.md)
+
 ## 同一个生日，为什么两张盘的日柱不同？
 
 样例 **FPX-001** 固定在 2024 年 2 月 29 日 23:55，东八区，东经 120°、北纬 30.25°，关闭真太阳时。把换日设定从午夜改成子初，日柱从癸亥变为甲子，两边时柱都是甲子。紫微的安星日期从 2 月 29 日移到 3 月 1 日，西占上升点仍是 237.9188°。
@@ -49,6 +51,16 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 再看[紫微命宫](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-CN&side=A&system=ziwei&chapter=life)。命宫没有主星，天机和太阴在对面的迁移宫。[西占相位](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-CN&side=A&system=western&chapter=aspect)中，水星与木星相距 59.5664°，与精确六分相相差 0.4336°。
 
 切换到 English 可读 FatePal 为相同主题撰写的 [39 章英文讲解](docs/english.md)，也可展开中文原文。每章区分计算结果、传统读法和自我观察问题。只有公开示例提供章节链接。个人报告下载后包含出生资料，请妥善保管。
+
+## 时柱一样，时干十神也会变吗？
+
+会。FPX-001 两边都是甲子时。[癸日的甲](https://prcrecluse.github.io/fatepal/zh-cn/pillars/#FPB-GUI-01)是伤官，[甲日的甲](https://prcrecluse.github.io/fatepal/zh-cn/pillars/#FPB-JIA-01)是比肩。子中所藏的癸，也从比肩变为正印。这批 24 组换日对照，时柱全部相同，时干十神全部改变。
+
+[输入四柱](https://prcrecluse.github.io/fatepal/zh-cn/pillars/#four)可以逐项查十神、藏干、十二长生和纳音。十个日干和六十个年柱组合成 [600 组带日期的样例](experiments/pillars/README.md)，每一组都能复算。
+
+## 紫微主星没换地支，为什么宫名变了？
+
+在 1995 年 6 月 15 日的例盘里，09:30 改成 11:30，十四主星都留在原地支，所在宫名却都变了。天机仍在卯，从福德宫变成田宅宫。固定 09:30 改到次日，十四主星才全部更换地支。[35 个紫微斗数实例](experiments/ziwei/README.md)还记录了两个 iztro 版本对酉位太阳亮度的不同标注。
 
 ## 怎样复算？
 

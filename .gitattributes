@@ -12,3 +12,10 @@ data/checks/cases.jsonl linguist-generated
 experiments/solar/clocks.csv linguist-generated
 experiments/solar/comparisons.jsonl linguist-generated
 experiments/solar/summary.json linguist-generated
+
+experiments/pillars/ten-gods.csv linguist-generated
+experiments/pillars/hours.csv linguist-generated
+experiments/pillars/lookups.jsonl linguist-generated
+experiments/pillars/summary.json linguist-generated
+experiments/ziwei/cases.jsonl linguist-generated
+experiments/ziwei/summary.json linguist-generated

@@ -6,6 +6,8 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [逐欄篩選三盤對照資料](https://prcrecluse.github.io/fatepal/zh-tw/data/) · [48 筆四柱輸入檢查](https://prcrecluse.github.io/fatepal/zh-tw/data/four-pillars/) · [重現步驟](docs/data-pages.md)
 
+[查詢十神、藏干與納音](https://prcrecluse.github.io/fatepal/zh-tw/pillars/) · [35 個紫微斗數範例](experiments/ziwei/README.md)
+
 ## 晚上十一點以後出生，日柱要算哪一天？
 
 以 **FPX-001** 為例。當地時間是 2024 年 2 月 29 日 23:55，UTC+8，東經 120°、北緯 30.25°，未校正真太陽時。採午夜換日，日柱是癸亥。改成子初換日，日柱是甲子。這套算法在兩種設定下都排出甲子時。
@@ -49,6 +51,16 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 [紫微命宮](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-TW&side=A&system=ziwei&chapter=life)沒有主星，天機、太陰落在對宮的遷移宮。[西洋占星的相位](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-TW&side=A&system=western&chapter=aspect)顯示，水星與木星相距 59.5664°，與精確的六分相相差 0.4336°。
 
 切換至 English 可閱讀 FatePal 依相同主題撰寫的 [39 章英文說明](docs/english.md)，也能展開中文原文。每一章都分開呈現計算結果、傳統解讀與自我觀察的問題。只有公開範例提供章節連結。下載的個人報告含有出生資料，請妥善保管。
+
+## 時柱相同，時干十神也會變嗎？
+
+會。FPX-001 兩邊都是甲子時。[癸日的甲](https://prcrecluse.github.io/fatepal/zh-tw/pillars/#FPB-GUI-01)是傷官，[甲日的甲](https://prcrecluse.github.io/fatepal/zh-tw/pillars/#FPB-JIA-01)是比肩。子中所藏的癸，也從比肩變成正印。這批 24 組換日對照，時柱都相同，時干十神卻全數改變。
+
+[輸入四柱](https://prcrecluse.github.io/fatepal/zh-tw/pillars/#four)可以逐項查詢十神、藏干、十二長生與納音。十個日干搭配六十個年柱，形成 [600 組附日期的範例](experiments/pillars/README.md)，每一組都能驗算。
+
+## 紫微主星沒換地支，為什麼宮名變了？
+
+在 1995 年 6 月 15 日的範例中，09:30 改成 11:30，十四主星都留在原地支，所在宮位的名稱卻都變了。天機仍在卯，從福德宮變成田宅宮。固定 09:30 改到隔天，十四主星才全數更換地支。[35 個紫微斗數範例](experiments/ziwei/README.md)也記錄了兩個 iztro 版本對酉位太陽亮度的不同標示。
 
 ## 如何試算？
 

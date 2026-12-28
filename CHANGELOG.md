@@ -1,5 +1,11 @@
 # Changelog
 
+## Ten Gods and Zi Wei comparisons 1.0.0 on main · 2026-12-28
+
+- [Check 600 BaZi lookups](experiments/pillars/README.md) with dated examples and compare visible and hidden roles in all 168 original pairs. The [browser calculator](https://prcrecluse.github.io/fatepal/pillars/) works locally in English, Simplified Chinese and Traditional Chinese.
+- [Reproduce 35 Zi Wei Dou Shu cases](experiments/ziwei/README.md) and compare the default placements and brightness labels under two iztro versions.
+- These studies use separate data and commands. The original chart inputs, releases, MCP tools, notebook and Hugging Face package stay unchanged.
+
 ## Solar Time Comparisons 1.0.0 on main · 2026-12-28
 
 - Repeat 144 existing pairs with apparent solar time enabled on both sides. Publish the [four-way comparison](experiments/solar/README.md) with CSV, JSONL, independent checks and localized guides.
