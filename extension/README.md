@@ -1,8 +1,10 @@
 # FatePal Chart Lab for MCP
 
-This local server exposes six read-only tools, four static JSON resources and two templates for synthetic records. Server 1.1.0 includes two version 1.0.0 datasets. It uses Node.js 20 or later. No API key, login or personal birth input is required.
+This local server exposes seven read-only tools, five static JSON resources and two templates for synthetic records. Server 1.2.0 includes two version 1.0.0 datasets. It uses Node.js 20 or later. No API key, login or personal birth input is required.
 
 ## Try a question
+
+- **Why are there two month pillars in FPX-049?** Use `verify_case`. Both New York instants occur after the November solar term. The original chart-clock month is 戊戌. The instant-based lookup gives 己亥. Keep the reported values and comparison separate. [Reproduce the check](https://prcrecluse.github.io/fatepal/verification/).
 
 - **When does a 15-minute change move the Ascendant into another sign?** Use `summarize_changes` with `topic` set to `minutes` and `field` set to `ascendantSign`. Five of the 24 selected pairs cross a sign boundary. Ask for `compare_case` with `FPX-099` to see the actual degrees.
 - **四柱单独看都合法，为什么仍会报错？** 用 `input_check_case` 读取 `FP-031`。甲年寅月应为丙寅，原样例写的是戊寅。核对原始记录后再判断哪一栏需要改。

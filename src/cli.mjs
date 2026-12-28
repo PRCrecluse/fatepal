@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs'
 import { version, chart, compare, resolveCivilTime, project, source } from './index.mjs'
+import { appVersion } from './timing.mjs'
+import { verifyCase } from './library.mjs'
 import { cases, example } from './cases.mjs'
 
 const help =
   `FatePal ` +
-  version +
+  appVersion +
   ` · offline commands
   node src/cli.mjs case FPX-001                 Recompute one synthetic pair
+  node src/cli.mjs verify FPX-049               Read both independent reference rows
+  node src/cli.mjs timing [input.json|-]        Compare chart clock and solar terms
   node src/cli.mjs list [topic]                 List case IDs and their question groups
   node src/cli.mjs chart [input.json|-]         Full report, default is a synthetic example
   node src/cli.mjs compare a.json b.json        Diff the summary fields
@@ -30,6 +34,8 @@ function run([cmd, ...args]) {
   if (!cmd || cmd === '--help' || cmd === '-h') return help
   const limits = {
     list: [0, 1],
+    verify: [1, 1],
+    timing: [0, 1],
     case: [1, 1],
     chart: [0, 1],
     compare: [2, 2],
@@ -45,10 +51,16 @@ function run([cmd, ...args]) {
       if (!pair) throw Error('Unknown case. Try node src/cli.mjs list')
       return { ...pair, ...compare(pair.a, pair.b) }
     }
+    case 'verify':
+      return verifyCase(args[0])
+    case 'timing':
+      return chart(load(args[0])).timingAudit
     case 'list': {
       const rows = cases.filter((c) => !args.length || c.topic === args[0])
       if (!rows.length) throw Error('Unknown topic.')
-      return rows.map(({ id, topic, zone }) => [id, topic, zone].filter(Boolean).join('\t')).join('\n')
+      return rows
+        .map(({ id, topic, zone }) => [id, topic, zone].filter(Boolean).join('\t'))
+        .join('\n')
     }
     case 'time':
       return resolveCivilTime({ local: args[0], timeZone: args[1] })
@@ -72,7 +84,8 @@ function run([cmd, ...args]) {
     case 'rule': {
       const [system, id, file] = args
       const { systems, attribution, input } = chart(load(file))
-      const rule = Object.hasOwn(systems, system) && systems[system].patterns.find((p) => p.id === id)
+      const rule =
+        Object.hasOwn(systems, system) && systems[system].patterns.find((p) => p.id === id)
       if (!rule) throw Error('Use a system and ID printed by node src/cli.mjs rules')
       return { version, system, input, rule, attribution }
     }
@@ -81,7 +94,9 @@ function run([cmd, ...args]) {
 
 try {
   const result = run(process.argv.slice(2))
-  process.stdout.write((typeof result === 'string' ? result : JSON.stringify(result, null, 2)) + '\n')
+  process.stdout.write(
+    (typeof result === 'string' ? result : JSON.stringify(result, null, 2)) + '\n',
+  )
 } catch (err) {
   console.error(err.code === 'ENOENT' ? 'File not found.' : err.message)
   process.exitCode = 1

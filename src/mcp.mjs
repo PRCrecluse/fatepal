@@ -9,6 +9,7 @@ import {
   fields,
   summarize,
   inputCheck,
+  verifyCase,
   resources,
   resourceTemplates,
   resource,
@@ -48,6 +49,17 @@ const lookup = (id) => {
   if (!pair) throw Error('Unknown case ID. Use find_cases first.')
   return pair
 }
+function reviewNote(id) {
+  const ref = verifyCase(id)
+  const clocks = ref.rows.some((r) => r.ziweiMinusBaziSeconds)
+  return ref.warning || clocks
+    ? {
+        timingNote:
+          ref.warning || 'The two solar clocks differ by one displayed second. See verify_case.',
+        verification: ref.method,
+      }
+    : {}
+}
 const cite = (c) => ({
   id: c.id,
   version,
@@ -55,6 +67,7 @@ const cite = (c) => ({
   replay: 'node src/cli.mjs case ' + c.id,
   guide: c.guide,
   citation: citation(c.id),
+  ...reviewNote(c.id),
 })
 register(
   'find_cases',
@@ -146,6 +159,12 @@ register(
     },
   },
   ({ id }) => inputCheck(id),
+)
+register(
+  'verify_case',
+  'Read two archived independent checks for an FPX ID. Inspect clock offsets, month pillar conventions and signed angular differences. Does not run Python.',
+  { id },
+  (args) => verifyCase(args.id),
 )
 function valid(spec, v) {
   if (spec.enum) return spec.enum.includes(v)

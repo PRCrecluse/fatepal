@@ -1,12 +1,12 @@
 # Local MCP server for chart comparisons
 
-FatePal Chart Lab MCP 1.1.0 exposes six read-only tools over stdio. They operate on the 168 synthetic pairs and 48 Four Pillars input checks in this repository. Both datasets remain at version 1.0.0. The server accepts case IDs, fixed options and rule IDs. Personal birth details, file paths, network destinations and free-form prompts are outside its input schema.
+FatePal Chart Lab MCP 1.2.0 exposes seven read-only tools over stdio. They operate on the 168 synthetic pairs and 48 Four Pillars input checks in this repository. Both datasets remain at version 1.0.0. The server accepts case IDs, fixed options and rule IDs. Personal birth details, file paths, network destinations and free-form prompts are outside its input schema.
 
 ## Use the desktop extension
 
-[Download FatePal Chart Lab 1.1.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/fatepal-chart-lab-1.1.0.mcpb) · [Checksums](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/SHA256SUMS) · [Manifest](../extension/manifest.json) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
+[Download FatePal Chart Lab MCP 1.2.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/fatepal-chart-lab-1.2.0.mcpb) · [Checksums](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/SHA256SUMS) · [Manifest](../extension/manifest.json) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
-Import the .mcpb file in a client that supports Node-based desktop extensions. It contains the server, dependencies, fixtures and notices. No separate npm install or API key is needed for this method. Review the six tools before enabling them. The file is unsigned. A client may restrict unsigned extensions. Use the source configuration below in clients that support local stdio.
+Import the .mcpb file in a client that supports Node-based desktop extensions. It contains the server, dependencies, fixtures and notices. No separate npm install or API key is needed for this method. Review the seven tools before enabling them. The file is unsigned. A client may restrict unsigned extensions. Use the source configuration below in clients that support local stdio.
 
 Try this request in your client. *Use FatePal to compare FPX-099. Report both Ascendant degrees, how many quarter-hour pairs crossed a sign boundary and which five IDs they were. Link to the exact rows and distinguish the test set from a real-world rate.*
 
@@ -14,7 +14,7 @@ A correct answer gives **268.8755° and 272.3361°**. The sign changes in **5 of
 
 ## Connect from source
 
-Use the current main branch or the `mcp-v1.1.0` tag for these six tools. Tag `v1.0.0` contains the original four. Install dependencies in the repository using `npm ci --ignore-scripts`. Replace the example absolute path below with the path of your checkout. Restart the client after changing the configuration.
+Use the current main branch or the `v1.1.0` tag for these seven tools. Tag `mcp-v1.1.0` contains the earlier six. Tag `v1.0.0` contains the original four. Install dependencies in the repository using `npm ci --ignore-scripts`. Replace the example absolute path below with the path of your checkout. Restart the client after changing the configuration.
 
 ```json
 {
@@ -36,11 +36,18 @@ If the client supports agent skills, the [FatePal skill](../skills/fatepal/SKILL
 | `explain_pattern` | `{"id":"FPX-001","side":"a","system":"bazi","rule":"hurting"}` | Status `match` and the recorded checks |
 | `chapter_evidence` | `{"id":"FPX-001","side":"b","system":"ziwei","chapter":1}` | Chinese chapter text, six supporting fields and source credits |
 | `summarize_changes` | `{"topic":"minutes","field":"ascendantSign"}` | Five changed IDs and 19 stable IDs, a worked example and scope |
+| `verify_case` | `{"id":"FPX-049"}` | Reference positions and the two conventions for the month pillar |
 | `input_check_case` | `{"id":"FP-044"}` | The missing month fails. Skip `year_month` and still check `day_hour`. |
 
 The topic names are `rollover`, `solar`, `fold`, `hour`, `minutes`, `latitude` and `longitude`. Systems are `bazi`, `ziwei` and `western`. Select `a` or `b` and a chapter from 1 through 13. The [rule index](rules.md) lists the exact IDs.
 
 In BaZi, `match` is affirmative. In Zi Wei and Western astrology, `matched` is affirmative. Keep `review` and `needs-input` distinct. For FPX-001 side B, BaZi `dominant-wood` is under review. Zi Wei `return-in-glory` needs additional information. Neither belongs in the matched lists.
+
+## Verify the clock and the ephemeris
+
+Ask *Why is the month 戊戌 in FPX-049 when both clock readings are after Winter Commences?* Use `verify_case` with `{"id":"FPX-049"}`. Both returned UTC times follow the 225° solar term. State which convention gives each month. Report that the original BaZi reading uses the chart-clock month and the engine kept an earlier estimate for luck-cycle timing.
+
+The tool reads the two archived [reference rows](../verification/README.md) for any synthetic pair. It makes no network requests and does not run the Python verifier. Each row preserves signed differences between published and reference values. `compare_case`, `chapter_evidence` and `explain_pattern` return `timingNote` for the affected IDs. Use the separate `verification` link when citing the cross-check. All original case citations remain valid.
 
 ## Read a specific record
 
@@ -51,6 +58,7 @@ Clients supporting MCP resources can call `resources/list`, `resources/templates
 | `fatepal://library/datasets` | Versions, scope, attribution, downloads and source pages |
 | `fatepal://library/field-counts` | Count matrix for 7 experiments and 18 fields |
 | `fatepal://library/schema` | JSON Schema for a pair |
+| `fatepal://library/verification` | Pinned sources, units, 336-input summary and exception IDs |
 | `fatepal://library/rules` | 147 rule identifiers, system and group names |
 | `fatepal://pairs/FPX-099` | One complete chart pair, including changed and stable fields |
 | `fatepal://checks/FP-044` | Raw input and ordered pass, fail and skip states |
@@ -63,9 +71,9 @@ The templates accept IDs FPX-001 through FPX-168 and FP-001 through FP-048 respe
 node src/mcp.mjs < examples/mcp.jsonl
 ```
 
-The [seven JSON-RPC messages](../examples/mcp.jsonl) include one notification, so six responses should arrive. The original fixture exercises four of the six tools. Compare the fourth response with `node src/cli.mjs case FPX-001`. Each successful tool returns structured content and a JSON text representation.
+The [seven JSON-RPC messages](../examples/mcp.jsonl) include one notification, so six responses should arrive. The original fixture exercises four of the seven tools. Compare the fourth response with `node src/cli.mjs case FPX-001`. Each successful tool returns structured content and a JSON text representation.
 
-The [second example](../examples/library.jsonl) requests resources, a group count and a column check. Expect seven responses. The unchanged calculator and data releases use their own version numbers.
+The [second example](../examples/library.jsonl) requests resources, a group count and a column check. Expect seven responses. The calculator, extension and datasets have separate version numbers.
 
 ```sh
 node src/mcp.mjs < examples/library.jsonl
@@ -78,7 +86,7 @@ From a clean checkout with dependencies installed, generate `dist/extension`. Mo
 ```sh
 node scripts/extension.mjs
 npx --yes --package=@anthropic-ai/mcpb@2.1.2 mcpb validate dist/extension/manifest.json
-npx --yes --package=@anthropic-ai/mcpb@2.1.2 mcpb pack dist/extension dist/fatepal-chart-lab-1.1.0.mcpb
+npx --yes --package=@anthropic-ai/mcpb@2.1.2 mcpb pack dist/extension dist/fatepal-chart-lab-1.2.0.mcpb
 node dist/extension/server/index.mjs < examples/library.jsonl
 ```
 

@@ -158,3 +158,12 @@ header a{text-decoration:none;color:#36554b}
  .intro{padding:16px 0 15px}
  #conditions{font-size:12px}
 }
+
+.clockReview{display:block;background:#fffaed;border:1px solid #decda8;border-left:4px solid #af762d;border-radius:10px;padding:14px 18px;color:#513b1d;font:normal 14px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+.clockReview[hidden]{display:none}
+.clockReview strong{font-size:15px}
+.clockReview p{font:inherit;color:inherit;margin:5px 0 7px}
+.clockReview a{color:#3b5c4b;text-decoration:underline;text-underline-offset:3px}
+#reportTiming{margin:0 0 18px}
+#pairTiming{margin:14px 0}
+@media print{.clockReview a{display:none}.clockReview{break-inside:avoid}}

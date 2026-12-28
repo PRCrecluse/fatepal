@@ -1,5 +1,11 @@
 # Changelog
 
+## Chart Lab 1.1.0 and MCP 1.2.0 · 2026-12-28
+
+- Show solar-term boundary differences and timing fallback estimates in chart comparisons, the BaZi reader and exported readings. Call out one-second differences between apparent solar clocks.
+- Include reproducible Python checks, signed differences for 336 inputs, English and Chinese reference pages and the CLI commands `timing` and `verify`.
+- Add the read-only `verify_case` MCP tool and `fatepal://library/verification`. Existing datasets, case IDs, comparison fields and engine versions remain at their previous values.
+
 ## Examples added to main · 2026-12-28
 
 - Added nine local clock and coordinate [walkthroughs](docs/places/README.md) with separate synthetic inputs.

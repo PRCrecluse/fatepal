@@ -1,5 +1,6 @@
 import { cases, topics } from '../src/cases.mjs'
-import { compare, resolveZone, offsetText } from '../src/index.mjs'
+import { notice, showNotes } from './timing.mjs'
+import { compare, resolveZone, offsetText, timingAudit } from '../src/index.mjs'
 import { loadReport, switchScript, traditionalize, download } from './reader.mjs'
 
 const $ = (id) => document.getElementById(id)
@@ -128,10 +129,13 @@ const questions = {
   ],
 }
 const signs =
-  'Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces'.split(' ')
+  'Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces'.split(
+    ' ',
+  )
 const zhSigns = '白羊 金牛 双子 巨蟹 狮子 处女 天秤 天蝎 射手 摩羯 水瓶 双鱼'.split(' ')
 function value(k, x, big = false) {
-  if (k === 'instant') return big ? x.slice(11, 16) + ' UTC' : x.replace('T', ' ').replace('.000Z', 'Z')
+  if (k === 'instant')
+    return big ? x.slice(11, 16) + ' UTC' : x.replace('T', ' ').replace('.000Z', 'Z')
   if (k === 'ascendantSign') return tr(x, zhSigns[signs.indexOf(x)] + '座')
   if (typeof x === 'number') return x.toFixed(4) + '°'
   return String(x).replace(/(\d)T(\d)/, '$1 $2')
@@ -184,7 +188,9 @@ function tag(name, p) {
   switch (selected.topic) {
     case 'rollover':
       return (
-        name + '  ·  ' + (p.midnight ? tr('Midnight', '午夜换日') : tr('23:00 boundary', '子初换日'))
+        name +
+        '  ·  ' +
+        (p.midnight ? tr('Midnight', '午夜换日') : tr('23:00 boundary', '子初换日'))
       )
     case 'solar':
       return (
@@ -204,6 +210,12 @@ function choose(c) {
   selected = c
   const { id, topic, a, b, zone } = c
   result = compare(a, b)
+  const notes = [result.left, result.right].map((row) => notice(timingAudit(row), tr))
+  const labels =
+    notes[0] === notes[1]
+      ? [notes[0] && 'A + B · ' + notes[0]]
+      : notes.map((text, i) => text && (i ? 'B · ' : 'A · ') + text)
+  showNotes($('pairTiming'), labels, lang, tr)
   const group = topics.find((t) => t[0] === topic)
   const [field, en, zh, desc, how] = questions[topic]
   $('topics').replaceChildren(
@@ -226,7 +238,10 @@ function choose(c) {
   $('case').replaceChildren(...items.map((x) => new Option(x.id, x.id)))
   $('case').value = id
   $('guide').href =
-    'https://fatepal.ai/' + { en: 'en/', 'zh-TW': 'zh-tw/', 'zh-CN': '' }[lang] + 'learn/' + group[3]
+    'https://fatepal.ai/' +
+    { en: 'en/', 'zh-TW': 'zh-tw/', 'zh-CN': '' }[lang] +
+    'learn/' +
+    group[3]
   put('type', id + '   /   ' + tr(group[1], group[2]).toUpperCase())
   put('question', tr(en, zh))
   put('interpret', tr(desc, how))
@@ -373,6 +388,10 @@ for (const r of [120, 109, 95, 61, 37, 16])
 const entry = new URLSearchParams(location.hash.slice(1))
 selected = cases.find((x) => x.id === entry.get('case')) || cases[0]
 const locale = entry.get('lang') || navigator.language
-$('language').value = locale.startsWith('zh') ? (/TW|HK|Hant/i.test(locale) ? 'zh-TW' : 'zh-CN') : 'en'
+$('language').value = locale.startsWith('zh')
+  ? /TW|HK|Hant/i.test(locale)
+    ? 'zh-TW'
+    : 'zh-CN'
+  : 'en'
 selectLanguage()
 view(entry.get('view') === 'reader')

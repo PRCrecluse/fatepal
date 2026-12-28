@@ -43,6 +43,8 @@ assert(
 add('server/index.mjs', built)
 for (const f of [
   'LICENSE',
+  'verification/results.json',
+  'verification/rows.jsonl',
   'data/pairs.jsonl',
   'data/rules.json',
   'data/schema.json',
@@ -57,7 +59,7 @@ add(
   'NOTICE.md',
   read('NOTICE.md').replace(
     /\]\((?!https?:)([^)]+)\)/g,
-    '](https://github.com/PRCrecluse/fatepal/blob/mcp-v' + serverVersion + '/$1)',
+    '](https://github.com/PRCrecluse/fatepal/blob/v1.1.0/$1)',
   ),
 )
 add('manifest.json', read('extension/manifest.json'))

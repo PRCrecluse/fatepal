@@ -19,6 +19,10 @@ print(len(minutes), sum("ascendantSign" in p["changed"] for p in minutes))  # 24
 
 The Parquet file preserves ISO timestamps as strings, nested input objects and the original rule lists. Check it against JSONL with `python3 scripts/parquet.py` from the project root using PyArrow 27.0.0. Add `--write` to regenerate it. The separate [Four Pillars fixtures](checks/README.md) check text input and column dependencies.
 
+## Which rows require a timing note?
+
+[FPX-049 and FPX-053](https://prcrecluse.github.io/fatepal/verification/#FPX-049-A) keep the original chart-clock month 戊戌. In both pairs, comparing the actual UTC instants with the solar term gives 己亥 on both sides. In eleven other rows the two apparent solar clocks differ by one displayed second. The [verification files](../verification/README.md) record signed differences for all 336 inputs without changing the version 1.0.0 data.
+
 ## Construction and limits
 
 FatePal specified the cases in [src/cases.mjs](../src/cases.mjs), with 24 cases per topic. The [generator](../scripts/generate.mjs) calculates both sides using pinned versions, checks expected differences and invariants, then writes the results. All are test pairs. There is one split, no training or validation split, and no user data. No biographies, birth databases or existing chart corpus records were sampled.

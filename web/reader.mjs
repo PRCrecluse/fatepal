@@ -1,4 +1,6 @@
 import { readAll, offsetText } from '../src/engines.mjs'
+import { reportTiming, auditURL } from '../src/timing.mjs'
+import { notice, showNotes } from './timing.mjs'
 import { Converter } from 'opencc-js'
 const simplify = Converter({ from: 'tw', to: 'cn' }),
   traditional = Converter({ from: 'cn', to: 'tw' })
@@ -183,13 +185,23 @@ function render() {
     ].join('  ·  '),
   )
   text('badge', typeof example === 'string' ? example : example ? '示例命盘' : '本次排盘')
+  const translate = (_, zh) => t(zh)
+  const audit = reportTiming(result)
+  const message =
+    mode === 0
+      ? notice(audit, translate)
+      : mode === 1 && audit.clockDeltaSeconds
+        ? notice({ ...audit, different: [], onset: null }, translate)
+        : ''
+  showNotes($('reportTiming'), [message], tw ? 'zh-TW' : 'zh-CN', translate)
   const cells = [],
     rows = []
   let note
   if (mode === 0) {
-    note = [clock + (solar ? ' ' + c.trueSolarDateTime : ''), midnight ? '午夜换日' : '子初换日'].join(
-      '　·　',
-    )
+    note = [
+      clock + (solar ? ' ' + c.trueSolarDateTime : ''),
+      midnight ? '午夜换日' : '子初换日',
+    ].join('　·　')
     rows.push(['柱位', '干支', '十神', '藏干', '纳音', '旬空', '长生'])
     Object.values(c.pillars).forEach((p, i) => {
       const god = i === 2 ? '日主' : p.stemTenGod
@@ -305,7 +317,8 @@ $('more').onclick = () => {
   $('chapters').scrollIntoView({ block: 'center' })
 }
 $('form').oninput = (e) =>
-  e.target.id !== 'timezone' && text('modified', '资料已修改，当前仍显示上一次排盘。请重新生成报告。')
+  e.target.id !== 'timezone' &&
+  text('modified', '资料已修改，当前仍显示上一次排盘。请重新生成报告。')
 $('form').onsubmit = (e) => {
   e.preventDefault()
   compute(false)
@@ -334,10 +347,12 @@ $('save').onclick = () => {
       ' · ' +
       t(c.title) +
       '\n\n' +
-      (c.parts ? c.parts.map((p) => '### ' + t(p.name) + '\n\n' + t(p.text)).join('\n\n') : t(c.text)),
+      (c.parts
+        ? c.parts.map((p) => '### ' + t(p.name) + '\n\n' + t(p.text)).join('\n\n')
+        : t(c.text)),
   )
   const info = [
-    'FatePal 1.0.0 · https://github.com/PRCrecluse/fatepal',
+    'FatePal 1.1.0 · https://github.com/PRCrecluse/fatepal',
     $('stamp').textContent,
     $('clock').textContent,
     ...Array.from($('table').querySelectorAll('tr')).map((row) =>
@@ -349,6 +364,10 @@ $('save').onclick = () => {
   const content = [
     '# FatePal · ' + t(names[mode]),
     info,
+    ...Array.from(
+      $('reportTiming').querySelectorAll('p'),
+      (p) => p.textContent + ' ' + ($('reportTiming').querySelector('a')?.href || auditURL),
+    ),
     ...chapters,
     origin + refs[mode],
     t('采用公开规则按输入生成，含排版与简繁转换。仅供文化和自我观察参考。') +
@@ -367,7 +386,8 @@ export function download(filename, content, mime) {
 compute(true)
 
 export function loadReport(o, label) {
-  for (const key of ['date', 'time', 'offset', 'longitude', 'latitude', 'gender']) $(key).value = o[key]
+  for (const key of ['date', 'time', 'offset', 'longitude', 'latitude', 'gender'])
+    $(key).value = o[key]
   $('timezone').value = ''
   $('zoneFeedback').replaceChildren()
   $('solar').value = o.solar ? '1' : '0'

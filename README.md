@@ -1,6 +1,6 @@
 # FatePal Chart Lab
 
-[**Try the live comparison**](https://prcrecluse.github.io/fatepal/) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
+[**Try the live comparison**](https://prcrecluse.github.io/fatepal/) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html)
 
 **FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu (Ziwei) and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
 
@@ -25,13 +25,21 @@ The day pillar changes while the hour pillar stays fixed under these rules. The 
 
 ![FatePal compares both day boundaries at the same time and keeps the underlying inputs visible](docs/assets/comparison.png)
 
+## Can a clock rollback change the month pillar?
+
+For the two New York readings of **01:30 on 7 November 2021**, the answer is no under either convention. The choice of clock scale matters. The report gives **戊戌** for both readings. Comparing the UTC instants to the Winter Commences solar term gives **己亥** for both. The reading keeps its original pillars and flags the fallback estimate for luck-cycle timing.
+
+[Compare both instants](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) · [Check all 336 inputs](https://prcrecluse.github.io/fatepal/verification/) · [Reproduce with Skyfield and JPL DE421](verification/README.md) · [Download the differences](verification/rows.csv)
+
+The independent script found four month differences in 336 inputs. The calendar year, day and hour pillars, UTC instants, rising signs and Zi Wei placement dates agreed throughout the selected test cases. Use `node src/cli.mjs verify FPX-049` for both reference rows or `verify_case` in MCP 1.2.0. This check covers named calculation fields only. It does not establish predictive validity.
+
 ## Quick start
 
-**Without a terminal** download [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html) and open it in a modern browser. Choose an experiment, filter changed fields or open either chart. The comparison view supports English, simplified Chinese and traditional Chinese. The 39 reading chapters are in Chinese.
+**Without a terminal** download [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html) and open it in a modern browser. Choose an experiment, filter changed fields or open either chart. The comparison view supports English, simplified Chinese and traditional Chinese. The 39 reading chapters are in Chinese.
 
 **With Node.js 20+ and npm** run these commands from a clean directory.
 
-The main branch includes the nine local guides and data loaders. For a frozen checkout, use [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0) for the six-tool extension or [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0) for the original four tools and calculator.
+The main branch includes the nine local guides and data loaders. Use [v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) for the clock checks and seven tools. Earlier releases include [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0) for the six-tool extension or [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0) for the original four tools and calculator.
 
 ```sh
 git clone --depth 1 https://github.com/PRCrecluse/fatepal.git
@@ -65,9 +73,9 @@ The **168 synthetic pairs** span seven controlled comparisons. None are user rec
 
 ## How can an AI client check the calculation?
 
-[Download the local MCP extension](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/fatepal-chart-lab-1.1.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/SHA256SUMS) · [Client setup and examples](docs/agents.md) · [Agent skill](skills/fatepal/SKILL.md)
+[Download the local MCP extension](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/fatepal-chart-lab-1.2.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/SHA256SUMS) · [Client setup and examples](docs/agents.md) · [Agent skill](skills/fatepal/SKILL.md)
 
-**FatePal Chart Lab MCP 1.1.0** includes six read-only tools and 216 synthetic records. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
+**FatePal Chart Lab MCP 1.2.0** includes seven read-only tools and 216 synthetic records. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
 
 Ask which quarter-hour shifts change the rising sign. `summarize_changes` gives the five IDs. `compare_case` explains [why FPX-099 crosses 270°](https://prcrecluse.github.io/fatepal/data/#FPX-099-note). For a different kind of problem, `input_check_case` shows [why an empty month can coexist with a day–hour error](https://prcrecluse.github.io/fatepal/data/four-pillars/#FP-044-note). The result links to the case in three languages.
 

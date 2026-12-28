@@ -1,6 +1,7 @@
 // Optional static distribution. Run after npm run build.
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
-import { project, version } from '../src/index.mjs'
+import { buildVerification } from './verification.mjs'
+import { project, version, appVersion } from '../src/index.mjs'
 import { topics } from '../src/cases.mjs'
 import { buildReferences } from './reference.mjs'
 
@@ -17,7 +18,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root)]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -36,14 +37,14 @@ const ld = {
       '@id': root + '#app',
       name: 'FatePal Chart Lab',
       url: root,
-      softwareVersion: version,
+      softwareVersion: appVersion,
       author,
       description,
       applicationCategory: 'EducationalApplication',
       operatingSystem: 'Any',
       browserRequirements: 'Requires JavaScript for interactive calculations',
       isAccessibleForFree: true,
-      downloadUrl: project + '/releases/download/v' + version + '/FatePal-Chart-Lab.html',
+      downloadUrl: project + '/releases/download/v' + appVersion + '/FatePal-Chart-Lab.html',
     },
     {
       '@type': 'SoftwareSourceCode',
@@ -52,8 +53,8 @@ const ld = {
       author,
       codeRepository: project,
       programmingLanguage: 'JavaScript',
-      license: project + '/blob/v' + version + '/LICENSE',
-      version,
+      license: project + '/blob/v' + appVersion + '/LICENSE',
+      version: appVersion,
       targetProduct: { '@id': root + '#app' },
     },
     {
@@ -91,6 +92,9 @@ const extra = `<section class="reference" id="examples" lang="en">
 <div class="table" tabindex="0" role="region" aria-label="Case results"><table><thead><tr><th>Case</th><th>Method</th><th>Field</th><th>A</th><th>B</th></tr></thead><tbody>${tr}</tbody></table></div>
 <p>The angle columns use decimal degrees. FPX-049 records New York during a clock rollback. Both UTC instants correspond to the same local time. The 15-minute shift in FPX-099 crosses a sign boundary at 270°. In this set only 5 of the 24 quarter-hour pairs change rising sign.</p>
 <p><a href="${project}/blob/main/README.zh-CN.md" lang="zh-CN">八字、紫微与西占排盘说明</a> · <a href="${project}/blob/main/README.zh-TW.md" lang="zh-TW">繁體中文使用說明</a> · <a href="https://fatepal.ai/en/developers">FatePal developer tools</a></p>
+<h2 id="verification">Why can the month pillar differ at a clock rollback?</h2>
+<p>In New York and Los Angeles on 7 November 2021, the local chart clock gives 戊戌. The two UTC instants in each pair both follow the solar term and give 己亥. The report keeps the original month and names the difference.</p>
+<p><a href="verification/">Check the 336 inputs against Skyfield, JPL DE421 and named time zones</a> · <a href="zh-cn/verification/" lang="zh-CN">复核节气与月柱</a> · <a href="zh-tw/verification/" lang="zh-TW">核對節氣與月柱</a></p>
 <h2 id="dataset">FatePal Chart Pairs</h2>
 <p>Version ${version}, released 28 December 2026. All 168 pairs are synthetic. Each includes two inputs, two 18-field summaries and their differences. The fixtures test software conventions. They do not establish the validity or frequency of astrological predictions.</p>
 <p><a href="data/">Explore the results and filter by field</a> · <a href="zh-cn/data/" lang="zh-CN">逐项筛选三盘数据</a> · <a href="zh-tw/data/" lang="zh-TW">逐欄篩選三盤資料</a></p>
@@ -136,6 +140,15 @@ save(
 - [FatePal developer guide](https://fatepal.ai/en/developers.md)
 - [Local MCP tools](${project}/blob/main/docs/agents.md)
 - [Worked examples in Chinese](${project}/blob/main/README.zh-CN.md)
+
+## Time, solar terms and sky positions
+
+- [Clock conventions and independent position checks](https://prcrecluse.github.io/fatepal/verification/index.md)
+- [时刻与节气复核](https://prcrecluse.github.io/fatepal/zh-cn/verification/index.md)
+- [時刻與節氣核對](https://prcrecluse.github.io/fatepal/zh-tw/verification/index.md)
+- [Signed differences for all 336 sides](https://prcrecluse.github.io/fatepal/verification/rows.jsonl)
+- [Nine localized city examples](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md)
+- [Read both datasets with Hugging Face Datasets](https://github.com/PRCrecluse/fatepal/blob/main/docs/huggingface.md)
 
 ## Dataset
 

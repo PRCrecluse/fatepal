@@ -1,0 +1,66 @@
+{
+  "pairs": 168,
+  "sides": 336,
+  "zoneSides": 48,
+  "solarClockSides": 24,
+  "winter225UTC": "2021-11-07T04:58:46Z",
+  "differentPillars": [
+    "FPX-049-A",
+    "FPX-049-B",
+    "FPX-053-A",
+    "FPX-053-B"
+  ],
+  "differentClocks": [
+    "FPX-026-B",
+    "FPX-028-B",
+    "FPX-033-B",
+    "FPX-034-B",
+    "FPX-036-B",
+    "FPX-037-B",
+    "FPX-038-B",
+    "FPX-039-B",
+    "FPX-040-B",
+    "FPX-045-B",
+    "FPX-048-B"
+  ],
+  "absoluteArcseconds": {
+    "sun": {
+      "n": 336,
+      "median": 0.408,
+      "p95": 0.675,
+      "max": 1.296
+    },
+    "moon": {
+      "n": 336,
+      "median": 0.463,
+      "p95": 1.469,
+      "max": 2.729
+    },
+    "ascendant": {
+      "n": 336,
+      "median": 2.589,
+      "p95": 8.05,
+      "max": 13.022
+    },
+    "midheaven": {
+      "n": 336,
+      "median": 2.677,
+      "p95": 8.769,
+      "max": 10.177
+    }
+  },
+  "absoluteSeconds": {
+    "bazi": {
+      "n": 24,
+      "median": 1.178,
+      "p95": 2.675,
+      "max": 3.315
+    },
+    "ziwei": {
+      "n": 24,
+      "median": 1.086,
+      "p95": 1.898,
+      "max": 2.315
+    }
+  }
+}

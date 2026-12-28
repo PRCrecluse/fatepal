@@ -63,3 +63,16 @@ Run `npm test`, `npm run verify` and `npm run build`. The last step generates a 
 The [public comparison page](https://prcrecluse.github.io/fatepal/) serves the same calculator together with seven worked examples, a [JSONL download](https://prcrecluse.github.io/fatepal/pairs.jsonl) and the [field schema](https://prcrecluse.github.io/fatepal/schema.json). For links to synthetic examples, use a fragment such as [#case=FPX-065&lang=en](https://prcrecluse.github.io/fatepal/#case=FPX-065&lang=en). Supported language values are `en`, `zh-CN` and `zh-TW`.
 
 To inspect the hosted files locally, run `npm run build` followed by `node scripts/site.mjs`. The latter writes `dist/site/` with the public FatePal canonical URL. Change this value before publishing a separate site. The single-file offline app remains `dist/index.html`.
+
+## Compare two timing conventions
+
+From Chart Lab 1.1.0, `chart(input).timingAudit` includes the original year and month, the same instant expressed in the calendar table's UTC+08:00 clock, differences, the two local clocks, and the engine's onset status. When a year or month differs, `nearestJie` gives the closest monthly term and its UTC time from the embedded lunar calendar. `clockDeltaSeconds` is Zi Wei time minus BaZi time.
+
+```sh
+node src/cli.mjs timing examples/fold.json
+node src/cli.mjs verify FPX-049
+```
+
+The first command accepts a local chart JSON file or standard input. The second reads two stored [reference calculations](../verification/README.md) for a synthetic ID. For FPX-049 they use a separate ephemeris, which rounds the crossing to 04:58:46 UTC. The in-browser calendar table gives 04:58:47 UTC. Both place the two New York instants after the term.
+
+The `appVersion` export follows the current software. The `version` export and the original `compare` payload retain data version 1.0.0 so scripts can reproduce the frozen fixtures. To inspect an existing side, pass `pair.left` or `pair.right` to `timingAudit` from `src/index.mjs`. For the underlying engine's onset status use a full `chart` call.

@@ -17,7 +17,10 @@ const pairs = records('pairs.jsonl')
 const checks = records('checks/cases.jsonl')
 const rules = JSON.parse(load('rules.json'))
 const schema = JSON.parse(load('schema.json'))
-export const serverVersion = '1.1.0'
+export const serverVersion = '1.2.0'
+const proof = (name) => readFileSync(new URL('../verification/' + name, import.meta.url), 'utf8')
+const auditRows = proof('rows.jsonl').trim().split('\n').map(JSON.parse)
+const auditResults = JSON.parse(proof('results.json'))
 export const fields = Object.keys(schema.definitions.summary.properties)
 const root = 'https://prcrecluse.github.io/fatepal/'
 const licenses = ['https://creativecommons.org/licenses/by/4.0/', root + 'checks/LICENSE']
@@ -69,6 +72,38 @@ export function citation(id) {
     ...(i
       ? {}
       : { attribution: root + 'attribution.txt', demo: root + '#case=' + id + '&lang=en' }),
+  }
+}
+const verification = {
+  title: 'FatePal clock and ephemeris cross-check',
+  software: '1.1.0',
+  datasetVersion: version,
+  method: root + 'verification/',
+  source: 'https://github.com/PRCrecluse/fatepal/blob/v1.1.0/verification/check.py',
+  units:
+    'Published minus reference. Wrapped angle differences in arcseconds. Time differences in seconds. Empty time fields mean no solar correction was requested.',
+  scope:
+    'Stored independent checks using Skyfield, JPL DE421 and tzdata. Use the chart-clock pillars when reading these reports. Never silently substitute instant-based pillars. No predictive interpretation is tested.',
+  credit: 'FatePal contributors, Chart Pairs 1.0.0 with OpenFate outputs, CC BY 4.0.',
+  license: licenses[0],
+}
+export function verifyCase(id) {
+  if (!pairs.has(id)) throw Error('Use a Chart Pairs ID such as FPX-049.')
+  const rows = auditRows.filter((r) => r.id === id)
+  if (rows.length !== 2) throw Error('Missing comparison rows.')
+  const differs = rows.some((o) => o.differentPillars)
+  return {
+    ...verification,
+    id,
+    rows,
+    citation: citation(id),
+    ...(differs
+      ? {
+          warning:
+            'In this pair the published month is 戊戌 while the solar-term instant gives 己亥. The engine retained its earlier luck-cycle estimate. Cite the convention.',
+          winter225UTC: auditResults.winter225UTC,
+        }
+      : {}),
   }
 }
 const catalog = [describe(0), describe(1)]
@@ -134,6 +169,11 @@ const entries = [
     'rules',
     '147 rule identifiers across three systems',
     { version, rules, attribution: root + 'attribution.txt' },
+  ],
+  [
+    'verification',
+    'Independent clock and position checks',
+    { ...verification, results: auditResults },
   ],
 ]
 export const resources = entries.map(([slug, name]) => ({

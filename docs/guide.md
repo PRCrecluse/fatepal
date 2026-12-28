@@ -41,6 +41,10 @@ The second command returns a gap and no candidates. Keep the uncertainty in the 
 
 On 2021-04-04 at 01:45 in `Australia/Lord_Howe`, the offsets are +11:00 and +10:30. The two UTC values on April 3 are 14:45 and 15:15. Code that simply subtracts one hour would invent a third instant. This is a second control for the repeated-time experiment.
 
+### A second check for FPX-049 and FPX-053
+
+On 7 November 2021 both instants in each city fall after the November solar term. The chart clock and the term table use different time scales. See the [worked month comparison](../verification/README.md) before citing a month or luck-cycle estimate.
+
 ## FPX-073
 
 **When does a one-minute difference move the hour pillar?**

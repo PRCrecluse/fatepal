@@ -1,6 +1,6 @@
 # FatePal 排盤實驗室
 
-[**線上試算**](https://prcrecluse.github.io/fatepal/#lang=zh-TW) · [English](README.md) · [简体中文](README.zh-CN.md) · [開發者指南](https://fatepal.ai/zh-tw/developers) · [下載離線版](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)
+[**線上試算**](https://prcrecluse.github.io/fatepal/#lang=zh-TW) · [English](README.md) · [简体中文](README.zh-CN.md) · [開發者指南](https://fatepal.ai/zh-tw/developers) · [下載離線版](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html)
 
 FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。想知道兩份命盤為什麼不同，先固定其他條件，只改動一項設定。你可以逐欄查看差異，或開啟其中一張命盤，查閱各章引用的星曜、宮位與干支。
 
@@ -14,13 +14,21 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 ![兩種換日設定的逐欄比較](docs/assets/comparison-tw.png)
 
+## 紐約時鐘撥慢一小時，月柱會改變嗎？
+
+2021 年 11 月 7 日，紐約出現兩次 01:30，分別對應 05:30 和 06:30 UTC。兩個時刻都已過立冬。原報告直接拿排盤時間查表，兩筆的月柱都是戊戌。把出生時間和交節時間換算到同一時區後，兩筆都是己亥。差異來自採用的時間基準。報告保留原有月柱，並提醒起運時間無法精確到秒。
+
+[開啟紐約範例](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=zh-TW) · [核對 336 筆資料](https://prcrecluse.github.io/fatepal/zh-tw/verification/) · [獨立驗算程式](verification/check.py) · [逐筆差異表](verification/rows.csv)
+
+使用 Skyfield、JPL DE421 星曆和時區資料重新計算，336 筆中有 4 筆的月柱不同。年柱、日柱、時柱、UTC 時刻、上升星座和紫微安星日期皆相符。可執行 `node src/cli.mjs verify FPX-049`，或使用 MCP 1.2.0 的 `verify_case`。核對範圍限於上述項目，無法證明解讀有預測效力。
+
 ## 如何試算？
 
-下載 [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.0.0/FatePal-Chart-Lab.html)，用瀏覽器開啟後選擇繁體中文。選一組實驗，切換範例編號，勾選「僅看變化」。開啟 A 盤或 B 盤後，每套命盤各有 13 章中文解讀，並可下載 Markdown 檔。
+下載 [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html)，用瀏覽器開啟後選擇繁體中文。選一組實驗，切換範例編號，勾選「僅看變化」。開啟 A 盤或 B 盤後，每套命盤各有 13 章中文解讀，並可下載 Markdown 檔。
 
 開發者可安裝 Node.js 20 以上版本及 npm，執行下列指令。
 
-主分支包含最新範例與資料讀取程式。若要重現指定版本，可選有 6 個工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或保留原有 4 個工具與計算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
+主分支包含最新範例與資料讀取程式。[v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) 提供交節核對與 7 個工具。若要重現舊版，可選有 6 個工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或保留原有 4 個工具與計算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
 
 ```sh
 git clone --depth 1 https://github.com/PRCrecluse/fatepal.git
@@ -45,9 +53,9 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 ## 在 AI 用戶端使用本機排盤工具
 
-[下載 MCP 擴充套件 1.1.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/fatepal-chart-lab-1.1.0.mcpb) · [檔案校驗值](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/SHA256SUMS) · [設定與範例](docs/agents.md)
+[下載 MCP 擴充套件 1.2.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/fatepal-chart-lab-1.2.0.mcpb) · [檔案校驗值](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/SHA256SUMS) · [設定與範例](docs/agents.md)
 
-若用戶端支援未簽署的 Node 擴充套件，可直接匯入 .mcpb 檔。安裝原始碼所需的套件後，也能以 `node src/mcp.mjs` 啟動。6 個唯讀工具只接受範例編號、選項和規則代碼，無須提供個人出生資料。
+若用戶端支援未簽署的 Node 擴充套件，可直接匯入 .mcpb 檔。安裝原始碼所需的套件後，也能以 `node src/mcp.mjs` 啟動。7 個唯讀工具只接受範例編號、選項和規則代碼，無須提供個人出生資料。
 
 可以問「校正真太陽時後，24 組中有幾組的時柱改變？請列出編號，並說明 FPX-025。」以 `summarize_changes` 查詢 `solar` 和 `hour`，會得到 14 組。再用 `compare_case` 可核對 01:04 如何校正為 00:31:26，時柱從癸丑變成壬子。[查看這組範例](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-025-note)
 

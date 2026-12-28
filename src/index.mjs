@@ -3,6 +3,9 @@ import { resolveCivilTime } from '../vendor/fatepal/civil-time.mjs'
 import { directions } from '../vendor/fatepal/palaces.mjs'
 export { resolveCivilTime, directions, offsetText }
 
+import { reportTiming } from './timing.mjs'
+export { appVersion, timingAudit } from './timing.mjs'
+// Keep this value tied to the chart data and report engine for stable exports.
 export const version = '1.0.0'
 export const project = 'https://github.com/PRCrecluse/fatepal'
 export const source = [
@@ -83,6 +86,7 @@ export function chart(input) {
   return {
     version,
     input: normalized,
+    timingAudit: reportTiming(rows),
     summary,
     systems: Object.fromEntries(systems.map((s, i) => [s, rows[i]])),
     attribution,

@@ -1,5 +1,9 @@
 # Sources, changes and attribution
 
+## FatePal Chart Lab 1.1.0
+
+FatePal contributors added the clock comparison, independent [verification program and study](verification/README.md), interface notices and MCP 1.2.0. The checker code is MIT. The reference rows and comparison tables include adapted Chart Pairs fields, credit the original OpenFate sources below and carry CC BY 4.0. The optional Python environment installs Skyfield, skyfield-data and tzdata separately. No ephemeris binaries are packaged in the application or extension.
+
 ## FatePal Chart Lab 1.0.0
 
 FatePal contributors, 2026. The comparison design, paired inputs, field diff, offline interface, original documentation, MCP tools and CLI are maintained here. Software is released under the [MIT license](LICENSE). The paired dataset and rule catalog are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other works retain their licenses.

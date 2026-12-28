@@ -149,6 +149,12 @@ export function buildReferences(out, root) {
       const guide = 'https://fatepal.ai/' + route
       const demo = (id) => root + '#' + (id ? 'case=' + id + '&' : '') + 'lang=' + lang
       const other = root + prefix + catalog[1 - n][0]
+      const verifyURL = root + prefix + 'verification/'
+      const verifyLabel = t(
+        'Clock conventions and 336 independent checks',
+        '核对节气与 336 条输入',
+        '核對節氣與 336 筆輸入',
+      )
       const md = url + 'index.md'
       const filenames = [base + '.jsonl', base + '.parquet']
       const hash = sha(out + (n ? 'checks/' : '') + filenames[0])
@@ -429,6 +435,7 @@ export function buildReferences(out, root) {
           link(url, name) + ' · ' + version + ' · ' + date + ' · ' + licenseName,
           description,
           filenames.map((f) => link(asset + f, f)).join(' · '),
+          ...(n ? [] : [link(verifyURL, verifyLabel)]),
           '## ' + figureTitle,
           mdTable.join('\n'),
           legend,
@@ -480,7 +487,7 @@ ${locales.map(([k, , r]) => `<link rel="alternate" hreflang="${k}" href="${root 
 <div class="files">${tag(asset + filenames[0], t('Get JSONL', '下载 JSONL', '下載 JSONL') + ' ↓', ' download')} ${tag(asset + filenames[1], 'Parquet ↓', ' download')} ${tag(md, 'Markdown ↗')}</div>
 <div class="meta">${date} &nbsp; · &nbsp; ${tag(license, licenseName)} &nbsp; · &nbsp; ${tag('#citation', labels.cite)}</div></div>
 <aside class="figure" id="overview"><h2>${figureTitle}</h2>${chart}<p class="legend">${legend}</p></aside></div>
-<nav class="quick">${tag('#examples', labels.quick)} ${tag('#records', labels.table + ' (' + rows.length + ')')} ${tag('#fields', labels.source)} ${tag('#reproduce', labels.code)} ${tag('#citation', labels.cite)}</nav>
+<nav class="quick">${n ? '' : tag(verifyURL, verifyLabel) + ' '}${tag('#examples', labels.quick)} ${tag('#records', labels.table + ' (' + rows.length + ')')} ${tag('#fields', labels.source)} ${tag('#reproduce', labels.code)} ${tag('#citation', labels.cite)}</nav>
 <section id="examples"><div class="row"><h2>${t('What the examples show', '从样例读懂差异', '從範例看出差異')}</h2></div><p>${limits}</p><div class="notes">${notes}</div></section>
 <section id="records"><h2>${labels.table} · ${rows.length}</h2><p>${advice}</p>
 <form hidden class="tools" id="filter" autocomplete="off" role="search" aria-label="${labels.filter}">

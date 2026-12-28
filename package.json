@@ -1,6 +1,6 @@
 {
   "name": "fatepal",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Compare BaZi, Zi Wei Dou Shu and Western natal charts across clock, location and day-boundary choices. Offline CLI, browser and reproducible fixtures.",
   "license": "MIT",
@@ -27,6 +27,7 @@
     "astronomy-engine": "2.1.19",
     "dayjs": "1.11.23",
     "i18next": "26.7.2",
+    "lunar-javascript": "1.7.7",
     "lunar-lite": "0.2.9",
     "lunar-typescript": "1.8.7",
     "opencc-js": "1.4.2"

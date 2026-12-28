@@ -45,3 +45,7 @@ The JSON Lines files are the canonical inputs for the exports. The conversion us
 在[三盘记录表](https://prcrecluse.github.io/fatepal/zh-cn/data/#records)选择「相差 15 分钟」和 `ascendantSign`，核对五条结果。点击编号可复算，点击旁边的 # 可复制定位链接。[FP-044](https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/#FP-044) 测试连续逗号，缺失的月柱只会影响对应检查。
 
 在[三盤紀錄表](https://prcrecluse.github.io/fatepal/zh-tw/data/#records)選擇「相差 15 分鐘」與 `ascendantSign`，即可核對五筆結果。點選編號可重現對照，點選旁邊的 # 可取得該筆紀錄的連結。[FP-044](https://prcrecluse.github.io/fatepal/zh-tw/data/four-pillars/#FP-044) 保留兩個連續逗號，即使缺少月柱，仍可核對日柱與時柱。
+
+## Independent reference rows
+
+The three [verification pages](https://prcrecluse.github.io/fatepal/verification/) compare each input with a separate Python implementation. Rebuild the three result files with [the pinned environment](../verification/README.md). The site builder checks in the precomputed results for offline viewing. Signed time differences are in seconds. Angular differences are in arcseconds.
