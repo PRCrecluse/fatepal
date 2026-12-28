@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "attribution": "FatePal contributors · Synthetic Chart Pairs 1.0.0 · OpenFate BaZi 2.2.0 · 6tail lunar-javascript 1.7.7",
+  "scope": "Conventions and selected synthetic inputs only. The two reference packages share calendar code.",
+  "records": {
+    "lookups": 600,
+    "tenGods": 100,
+    "dayBranch": 120,
+    "hiddenPositions": 280,
+    "pillars": 60
+  },
+  "checks": {
+    "chartPairs": 168,
+    "consecutiveNoons": 60,
+    "hourGrid": 120,
+    "julyNoons": 600,
+    "pillarPositions": 4464,
+    "distinctLookupsInCharts": 600
+  },
+  "order": [
+    {
+      "branch": "巳",
+      "display": "丙戊庚",
+      "lunar": "丙庚戊"
+    }
+  ],
+  "groups": {
+    "rollover": {
+      "pairs": 24,
+      "fixedHour": 24,
+      "newRole": 24,
+      "fixedHourNewRole": 24,
+      "newMainHiddenRole": 24
+    },
+    "solar": {
+      "pairs": 24,
+      "fixedHour": 10,
+      "newRole": 14,
+      "fixedHourNewRole": 0,
+      "newMainHiddenRole": 14
+    },
+    "fold": {
+      "pairs": 24,
+      "fixedHour": 24,
+      "newRole": 0,
+      "fixedHourNewRole": 0,
+      "newMainHiddenRole": 0
+    },
+    "hour": {
+      "pairs": 24,
+      "fixedHour": 0,
+      "newRole": 24,
+      "fixedHourNewRole": 0,
+      "newMainHiddenRole": 24
+    },
+    "minutes": {
+      "pairs": 24,
+      "fixedHour": 24,
+      "newRole": 0,
+      "fixedHourNewRole": 0,
+      "newMainHiddenRole": 0
+    },
+    "latitude": {
+      "pairs": 24,
+      "fixedHour": 24,
+      "newRole": 0,
+      "fixedHourNewRole": 0,
+      "newMainHiddenRole": 0
+    },
+    "longitude": {
+      "pairs": 24,
+      "fixedHour": 24,
+      "newRole": 0,
+      "fixedHourNewRole": 0,
+      "newMainHiddenRole": 0
+    }
+  }
+}

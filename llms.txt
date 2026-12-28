@@ -40,6 +40,16 @@
 - [Rule identifiers](https://prcrecluse.github.io/fatepal/rules.json)
 - [License, OpenFate sources and attribution](https://prcrecluse.github.io/fatepal/attribution.txt)
 
+## Ten Gods, hidden stems and Zi Wei placements
+
+- [Day stem and target pillar, with one example for every combination](https://prcrecluse.github.io/fatepal/pillars/index.md)
+- [八字十神、藏干与十二长生表](https://prcrecluse.github.io/fatepal/zh-cn/pillars/index.md)
+- [八字十神、藏干與十二長生表](https://prcrecluse.github.io/fatepal/zh-tw/pillars/index.md)
+- [Ten Gods for 100 ordered stem pairs, CSV](https://prcrecluse.github.io/fatepal/pillars/ten-gods.csv)
+- [Day stem by year pillar, 600 dated examples in JSONL](https://prcrecluse.github.io/fatepal/pillars/lookups.jsonl)
+- [Visible and hidden hour roles for 168 pairs, CSV](https://prcrecluse.github.io/fatepal/pillars/hours.csv)
+- [35 Zi Wei Dou Shu placement and transformation comparisons](https://github.com/PRCrecluse/fatepal/blob/main/experiments/ziwei/README.md)
+
 ## Four Pillars input checks
 
 - [48 synthetic transcription cases](https://prcrecluse.github.io/fatepal/data/four-pillars/)

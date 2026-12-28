@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>八字十神查詢 · FatePal</title>
+<meta name="description" content="選日干、查一柱，逐項核對十神、藏干、十二長生與納音。600 種組合各附一組可驗算的四柱，也能輸入自己的四柱比對。">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/zh-tw/pillars/"><link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/zh-tw/pillars/index.md">
+<link rel="alternate" hreflang="en" href="https://prcrecluse.github.io/fatepal/pillars/">
+<link rel="alternate" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/pillars/">
+<link rel="alternate" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/pillars/">
+<link rel="alternate" hreflang="x-default" href="https://prcrecluse.github.io/fatepal/pillars/">
+<meta property="og:url" content="https://prcrecluse.github.io/fatepal/zh-tw/pillars/"><meta property="og:type" content="website"><meta property="og:site_name" content="FatePal">
+<meta property="og:title" content="八字十神查詢 · FatePal"><meta property="og:description" content="選日干、查一柱，逐項核對十神、藏干、十二長生與納音。600 種組合各附一組可驗算的四柱，也能輸入自己的四柱比對。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://prcrecluse.github.io/fatepal/zh-tw/pillars/#page","url":"https://prcrecluse.github.io/fatepal/zh-tw/pillars/","name":"八字十神查詢 · FatePal","description":"選日干、查一柱，逐項核對十神、藏干、十二長生與納音。600 種組合各附一組可驗算的四柱，也能輸入自己的四柱比對。","inLanguage":"zh-Hant","mainEntity":{"@id":"https://prcrecluse.github.io/fatepal/zh-tw/pillars/#tool"},"about":{"@id":"https://prcrecluse.github.io/fatepal/zh-tw/pillars/#dataset"}},{"@type":"Dataset","@id":"https://prcrecluse.github.io/fatepal/zh-tw/pillars/#dataset","name":"FatePal · 十神與藏干","url":"https://prcrecluse.github.io/fatepal/zh-tw/pillars/","description":"選日干、查一柱，逐項核對十神、藏干、十二長生與納音。600 種組合各附一組可驗算的四柱，也能輸入自己的四柱比對。","license":"https://creativecommons.org/licenses/by/4.0/","version":"1.0.0","inLanguage":["zh-Hans","en"],"isBasedOn":["https://github.com/PRCrecluse/fatepal/tree/v1.0.0/data","https://github.com/PRCrecluse/fatepal/blob/main/experiments/pillars/README.md"],"creator":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"measurementTechnique":"600 種組合各附一個 1984 至 2043 年間的七月正午範例。驗算共檢查 4,464 個柱位，包含 168 組對照的兩側。兩個參考套件共用部分曆法程式碼，結果一致表示本實作符合選用的規則。","citation":"https://github.com/PRCrecluse/fatepal/blob/main/experiments/pillars/README.md","distribution":[{"@type":"DataDownload","name":"lookups.jsonl","contentUrl":"https://prcrecluse.github.io/fatepal/pillars/lookups.jsonl","encodingFormat":"application/x-ndjson"},{"@type":"DataDownload","name":"ten-gods.csv","contentUrl":"https://prcrecluse.github.io/fatepal/pillars/ten-gods.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","name":"hours.csv","contentUrl":"https://prcrecluse.github.io/fatepal/pillars/hours.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","name":"summary.json","contentUrl":"https://prcrecluse.github.io/fatepal/pillars/summary.json","encodingFormat":"application/json"}]},{"@type":"WebApplication","@id":"https://prcrecluse.github.io/fatepal/zh-tw/pillars/#tool","url":"https://prcrecluse.github.io/fatepal/zh-tw/pillars/","name":"八字十神查詢 · FatePal","inLanguage":"zh-Hant","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"先選日干，再選要查的那一柱。每個十神都能查到對應的五行和陰陽關係。","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"isAccessibleForFree":true}]}</script>
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #182f2a;
+  --accent: #164e42;
+  --muted: #516961;
+  --line: #dce1d8;
+  --bg: #f7f6f0;
+  --white: #fffefa;
+  --tint: #eaf1ea;
+  --warm: #996534;
+  --serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Songti TC', serif;
+  --space: clamp(20px, 3vw, 38px);
+  font:
+    16px/1.61 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'PingFang TC',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  scroll-padding-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset,
+pre {
+  margin: 0;
+}
+body {
+  overflow-wrap: anywhere;
+}
+a {
+  color: #155b4b;
+  text-underline-offset: 4px;
+  text-decoration-color: #839a89;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: #8a4b21;
+  text-decoration-color: currentColor;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #cbd5cd;
+  background: var(--white);
+  border-radius: 9px;
+  min-height: 46px;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button {
+  padding: 9px 16px;
+  font-size: 0.94rem;
+  font-weight: 590;
+}
+button:hover {
+  background: var(--tint);
+  border-color: #6d9183;
+}
+button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #ac6234;
+  outline-offset: 3px;
+}
+[tabindex='-1']:focus {
+  outline: none;
+}
+input {
+  padding: 0 15px;
+}
+input[aria-invalid] {
+  border-color: #ac493a;
+}
+select {
+  width: 100%;
+  padding-inline: 12px 4px;
+  font-weight: 570;
+  appearance: auto;
+}
+html:not(.js) .on {
+  display: none;
+}
+header,
+main,
+footer {
+  width: min(1128px, 93%);
+  margin: auto;
+}
+header,
+.brand,
+nav,
+.intro,
+.strip,
+.dated,
+.save,
+footer,
+.links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+header {
+  min-height: 82px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+header a,
+.jump a,
+.links a,
+.strip a,
+.bring {
+  text-decoration: none;
+}
+.brand {
+  font-size: 1.34rem;
+  letter-spacing: -0.045em;
+  font-weight: 730;
+  gap: 10px;
+  color: var(--ink);
+}
+.brand svg {
+  width: 33px;
+  height: 33px;
+}
+.lablinks {
+  margin-left: auto;
+  gap: 22px;
+  font-weight: 550;
+  font-size: 0.93rem;
+}
+.languages {
+  gap: 2px;
+  background: #e7ebe3;
+  border-radius: 9px;
+  padding: 3px;
+}
+.languages a {
+  font-size: 0.82rem;
+  padding: 6px 11px;
+  border-radius: 7px;
+  color: #3e554f;
+}
+.languages a[aria-current],
+.languages a:hover {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #18332a12;
+}
+.intro {
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 40px auto 26px;
+}
+.eyebrow,
+.label {
+  font-size: 0.83rem;
+  font-weight: 630;
+  color: var(--muted);
+  letter-spacing: 0.025em;
+}
+.eyebrow {
+  color: #875820;
+  letter-spacing: 0.07em;
+  font-size: 0.8rem;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.027em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+h1 {
+  margin: 7px 0 12px;
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+}
+:lang(en) h1,
+:lang(en) h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+}
+.lead {
+  color: #435d54;
+  max-width: 710px;
+  font-size: 1.035rem;
+}
+.jump {
+  gap: 9px;
+  flex-shrink: 0;
+  align-items: flex-end;
+  flex-direction: column;
+  padding-bottom: 3px;
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+.jump a {
+  border-bottom: 1px solid #a1b4a6;
+}
+.paper {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    0 3px 3px #14382604,
+    0 14px 32px #14382604;
+}
+#calculator {
+  overflow: hidden;
+}
+.strip,
+.dated,
+.save,
+footer {
+  justify-content: space-between;
+}
+.strip {
+  background: var(--accent);
+  padding: 16px var(--space);
+  color: #fff;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+.strip a {
+  color: #f4e5bc;
+  font:
+    500 0.86rem/1.4 ui-monospace,
+    Menlo,
+    monospace;
+  white-space: nowrap;
+  padding-block: 4px;
+}
+.strip a:hover {
+  text-decoration: underline;
+}
+.controls {
+  padding: 24px var(--space) 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(269px, 1fr);
+  gap: clamp(24px, 3.4vw, 54px);
+  align-items: end;
+}
+.controls .label {
+  display: block;
+  margin-bottom: 10px;
+}
+#masters {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+#masters button {
+  padding: 8px 1px;
+  line-height: 1.2;
+  min-height: 58px;
+  background: #f7f8f2;
+  border-color: transparent;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+}
+#masters span {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+#masters small {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+#masters button:hover {
+  border-color: #98b2a7;
+}
+#masters [aria-pressed='true'],
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+#masters [aria-pressed='true'] small {
+  color: #e1f3e8;
+}
+button.primary:hover {
+  background: #266455;
+}
+.wheel-controls {
+  display: grid;
+  grid-template-columns: 47px minmax(0, 1fr) 47px;
+  gap: 6px;
+  min-height: 58px;
+}
+:root[lang='en'] .wheel-controls {
+  min-height: 63px;
+}
+.wheel-controls button {
+  padding: 0;
+  font-family: var(--serif);
+  font-size: 1.62rem;
+  font-weight: 400;
+}
+.panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+}
+.formula,
+.inside {
+  padding: 26px var(--space) 22px;
+  min-width: 0;
+}
+.formula {
+  background: linear-gradient(132deg, #faf8f0, #fffdf7);
+  border-right: 1px solid var(--line);
+}
+.coins {
+  display: grid;
+  grid-template-columns: minmax(85px, 1fr) minmax(90px, 1.15fr) minmax(85px, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin: 12px auto 17px;
+  text-align: center;
+}
+.coin {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+.coin small,
+.coin span,
+.connector span,
+.layers li span,
+.remark,
+.formula-foot,
+.footnote,
+.detail,
+dt,
+.save code {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.coin b,
+.layers li b {
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--light);
+  color: var(--dark);
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1;
+  border: 1px solid color-mix(in srgb, var(--dark) 15%, var(--light));
+}
+.coin b {
+  width: 76px;
+  height: 76px;
+}
+.c0 {
+  --light: #dfefe2;
+  --dark: #21613e;
+}
+.c1 {
+  --light: #f5e0d7;
+  --dark: #9d4027;
+}
+.c2 {
+  --light: #f3e7c9;
+  --dark: #825518;
+}
+.c3 {
+  --light: #e9e7df;
+  --dark: #53564f;
+}
+.c4 {
+  --light: #e0ebf3;
+  --dark: #27556f;
+}
+.connector {
+  display: grid;
+  justify-items: center;
+  line-height: 1.35;
+  gap: 3px;
+}
+.connector svg {
+  width: 85%;
+  color: #a78a56;
+}
+.connector span:first-child {
+  color: #774a20;
+  font-weight: 600;
+}
+.name {
+  text-align: center;
+  font: 560 clamp(1.42rem, 2.9vw, 1.91rem)/1.25 var(--serif);
+  letter-spacing: -0.02em;
+}
+.wheel {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 0;
+  margin: 22px 0 7px;
+}
+.wheel li {
+  display: grid;
+  justify-items: center;
+  background: var(--light);
+  color: var(--dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  line-height: 1.4;
+  border-radius: 8px;
+  padding: 6px 2px;
+}
+.wheel li span {
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+.wheel li.lit {
+  border-color: var(--dark);
+}
+.formula-foot,
+.remark {
+  text-align: center;
+}
+.inside {
+  display: flex;
+  flex-direction: column;
+}
+.layers {
+  list-style: none;
+  padding: 0;
+  margin: 7px 0 18px;
+}
+.layers li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 41px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 10px 0;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--line);
+}
+.layers li:last-child {
+  border-bottom: 0;
+}
+.layers li b {
+  font-size: 1.35rem;
+  width: 41px;
+  height: 41px;
+}
+.layers strong {
+  font-size: 0.99rem;
+  font-weight: 640;
+}
+.layers li span {
+  display: block;
+  margin-top: 2px;
+}
+.layers li small {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: right;
+}
+.layers li:first-child small {
+  color: #875421;
+  background: #f6ebd3;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+.basis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: auto;
+  background: #f3f5ee;
+  padding: 13px 15px;
+  border-radius: 11px;
+}
+.basis dt {
+  line-height: 1.32;
+  font-size: 0.78rem;
+}
+.basis dd {
+  font-size: 0.96rem;
+  margin-top: 3px;
+  font-weight: 550;
+}
+.remark {
+  margin-top: 9px;
+}
+.dated {
+  padding: 20px var(--space) 23px;
+  background: #f3f6ef;
+  border-top: 1px solid var(--line);
+}
+.date-content {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 6px;
+}
+.date-content time {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+.date-content strong {
+  font: 600 1.3rem/1.4 var(--serif);
+  letter-spacing: 0.04em;
+}
+.dated p {
+  color: var(--muted);
+  font-size: 0.86rem;
+  max-width: 74ch;
+}
+.quiet {
+  background: var(--white);
+  border-color: #bccfc5;
+  color: var(--accent);
+}
+.dated button {
+  flex-shrink: 0;
+}
+.footnote {
+  margin: 13px 10px 0;
+}
+.block {
+  margin-top: 26px;
+  padding: var(--space);
+}
+h2 {
+  font-size: clamp(1.63rem, 3.3vw, 2.3rem);
+  margin: 9px 0 14px;
+}
+h3 {
+  font-size: 1.22rem;
+  margin-block: 24px 9px;
+}
+.block p {
+  max-width: 86ch;
+  color: #365249;
+  margin-block: 11px;
+}
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.entry-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  margin: 18px auto 10px;
+}
+#pillars {
+  font-size: 1.2rem;
+  letter-spacing: 0.035em;
+  width: 100%;
+}
+#error {
+  color: #98351e;
+  font-size: 0.9rem;
+}
+#chart-results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+#chart-results article {
+  background: #f4f5ee;
+  border: 1px solid #e6eadf;
+  border-radius: 12px;
+  padding: 16px 17px;
+  margin: 10px 0;
+  line-height: 1.46;
+}
+#chart-results article:nth-child(3) {
+  background: #e7f2e9;
+  border-color: #d4e6d8;
+}
+#chart-results article > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.bring {
+  color: var(--ink);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.bring b {
+  font: 580 1.45rem var(--serif);
+}
+.bring span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+#chart-results strong {
+  display: block;
+  margin: 12px 0 14px;
+  padding-top: 12px;
+  border-top: 1px solid #d6e0d4;
+  font-weight: 590;
+  font-size: 1.03rem;
+}
+#chart-results dt {
+  margin-top: 9px;
+  font-size: 0.8rem;
+}
+#chart-results dd {
+  font-size: 0.91rem;
+}
+#chart-results dd span {
+  display: block;
+}
+.save {
+  margin-top: 15px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+details {
+  border-block-end: 1px solid var(--line);
+  padding: 12px 0;
+}
+summary {
+  font-size: 1.05rem;
+  font-weight: 620;
+  padding: 5px 0;
+}
+summary::marker {
+  color: #967338;
+}
+.scroll {
+  overflow: auto;
+  max-width: 100%;
+  margin: 15px 0;
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 0.9rem;
+  line-height: 1.42;
+}
+td,
+th {
+  padding: 10px 13px;
+  border-bottom: 1px solid #e1e5db;
+  text-align: left;
+  min-width: 65px;
+}
+th {
+  white-space: nowrap;
+  background: #eef2ea;
+  font-weight: 600;
+}
+th[scope='row'] {
+  position: sticky;
+  left: 0;
+}
+th[scope='col'] {
+  color: #36594e;
+}
+td.chosen {
+  background: #ffe9af;
+  color: #563705;
+  font-weight: 700;
+}
+:lang(en) td[data-role],
+:lang(en) td[data-stage] {
+  min-width: 133px;
+}
+.swipe {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.links {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.links a {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  font-weight: 570;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+pre {
+  white-space: pre;
+  overflow: auto;
+  font-size: 0.86rem;
+  color: #e9f4eb;
+  background: #183a32;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 12px;
+}
+.sources {
+  padding: 0 0 5px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 25px;
+  font-size: 0.94rem;
+}
+footer {
+  padding-block: 28px 32px;
+  font-size: 0.83rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 9px;
+}
+@media (max-width: 940px) {
+  .panes {
+    grid-template-columns: 1fr;
+  }
+  .formula {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .coins {
+    max-width: 520px;
+  }
+  .wheel {
+    max-width: 519px;
+    margin-inline: auto;
+  }
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .wheel-controls,
+  :root[lang='en'] .wheel-controls {
+    min-height: 47px;
+  }
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .jump {
+    flex-direction: row;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  #chart-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .intro {
+    margin: 23px auto;
+  }
+  .dated {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+@media (max-width: 635px) {
+  :root {
+    --space: 17px;
+  }
+  header,
+  main,
+  footer {
+    width: calc(100% - 26px);
+  }
+  header {
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 13px 0;
+  }
+  .brand {
+    font-size: 1.15rem;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 27px;
+    height: 27px;
+  }
+  .languages {
+    margin-left: auto;
+  }
+  .languages a {
+    padding: 5px 8px;
+  }
+  .lablinks {
+    order: 3;
+    width: 100%;
+    gap: 19px;
+    font-size: 0.88rem;
+  }
+  .intro {
+    gap: 9px;
+  }
+  .lead {
+    font-size: 0.97rem;
+  }
+  .jump {
+    gap: 5px 17px;
+    font-size: 0.87rem;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 8.1vw, 2.45rem);
+  }
+  .paper {
+    border-radius: 15px;
+  }
+  .controls,
+  .formula,
+  .inside,
+  .dated {
+    padding-block: 16px 18px;
+  }
+  .strip {
+    flex-wrap: wrap;
+    gap: 3px;
+    align-items: flex-start;
+    padding-block: 12px;
+    font-size: 0.91rem;
+  }
+  .strip a {
+    font-size: 0.77rem;
+  }
+  #masters {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #masters button {
+    min-height: 45px;
+    padding: 6px 0;
+  }
+  .wheel-controls {
+    grid-template-columns: 41px minmax(0, 1fr) 41px;
+  }
+  .coins {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+  }
+  .coin b {
+    width: 59px;
+    height: 59px;
+    font-size: 1.9rem;
+  }
+  .coin span,
+  .connector span,
+  .coin small {
+    font-size: 0.77rem;
+  }
+  .wheel li {
+    font-size: 0.73rem;
+  }
+  .layers li {
+    gap: 9px;
+    grid-template-columns: 35px 1fr minmax(48px, 67px);
+  }
+  .layers li b {
+    font-size: 1.2rem;
+    width: 35px;
+    height: 35px;
+  }
+  .layers li strong {
+    font-size: 0.92rem;
+  }
+  .layers li small {
+    font-size: 0.74rem;
+  }
+  .layers li span {
+    font-size: 0.79rem;
+  }
+  .basis {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    padding: 12px;
+  }
+  .date-content {
+    gap: 3px 14px;
+  }
+  .date-content strong {
+    font-size: 1.2rem;
+  }
+  .block {
+    margin-top: 19px;
+  }
+  .entry-line {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  #pillars {
+    grid-column: 1/-1;
+    font-size: 1.03rem;
+  }
+  #chart-results {
+    gap: 9px;
+    margin-top: 14px;
+  }
+  #chart-results article {
+    padding: 12px;
+    margin: 0;
+  }
+  #chart-results article > div {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .bring b {
+    font-size: 1.24rem;
+  }
+  #chart-results strong {
+    font-size: 0.94rem;
+  }
+  #chart-results dd {
+    font-size: 0.84rem;
+  }
+  .sources {
+    grid-template-columns: 1fr;
+  }
+  td,
+  th {
+    padding: 9px 10px;
+  }
+  .links {
+    gap: 6px;
+  }
+  .links a {
+    font-size: 0.85rem;
+    padding: 7px 9px;
+  }
+}
+@media (max-width: 359px) {
+  .brand {
+    font-size: 1.07rem;
+  }
+  .languages a {
+    font-size: 0.79rem;
+    padding: 4px 6px;
+  }
+  .languages {
+    padding: 2px;
+  }
+  .coin b {
+    width: 50px;
+    height: 50px;
+  }
+  .connector span {
+    font-size: 0.72rem;
+  }
+  .wheel {
+    gap: 3px;
+  }
+  .wheel li {
+    font-size: 0.67rem;
+  }
+}
+@media print {
+  body,
+  .paper {
+    background: white;
+    box-shadow: none;
+  }
+  header,
+  .on,
+  .jump,
+  footer,
+  .strip,
+  .save,
+  .links,
+  .swipe,
+  .sources,
+  #tables,
+  #files {
+    display: none;
+  }
+  .paper {
+    break-inside: avoid;
+  }
+  .panes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .coin b {
+    width: 56px;
+    height: 56px;
+  }
+  .intro {
+    margin-top: 0;
+  }
+  #chart-results {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.prooflink {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#source-row {
+  font-size: 0.83rem;
+}
+#chart-results dd span,
+#chart-results strong,
+.layers strong,
+.name,
+.basis dd {
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:root[lang='en'] .basis {
+  grid-template-columns: 1.15fr 1.43fr 0.85fr 0.95fr;
+}
+:root[lang='en'] .basis dd {
+  font-size: 0.88rem;
+}
+@media (max-width: 635px) {
+  .prooflink {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  :root[lang='en'] .basis {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://prcrecluse.github.io/fatepal/"><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#996b33" stroke-width="1.4"/><path d="M20 1Q20 20 39 20Q20 20 20 39Q20 20 1 20Q20 20 20 1" fill="#1b5246"/><circle cx="30" cy="10" r="3.2" fill="#ab773b"/></svg>FatePal</a><nav class="lablinks"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-001&amp;lang=zh-TW">排盤實驗室</a><a href="https://github.com/PRCrecluse/fatepal">GitHub ↗</a></nav><nav class="languages" aria-label="Language"><a href="https://prcrecluse.github.io/fatepal/pillars/" data-alt="https://prcrecluse.github.io/fatepal/pillars/" lang="en" hreflang="en">English</a> <a href="https://prcrecluse.github.io/fatepal/zh-cn/pillars/" data-alt="https://prcrecluse.github.io/fatepal/zh-cn/pillars/" lang="zh-CN" hreflang="zh-CN">简体</a> <a href="https://prcrecluse.github.io/fatepal/zh-tw/pillars/" data-alt="https://prcrecluse.github.io/fatepal/zh-tw/pillars/" lang="zh-TW" hreflang="zh-TW" aria-current="page">繁體</a></nav></header>
+<main>
+<section class="intro"><div><div class="eyebrow">FatePal · 十神與藏干　/　01 – 60</div>
+<h1>八字十神查詢</h1><p class="lead">選日干、查一柱，逐項核對十神、藏干、十二長生與納音。600 種組合各附一組可驗算的四柱，也能輸入自己的四柱比對。</p></div>
+<nav class="jump"><a href="#four">查我的四柱 ↓</a><a href="#tables">查表與資料 ↓</a></nav></section>
+<section id="calculator" class="paper" tabindex="-1" aria-label="八字十神查詢">
+<div class="strip"><p>先選日干，再選要查的那一柱。每個十神都能查到對應的五行和陰陽關係。</p><a id="share" href="https://prcrecluse.github.io/fatepal/zh-tw/pillars/#FPB-JIA-06" title="本組查詢連結"><span id="record">FPB-JIA-06</span> ↗</a></div>
+<div class="controls on">
+<div><div class="label" id="day-title">日干</div><div id="masters" role="group" aria-labelledby="day-title"><button type="button" data-master="甲" aria-label="甲" aria-pressed="true"><span lang="zh">甲</span></button><button type="button" data-master="乙" aria-label="乙" aria-pressed="false"><span lang="zh">乙</span></button><button type="button" data-master="丙" aria-label="丙" aria-pressed="false"><span lang="zh">丙</span></button><button type="button" data-master="丁" aria-label="丁" aria-pressed="false"><span lang="zh">丁</span></button><button type="button" data-master="戊" aria-label="戊" aria-pressed="false"><span lang="zh">戊</span></button><button type="button" data-master="己" aria-label="己" aria-pressed="false"><span lang="zh">己</span></button><button type="button" data-master="庚" aria-label="庚" aria-pressed="false"><span lang="zh">庚</span></button><button type="button" data-master="辛" aria-label="辛" aria-pressed="false"><span lang="zh">辛</span></button><button type="button" data-master="壬" aria-label="壬" aria-pressed="false"><span lang="zh">壬</span></button><button type="button" data-master="癸" aria-label="癸" aria-pressed="false"><span lang="zh">癸</span></button></div></div>
+<div><label for="column" class="label">對照柱</label><div class="wheel-controls"><button type="button" data-turn="-1" aria-label="上一柱">‹</button>
+<select id="column"><option value="甲子">01　甲子</option><option value="乙丑">02　乙丑</option><option value="丙寅">03　丙寅</option><option value="丁卯">04　丁卯</option><option value="戊辰">05　戊辰</option><option value="己巳" selected>06　己巳</option><option value="庚午">07　庚午</option><option value="辛未">08　辛未</option><option value="壬申">09　壬申</option><option value="癸酉">10　癸酉</option><option value="甲戌">11　甲戌</option><option value="乙亥">12　乙亥</option><option value="丙子">13　丙子</option><option value="丁丑">14　丁丑</option><option value="戊寅">15　戊寅</option><option value="己卯">16　己卯</option><option value="庚辰">17　庚辰</option><option value="辛巳">18　辛巳</option><option value="壬午">19　壬午</option><option value="癸未">20　癸未</option><option value="甲申">21　甲申</option><option value="乙酉">22　乙酉</option><option value="丙戌">23　丙戌</option><option value="丁亥">24　丁亥</option><option value="戊子">25　戊子</option><option value="己丑">26　己丑</option><option value="庚寅">27　庚寅</option><option value="辛卯">28　辛卯</option><option value="壬辰">29　壬辰</option><option value="癸巳">30　癸巳</option><option value="甲午">31　甲午</option><option value="乙未">32　乙未</option><option value="丙申">33　丙申</option><option value="丁酉">34　丁酉</option><option value="戊戌">35　戊戌</option><option value="己亥">36　己亥</option><option value="庚子">37　庚子</option><option value="辛丑">38　辛丑</option><option value="壬寅">39　壬寅</option><option value="癸卯">40　癸卯</option><option value="甲辰">41　甲辰</option><option value="乙巳">42　乙巳</option><option value="丙午">43　丙午</option><option value="丁未">44　丁未</option><option value="戊申">45　戊申</option><option value="己酉">46　己酉</option><option value="庚戌">47　庚戌</option><option value="辛亥">48　辛亥</option><option value="壬子">49　壬子</option><option value="癸丑">50　癸丑</option><option value="甲寅">51　甲寅</option><option value="乙卯">52　乙卯</option><option value="丙辰">53　丙辰</option><option value="丁巳">54　丁巳</option><option value="戊午">55　戊午</option><option value="己未">56　己未</option><option value="庚申">57　庚申</option><option value="辛酉">58　辛酉</option><option value="壬戌">59　壬戌</option><option value="癸亥">60　癸亥</option></select>
+<button type="button" data-turn="1" aria-label="下一柱">›</button></div></div></div>
+<div id="reading" aria-live="polite"><div class="panes"><div class="formula">
+ <div class="label">這個十神怎麼算</div>
+ <div class="coins"><div class="coin"><small>日干</small><b class="c0" lang="zh">甲</b><span>陽木</span></div><div class="connector"><span>我剋</span><svg viewBox="0 0 120 12" aria-hidden="true"><path d="M1 6h116m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>陰陽相異</span></div><div class="coin"><small>明干</small><b class="c2" lang="zh">己</b><span>陰土</span></div></div>
+ <div class="name">正財</div>
+ <ol class="wheel" aria-label="五行關係"><li class="c0 anchor"><span>0</span>木</li><li class="c1"><span>1</span>火</li><li class="c2 lit"><span>2</span>土</li><li class="c3"><span>3</span>金</li><li class="c4"><span>4</span>水</li></ol>
+ <div class="formula-foot">步數 2 · 我剋 · 陰陽相異</div></div><div class="inside"><div class="label">藏干 · 巳</div>
+ <ul class="layers"><li><b class="c1" lang="zh">丙</b><div><strong>食神</strong><span>陽火 · 我生</span></div><small>本氣</small></li><li><b class="c2" lang="zh">戊</b><div><strong>偏財</strong><span>陽土 · 我剋</span></div><small>其他藏干</small></li><li><b class="c3" lang="zh">庚</b><div><strong>七殺</strong><span>陽金 · 剋我</span></div><small>其他藏干</small></li></ul>
+ <dl class="basis"><div><dt>十二長生</dt><dd>病</dd></div><div><dt>納音</dt><dd>大林木</dd></div><div><dt>旬首</dt><dd>甲子</dd></div><div><dt>旬空</dt><dd>戌亥</dd></div></dl>
+ <p class="remark">十二長生 · 亥 → 巳 · 順數</p>
+ </div></div>
+ <div class="dated"><div><span class="label">用日期驗算這一組</span>
+ <div class="date-content"><time datetime="1989-07-03">1989-07-03</time><strong lang="zh">己巳 庚午 甲子 庚午</strong></div>
+ <p>取東經 120°、東八區當地時間中午 12 點，午夜換日。第一柱就是選取的年柱，第三柱的天干就是選取的日干。</p></div>
+ <div class="prooflink"><button type="button" class="quiet on" id="use">查看這組四柱 <span aria-hidden="true">↓</span></button><a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/pillars/lookups.jsonl#L6" id="source-row">查看原始資料列 ↗</a></div></div></div></section>
+<p class="footnote">長生階段是傳統術語，無法用來推斷疾病或壽命。</p>
+<section id="four" class="paper block" tabindex="-1"><div class="label">02　/　四柱</div><h2>輸入四柱，比對明干與藏干</h2>
+<p class="on">按年、月、日、時的順序輸入八個漢字，空格可省略。點選結果中的任一柱，就能回到上方查看推算過程。</p>
+<form id="entry" class="on" autocomplete="off">
+<fieldset id="fields" disabled>
+<div class="entry-line"><input id="pillars" aria-label="四柱" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" value="甲辰 丙寅 癸亥 甲子" aria-describedby="privacy error">
+<button type="submit" class="primary">查看結果</button><button type="button" id="reset" class="quiet">重設</button></div>
+</fieldset></form><div id="error" role="status"></div>
+<p class="detail" id="privacy">這裡只檢查每一柱的干支是否相配，無法據此反推出生日期或判定四柱能同時出現。輸入內容只在這部裝置上運算，不會儲存。</p>
+<div id="chart-results" aria-live="polite"><article>
+ <div><small>年柱</small><a href="#FPB-GUI-41" class="bring" data-lookup="FPB-GUI-41" aria-label="年柱 甲辰 · 這個十神怎麼算"><b lang="zh">甲辰</b><span aria-hidden="true">↗</span></a></div>
+ <strong>傷官</strong>
+ <dl><dt>藏干</dt><dd><span>戊 · 正官</span><span>乙 · 食神</span><span>癸 · 比肩</span></dd>
+ <dt>十二長生</dt><dd>養</dd><dt>納音</dt><dd>覆燈火</dd></dl>
+ </article><article>
+ <div><small>月柱</small><a href="#FPB-GUI-03" class="bring" data-lookup="FPB-GUI-03" aria-label="月柱 丙寅 · 這個十神怎麼算"><b lang="zh">丙寅</b><span aria-hidden="true">↗</span></a></div>
+ <strong>正財</strong>
+ <dl><dt>藏干</dt><dd><span>甲 · 傷官</span><span>丙 · 正財</span><span>戊 · 正官</span></dd>
+ <dt>十二長生</dt><dd>沐浴</dd><dt>納音</dt><dd>爐中火</dd></dl>
+ </article><article>
+ <div><small>日柱</small><a href="#FPB-GUI-60" class="bring" data-lookup="FPB-GUI-60" aria-label="日柱 癸亥 · 這個十神怎麼算"><b lang="zh">癸亥</b><span aria-hidden="true">↗</span></a></div>
+ <strong>日主</strong>
+ <dl><dt>藏干</dt><dd><span>壬 · 劫財</span><span>甲 · 傷官</span></dd>
+ <dt>十二長生</dt><dd>帝旺</dd><dt>納音</dt><dd>大海水</dd></dl>
+ </article><article>
+ <div><small>時柱</small><a href="#FPB-GUI-01" class="bring" data-lookup="FPB-GUI-01" aria-label="時柱 甲子 · 這個十神怎麼算"><b lang="zh">甲子</b><span aria-hidden="true">↗</span></a></div>
+ <strong>傷官</strong>
+ <dl><dt>藏干</dt><dd><span>癸 · 比肩</span></dd>
+ <dt>十二長生</dt><dd>臨官</dd><dt>納音</dt><dd>海中金</dd></dl>
+ </article></div>
+<p>日干在日柱上標為日主。同一個字出現在其他柱的明干上，才在對應位置標為比肩。</p>
+<div class="save on"><button id="download" type="button" class="quiet">儲存 Markdown ↓</button><code id="hour-summary"></code></div></section>
+<section id="hour" class="paper block"><div class="label">03　/　FPX-001</div><h2>時柱沒變，為什麼十神變了？</h2><p>十神要以日干為準。FPX-001 使用東八區 2024 年 2 月 29 日 23:55。午夜換日，日干是癸。若在 23 點換日，日干變成甲。時柱同為甲子，時干甲卻從傷官變成比肩。</p>
+<div class="scroll" role="region" aria-label="時柱沒變，為什麼十神變了？" tabindex="0"><table><thead><tr><th scope="col">本例取法</th><th scope="col">日干</th><th scope="col">時柱</th><th scope="col">明干 · 十神</th><th scope="col">藏干 · 十神</th></tr></thead><tbody><tr><th scope="row">午夜換日</th><td>癸</td><td><a href="https://prcrecluse.github.io/fatepal/zh-tw/pillars/#FPB-GUI-01" data-lookup="FPB-GUI-01">甲子 ↗</a></td><td>傷官</td><td>癸 · 比肩</td></tr><tr><th scope="row">23 點換日</th><td>甲</td><td><a href="https://prcrecluse.github.io/fatepal/zh-tw/pillars/#FPB-JIA-01" data-lookup="FPB-JIA-01">甲子 ↗</a></td><td>比肩</td><td>癸 · 正印</td></tr></tbody></table></div>
+<p>24 組換日對照都保留了時柱，時干十神卻全數改變。另有 24 組真太陽時對照，其中 14 組的時柱和時干十神一起改變。數字只代表這批範例。</p><p><a href="https://prcrecluse.github.io/fatepal/#case=FPX-001&amp;lang=zh-TW">查看雙盤對照 ↗</a>　<a href="https://prcrecluse.github.io/fatepal/pillars/hours.csv">CSV · 168 ↓</a></p></section>
+<section id="tables" class="paper block"><div class="label">04　/　查表與資料</div>
+<h2>三張表分別查什麼</h2><p>從日干的五行出發，沿著木、火、土、金、水再回到木，數到對方為止。走零到四步依序為同我、我生、我剋、剋我、生我。每類再按陰陽相同或相異，取兩個名稱中的一個。</p>
+<details open><summary>日干與目標天干的十神表</summary><p>橫列看日干，直欄看要比對的天干。</p><small class="swipe">左右滑動查看各欄</small><div class="scroll" role="region" aria-label="日干與目標天干的十神表" tabindex="0"><table><thead><tr><th scope="col">日干 ↓</th><th scope="col">甲</th><th scope="col">乙</th><th scope="col">丙</th><th scope="col">丁</th><th scope="col">戊</th><th scope="col">己</th><th scope="col">庚</th><th scope="col">辛</th><th scope="col">壬</th><th scope="col">癸</th></tr></thead><tbody><tr><th scope="row">甲</th><td data-role="甲甲">比肩</td><td data-role="甲乙">劫財</td><td data-role="甲丙">食神</td><td data-role="甲丁">傷官</td><td data-role="甲戊">偏財</td><td data-role="甲己">正財</td><td data-role="甲庚">七殺</td><td data-role="甲辛">正官</td><td data-role="甲壬">偏印</td><td data-role="甲癸">正印</td></tr><tr><th scope="row">乙</th><td data-role="乙甲">劫財</td><td data-role="乙乙">比肩</td><td data-role="乙丙">傷官</td><td data-role="乙丁">食神</td><td data-role="乙戊">正財</td><td data-role="乙己">偏財</td><td data-role="乙庚">正官</td><td data-role="乙辛">七殺</td><td data-role="乙壬">正印</td><td data-role="乙癸">偏印</td></tr><tr><th scope="row">丙</th><td data-role="丙甲">偏印</td><td data-role="丙乙">正印</td><td data-role="丙丙">比肩</td><td data-role="丙丁">劫財</td><td data-role="丙戊">食神</td><td data-role="丙己">傷官</td><td data-role="丙庚">偏財</td><td data-role="丙辛">正財</td><td data-role="丙壬">七殺</td><td data-role="丙癸">正官</td></tr><tr><th scope="row">丁</th><td data-role="丁甲">正印</td><td data-role="丁乙">偏印</td><td data-role="丁丙">劫財</td><td data-role="丁丁">比肩</td><td data-role="丁戊">傷官</td><td data-role="丁己">食神</td><td data-role="丁庚">正財</td><td data-role="丁辛">偏財</td><td data-role="丁壬">正官</td><td data-role="丁癸">七殺</td></tr><tr><th scope="row">戊</th><td data-role="戊甲">七殺</td><td data-role="戊乙">正官</td><td data-role="戊丙">偏印</td><td data-role="戊丁">正印</td><td data-role="戊戊">比肩</td><td data-role="戊己">劫財</td><td data-role="戊庚">食神</td><td data-role="戊辛">傷官</td><td data-role="戊壬">偏財</td><td data-role="戊癸">正財</td></tr><tr><th scope="row">己</th><td data-role="己甲">正官</td><td data-role="己乙">七殺</td><td data-role="己丙">正印</td><td data-role="己丁">偏印</td><td data-role="己戊">劫財</td><td data-role="己己">比肩</td><td data-role="己庚">傷官</td><td data-role="己辛">食神</td><td data-role="己壬">正財</td><td data-role="己癸">偏財</td></tr><tr><th scope="row">庚</th><td data-role="庚甲">偏財</td><td data-role="庚乙">正財</td><td data-role="庚丙">七殺</td><td data-role="庚丁">正官</td><td data-role="庚戊">偏印</td><td data-role="庚己">正印</td><td data-role="庚庚">比肩</td><td data-role="庚辛">劫財</td><td data-role="庚壬">食神</td><td data-role="庚癸">傷官</td></tr><tr><th scope="row">辛</th><td data-role="辛甲">正財</td><td data-role="辛乙">偏財</td><td data-role="辛丙">正官</td><td data-role="辛丁">七殺</td><td data-role="辛戊">正印</td><td data-role="辛己">偏印</td><td data-role="辛庚">劫財</td><td data-role="辛辛">比肩</td><td data-role="辛壬">傷官</td><td data-role="辛癸">食神</td></tr><tr><th scope="row">壬</th><td data-role="壬甲">食神</td><td data-role="壬乙">傷官</td><td data-role="壬丙">偏財</td><td data-role="壬丁">正財</td><td data-role="壬戊">七殺</td><td data-role="壬己">正官</td><td data-role="壬庚">偏印</td><td data-role="壬辛">正印</td><td data-role="壬壬">比肩</td><td data-role="壬癸">劫財</td></tr><tr><th scope="row">癸</th><td data-role="癸甲">傷官</td><td data-role="癸乙">食神</td><td data-role="癸丙">正財</td><td data-role="癸丁">偏財</td><td data-role="癸戊">正官</td><td data-role="癸己">七殺</td><td data-role="癸庚">正印</td><td data-role="癸辛">偏印</td><td data-role="癸壬">劫財</td><td data-role="癸癸">比肩</td></tr></tbody></table></div></details><details><summary>十日干十二長生表</summary><p>從長生位起算，陽干順行，陰干逆行。這裡採火土同宮，戊隨丙從寅起，己隨丁從酉起。不同流派對土的起點可能有不同規定。</p><small class="swipe">左右滑動查看各欄</small><div class="scroll" role="region" aria-label="十日干十二長生表" tabindex="0"><table><thead><tr><th scope="col">日干 ↓</th><th scope="col">子</th><th scope="col">丑</th><th scope="col">寅</th><th scope="col">卯</th><th scope="col">辰</th><th scope="col">巳</th><th scope="col">午</th><th scope="col">未</th><th scope="col">申</th><th scope="col">酉</th><th scope="col">戌</th><th scope="col">亥</th></tr></thead><tbody><tr><th scope="row">甲</th><td data-stage="甲子">沐浴</td><td data-stage="甲丑">冠帶</td><td data-stage="甲寅">臨官</td><td data-stage="甲卯">帝旺</td><td data-stage="甲辰">衰</td><td data-stage="甲巳">病</td><td data-stage="甲午">死</td><td data-stage="甲未">墓</td><td data-stage="甲申">絕</td><td data-stage="甲酉">胎</td><td data-stage="甲戌">養</td><td data-stage="甲亥">長生</td></tr><tr><th scope="row">乙</th><td data-stage="乙子">病</td><td data-stage="乙丑">衰</td><td data-stage="乙寅">帝旺</td><td data-stage="乙卯">臨官</td><td data-stage="乙辰">冠帶</td><td data-stage="乙巳">沐浴</td><td data-stage="乙午">長生</td><td data-stage="乙未">養</td><td data-stage="乙申">胎</td><td data-stage="乙酉">絕</td><td data-stage="乙戌">墓</td><td data-stage="乙亥">死</td></tr><tr><th scope="row">丙</th><td data-stage="丙子">胎</td><td data-stage="丙丑">養</td><td data-stage="丙寅">長生</td><td data-stage="丙卯">沐浴</td><td data-stage="丙辰">冠帶</td><td data-stage="丙巳">臨官</td><td data-stage="丙午">帝旺</td><td data-stage="丙未">衰</td><td data-stage="丙申">病</td><td data-stage="丙酉">死</td><td data-stage="丙戌">墓</td><td data-stage="丙亥">絕</td></tr><tr><th scope="row">丁</th><td data-stage="丁子">絕</td><td data-stage="丁丑">墓</td><td data-stage="丁寅">死</td><td data-stage="丁卯">病</td><td data-stage="丁辰">衰</td><td data-stage="丁巳">帝旺</td><td data-stage="丁午">臨官</td><td data-stage="丁未">冠帶</td><td data-stage="丁申">沐浴</td><td data-stage="丁酉">長生</td><td data-stage="丁戌">養</td><td data-stage="丁亥">胎</td></tr><tr><th scope="row">戊</th><td data-stage="戊子">胎</td><td data-stage="戊丑">養</td><td data-stage="戊寅">長生</td><td data-stage="戊卯">沐浴</td><td data-stage="戊辰">冠帶</td><td data-stage="戊巳">臨官</td><td data-stage="戊午">帝旺</td><td data-stage="戊未">衰</td><td data-stage="戊申">病</td><td data-stage="戊酉">死</td><td data-stage="戊戌">墓</td><td data-stage="戊亥">絕</td></tr><tr><th scope="row">己</th><td data-stage="己子">絕</td><td data-stage="己丑">墓</td><td data-stage="己寅">死</td><td data-stage="己卯">病</td><td data-stage="己辰">衰</td><td data-stage="己巳">帝旺</td><td data-stage="己午">臨官</td><td data-stage="己未">冠帶</td><td data-stage="己申">沐浴</td><td data-stage="己酉">長生</td><td data-stage="己戌">養</td><td data-stage="己亥">胎</td></tr><tr><th scope="row">庚</th><td data-stage="庚子">死</td><td data-stage="庚丑">墓</td><td data-stage="庚寅">絕</td><td data-stage="庚卯">胎</td><td data-stage="庚辰">養</td><td data-stage="庚巳">長生</td><td data-stage="庚午">沐浴</td><td data-stage="庚未">冠帶</td><td data-stage="庚申">臨官</td><td data-stage="庚酉">帝旺</td><td data-stage="庚戌">衰</td><td data-stage="庚亥">病</td></tr><tr><th scope="row">辛</th><td data-stage="辛子">長生</td><td data-stage="辛丑">養</td><td data-stage="辛寅">胎</td><td data-stage="辛卯">絕</td><td data-stage="辛辰">墓</td><td data-stage="辛巳">死</td><td data-stage="辛午">病</td><td data-stage="辛未">衰</td><td data-stage="辛申">帝旺</td><td data-stage="辛酉">臨官</td><td data-stage="辛戌">冠帶</td><td data-stage="辛亥">沐浴</td></tr><tr><th scope="row">壬</th><td data-stage="壬子">帝旺</td><td data-stage="壬丑">衰</td><td data-stage="壬寅">病</td><td data-stage="壬卯">死</td><td data-stage="壬辰">墓</td><td data-stage="壬巳">絕</td><td data-stage="壬午">胎</td><td data-stage="壬未">養</td><td data-stage="壬申">長生</td><td data-stage="壬酉">沐浴</td><td data-stage="壬戌">冠帶</td><td data-stage="壬亥">臨官</td></tr><tr><th scope="row">癸</th><td data-stage="癸子">臨官</td><td data-stage="癸丑">冠帶</td><td data-stage="癸寅">沐浴</td><td data-stage="癸卯">長生</td><td data-stage="癸辰">養</td><td data-stage="癸巳">胎</td><td data-stage="癸午">絕</td><td data-stage="癸未">墓</td><td data-stage="癸申">死</td><td data-stage="癸酉">病</td><td data-stage="癸戌">衰</td><td data-stage="癸亥">帝旺</td></tr></tbody></table></div></details><details><summary>六十甲子納音表</summary><p>從甲子開始，每相鄰兩柱共用一個納音名稱。一旬十柱只用到十二地支中的十個，末欄列出這一旬缺的兩個地支。</p><small class="swipe">左右滑動查看各欄</small><div class="scroll" role="region" aria-label="六十甲子納音表" tabindex="0"><table><thead><tr><th scope="col">六十甲子序號</th><th scope="col">對照柱</th><th scope="col">對照柱</th><th scope="col">納音</th><th scope="col">旬首</th><th scope="col">旬空</th></tr></thead><tbody><tr><th scope="row">1–2</th><td data-pair="甲子">甲子</td><td data-pair="乙丑">乙丑</td><td>海中金</td><td>甲子</td><td>戌亥</td></tr><tr><th scope="row">3–4</th><td data-pair="丙寅">丙寅</td><td data-pair="丁卯">丁卯</td><td>爐中火</td><td>甲子</td><td>戌亥</td></tr><tr><th scope="row">5–6</th><td data-pair="戊辰">戊辰</td><td data-pair="己巳">己巳</td><td>大林木</td><td>甲子</td><td>戌亥</td></tr><tr><th scope="row">7–8</th><td data-pair="庚午">庚午</td><td data-pair="辛未">辛未</td><td>路旁土</td><td>甲子</td><td>戌亥</td></tr><tr><th scope="row">9–10</th><td data-pair="壬申">壬申</td><td data-pair="癸酉">癸酉</td><td>劍鋒金</td><td>甲子</td><td>戌亥</td></tr><tr><th scope="row">11–12</th><td data-pair="甲戌">甲戌</td><td data-pair="乙亥">乙亥</td><td>山頭火</td><td>甲戌</td><td>申酉</td></tr><tr><th scope="row">13–14</th><td data-pair="丙子">丙子</td><td data-pair="丁丑">丁丑</td><td>澗下水</td><td>甲戌</td><td>申酉</td></tr><tr><th scope="row">15–16</th><td data-pair="戊寅">戊寅</td><td data-pair="己卯">己卯</td><td>城頭土</td><td>甲戌</td><td>申酉</td></tr><tr><th scope="row">17–18</th><td data-pair="庚辰">庚辰</td><td data-pair="辛巳">辛巳</td><td>白蠟金</td><td>甲戌</td><td>申酉</td></tr><tr><th scope="row">19–20</th><td data-pair="壬午">壬午</td><td data-pair="癸未">癸未</td><td>楊柳木</td><td>甲戌</td><td>申酉</td></tr><tr><th scope="row">21–22</th><td data-pair="甲申">甲申</td><td data-pair="乙酉">乙酉</td><td>泉中水</td><td>甲申</td><td>午未</td></tr><tr><th scope="row">23–24</th><td data-pair="丙戌">丙戌</td><td data-pair="丁亥">丁亥</td><td>屋上土</td><td>甲申</td><td>午未</td></tr><tr><th scope="row">25–26</th><td data-pair="戊子">戊子</td><td data-pair="己丑">己丑</td><td>霹雳火</td><td>甲申</td><td>午未</td></tr><tr><th scope="row">27–28</th><td data-pair="庚寅">庚寅</td><td data-pair="辛卯">辛卯</td><td>松柏木</td><td>甲申</td><td>午未</td></tr><tr><th scope="row">29–30</th><td data-pair="壬辰">壬辰</td><td data-pair="癸巳">癸巳</td><td>長流水</td><td>甲申</td><td>午未</td></tr><tr><th scope="row">31–32</th><td data-pair="甲午">甲午</td><td data-pair="乙未">乙未</td><td>沙中金</td><td>甲午</td><td>辰巳</td></tr><tr><th scope="row">33–34</th><td data-pair="丙申">丙申</td><td data-pair="丁酉">丁酉</td><td>山下火</td><td>甲午</td><td>辰巳</td></tr><tr><th scope="row">35–36</th><td data-pair="戊戌">戊戌</td><td data-pair="己亥">己亥</td><td>平地木</td><td>甲午</td><td>辰巳</td></tr><tr><th scope="row">37–38</th><td data-pair="庚子">庚子</td><td data-pair="辛丑">辛丑</td><td>壁上土</td><td>甲午</td><td>辰巳</td></tr><tr><th scope="row">39–40</th><td data-pair="壬寅">壬寅</td><td data-pair="癸卯">癸卯</td><td>金箔金</td><td>甲午</td><td>辰巳</td></tr><tr><th scope="row">41–42</th><td data-pair="甲辰">甲辰</td><td data-pair="乙巳">乙巳</td><td>覆燈火</td><td>甲辰</td><td>寅卯</td></tr><tr><th scope="row">43–44</th><td data-pair="丙午">丙午</td><td data-pair="丁未">丁未</td><td>天河水</td><td>甲辰</td><td>寅卯</td></tr><tr><th scope="row">45–46</th><td data-pair="戊申">戊申</td><td data-pair="己酉">己酉</td><td>大驛土</td><td>甲辰</td><td>寅卯</td></tr><tr><th scope="row">47–48</th><td data-pair="庚戌">庚戌</td><td data-pair="辛亥">辛亥</td><td>釵釧金</td><td>甲辰</td><td>寅卯</td></tr><tr><th scope="row">49–50</th><td data-pair="壬子">壬子</td><td data-pair="癸丑">癸丑</td><td>桑柘木</td><td>甲辰</td><td>寅卯</td></tr><tr><th scope="row">51–52</th><td data-pair="甲寅">甲寅</td><td data-pair="乙卯">乙卯</td><td>大溪水</td><td>甲寅</td><td>子丑</td></tr><tr><th scope="row">53–54</th><td data-pair="丙辰">丙辰</td><td data-pair="丁巳">丁巳</td><td>沙中土</td><td>甲寅</td><td>子丑</td></tr><tr><th scope="row">55–56</th><td data-pair="戊午">戊午</td><td data-pair="己未">己未</td><td>天上火</td><td>甲寅</td><td>子丑</td></tr><tr><th scope="row">57–58</th><td data-pair="庚申">庚申</td><td data-pair="辛酉">辛酉</td><td>石榴木</td><td>甲寅</td><td>子丑</td></tr><tr><th scope="row">59–60</th><td data-pair="壬戌">壬戌</td><td data-pair="癸亥">癸亥</td><td>大海水</td><td>甲寅</td><td>子丑</td></tr></tbody></table></div></details>
+<h3>藏干順序不同，十神會變嗎？</h3><p>巳的藏干在 OpenFate BaZi 2.2.0 中為丙、戊、庚，在 lunar-javascript 1.7.7 中為丙、庚、戊。兩邊的本氣都是丙。以甲為日干時，戊仍是偏財，庚仍是七殺。跨表要按干名配對。本頁採第一種排列，不按順序加權。</p>
+<p><a href="https://prcrecluse.github.io/fatepal/zh-tw/pillars/#FPB-JIA-06" data-lookup="FPB-JIA-06">查甲日與己巳 ↑</a></p></section>
+<section class="block paper" id="files"><div class="label">05　/　DATA</div><h2>下載與驗算</h2>
+<p>600 種組合各附一個 1984 至 2043 年間的七月正午範例。驗算共檢查 4,464 個柱位，包含 168 組對照的兩側。兩個參考套件共用部分曆法程式碼，結果一致表示本實作符合選用的規則。</p>
+<div class="links"><a href="https://prcrecluse.github.io/fatepal/pillars/lookups.jsonl" download>JSONL · 600 ↓</a> <a href="https://prcrecluse.github.io/fatepal/pillars/ten-gods.csv" download>CSV · 100 ↓</a> <a href="https://prcrecluse.github.io/fatepal/pillars/hours.csv" download>CSV · 168 ↓</a> <a href="https://prcrecluse.github.io/fatepal/pillars/summary.json" download>JSON ↓</a> <a href="https://prcrecluse.github.io/fatepal/pillars/SHA256SUMS" download>SHA-256 ↓</a><a href="https://prcrecluse.github.io/fatepal/zh-tw/pillars/index.md">Markdown</a></div>
+<pre tabindex="0"><code>npm ci --ignore-scripts
+node experiments/pillars/run.mjs
+node experiments/pillars/run.mjs 甲 己巳</code></pre>
+<h3>方法與出處</h3><ul class="sources"><li><a href="https://fatepal.ai/zh-tw/learn/bazi-basics/heavenly-stems/jia">甲木日主實例</a></li><li><a href="https://fatepal.ai/zh-tw/learn/bazi-basics/hidden-stems">藏干與透干實例</a></li><li><a href="https://fatepal.ai/zh-tw/learn/calendar/zi-hour-rollover">子時換日怎麼分</a></li><li><a href="https://www.hko.gov.hk/tc/gts/time/stemsandbranches.htm">六十干支 · 香港天文台</a></li><li><a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/pillars/README.md">GitHub 程式碼與資料</a></li><li><a href="https://github.com/openfate-ai/bazi-engine">OpenFate BaZi 2.2.0</a></li><li><a href="https://github.com/6tail/lunar-javascript">lunar-javascript 1.7.7</a></li></ul></section>
+</main>
+<footer><div><b>FatePal</b> · 供傳統文化學習使用，術語沒有經驗證的預測效力。</div><div><a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">Credits</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/main/LICENSE">MIT</a></div></footer>
+<script type="application/json" id="source-data">{"t":{"i":2,"lang":"zh-TW","title":"八字十神查詢","description":"選日干、查一柱，逐項核對十神、藏干、十二長生與納音。600 種組合各附一組可驗算的四柱，也能輸入自己的四柱比對。","lead":"先選日干，再選要查的那一柱。每個十神都能查到對應的五行和陰陽關係。","lab":"排盤實驗室","form":"查我的四柱","data":"查表與資料","day":"日干","compare":"對照柱","back":"上一柱","next":"下一柱","stem":"天干","branch":"地支","number":"六十甲子序號","ten":"十神","main":"本氣","other":"其他藏干","hidden":"藏干","stage":"十二長生","na":"納音","xun":"旬首","void":"旬空","fixed":"由干支組合決定","step":"這個十神怎麼算","flow":"五行關係","polarity":"陰陽","same":"陰陽相同","different":"陰陽相異","relation":["同我","我生","我剋","剋我","生我"],"order":["木","火","土","金","水"],"raw":["陽","陰"],"gap":"步數","role":"明干","direction":["順數","逆數"],"sample":"用日期驗算這一組","noon":"取東經 120°、東八區當地時間中午 12 點，午夜換日。第一柱就是選取的年柱，第三柱的天干就是選取的日干。","use":"查看這組四柱","save":"儲存 Markdown","evidence":"查看原始資料列","share":"本組查詢連結","copied":"已複製","notice":"長生階段是傳統術語，無法用來推斷疾病或壽命。","heading":"輸入四柱，比對明干與藏干","ask":"按年、月、日、時的順序輸入八個漢字，空格可省略。點選結果中的任一柱，就能回到上方查看推算過程。","privacy":"這裡只檢查每一柱的干支是否相配，無法據此反推出生日期或判定四柱能同時出現。輸入內容只在這部裝置上運算，不會儲存。","error":"請依序輸入四組有效干支。例如甲子可以成柱，甲丑不在六十甲子內。","apply":"查看結果","reset":"重設","slots":["年柱","月柱","日柱","時柱"],"chart":"四柱","master":"日主","self":"日干在日柱上標為日主。同一個字出現在其他柱的明干上，才在對應位置標為比肩。","clock":"時柱沒變，為什麼十神變了？","answer":"十神要以日干為準。FPX-001 使用東八區 2024 年 2 月 29 日 23:55。午夜換日，日干是癸。若在 23 點換日，日干變成甲。時柱同為甲子，時干甲卻從傷官變成比肩。","A":"午夜換日","B":"23 點換日","outcome":"24 組換日對照都保留了時柱，時干十神卻全數改變。另有 24 組真太陽時對照，其中 14 組的時柱和時干十神一起改變。數字只代表這批範例。","go":"查看雙盤對照","meaning":"三張表分別查什麼","explain":"從日干的五行出發，沿著木、火、土、金、水再回到木，數到對方為止。走零到四步依序為同我、我生、我剋、剋我、生我。每類再按陰陽相同或相異，取兩個名稱中的一個。","lookup":"日干與目標天干的十神表","axis":"橫列看日干，直欄看要比對的天干。","growth":"十日干十二長生表","growthText":"從長生位起算，陽干順行，陰干逆行。這裡採火土同宮，戊隨丙從寅起，己隨丁從酉起。不同流派對土的起點可能有不同規定。","nayin":"六十甲子納音表","sound":"從甲子開始，每相鄰兩柱共用一個納音名稱。一旬十柱只用到十二地支中的十個，末欄列出這一旬缺的兩個地支。","sequence":"藏干順序不同，十神會變嗎？","variation":"巳的藏干在 OpenFate BaZi 2.2.0 中為丙、戊、庚，在 lunar-javascript 1.7.7 中為丙、庚、戊。兩邊的本氣都是丙。以甲為日干時，戊仍是偏財，庚仍是七殺。跨表要按干名配對。本頁採第一種排列，不按順序加權。","reproducible":"下載與驗算","proof":"600 種組合各附一個 1984 至 2043 年間的七月正午範例。驗算共檢查 4,464 個柱位，包含 168 組對照的兩側。兩個參考套件共用部分曆法程式碼，結果一致表示本實作符合選用的規則。","source":"方法與出處","cite":"GitHub 程式碼與資料","licence":"供傳統文化學習使用，術語沒有經驗證的預測效力。","hko":"六十干支 · 香港天文台","hiddenGuide":"藏干與透干實例","jia":"甲木日主實例","calendar":"子時換日怎麼分","trySi":"查甲日與己巳","rule":"本例取法","swipe":"左右滑動查看各欄","resetDone":"已還原範例。","down":"四柱說明"},"examples":{"FPB-JIA-01":{"date":"1984-07-09","pillars":"甲子 辛未 甲辰 庚午"},"FPB-JIA-02":{"date":"1985-07-04","pillars":"乙丑 壬午 甲辰 庚午"},"FPB-JIA-03":{"date":"1986-07-09","pillars":"丙寅 乙未 甲寅 庚午"},"FPB-JIA-04":{"date":"1987-07-04","pillars":"丁卯 丙午 甲寅 庚午"},"FPB-JIA-05":{"date":"1988-07-08","pillars":"戊辰 己未 甲子 庚午"},"FPB-JIA-06":{"date":"1989-07-03","pillars":"己巳 庚午 甲子 庚午"},"FPB-JIA-07":{"date":"1990-07-08","pillars":"庚午 癸未 甲戌 庚午"},"FPB-JIA-08":{"date":"1991-07-03","pillars":"辛未 甲午 甲戌 庚午"},"FPB-JIA-09":{"date":"1992-07-07","pillars":"壬申 丁未 甲申 庚午"},"FPB-JIA-10":{"date":"1993-07-02","pillars":"癸酉 戊午 甲申 庚午"},"FPB-JIA-11":{"date":"1994-07-07","pillars":"甲戌 庚午 甲午 庚午"},"FPB-JIA-12":{"date":"1995-07-02","pillars":"乙亥 壬午 甲午 庚午"},"FPB-JIA-13":{"date":"1996-07-06","pillars":"丙子 甲午 甲辰 庚午"},"FPB-JIA-14":{"date":"1997-07-01","pillars":"丁丑 丙午 甲辰 庚午"},"FPB-JIA-15":{"date":"1998-07-06","pillars":"戊寅 戊午 甲寅 庚午"},"FPB-JIA-16":{"date":"1999-07-01","pillars":"己卯 庚午 甲寅 庚午"},"FPB-JIA-17":{"date":"2000-07-05","pillars":"庚辰 壬午 甲子 庚午"},"FPB-JIA-18":{"date":"2001-07-10","pillars":"辛巳 乙未 甲戌 庚午"},"FPB-JIA-19":{"date":"2002-07-05","pillars":"壬午 丙午 甲戌 庚午"},"FPB-JIA-20":{"date":"2003-07-10","pillars":"癸未 己未 甲申 庚午"},"FPB-JIA-21":{"date":"2004-07-04","pillars":"甲申 庚午 甲申 庚午"},"FPB-JIA-22":{"date":"2005-07-09","pillars":"乙酉 癸未 甲午 庚午"},"FPB-JIA-23":{"date":"2006-07-04","pillars":"丙戌 甲午 甲午 庚午"},"FPB-JIA-24":{"date":"2007-07-09","pillars":"丁亥 丁未 甲辰 庚午"},"FPB-JIA-25":{"date":"2008-07-03","pillars":"戊子 戊午 甲辰 庚午"},"FPB-JIA-26":{"date":"2009-07-08","pillars":"己丑 辛未 甲寅 庚午"},"FPB-JIA-27":{"date":"2010-07-03","pillars":"庚寅 壬午 甲寅 庚午"},"FPB-JIA-28":{"date":"2011-07-08","pillars":"辛卯 乙未 甲子 庚午"},"FPB-JIA-29":{"date":"2012-07-02","pillars":"壬辰 丙午 甲子 庚午"},"FPB-JIA-30":{"date":"2013-07-07","pillars":"癸巳 己未 甲戌 庚午"},"FPB-JIA-31":{"date":"2014-07-02","pillars":"甲午 庚午 甲戌 庚午"},"FPB-JIA-32":{"date":"2015-07-07","pillars":"乙未 壬午 甲申 庚午"},"FPB-JIA-33":{"date":"2016-07-01","pillars":"丙申 甲午 甲申 庚午"},"FPB-JIA-34":{"date":"2017-07-06","pillars":"丁酉 丙午 甲午 庚午"},"FPB-JIA-35":{"date":"2018-07-01","pillars":"戊戌 戊午 甲午 庚午"},"FPB-JIA-36":{"date":"2019-07-06","pillars":"己亥 庚午 甲辰 庚午"},"FPB-JIA-37":{"date":"2020-07-10","pillars":"庚子 癸未 甲寅 庚午"},"FPB-JIA-38":{"date":"2021-07-05","pillars":"辛丑 甲午 甲寅 庚午"},"FPB-JIA-39":{"date":"2022-07-10","pillars":"壬寅 丁未 甲子 庚午"},"FPB-JIA-40":{"date":"2023-07-05","pillars":"癸卯 戊午 甲子 庚午"},"FPB-JIA-41":{"date":"2024-07-09","pillars":"甲辰 辛未 甲戌 庚午"},"FPB-JIA-42":{"date":"2025-07-04","pillars":"乙巳 壬午 甲戌 庚午"},"FPB-JIA-43":{"date":"2026-07-09","pillars":"丙午 乙未 甲申 庚午"},"FPB-JIA-44":{"date":"2027-07-04","pillars":"丁未 丙午 甲申 庚午"},"FPB-JIA-45":{"date":"2028-07-08","pillars":"戊申 己未 甲午 庚午"},"FPB-JIA-46":{"date":"2029-07-03","pillars":"己酉 庚午 甲午 庚午"},"FPB-JIA-47":{"date":"2030-07-08","pillars":"庚戌 癸未 甲辰 庚午"},"FPB-JIA-48":{"date":"2031-07-03","pillars":"辛亥 甲午 甲辰 庚午"},"FPB-JIA-49":{"date":"2032-07-07","pillars":"壬子 丁未 甲寅 庚午"},"FPB-JIA-50":{"date":"2033-07-02","pillars":"癸丑 戊午 甲寅 庚午"},"FPB-JIA-51":{"date":"2034-07-07","pillars":"甲寅 辛未 甲子 庚午"},"FPB-JIA-52":{"date":"2035-07-02","pillars":"乙卯 壬午 甲子 庚午"},"FPB-JIA-53":{"date":"2036-07-06","pillars":"丙辰 甲午 甲戌 庚午"},"FPB-JIA-54":{"date":"2037-07-01","pillars":"丁巳 丙午 甲戌 庚午"},"FPB-JIA-55":{"date":"2038-07-06","pillars":"戊午 戊午 甲申 庚午"},"FPB-JIA-56":{"date":"2039-07-01","pillars":"己未 庚午 甲申 庚午"},"FPB-JIA-57":{"date":"2040-07-05","pillars":"庚申 壬午 甲午 庚午"},"FPB-JIA-58":{"date":"2041-07-10","pillars":"辛酉 乙未 甲辰 庚午"},"FPB-JIA-59":{"date":"2042-07-05","pillars":"壬戌 丙午 甲辰 庚午"},"FPB-JIA-60":{"date":"2043-07-10","pillars":"癸亥 己未 甲寅 庚午"},"FPB-YI-01":{"date":"1984-07-10","pillars":"甲子 辛未 乙巳 壬午"},"FPB-YI-02":{"date":"1985-07-05","pillars":"乙丑 壬午 乙巳 壬午"},"FPB-YI-03":{"date":"1986-07-10","pillars":"丙寅 乙未 乙卯 壬午"},"FPB-YI-04":{"date":"1987-07-05","pillars":"丁卯 丙午 乙卯 壬午"},"FPB-YI-05":{"date":"1988-07-09","pillars":"戊辰 己未 乙丑 壬午"},"FPB-YI-06":{"date":"1989-07-04","pillars":"己巳 庚午 乙丑 壬午"},"FPB-YI-07":{"date":"1990-07-09","pillars":"庚午 癸未 乙亥 壬午"},"FPB-YI-08":{"date":"1991-07-04","pillars":"辛未 甲午 乙亥 壬午"},"FPB-YI-09":{"date":"1992-07-08","pillars":"壬申 丁未 乙酉 壬午"},"FPB-YI-10":{"date":"1993-07-03","pillars":"癸酉 戊午 乙酉 壬午"},"FPB-YI-11":{"date":"1994-07-08","pillars":"甲戌 辛未 乙未 壬午"},"FPB-YI-12":{"date":"1995-07-03","pillars":"乙亥 壬午 乙未 壬午"},"FPB-YI-13":{"date":"1996-07-07","pillars":"丙子 乙未 乙巳 壬午"},"FPB-YI-14":{"date":"1997-07-02","pillars":"丁丑 丙午 乙巳 壬午"},"FPB-YI-15":{"date":"1998-07-07","pillars":"戊寅 戊午 乙卯 壬午"},"FPB-YI-16":{"date":"1999-07-02","pillars":"己卯 庚午 乙卯 壬午"},"FPB-YI-17":{"date":"2000-07-06","pillars":"庚辰 壬午 乙丑 壬午"},"FPB-YI-18":{"date":"2001-07-01","pillars":"辛巳 甲午 乙丑 壬午"},"FPB-YI-19":{"date":"2002-07-06","pillars":"壬午 丙午 乙亥 壬午"},"FPB-YI-20":{"date":"2003-07-01","pillars":"癸未 戊午 乙亥 壬午"},"FPB-YI-21":{"date":"2004-07-05","pillars":"甲申 庚午 乙酉 壬午"},"FPB-YI-22":{"date":"2005-07-10","pillars":"乙酉 癸未 乙未 壬午"},"FPB-YI-23":{"date":"2006-07-05","pillars":"丙戌 甲午 乙未 壬午"},"FPB-YI-24":{"date":"2007-07-10","pillars":"丁亥 丁未 乙巳 壬午"},"FPB-YI-25":{"date":"2008-07-04","pillars":"戊子 戊午 乙巳 壬午"},"FPB-YI-26":{"date":"2009-07-09","pillars":"己丑 辛未 乙卯 壬午"},"FPB-YI-27":{"date":"2010-07-04","pillars":"庚寅 壬午 乙卯 壬午"},"FPB-YI-28":{"date":"2011-07-09","pillars":"辛卯 乙未 乙丑 壬午"},"FPB-YI-29":{"date":"2012-07-03","pillars":"壬辰 丙午 乙丑 壬午"},"FPB-YI-30":{"date":"2013-07-08","pillars":"癸巳 己未 乙亥 壬午"},"FPB-YI-31":{"date":"2014-07-03","pillars":"甲午 庚午 乙亥 壬午"},"FPB-YI-32":{"date":"2015-07-08","pillars":"乙未 癸未 乙酉 壬午"},"FPB-YI-33":{"date":"2016-07-02","pillars":"丙申 甲午 乙酉 壬午"},"FPB-YI-34":{"date":"2017-07-07","pillars":"丁酉 丁未 乙未 壬午"},"FPB-YI-35":{"date":"2018-07-02","pillars":"戊戌 戊午 乙未 壬午"},"FPB-YI-36":{"date":"2019-07-07","pillars":"己亥 庚午 乙巳 壬午"},"FPB-YI-37":{"date":"2020-07-01","pillars":"庚子 壬午 乙巳 壬午"},"FPB-YI-38":{"date":"2021-07-06","pillars":"辛丑 甲午 乙卯 壬午"},"FPB-YI-39":{"date":"2022-07-01","pillars":"壬寅 丙午 乙卯 壬午"},"FPB-YI-40":{"date":"2023-07-06","pillars":"癸卯 戊午 乙丑 壬午"},"FPB-YI-41":{"date":"2024-07-10","pillars":"甲辰 辛未 乙亥 壬午"},"FPB-YI-42":{"date":"2025-07-05","pillars":"乙巳 壬午 乙亥 壬午"},"FPB-YI-43":{"date":"2026-07-10","pillars":"丙午 乙未 乙酉 壬午"},"FPB-YI-44":{"date":"2027-07-05","pillars":"丁未 丙午 乙酉 壬午"},"FPB-YI-45":{"date":"2028-07-09","pillars":"戊申 己未 乙未 壬午"},"FPB-YI-46":{"date":"2029-07-04","pillars":"己酉 庚午 乙未 壬午"},"FPB-YI-47":{"date":"2030-07-09","pillars":"庚戌 癸未 乙巳 壬午"},"FPB-YI-48":{"date":"2031-07-04","pillars":"辛亥 甲午 乙巳 壬午"},"FPB-YI-49":{"date":"2032-07-08","pillars":"壬子 丁未 乙卯 壬午"},"FPB-YI-50":{"date":"2033-07-03","pillars":"癸丑 戊午 乙卯 壬午"},"FPB-YI-51":{"date":"2034-07-08","pillars":"甲寅 辛未 乙丑 壬午"},"FPB-YI-52":{"date":"2035-07-03","pillars":"乙卯 壬午 乙丑 壬午"},"FPB-YI-53":{"date":"2036-07-07","pillars":"丙辰 乙未 乙亥 壬午"},"FPB-YI-54":{"date":"2037-07-02","pillars":"丁巳 丙午 乙亥 壬午"},"FPB-YI-55":{"date":"2038-07-07","pillars":"戊午 己未 乙酉 壬午"},"FPB-YI-56":{"date":"2039-07-02","pillars":"己未 庚午 乙酉 壬午"},"FPB-YI-57":{"date":"2040-07-06","pillars":"庚申 壬午 乙未 壬午"},"FPB-YI-58":{"date":"2041-07-01","pillars":"辛酉 甲午 乙未 壬午"},"FPB-YI-59":{"date":"2042-07-06","pillars":"壬戌 丙午 乙巳 壬午"},"FPB-YI-60":{"date":"2043-07-01","pillars":"癸亥 戊午 乙巳 壬午"},"FPB-BING-01":{"date":"1984-07-01","pillars":"甲子 庚午 丙申 甲午"},"FPB-BING-02":{"date":"1985-07-06","pillars":"乙丑 壬午 丙午 甲午"},"FPB-BING-03":{"date":"1986-07-01","pillars":"丙寅 甲午 丙午 甲午"},"FPB-BING-04":{"date":"1987-07-06","pillars":"丁卯 丙午 丙辰 甲午"},"FPB-BING-05":{"date":"1988-07-10","pillars":"戊辰 己未 丙寅 甲午"},"FPB-BING-06":{"date":"1989-07-05","pillars":"己巳 庚午 丙寅 甲午"},"FPB-BING-07":{"date":"1990-07-10","pillars":"庚午 癸未 丙子 甲午"},"FPB-BING-08":{"date":"1991-07-05","pillars":"辛未 甲午 丙子 甲午"},"FPB-BING-09":{"date":"1992-07-09","pillars":"壬申 丁未 丙戌 甲午"},"FPB-BING-10":{"date":"1993-07-04","pillars":"癸酉 戊午 丙戌 甲午"},"FPB-BING-11":{"date":"1994-07-09","pillars":"甲戌 辛未 丙申 甲午"},"FPB-BING-12":{"date":"1995-07-04","pillars":"乙亥 壬午 丙申 甲午"},"FPB-BING-13":{"date":"1996-07-08","pillars":"丙子 乙未 丙午 甲午"},"FPB-BING-14":{"date":"1997-07-03","pillars":"丁丑 丙午 丙午 甲午"},"FPB-BING-15":{"date":"1998-07-08","pillars":"戊寅 己未 丙辰 甲午"},"FPB-BING-16":{"date":"1999-07-03","pillars":"己卯 庚午 丙辰 甲午"},"FPB-BING-17":{"date":"2000-07-07","pillars":"庚辰 癸未 丙寅 甲午"},"FPB-BING-18":{"date":"2001-07-02","pillars":"辛巳 甲午 丙寅 甲午"},"FPB-BING-19":{"date":"2002-07-07","pillars":"壬午 丙午 丙子 甲午"},"FPB-BING-20":{"date":"2003-07-02","pillars":"癸未 戊午 丙子 甲午"},"FPB-BING-21":{"date":"2004-07-06","pillars":"甲申 庚午 丙戌 甲午"},"FPB-BING-22":{"date":"2005-07-01","pillars":"乙酉 壬午 丙戌 甲午"},"FPB-BING-23":{"date":"2006-07-06","pillars":"丙戌 甲午 丙申 甲午"},"FPB-BING-24":{"date":"2007-07-01","pillars":"丁亥 丙午 丙申 甲午"},"FPB-BING-25":{"date":"2008-07-05","pillars":"戊子 戊午 丙午 甲午"},"FPB-BING-26":{"date":"2009-07-10","pillars":"己丑 辛未 丙辰 甲午"},"FPB-BING-27":{"date":"2010-07-05","pillars":"庚寅 壬午 丙辰 甲午"},"FPB-BING-28":{"date":"2011-07-10","pillars":"辛卯 乙未 丙寅 甲午"},"FPB-BING-29":{"date":"2012-07-04","pillars":"壬辰 丙午 丙寅 甲午"},"FPB-BING-30":{"date":"2013-07-09","pillars":"癸巳 己未 丙子 甲午"},"FPB-BING-31":{"date":"2014-07-04","pillars":"甲午 庚午 丙子 甲午"},"FPB-BING-32":{"date":"2015-07-09","pillars":"乙未 癸未 丙戌 甲午"},"FPB-BING-33":{"date":"2016-07-03","pillars":"丙申 甲午 丙戌 甲午"},"FPB-BING-34":{"date":"2017-07-08","pillars":"丁酉 丁未 丙申 甲午"},"FPB-BING-35":{"date":"2018-07-03","pillars":"戊戌 戊午 丙申 甲午"},"FPB-BING-36":{"date":"2019-07-08","pillars":"己亥 辛未 丙午 甲午"},"FPB-BING-37":{"date":"2020-07-02","pillars":"庚子 壬午 丙午 甲午"},"FPB-BING-38":{"date":"2021-07-07","pillars":"辛丑 乙未 丙辰 甲午"},"FPB-BING-39":{"date":"2022-07-02","pillars":"壬寅 丙午 丙辰 甲午"},"FPB-BING-40":{"date":"2023-07-07","pillars":"癸卯 戊午 丙寅 甲午"},"FPB-BING-41":{"date":"2024-07-01","pillars":"甲辰 庚午 丙寅 甲午"},"FPB-BING-42":{"date":"2025-07-06","pillars":"乙巳 壬午 丙子 甲午"},"FPB-BING-43":{"date":"2026-07-01","pillars":"丙午 甲午 丙子 甲午"},"FPB-BING-44":{"date":"2027-07-06","pillars":"丁未 丙午 丙戌 甲午"},"FPB-BING-45":{"date":"2028-07-10","pillars":"戊申 己未 丙申 甲午"},"FPB-BING-46":{"date":"2029-07-05","pillars":"己酉 庚午 丙申 甲午"},"FPB-BING-47":{"date":"2030-07-10","pillars":"庚戌 癸未 丙午 甲午"},"FPB-BING-48":{"date":"2031-07-05","pillars":"辛亥 甲午 丙午 甲午"},"FPB-BING-49":{"date":"2032-07-09","pillars":"壬子 丁未 丙辰 甲午"},"FPB-BING-50":{"date":"2033-07-04","pillars":"癸丑 戊午 丙辰 甲午"},"FPB-BING-51":{"date":"2034-07-09","pillars":"甲寅 辛未 丙寅 甲午"},"FPB-BING-52":{"date":"2035-07-04","pillars":"乙卯 壬午 丙寅 甲午"},"FPB-BING-53":{"date":"2036-07-08","pillars":"丙辰 乙未 丙子 甲午"},"FPB-BING-54":{"date":"2037-07-03","pillars":"丁巳 丙午 丙子 甲午"},"FPB-BING-55":{"date":"2038-07-08","pillars":"戊午 己未 丙戌 甲午"},"FPB-BING-56":{"date":"2039-07-03","pillars":"己未 庚午 丙戌 甲午"},"FPB-BING-57":{"date":"2040-07-07","pillars":"庚申 癸未 丙申 甲午"},"FPB-BING-58":{"date":"2041-07-02","pillars":"辛酉 甲午 丙申 甲午"},"FPB-BING-59":{"date":"2042-07-07","pillars":"壬戌 丁未 丙午 甲午"},"FPB-BING-60":{"date":"2043-07-02","pillars":"癸亥 戊午 丙午 甲午"},"FPB-DING-01":{"date":"1984-07-02","pillars":"甲子 庚午 丁酉 丙午"},"FPB-DING-02":{"date":"1985-07-07","pillars":"乙丑 壬午 丁未 丙午"},"FPB-DING-03":{"date":"1986-07-02","pillars":"丙寅 甲午 丁未 丙午"},"FPB-DING-04":{"date":"1987-07-07","pillars":"丁卯 丙午 丁巳 丙午"},"FPB-DING-05":{"date":"1988-07-01","pillars":"戊辰 戊午 丁巳 丙午"},"FPB-DING-06":{"date":"1989-07-06","pillars":"己巳 庚午 丁卯 丙午"},"FPB-DING-07":{"date":"1990-07-01","pillars":"庚午 壬午 丁卯 丙午"},"FPB-DING-08":{"date":"1991-07-06","pillars":"辛未 甲午 丁丑 丙午"},"FPB-DING-09":{"date":"1992-07-10","pillars":"壬申 丁未 丁亥 丙午"},"FPB-DING-10":{"date":"1993-07-05","pillars":"癸酉 戊午 丁亥 丙午"},"FPB-DING-11":{"date":"1994-07-10","pillars":"甲戌 辛未 丁酉 丙午"},"FPB-DING-12":{"date":"1995-07-05","pillars":"乙亥 壬午 丁酉 丙午"},"FPB-DING-13":{"date":"1996-07-09","pillars":"丙子 乙未 丁未 丙午"},"FPB-DING-14":{"date":"1997-07-04","pillars":"丁丑 丙午 丁未 丙午"},"FPB-DING-15":{"date":"1998-07-09","pillars":"戊寅 己未 丁巳 丙午"},"FPB-DING-16":{"date":"1999-07-04","pillars":"己卯 庚午 丁巳 丙午"},"FPB-DING-17":{"date":"2000-07-08","pillars":"庚辰 癸未 丁卯 丙午"},"FPB-DING-18":{"date":"2001-07-03","pillars":"辛巳 甲午 丁卯 丙午"},"FPB-DING-19":{"date":"2002-07-08","pillars":"壬午 丁未 丁丑 丙午"},"FPB-DING-20":{"date":"2003-07-03","pillars":"癸未 戊午 丁丑 丙午"},"FPB-DING-21":{"date":"2004-07-07","pillars":"甲申 辛未 丁亥 丙午"},"FPB-DING-22":{"date":"2005-07-02","pillars":"乙酉 壬午 丁亥 丙午"},"FPB-DING-23":{"date":"2006-07-07","pillars":"丙戌 甲午 丁酉 丙午"},"FPB-DING-24":{"date":"2007-07-02","pillars":"丁亥 丙午 丁酉 丙午"},"FPB-DING-25":{"date":"2008-07-06","pillars":"戊子 戊午 丁未 丙午"},"FPB-DING-26":{"date":"2009-07-01","pillars":"己丑 庚午 丁未 丙午"},"FPB-DING-27":{"date":"2010-07-06","pillars":"庚寅 壬午 丁巳 丙午"},"FPB-DING-28":{"date":"2011-07-01","pillars":"辛卯 甲午 丁巳 丙午"},"FPB-DING-29":{"date":"2012-07-05","pillars":"壬辰 丙午 丁卯 丙午"},"FPB-DING-30":{"date":"2013-07-10","pillars":"癸巳 己未 丁丑 丙午"},"FPB-DING-31":{"date":"2014-07-05","pillars":"甲午 庚午 丁丑 丙午"},"FPB-DING-32":{"date":"2015-07-10","pillars":"乙未 癸未 丁亥 丙午"},"FPB-DING-33":{"date":"2016-07-04","pillars":"丙申 甲午 丁亥 丙午"},"FPB-DING-34":{"date":"2017-07-09","pillars":"丁酉 丁未 丁酉 丙午"},"FPB-DING-35":{"date":"2018-07-04","pillars":"戊戌 戊午 丁酉 丙午"},"FPB-DING-36":{"date":"2019-07-09","pillars":"己亥 辛未 丁未 丙午"},"FPB-DING-37":{"date":"2020-07-03","pillars":"庚子 壬午 丁未 丙午"},"FPB-DING-38":{"date":"2021-07-08","pillars":"辛丑 乙未 丁巳 丙午"},"FPB-DING-39":{"date":"2022-07-03","pillars":"壬寅 丙午 丁巳 丙午"},"FPB-DING-40":{"date":"2023-07-08","pillars":"癸卯 己未 丁卯 丙午"},"FPB-DING-41":{"date":"2024-07-02","pillars":"甲辰 庚午 丁卯 丙午"},"FPB-DING-42":{"date":"2025-07-07","pillars":"乙巳 癸未 丁丑 丙午"},"FPB-DING-43":{"date":"2026-07-02","pillars":"丙午 甲午 丁丑 丙午"},"FPB-DING-44":{"date":"2027-07-07","pillars":"丁未 丙午 丁亥 丙午"},"FPB-DING-45":{"date":"2028-07-01","pillars":"戊申 戊午 丁亥 丙午"},"FPB-DING-46":{"date":"2029-07-06","pillars":"己酉 庚午 丁酉 丙午"},"FPB-DING-47":{"date":"2030-07-01","pillars":"庚戌 壬午 丁酉 丙午"},"FPB-DING-48":{"date":"2031-07-06","pillars":"辛亥 甲午 丁未 丙午"},"FPB-DING-49":{"date":"2032-07-10","pillars":"壬子 丁未 丁巳 丙午"},"FPB-DING-50":{"date":"2033-07-05","pillars":"癸丑 戊午 丁巳 丙午"},"FPB-DING-51":{"date":"2034-07-10","pillars":"甲寅 辛未 丁卯 丙午"},"FPB-DING-52":{"date":"2035-07-05","pillars":"乙卯 壬午 丁卯 丙午"},"FPB-DING-53":{"date":"2036-07-09","pillars":"丙辰 乙未 丁丑 丙午"},"FPB-DING-54":{"date":"2037-07-04","pillars":"丁巳 丙午 丁丑 丙午"},"FPB-DING-55":{"date":"2038-07-09","pillars":"戊午 己未 丁亥 丙午"},"FPB-DING-56":{"date":"2039-07-04","pillars":"己未 庚午 丁亥 丙午"},"FPB-DING-57":{"date":"2040-07-08","pillars":"庚申 癸未 丁酉 丙午"},"FPB-DING-58":{"date":"2041-07-03","pillars":"辛酉 甲午 丁酉 丙午"},"FPB-DING-59":{"date":"2042-07-08","pillars":"壬戌 丁未 丁未 丙午"},"FPB-DING-60":{"date":"2043-07-03","pillars":"癸亥 戊午 丁未 丙午"},"FPB-WU-01":{"date":"1984-07-03","pillars":"甲子 庚午 戊戌 戊午"},"FPB-WU-02":{"date":"1985-07-08","pillars":"乙丑 癸未 戊申 戊午"},"FPB-WU-03":{"date":"1986-07-03","pillars":"丙寅 甲午 戊申 戊午"},"FPB-WU-04":{"date":"1987-07-08","pillars":"丁卯 丁未 戊午 戊午"},"FPB-WU-05":{"date":"1988-07-02","pillars":"戊辰 戊午 戊午 戊午"},"FPB-WU-06":{"date":"1989-07-07","pillars":"己巳 辛未 戊辰 戊午"},"FPB-WU-07":{"date":"1990-07-02","pillars":"庚午 壬午 戊辰 戊午"},"FPB-WU-08":{"date":"1991-07-07","pillars":"辛未 甲午 戊寅 戊午"},"FPB-WU-09":{"date":"1992-07-01","pillars":"壬申 丙午 戊寅 戊午"},"FPB-WU-10":{"date":"1993-07-06","pillars":"癸酉 戊午 戊子 戊午"},"FPB-WU-11":{"date":"1994-07-01","pillars":"甲戌 庚午 戊子 戊午"},"FPB-WU-12":{"date":"1995-07-06","pillars":"乙亥 壬午 戊戌 戊午"},"FPB-WU-13":{"date":"1996-07-10","pillars":"丙子 乙未 戊申 戊午"},"FPB-WU-14":{"date":"1997-07-05","pillars":"丁丑 丙午 戊申 戊午"},"FPB-WU-15":{"date":"1998-07-10","pillars":"戊寅 己未 戊午 戊午"},"FPB-WU-16":{"date":"1999-07-05","pillars":"己卯 庚午 戊午 戊午"},"FPB-WU-17":{"date":"2000-07-09","pillars":"庚辰 癸未 戊辰 戊午"},"FPB-WU-18":{"date":"2001-07-04","pillars":"辛巳 甲午 戊辰 戊午"},"FPB-WU-19":{"date":"2002-07-09","pillars":"壬午 丁未 戊寅 戊午"},"FPB-WU-20":{"date":"2003-07-04","pillars":"癸未 戊午 戊寅 戊午"},"FPB-WU-21":{"date":"2004-07-08","pillars":"甲申 辛未 戊子 戊午"},"FPB-WU-22":{"date":"2005-07-03","pillars":"乙酉 壬午 戊子 戊午"},"FPB-WU-23":{"date":"2006-07-08","pillars":"丙戌 乙未 戊戌 戊午"},"FPB-WU-24":{"date":"2007-07-03","pillars":"丁亥 丙午 戊戌 戊午"},"FPB-WU-25":{"date":"2008-07-07","pillars":"戊子 己未 戊申 戊午"},"FPB-WU-26":{"date":"2009-07-02","pillars":"己丑 庚午 戊申 戊午"},"FPB-WU-27":{"date":"2010-07-07","pillars":"庚寅 壬午 戊午 戊午"},"FPB-WU-28":{"date":"2011-07-02","pillars":"辛卯 甲午 戊午 戊午"},"FPB-WU-29":{"date":"2012-07-06","pillars":"壬辰 丙午 戊辰 戊午"},"FPB-WU-30":{"date":"2013-07-01","pillars":"癸巳 戊午 戊辰 戊午"},"FPB-WU-31":{"date":"2014-07-06","pillars":"甲午 庚午 戊寅 戊午"},"FPB-WU-32":{"date":"2015-07-01","pillars":"乙未 壬午 戊寅 戊午"},"FPB-WU-33":{"date":"2016-07-05","pillars":"丙申 甲午 戊子 戊午"},"FPB-WU-34":{"date":"2017-07-10","pillars":"丁酉 丁未 戊戌 戊午"},"FPB-WU-35":{"date":"2018-07-05","pillars":"戊戌 戊午 戊戌 戊午"},"FPB-WU-36":{"date":"2019-07-10","pillars":"己亥 辛未 戊申 戊午"},"FPB-WU-37":{"date":"2020-07-04","pillars":"庚子 壬午 戊申 戊午"},"FPB-WU-38":{"date":"2021-07-09","pillars":"辛丑 乙未 戊午 戊午"},"FPB-WU-39":{"date":"2022-07-04","pillars":"壬寅 丙午 戊午 戊午"},"FPB-WU-40":{"date":"2023-07-09","pillars":"癸卯 己未 戊辰 戊午"},"FPB-WU-41":{"date":"2024-07-03","pillars":"甲辰 庚午 戊辰 戊午"},"FPB-WU-42":{"date":"2025-07-08","pillars":"乙巳 癸未 戊寅 戊午"},"FPB-WU-43":{"date":"2026-07-03","pillars":"丙午 甲午 戊寅 戊午"},"FPB-WU-44":{"date":"2027-07-08","pillars":"丁未 丁未 戊子 戊午"},"FPB-WU-45":{"date":"2028-07-02","pillars":"戊申 戊午 戊子 戊午"},"FPB-WU-46":{"date":"2029-07-07","pillars":"己酉 辛未 戊戌 戊午"},"FPB-WU-47":{"date":"2030-07-02","pillars":"庚戌 壬午 戊戌 戊午"},"FPB-WU-48":{"date":"2031-07-07","pillars":"辛亥 甲午 戊申 戊午"},"FPB-WU-49":{"date":"2032-07-01","pillars":"壬子 丙午 戊申 戊午"},"FPB-WU-50":{"date":"2033-07-06","pillars":"癸丑 戊午 戊午 戊午"},"FPB-WU-51":{"date":"2034-07-01","pillars":"甲寅 庚午 戊午 戊午"},"FPB-WU-52":{"date":"2035-07-06","pillars":"乙卯 壬午 戊辰 戊午"},"FPB-WU-53":{"date":"2036-07-10","pillars":"丙辰 乙未 戊寅 戊午"},"FPB-WU-54":{"date":"2037-07-05","pillars":"丁巳 丙午 戊寅 戊午"},"FPB-WU-55":{"date":"2038-07-10","pillars":"戊午 己未 戊子 戊午"},"FPB-WU-56":{"date":"2039-07-05","pillars":"己未 庚午 戊子 戊午"},"FPB-WU-57":{"date":"2040-07-09","pillars":"庚申 癸未 戊戌 戊午"},"FPB-WU-58":{"date":"2041-07-04","pillars":"辛酉 甲午 戊戌 戊午"},"FPB-WU-59":{"date":"2042-07-09","pillars":"壬戌 丁未 戊申 戊午"},"FPB-WU-60":{"date":"2043-07-04","pillars":"癸亥 戊午 戊申 戊午"},"FPB-JI-01":{"date":"1984-07-04","pillars":"甲子 庚午 己亥 庚午"},"FPB-JI-02":{"date":"1985-07-09","pillars":"乙丑 癸未 己酉 庚午"},"FPB-JI-03":{"date":"1986-07-04","pillars":"丙寅 甲午 己酉 庚午"},"FPB-JI-04":{"date":"1987-07-09","pillars":"丁卯 丁未 己未 庚午"},"FPB-JI-05":{"date":"1988-07-03","pillars":"戊辰 戊午 己未 庚午"},"FPB-JI-06":{"date":"1989-07-08","pillars":"己巳 辛未 己巳 庚午"},"FPB-JI-07":{"date":"1990-07-03","pillars":"庚午 壬午 己巳 庚午"},"FPB-JI-08":{"date":"1991-07-08","pillars":"辛未 乙未 己卯 庚午"},"FPB-JI-09":{"date":"1992-07-02","pillars":"壬申 丙午 己卯 庚午"},"FPB-JI-10":{"date":"1993-07-07","pillars":"癸酉 己未 己丑 庚午"},"FPB-JI-11":{"date":"1994-07-02","pillars":"甲戌 庚午 己丑 庚午"},"FPB-JI-12":{"date":"1995-07-07","pillars":"乙亥 壬午 己亥 庚午"},"FPB-JI-13":{"date":"1996-07-01","pillars":"丙子 甲午 己亥 庚午"},"FPB-JI-14":{"date":"1997-07-06","pillars":"丁丑 丙午 己酉 庚午"},"FPB-JI-15":{"date":"1998-07-01","pillars":"戊寅 戊午 己酉 庚午"},"FPB-JI-16":{"date":"1999-07-06","pillars":"己卯 庚午 己未 庚午"},"FPB-JI-17":{"date":"2000-07-10","pillars":"庚辰 癸未 己巳 庚午"},"FPB-JI-18":{"date":"2001-07-05","pillars":"辛巳 甲午 己巳 庚午"},"FPB-JI-19":{"date":"2002-07-10","pillars":"壬午 丁未 己卯 庚午"},"FPB-JI-20":{"date":"2003-07-05","pillars":"癸未 戊午 己卯 庚午"},"FPB-JI-21":{"date":"2004-07-09","pillars":"甲申 辛未 己丑 庚午"},"FPB-JI-22":{"date":"2005-07-04","pillars":"乙酉 壬午 己丑 庚午"},"FPB-JI-23":{"date":"2006-07-09","pillars":"丙戌 乙未 己亥 庚午"},"FPB-JI-24":{"date":"2007-07-04","pillars":"丁亥 丙午 己亥 庚午"},"FPB-JI-25":{"date":"2008-07-08","pillars":"戊子 己未 己酉 庚午"},"FPB-JI-26":{"date":"2009-07-03","pillars":"己丑 庚午 己酉 庚午"},"FPB-JI-27":{"date":"2010-07-08","pillars":"庚寅 癸未 己未 庚午"},"FPB-JI-28":{"date":"2011-07-03","pillars":"辛卯 甲午 己未 庚午"},"FPB-JI-29":{"date":"2012-07-07","pillars":"壬辰 丁未 己巳 庚午"},"FPB-JI-30":{"date":"2013-07-02","pillars":"癸巳 戊午 己巳 庚午"},"FPB-JI-31":{"date":"2014-07-07","pillars":"甲午 庚午 己卯 庚午"},"FPB-JI-32":{"date":"2015-07-02","pillars":"乙未 壬午 己卯 庚午"},"FPB-JI-33":{"date":"2016-07-06","pillars":"丙申 甲午 己丑 庚午"},"FPB-JI-34":{"date":"2017-07-01","pillars":"丁酉 丙午 己丑 庚午"},"FPB-JI-35":{"date":"2018-07-06","pillars":"戊戌 戊午 己亥 庚午"},"FPB-JI-36":{"date":"2019-07-01","pillars":"己亥 庚午 己亥 庚午"},"FPB-JI-37":{"date":"2020-07-05","pillars":"庚子 壬午 己酉 庚午"},"FPB-JI-38":{"date":"2021-07-10","pillars":"辛丑 乙未 己未 庚午"},"FPB-JI-39":{"date":"2022-07-05","pillars":"壬寅 丙午 己未 庚午"},"FPB-JI-40":{"date":"2023-07-10","pillars":"癸卯 己未 己巳 庚午"},"FPB-JI-41":{"date":"2024-07-04","pillars":"甲辰 庚午 己巳 庚午"},"FPB-JI-42":{"date":"2025-07-09","pillars":"乙巳 癸未 己卯 庚午"},"FPB-JI-43":{"date":"2026-07-04","pillars":"丙午 甲午 己卯 庚午"},"FPB-JI-44":{"date":"2027-07-09","pillars":"丁未 丁未 己丑 庚午"},"FPB-JI-45":{"date":"2028-07-03","pillars":"戊申 戊午 己丑 庚午"},"FPB-JI-46":{"date":"2029-07-08","pillars":"己酉 辛未 己亥 庚午"},"FPB-JI-47":{"date":"2030-07-03","pillars":"庚戌 壬午 己亥 庚午"},"FPB-JI-48":{"date":"2031-07-08","pillars":"辛亥 乙未 己酉 庚午"},"FPB-JI-49":{"date":"2032-07-02","pillars":"壬子 丙午 己酉 庚午"},"FPB-JI-50":{"date":"2033-07-07","pillars":"癸丑 己未 己未 庚午"},"FPB-JI-51":{"date":"2034-07-02","pillars":"甲寅 庚午 己未 庚午"},"FPB-JI-52":{"date":"2035-07-07","pillars":"乙卯 壬午 己巳 庚午"},"FPB-JI-53":{"date":"2036-07-01","pillars":"丙辰 甲午 己巳 庚午"},"FPB-JI-54":{"date":"2037-07-06","pillars":"丁巳 丙午 己卯 庚午"},"FPB-JI-55":{"date":"2038-07-01","pillars":"戊午 戊午 己卯 庚午"},"FPB-JI-56":{"date":"2039-07-06","pillars":"己未 庚午 己丑 庚午"},"FPB-JI-57":{"date":"2040-07-10","pillars":"庚申 癸未 己亥 庚午"},"FPB-JI-58":{"date":"2041-07-05","pillars":"辛酉 甲午 己亥 庚午"},"FPB-JI-59":{"date":"2042-07-10","pillars":"壬戌 丁未 己酉 庚午"},"FPB-JI-60":{"date":"2043-07-05","pillars":"癸亥 戊午 己酉 庚午"},"FPB-GENG-01":{"date":"1984-07-05","pillars":"甲子 庚午 庚子 壬午"},"FPB-GENG-02":{"date":"1985-07-10","pillars":"乙丑 癸未 庚戌 壬午"},"FPB-GENG-03":{"date":"1986-07-05","pillars":"丙寅 甲午 庚戌 壬午"},"FPB-GENG-04":{"date":"1987-07-10","pillars":"丁卯 丁未 庚申 壬午"},"FPB-GENG-05":{"date":"1988-07-04","pillars":"戊辰 戊午 庚申 壬午"},"FPB-GENG-06":{"date":"1989-07-09","pillars":"己巳 辛未 庚午 壬午"},"FPB-GENG-07":{"date":"1990-07-04","pillars":"庚午 壬午 庚午 壬午"},"FPB-GENG-08":{"date":"1991-07-09","pillars":"辛未 乙未 庚辰 壬午"},"FPB-GENG-09":{"date":"1992-07-03","pillars":"壬申 丙午 庚辰 壬午"},"FPB-GENG-10":{"date":"1993-07-08","pillars":"癸酉 己未 庚寅 壬午"},"FPB-GENG-11":{"date":"1994-07-03","pillars":"甲戌 庚午 庚寅 壬午"},"FPB-GENG-12":{"date":"1995-07-08","pillars":"乙亥 癸未 庚子 壬午"},"FPB-GENG-13":{"date":"1996-07-02","pillars":"丙子 甲午 庚子 壬午"},"FPB-GENG-14":{"date":"1997-07-07","pillars":"丁丑 丁未 庚戌 壬午"},"FPB-GENG-15":{"date":"1998-07-02","pillars":"戊寅 戊午 庚戌 壬午"},"FPB-GENG-16":{"date":"1999-07-07","pillars":"己卯 庚午 庚申 壬午"},"FPB-GENG-17":{"date":"2000-07-01","pillars":"庚辰 壬午 庚申 壬午"},"FPB-GENG-18":{"date":"2001-07-06","pillars":"辛巳 甲午 庚午 壬午"},"FPB-GENG-19":{"date":"2002-07-01","pillars":"壬午 丙午 庚午 壬午"},"FPB-GENG-20":{"date":"2003-07-06","pillars":"癸未 戊午 庚辰 壬午"},"FPB-GENG-21":{"date":"2004-07-10","pillars":"甲申 辛未 庚寅 壬午"},"FPB-GENG-22":{"date":"2005-07-05","pillars":"乙酉 壬午 庚寅 壬午"},"FPB-GENG-23":{"date":"2006-07-10","pillars":"丙戌 乙未 庚子 壬午"},"FPB-GENG-24":{"date":"2007-07-05","pillars":"丁亥 丙午 庚子 壬午"},"FPB-GENG-25":{"date":"2008-07-09","pillars":"戊子 己未 庚戌 壬午"},"FPB-GENG-26":{"date":"2009-07-04","pillars":"己丑 庚午 庚戌 壬午"},"FPB-GENG-27":{"date":"2010-07-09","pillars":"庚寅 癸未 庚申 壬午"},"FPB-GENG-28":{"date":"2011-07-04","pillars":"辛卯 甲午 庚申 壬午"},"FPB-GENG-29":{"date":"2012-07-08","pillars":"壬辰 丁未 庚午 壬午"},"FPB-GENG-30":{"date":"2013-07-03","pillars":"癸巳 戊午 庚午 壬午"},"FPB-GENG-31":{"date":"2014-07-08","pillars":"甲午 辛未 庚辰 壬午"},"FPB-GENG-32":{"date":"2015-07-03","pillars":"乙未 壬午 庚辰 壬午"},"FPB-GENG-33":{"date":"2016-07-07","pillars":"丙申 乙未 庚寅 壬午"},"FPB-GENG-34":{"date":"2017-07-02","pillars":"丁酉 丙午 庚寅 壬午"},"FPB-GENG-35":{"date":"2018-07-07","pillars":"戊戌 己未 庚子 壬午"},"FPB-GENG-36":{"date":"2019-07-02","pillars":"己亥 庚午 庚子 壬午"},"FPB-GENG-37":{"date":"2020-07-06","pillars":"庚子 壬午 庚戌 壬午"},"FPB-GENG-38":{"date":"2021-07-01","pillars":"辛丑 甲午 庚戌 壬午"},"FPB-GENG-39":{"date":"2022-07-06","pillars":"壬寅 丙午 庚申 壬午"},"FPB-GENG-40":{"date":"2023-07-01","pillars":"癸卯 戊午 庚申 壬午"},"FPB-GENG-41":{"date":"2024-07-05","pillars":"甲辰 庚午 庚午 壬午"},"FPB-GENG-42":{"date":"2025-07-10","pillars":"乙巳 癸未 庚辰 壬午"},"FPB-GENG-43":{"date":"2026-07-05","pillars":"丙午 甲午 庚辰 壬午"},"FPB-GENG-44":{"date":"2027-07-10","pillars":"丁未 丁未 庚寅 壬午"},"FPB-GENG-45":{"date":"2028-07-04","pillars":"戊申 戊午 庚寅 壬午"},"FPB-GENG-46":{"date":"2029-07-09","pillars":"己酉 辛未 庚子 壬午"},"FPB-GENG-47":{"date":"2030-07-04","pillars":"庚戌 壬午 庚子 壬午"},"FPB-GENG-48":{"date":"2031-07-09","pillars":"辛亥 乙未 庚戌 壬午"},"FPB-GENG-49":{"date":"2032-07-03","pillars":"壬子 丙午 庚戌 壬午"},"FPB-GENG-50":{"date":"2033-07-08","pillars":"癸丑 己未 庚申 壬午"},"FPB-GENG-51":{"date":"2034-07-03","pillars":"甲寅 庚午 庚申 壬午"},"FPB-GENG-52":{"date":"2035-07-08","pillars":"乙卯 癸未 庚午 壬午"},"FPB-GENG-53":{"date":"2036-07-02","pillars":"丙辰 甲午 庚午 壬午"},"FPB-GENG-54":{"date":"2037-07-07","pillars":"丁巳 丁未 庚辰 壬午"},"FPB-GENG-55":{"date":"2038-07-02","pillars":"戊午 戊午 庚辰 壬午"},"FPB-GENG-56":{"date":"2039-07-07","pillars":"己未 庚午 庚寅 壬午"},"FPB-GENG-57":{"date":"2040-07-01","pillars":"庚申 壬午 庚寅 壬午"},"FPB-GENG-58":{"date":"2041-07-06","pillars":"辛酉 甲午 庚子 壬午"},"FPB-GENG-59":{"date":"2042-07-01","pillars":"壬戌 丙午 庚子 壬午"},"FPB-GENG-60":{"date":"2043-07-06","pillars":"癸亥 戊午 庚戌 壬午"},"FPB-XIN-01":{"date":"1984-07-06","pillars":"甲子 庚午 辛丑 甲午"},"FPB-XIN-02":{"date":"1985-07-01","pillars":"乙丑 壬午 辛丑 甲午"},"FPB-XIN-03":{"date":"1986-07-06","pillars":"丙寅 甲午 辛亥 甲午"},"FPB-XIN-04":{"date":"1987-07-01","pillars":"丁卯 丙午 辛亥 甲午"},"FPB-XIN-05":{"date":"1988-07-05","pillars":"戊辰 戊午 辛酉 甲午"},"FPB-XIN-06":{"date":"1989-07-10","pillars":"己巳 辛未 辛未 甲午"},"FPB-XIN-07":{"date":"1990-07-05","pillars":"庚午 壬午 辛未 甲午"},"FPB-XIN-08":{"date":"1991-07-10","pillars":"辛未 乙未 辛巳 甲午"},"FPB-XIN-09":{"date":"1992-07-04","pillars":"壬申 丙午 辛巳 甲午"},"FPB-XIN-10":{"date":"1993-07-09","pillars":"癸酉 己未 辛卯 甲午"},"FPB-XIN-11":{"date":"1994-07-04","pillars":"甲戌 庚午 辛卯 甲午"},"FPB-XIN-12":{"date":"1995-07-09","pillars":"乙亥 癸未 辛丑 甲午"},"FPB-XIN-13":{"date":"1996-07-03","pillars":"丙子 甲午 辛丑 甲午"},"FPB-XIN-14":{"date":"1997-07-08","pillars":"丁丑 丁未 辛亥 甲午"},"FPB-XIN-15":{"date":"1998-07-03","pillars":"戊寅 戊午 辛亥 甲午"},"FPB-XIN-16":{"date":"1999-07-08","pillars":"己卯 辛未 辛酉 甲午"},"FPB-XIN-17":{"date":"2000-07-02","pillars":"庚辰 壬午 辛酉 甲午"},"FPB-XIN-18":{"date":"2001-07-07","pillars":"辛巳 乙未 辛未 甲午"},"FPB-XIN-19":{"date":"2002-07-02","pillars":"壬午 丙午 辛未 甲午"},"FPB-XIN-20":{"date":"2003-07-07","pillars":"癸未 戊午 辛巳 甲午"},"FPB-XIN-21":{"date":"2004-07-01","pillars":"甲申 庚午 辛巳 甲午"},"FPB-XIN-22":{"date":"2005-07-06","pillars":"乙酉 壬午 辛卯 甲午"},"FPB-XIN-23":{"date":"2006-07-01","pillars":"丙戌 甲午 辛卯 甲午"},"FPB-XIN-24":{"date":"2007-07-06","pillars":"丁亥 丙午 辛丑 甲午"},"FPB-XIN-25":{"date":"2008-07-10","pillars":"戊子 己未 辛亥 甲午"},"FPB-XIN-26":{"date":"2009-07-05","pillars":"己丑 庚午 辛亥 甲午"},"FPB-XIN-27":{"date":"2010-07-10","pillars":"庚寅 癸未 辛酉 甲午"},"FPB-XIN-28":{"date":"2011-07-05","pillars":"辛卯 甲午 辛酉 甲午"},"FPB-XIN-29":{"date":"2012-07-09","pillars":"壬辰 丁未 辛未 甲午"},"FPB-XIN-30":{"date":"2013-07-04","pillars":"癸巳 戊午 辛未 甲午"},"FPB-XIN-31":{"date":"2014-07-09","pillars":"甲午 辛未 辛巳 甲午"},"FPB-XIN-32":{"date":"2015-07-04","pillars":"乙未 壬午 辛巳 甲午"},"FPB-XIN-33":{"date":"2016-07-08","pillars":"丙申 乙未 辛卯 甲午"},"FPB-XIN-34":{"date":"2017-07-03","pillars":"丁酉 丙午 辛卯 甲午"},"FPB-XIN-35":{"date":"2018-07-08","pillars":"戊戌 己未 辛丑 甲午"},"FPB-XIN-36":{"date":"2019-07-03","pillars":"己亥 庚午 辛丑 甲午"},"FPB-XIN-37":{"date":"2020-07-07","pillars":"庚子 癸未 辛亥 甲午"},"FPB-XIN-38":{"date":"2021-07-02","pillars":"辛丑 甲午 辛亥 甲午"},"FPB-XIN-39":{"date":"2022-07-07","pillars":"壬寅 丁未 辛酉 甲午"},"FPB-XIN-40":{"date":"2023-07-02","pillars":"癸卯 戊午 辛酉 甲午"},"FPB-XIN-41":{"date":"2024-07-06","pillars":"甲辰 庚午 辛未 甲午"},"FPB-XIN-42":{"date":"2025-07-01","pillars":"乙巳 壬午 辛未 甲午"},"FPB-XIN-43":{"date":"2026-07-06","pillars":"丙午 甲午 辛巳 甲午"},"FPB-XIN-44":{"date":"2027-07-01","pillars":"丁未 丙午 辛巳 甲午"},"FPB-XIN-45":{"date":"2028-07-05","pillars":"戊申 戊午 辛卯 甲午"},"FPB-XIN-46":{"date":"2029-07-10","pillars":"己酉 辛未 辛丑 甲午"},"FPB-XIN-47":{"date":"2030-07-05","pillars":"庚戌 壬午 辛丑 甲午"},"FPB-XIN-48":{"date":"2031-07-10","pillars":"辛亥 乙未 辛亥 甲午"},"FPB-XIN-49":{"date":"2032-07-04","pillars":"壬子 丙午 辛亥 甲午"},"FPB-XIN-50":{"date":"2033-07-09","pillars":"癸丑 己未 辛酉 甲午"},"FPB-XIN-51":{"date":"2034-07-04","pillars":"甲寅 庚午 辛酉 甲午"},"FPB-XIN-52":{"date":"2035-07-09","pillars":"乙卯 癸未 辛未 甲午"},"FPB-XIN-53":{"date":"2036-07-03","pillars":"丙辰 甲午 辛未 甲午"},"FPB-XIN-54":{"date":"2037-07-08","pillars":"丁巳 丁未 辛巳 甲午"},"FPB-XIN-55":{"date":"2038-07-03","pillars":"戊午 戊午 辛巳 甲午"},"FPB-XIN-56":{"date":"2039-07-08","pillars":"己未 辛未 辛卯 甲午"},"FPB-XIN-57":{"date":"2040-07-02","pillars":"庚申 壬午 辛卯 甲午"},"FPB-XIN-58":{"date":"2041-07-07","pillars":"辛酉 乙未 辛丑 甲午"},"FPB-XIN-59":{"date":"2042-07-02","pillars":"壬戌 丙午 辛丑 甲午"},"FPB-XIN-60":{"date":"2043-07-07","pillars":"癸亥 戊午 辛亥 甲午"},"FPB-REN-01":{"date":"1984-07-07","pillars":"甲子 辛未 壬寅 丙午"},"FPB-REN-02":{"date":"1985-07-02","pillars":"乙丑 壬午 壬寅 丙午"},"FPB-REN-03":{"date":"1986-07-07","pillars":"丙寅 甲午 壬子 丙午"},"FPB-REN-04":{"date":"1987-07-02","pillars":"丁卯 丙午 壬子 丙午"},"FPB-REN-05":{"date":"1988-07-06","pillars":"戊辰 戊午 壬戌 丙午"},"FPB-REN-06":{"date":"1989-07-01","pillars":"己巳 庚午 壬戌 丙午"},"FPB-REN-07":{"date":"1990-07-06","pillars":"庚午 壬午 壬申 丙午"},"FPB-REN-08":{"date":"1991-07-01","pillars":"辛未 甲午 壬申 丙午"},"FPB-REN-09":{"date":"1992-07-05","pillars":"壬申 丙午 壬午 丙午"},"FPB-REN-10":{"date":"1993-07-10","pillars":"癸酉 己未 壬辰 丙午"},"FPB-REN-11":{"date":"1994-07-05","pillars":"甲戌 庚午 壬辰 丙午"},"FPB-REN-12":{"date":"1995-07-10","pillars":"乙亥 癸未 壬寅 丙午"},"FPB-REN-13":{"date":"1996-07-04","pillars":"丙子 甲午 壬寅 丙午"},"FPB-REN-14":{"date":"1997-07-09","pillars":"丁丑 丁未 壬子 丙午"},"FPB-REN-15":{"date":"1998-07-04","pillars":"戊寅 戊午 壬子 丙午"},"FPB-REN-16":{"date":"1999-07-09","pillars":"己卯 辛未 壬戌 丙午"},"FPB-REN-17":{"date":"2000-07-03","pillars":"庚辰 壬午 壬戌 丙午"},"FPB-REN-18":{"date":"2001-07-08","pillars":"辛巳 乙未 壬申 丙午"},"FPB-REN-19":{"date":"2002-07-03","pillars":"壬午 丙午 壬申 丙午"},"FPB-REN-20":{"date":"2003-07-08","pillars":"癸未 己未 壬午 丙午"},"FPB-REN-21":{"date":"2004-07-02","pillars":"甲申 庚午 壬午 丙午"},"FPB-REN-22":{"date":"2005-07-07","pillars":"乙酉 癸未 壬辰 丙午"},"FPB-REN-23":{"date":"2006-07-02","pillars":"丙戌 甲午 壬辰 丙午"},"FPB-REN-24":{"date":"2007-07-07","pillars":"丁亥 丙午 壬寅 丙午"},"FPB-REN-25":{"date":"2008-07-01","pillars":"戊子 戊午 壬寅 丙午"},"FPB-REN-26":{"date":"2009-07-06","pillars":"己丑 庚午 壬子 丙午"},"FPB-REN-27":{"date":"2010-07-01","pillars":"庚寅 壬午 壬子 丙午"},"FPB-REN-28":{"date":"2011-07-06","pillars":"辛卯 甲午 壬戌 丙午"},"FPB-REN-29":{"date":"2012-07-10","pillars":"壬辰 丁未 壬申 丙午"},"FPB-REN-30":{"date":"2013-07-05","pillars":"癸巳 戊午 壬申 丙午"},"FPB-REN-31":{"date":"2014-07-10","pillars":"甲午 辛未 壬午 丙午"},"FPB-REN-32":{"date":"2015-07-05","pillars":"乙未 壬午 壬午 丙午"},"FPB-REN-33":{"date":"2016-07-09","pillars":"丙申 乙未 壬辰 丙午"},"FPB-REN-34":{"date":"2017-07-04","pillars":"丁酉 丙午 壬辰 丙午"},"FPB-REN-35":{"date":"2018-07-09","pillars":"戊戌 己未 壬寅 丙午"},"FPB-REN-36":{"date":"2019-07-04","pillars":"己亥 庚午 壬寅 丙午"},"FPB-REN-37":{"date":"2020-07-08","pillars":"庚子 癸未 壬子 丙午"},"FPB-REN-38":{"date":"2021-07-03","pillars":"辛丑 甲午 壬子 丙午"},"FPB-REN-39":{"date":"2022-07-08","pillars":"壬寅 丁未 壬戌 丙午"},"FPB-REN-40":{"date":"2023-07-03","pillars":"癸卯 戊午 壬戌 丙午"},"FPB-REN-41":{"date":"2024-07-07","pillars":"甲辰 辛未 壬申 丙午"},"FPB-REN-42":{"date":"2025-07-02","pillars":"乙巳 壬午 壬申 丙午"},"FPB-REN-43":{"date":"2026-07-07","pillars":"丙午 乙未 壬午 丙午"},"FPB-REN-44":{"date":"2027-07-02","pillars":"丁未 丙午 壬午 丙午"},"FPB-REN-45":{"date":"2028-07-06","pillars":"戊申 戊午 壬辰 丙午"},"FPB-REN-46":{"date":"2029-07-01","pillars":"己酉 庚午 壬辰 丙午"},"FPB-REN-47":{"date":"2030-07-06","pillars":"庚戌 壬午 壬寅 丙午"},"FPB-REN-48":{"date":"2031-07-01","pillars":"辛亥 甲午 壬寅 丙午"},"FPB-REN-49":{"date":"2032-07-05","pillars":"壬子 丙午 壬子 丙午"},"FPB-REN-50":{"date":"2033-07-10","pillars":"癸丑 己未 壬戌 丙午"},"FPB-REN-51":{"date":"2034-07-05","pillars":"甲寅 庚午 壬戌 丙午"},"FPB-REN-52":{"date":"2035-07-10","pillars":"乙卯 癸未 壬申 丙午"},"FPB-REN-53":{"date":"2036-07-04","pillars":"丙辰 甲午 壬申 丙午"},"FPB-REN-54":{"date":"2037-07-09","pillars":"丁巳 丁未 壬午 丙午"},"FPB-REN-55":{"date":"2038-07-04","pillars":"戊午 戊午 壬午 丙午"},"FPB-REN-56":{"date":"2039-07-09","pillars":"己未 辛未 壬辰 丙午"},"FPB-REN-57":{"date":"2040-07-03","pillars":"庚申 壬午 壬辰 丙午"},"FPB-REN-58":{"date":"2041-07-08","pillars":"辛酉 乙未 壬寅 丙午"},"FPB-REN-59":{"date":"2042-07-03","pillars":"壬戌 丙午 壬寅 丙午"},"FPB-REN-60":{"date":"2043-07-08","pillars":"癸亥 己未 壬子 丙午"},"FPB-GUI-01":{"date":"1984-07-08","pillars":"甲子 辛未 癸卯 戊午"},"FPB-GUI-02":{"date":"1985-07-03","pillars":"乙丑 壬午 癸卯 戊午"},"FPB-GUI-03":{"date":"1986-07-08","pillars":"丙寅 乙未 癸丑 戊午"},"FPB-GUI-04":{"date":"1987-07-03","pillars":"丁卯 丙午 癸丑 戊午"},"FPB-GUI-05":{"date":"1988-07-07","pillars":"戊辰 己未 癸亥 戊午"},"FPB-GUI-06":{"date":"1989-07-02","pillars":"己巳 庚午 癸亥 戊午"},"FPB-GUI-07":{"date":"1990-07-07","pillars":"庚午 壬午 癸酉 戊午"},"FPB-GUI-08":{"date":"1991-07-02","pillars":"辛未 甲午 癸酉 戊午"},"FPB-GUI-09":{"date":"1992-07-06","pillars":"壬申 丙午 癸未 戊午"},"FPB-GUI-10":{"date":"1993-07-01","pillars":"癸酉 戊午 癸未 戊午"},"FPB-GUI-11":{"date":"1994-07-06","pillars":"甲戌 庚午 癸巳 戊午"},"FPB-GUI-12":{"date":"1995-07-01","pillars":"乙亥 壬午 癸巳 戊午"},"FPB-GUI-13":{"date":"1996-07-05","pillars":"丙子 甲午 癸卯 戊午"},"FPB-GUI-14":{"date":"1997-07-10","pillars":"丁丑 丁未 癸丑 戊午"},"FPB-GUI-15":{"date":"1998-07-05","pillars":"戊寅 戊午 癸丑 戊午"},"FPB-GUI-16":{"date":"1999-07-10","pillars":"己卯 辛未 癸亥 戊午"},"FPB-GUI-17":{"date":"2000-07-04","pillars":"庚辰 壬午 癸亥 戊午"},"FPB-GUI-18":{"date":"2001-07-09","pillars":"辛巳 乙未 癸酉 戊午"},"FPB-GUI-19":{"date":"2002-07-04","pillars":"壬午 丙午 癸酉 戊午"},"FPB-GUI-20":{"date":"2003-07-09","pillars":"癸未 己未 癸未 戊午"},"FPB-GUI-21":{"date":"2004-07-03","pillars":"甲申 庚午 癸未 戊午"},"FPB-GUI-22":{"date":"2005-07-08","pillars":"乙酉 癸未 癸巳 戊午"},"FPB-GUI-23":{"date":"2006-07-03","pillars":"丙戌 甲午 癸巳 戊午"},"FPB-GUI-24":{"date":"2007-07-08","pillars":"丁亥 丁未 癸卯 戊午"},"FPB-GUI-25":{"date":"2008-07-02","pillars":"戊子 戊午 癸卯 戊午"},"FPB-GUI-26":{"date":"2009-07-07","pillars":"己丑 辛未 癸丑 戊午"},"FPB-GUI-27":{"date":"2010-07-02","pillars":"庚寅 壬午 癸丑 戊午"},"FPB-GUI-28":{"date":"2011-07-07","pillars":"辛卯 甲午 癸亥 戊午"},"FPB-GUI-29":{"date":"2012-07-01","pillars":"壬辰 丙午 癸亥 戊午"},"FPB-GUI-30":{"date":"2013-07-06","pillars":"癸巳 戊午 癸酉 戊午"},"FPB-GUI-31":{"date":"2014-07-01","pillars":"甲午 庚午 癸酉 戊午"},"FPB-GUI-32":{"date":"2015-07-06","pillars":"乙未 壬午 癸未 戊午"},"FPB-GUI-33":{"date":"2016-07-10","pillars":"丙申 乙未 癸巳 戊午"},"FPB-GUI-34":{"date":"2017-07-05","pillars":"丁酉 丙午 癸巳 戊午"},"FPB-GUI-35":{"date":"2018-07-10","pillars":"戊戌 己未 癸卯 戊午"},"FPB-GUI-36":{"date":"2019-07-05","pillars":"己亥 庚午 癸卯 戊午"},"FPB-GUI-37":{"date":"2020-07-09","pillars":"庚子 癸未 癸丑 戊午"},"FPB-GUI-38":{"date":"2021-07-04","pillars":"辛丑 甲午 癸丑 戊午"},"FPB-GUI-39":{"date":"2022-07-09","pillars":"壬寅 丁未 癸亥 戊午"},"FPB-GUI-40":{"date":"2023-07-04","pillars":"癸卯 戊午 癸亥 戊午"},"FPB-GUI-41":{"date":"2024-07-08","pillars":"甲辰 辛未 癸酉 戊午"},"FPB-GUI-42":{"date":"2025-07-03","pillars":"乙巳 壬午 癸酉 戊午"},"FPB-GUI-43":{"date":"2026-07-08","pillars":"丙午 乙未 癸未 戊午"},"FPB-GUI-44":{"date":"2027-07-03","pillars":"丁未 丙午 癸未 戊午"},"FPB-GUI-45":{"date":"2028-07-07","pillars":"戊申 己未 癸巳 戊午"},"FPB-GUI-46":{"date":"2029-07-02","pillars":"己酉 庚午 癸巳 戊午"},"FPB-GUI-47":{"date":"2030-07-07","pillars":"庚戌 癸未 癸卯 戊午"},"FPB-GUI-48":{"date":"2031-07-02","pillars":"辛亥 甲午 癸卯 戊午"},"FPB-GUI-49":{"date":"2032-07-06","pillars":"壬子 丙午 癸丑 戊午"},"FPB-GUI-50":{"date":"2033-07-01","pillars":"癸丑 戊午 癸丑 戊午"},"FPB-GUI-51":{"date":"2034-07-06","pillars":"甲寅 庚午 癸亥 戊午"},"FPB-GUI-52":{"date":"2035-07-01","pillars":"乙卯 壬午 癸亥 戊午"},"FPB-GUI-53":{"date":"2036-07-05","pillars":"丙辰 甲午 癸酉 戊午"},"FPB-GUI-54":{"date":"2037-07-10","pillars":"丁巳 丁未 癸未 戊午"},"FPB-GUI-55":{"date":"2038-07-05","pillars":"戊午 戊午 癸未 戊午"},"FPB-GUI-56":{"date":"2039-07-10","pillars":"己未 辛未 癸巳 戊午"},"FPB-GUI-57":{"date":"2040-07-04","pillars":"庚申 壬午 癸巳 戊午"},"FPB-GUI-58":{"date":"2041-07-09","pillars":"辛酉 乙未 癸卯 戊午"},"FPB-GUI-59":{"date":"2042-07-04","pillars":"壬戌 丙午 癸卯 戊午"},"FPB-GUI-60":{"date":"2043-07-09","pillars":"癸亥 己未 癸丑 戊午"}},"root":"https://prcrecluse.github.io/fatepal/zh-tw/pillars/","input":"甲辰 丙寅 癸亥 甲子"}</script>
+<script>(()=>{var c="甲乙丙丁戊己庚辛壬癸",g="子丑寅卯辰巳午未申酉戌亥",x="jia yi bing ding wu ji geng xin ren gui".split(" "),Y="zi chou yin mao chen si wu wei shen you xu hai".split(" "),A="比肩 劫财 食神 伤官 偏财 正财 七杀 正官 偏印 正印".split(" "),D=["Friend","Rob Wealth","Eating God","Hurting Officer","Indirect Wealth","Direct Wealth","Seven Killings","Direct Officer","Indirect Resource","Direct Resource"],k="wood fire earth metal water".split(" "),ee=["same","produces","controls","controlled_by","produced_by"],O="长生 沐浴 冠带 临官 帝旺 衰 病 死 墓 绝 胎 养".split(" "),L=Array.from({length:60},(e,n)=>c[n%10]+g[n%12]),G="亥午寅酉寅酉巳子申卯",ne="癸 己癸辛 甲丙戊 乙 戊乙癸 丙戊庚 丁己 己丁乙 庚壬戊 辛 戊辛丁 壬甲".split(" "),te="海中金 炉中火 大林木 路旁土 剑锋金 山头火 涧下水 城头土 白蜡金 杨柳木 泉中水 屋上土 霹雳火 松柏木 长流水 沙中金 山下火 平地木 壁上土 金箔金 覆灯火 天河水 大驿土 钗钏金 桑柘木 大溪水 沙中土 天上火 石榴木 大海水".split(" ");function b(e,n){if(typeof e!="string"||e.length!==1||!n.includes(e))throw new RangeError(n===c?"Use one heavenly stem.":"Use one earthly branch.");return n.indexOf(e)}function T(e){let n=b(e,c);return{stem:e,pinyin:x[n],element:k[Math.floor(n/2)],polarity:n%2===0?"yang":"yin"}}function S(e,n){let t=b(e,c),i=b(n,c),l=(Math.floor(i/2)-Math.floor(t/2)+5)%5,o=t%2===i%2,r=2*l+(o?0:1);return{day:e,other:n,distance:l,relation:ee[l],samePolarity:o,label:A[r],english:D[r]}}function ae(e,n){let t=b(e,c),i=b(n,g),l=t%2===0?1:-1,o=(l*(i-g.indexOf(G[t]))+12)%12,r=Array.from(ne[i],(m,y)=>({stem:m,main:y===0,label:S(e,m).label}));return{day:e,branch:n,origin:G[t],direction:l,stage:O[o],hidden:r}}function oe(e){let n=L.indexOf(e);if(n<0)throw new RangeError("Use a valid stem and branch from the 60-pillar cycle.");let t=n-n%10;return{pillar:e,position:n+1,naYin:te[Math.floor(n/2)],xun:L[t],voidBranches:g[(t+10)%12]+g[(t+11)%12]}}function f(e,n){let t=oe(n),i="FPB-"+x[b(e,c)].toUpperCase()+"-"+String(t.position).padStart(2,"0"),{origin:l,direction:o,stage:r,hidden:m}=ae(e,n[1]);return{id:i,day:e,...t,visible:S(e,n[0]).label,origin:l,direction:o,stage:r,hidden:m}}function q(e){if(typeof e!="string"||e.length>128)throw new TypeError("Expected four pillars in year, month, day and hour order.");let n=e.replace(/\s+/gu,"");if(n.length!==8)throw new RangeError("Expected four two-character pillars.");let t=Array.from({length:4},(l,o)=>n.slice(o*2,o*2+2)),i=t[2][0];return t.map((l,o)=>{let r=f(i,l);return{...r,slot:["year","month","day","hour"][o],displayRole:o===2?"日主":r.visible}})}var s=e=>String(e).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"),ie={财:"財",伤:"傷",杀:"殺",长:"長",带:"帶",临:"臨",绝:"絕",养:"養",炉:"爐",剑:"劍",锋:"鋒",头:"頭",涧:"澗",蜡:"蠟",杨:"楊",灯:"燈",驿:"驛",钗:"釵",钏:"釧",沥:"瀝",榴:"榴"},se=["Chang Sheng","Mu Yu","Guan Dai","Lin Guan","Di Wang","Shuai","Bing","Si","Mu","Jue","Tai","Yang"],B=(e,n)=>e.i===2?[...n].map(t=>ie[t]||t).join(""):n,P=(e,n)=>e.i?B(e,n):se[O.indexOf(n)]+" · "+n,re=["Hai Zhong Jin","Lu Zhong Huo","Da Lin Mu","Lu Pang Tu","Jian Feng Jin","Shan Tou Huo","Jian Xia Shui","Cheng Tou Tu","Bai La Jin","Yang Liu Mu","Quan Zhong Shui","Wu Shang Tu","Pi Li Huo","Song Bai Mu","Chang Liu Shui","Sha Zhong Jin","Shan Xia Huo","Ping Di Mu","Bi Shang Tu","Jin Bo Jin","Fu Deng Huo","Tian He Shui","Da Yi Tu","Chai Chuan Jin","Sang Zhe Mu","Da Xi Shui","Sha Zhong Tu","Tian Shang Huo","Shi Liu Mu","Da Hai Shui"],H=(e,n)=>e.i?B(e,n.naYin):re[Math.floor((n.position-1)/2)]+" · "+n.naYin,j=e=>e[0].toUpperCase()+e.slice(1);function C(e,n){return e.i?n:[...n].map(t=>j(c.includes(t)?x[c.indexOf(t)]:Y[g.indexOf(t)])+" "+t).join(" ")}function $(e,n){return n==="日主"?e.master:e.i?B(e,n):D[A.indexOf(n)]+" · "+n}function F(e,n){let t=T(n);return e.raw[t.polarity==="yang"?0:1]+(e.i?"":" ")+e.order[k.indexOf(t.element)]}var R=e=>k.indexOf(T(e).element);function M(e){let n=/^#?(?:FPB-)(JIA|YI|BING|DING|WU|JI|GENG|XIN|REN|GUI)-(0[1-9]|[1-5]\d|60)$/.exec(e);return n?f(c[x.indexOf(n[1].toLowerCase())],L[Number(n[2])-1]):null}function W(e,n,t){let i=n.day,l=n.pillar[0],o=n.pillar[1],r=S(i,l),m=(d,p)=>`<div class="coin"><small>${s(p)}</small><b class="c${R(d)}" lang="zh">${d}</b><span>${e.i?"":j(x[c.indexOf(d)])+" · "}${F(e,d)}</span></div>`,y=(d,p)=>`<div><dt>${s(d)}</dt><dd>${s(p)}</dd></div>`,Q=`<div class="formula">
+ <div class="label">${e.step}</div>
+ <div class="coins">${m(i,e.day)}<div class="connector"><span>${s(e.relation[r.distance])}</span><svg viewBox="0 0 120 12" aria-hidden="true"><path d="M1 6h116m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>${r.samePolarity?e.same:e.different}</span></div>${m(l,e.role)}</div>
+ <div class="name">${$(e,n.visible)}</div>
+ <ol class="wheel" aria-label="${s(e.flow)}">${e.order.map((d,p)=>{let N=(p+R(i))%5;return'<li class="c'+N+(p===r.distance?" lit":"")+(p===0?" anchor":"")+'"><span>'+p+"</span>"+s(e.order[N])+"</li>"}).join("")}</ol>
+ <div class="formula-foot">${s(e.gap)} ${r.distance} · ${s(e.relation[r.distance])} · ${r.samePolarity?e.same:e.different}</div></div>`,V=`<div class="inside"><div class="label">${e.hidden} · ${C(e,o)}</div>
+ <ul class="layers">${n.hidden.map(d=>{let p=S(i,d.stem);return`<li><b class="c${R(d.stem)}" lang="zh">${d.stem}</b><div><strong>${s($(e,p.label))}</strong><span>${e.i?"":j(x[c.indexOf(d.stem)])+" · "}${F(e,d.stem)} · ${e.relation[p.distance]}</span></div><small>${d.main?e.main:e.other}</small></li>`}).join("")}</ul>
+ <dl class="basis">${y(e.stage,P(e,n.stage))}${y(e.na,H(e,n))}${y(e.xun,n.xun)}${y(e.void,n.voidBranches)}</dl>
+ <p class="remark">${s(e.stage)} · ${C(e,n.origin)} → ${C(e,o)} · ${e.direction[n.direction===1?0:1]}</p>
+ </div>`;return`<div class="panes">${Q}${V}</div>
+ <div class="dated"><div><span class="label">${s(e.sample)}</span>
+ <div class="date-content"><time datetime="${t.date}">${t.date}</time><strong lang="zh">${t.pillars}</strong></div>
+ <p>${s(e.noon)}</p></div>
+ <div class="prooflink"><button type="button" class="quiet on" id="use">${s(e.use)} <span aria-hidden="true">↓</span></button><a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/pillars/lookups.jsonl#L${c.indexOf(n.day)*60+n.position}" id="source-row">${s(e.evidence)} ↗</a></div></div>`}function Z(e,n){return n.map((t,i)=>`<article>
+ <div><small>${s(e.slots[i])}</small><a href="#${t.id}" class="bring" data-lookup="${t.id}" aria-label="${s(e.slots[i]+" "+C(e,t.pillar)+" · "+e.step)}"><b lang="zh">${t.pillar}</b><span aria-hidden="true">↗</span></a></div>
+ <strong>${s($(e,t.displayRole))}</strong>
+ <dl><dt>${s(e.hidden)}</dt><dd>${t.hidden.map(l=>"<span>"+l.stem+" · "+s($(e,l.label))+"</span>").join("")}</dd>
+ <dt>${e.stage}</dt><dd>${s(P(e,t.stage))}</dd><dt>${e.na}</dt><dd>${s(H(e,t))}</dd></dl>
+ </article>`).join("")}function z(e,n,t){let i=["# FatePal · "+e.down,"",e.day+" · "+C(e,n[2].day),"",e.self,""];for(let[l,o]of n.entries())i.push("## "+e.slots[l]+" · "+o.pillar,"","- "+e.role+" · "+$(e,o.displayRole),"- "+e.hidden+" · "+o.hidden.map(r=>r.stem+" "+$(e,r.label)+(r.main?" ("+e.main+")":"")).join(" / "),"- "+e.stage+" · "+P(e,o.stage),"- "+e.na+" · "+H(e,o),"- "+e.xun+" · "+o.xun+" · "+e.void+" · "+o.voidBranches,"- ["+o.id+"]("+t+"#"+o.id+")","");return i.push(e.privacy,"",e.notice,"",e.licence,"","[FatePal · "+e.source+"](https://github.com/PRCrecluse/fatepal/blob/main/experiments/pillars/README.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)",""),i.join(`
+`)}var a=e=>document.getElementById(e),{t:w,examples:K,root:_,input:X}=JSON.parse(a("source-data").textContent),v=a("column"),u,h;function J(e){u=e;let n=u.id;for(let t of document.querySelectorAll("[data-master]"))t.setAttribute("aria-pressed",String(t.dataset.master===u.day));v.value=u.pillar,a("record").textContent=n,a("reading").innerHTML=W(w,u,K[n]),a("share").href=_+"#"+n;for(let t of document.querySelectorAll("[data-alt]"))t.href=t.dataset.alt+"#"+n;for(let t of document.querySelectorAll("[data-role],[data-stage],[data-pair]"))t.classList.toggle("chosen",t.dataset.role===u.day+u.pillar[0]||t.dataset.stage===u.day+u.pillar[1]||t.dataset.pair===u.pillar);a("use").onclick=()=>{E(K[n].pillars),U("four")}}function U(e){let n=a(e);n.focus({preventScroll:!0}),n.scrollIntoView({block:"start"})}function I(e,n=!1){J(e);try{history.replaceState(null,"","#"+u.id)}catch{}n&&U("calculator")}function E(e){a("error").textContent="";try{h=q(e),a("pillars").value=h.map(n=>n.pillar).join(" "),a("chart-results").innerHTML=Z(w,h),a("pillars").removeAttribute("aria-invalid"),a("download").disabled=!1,a("hour-summary").textContent=h[3].day+" · "+h[3].id}catch{h=null,a("chart-results").replaceChildren(),a("hour-summary").textContent="",a("pillars").setAttribute("aria-invalid","true"),a("error").textContent=w.error,a("download").disabled=!0}}a("entry").addEventListener("submit",e=>{e.preventDefault(),E(a("pillars").value)});a("pillars").addEventListener("input",()=>{a("download").disabled=!0,a("pillars").removeAttribute("aria-invalid"),a("error").textContent="",a("hour-summary").textContent="",a("chart-results").replaceChildren(),h=null});a("reset").onclick=()=>{E(X),a("error").textContent=w.resetDone};a("download").onclick=()=>{if(!h)return;let e=new Blob([z(w,h,_)],{type:"text/markdown;charset=utf-8"}),n=document.createElement("a");n.href=URL.createObjectURL(e),n.download="FatePal-four-pillars-"+w.lang+".md",n.click(),setTimeout(()=>URL.revokeObjectURL(n.href),2e3)};for(let e of document.querySelectorAll("[data-master]"))e.onclick=()=>I(f(e.dataset.master,u.pillar));v.addEventListener("change",()=>I(f(u.day,v.value)));for(let e of document.querySelectorAll("[data-turn]"))e.onclick=()=>{let n=(v.selectedIndex+Number(e.dataset.turn)+v.length)%v.length;I(f(u.day,v.options[n].value))};document.addEventListener("click",e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;let n=e.target.closest("[data-lookup]");if(!n)return;let t=M(n.dataset.lookup);t&&(e.preventDefault(),I(t,!0))});window.addEventListener("hashchange",()=>{let e=M(location.hash);e&&(J(e),U("calculator"))});a("fields").disabled=!1;E(X);J(M(location.hash)??f("甲","己巳"));document.documentElement.classList.add("js");})();
+</script></body></html>

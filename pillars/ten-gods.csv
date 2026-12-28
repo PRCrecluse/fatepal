@@ -1,0 +1,101 @@
+day_stem,day_element,day_polarity,target_stem,target_element,target_polarity,relationship_from_day,same_polarity,ten_god,english
+甲,wood,yang,甲,wood,yang,same,true,比肩,Friend
+甲,wood,yang,乙,wood,yin,same,false,劫财,Rob Wealth
+甲,wood,yang,丙,fire,yang,produces,true,食神,Eating God
+甲,wood,yang,丁,fire,yin,produces,false,伤官,Hurting Officer
+甲,wood,yang,戊,earth,yang,controls,true,偏财,Indirect Wealth
+甲,wood,yang,己,earth,yin,controls,false,正财,Direct Wealth
+甲,wood,yang,庚,metal,yang,controlled_by,true,七杀,Seven Killings
+甲,wood,yang,辛,metal,yin,controlled_by,false,正官,Direct Officer
+甲,wood,yang,壬,water,yang,produced_by,true,偏印,Indirect Resource
+甲,wood,yang,癸,water,yin,produced_by,false,正印,Direct Resource
+乙,wood,yin,甲,wood,yang,same,false,劫财,Rob Wealth
+乙,wood,yin,乙,wood,yin,same,true,比肩,Friend
+乙,wood,yin,丙,fire,yang,produces,false,伤官,Hurting Officer
+乙,wood,yin,丁,fire,yin,produces,true,食神,Eating God
+乙,wood,yin,戊,earth,yang,controls,false,正财,Direct Wealth
+乙,wood,yin,己,earth,yin,controls,true,偏财,Indirect Wealth
+乙,wood,yin,庚,metal,yang,controlled_by,false,正官,Direct Officer
+乙,wood,yin,辛,metal,yin,controlled_by,true,七杀,Seven Killings
+乙,wood,yin,壬,water,yang,produced_by,false,正印,Direct Resource
+乙,wood,yin,癸,water,yin,produced_by,true,偏印,Indirect Resource
+丙,fire,yang,甲,wood,yang,produced_by,true,偏印,Indirect Resource
+丙,fire,yang,乙,wood,yin,produced_by,false,正印,Direct Resource
+丙,fire,yang,丙,fire,yang,same,true,比肩,Friend
+丙,fire,yang,丁,fire,yin,same,false,劫财,Rob Wealth
+丙,fire,yang,戊,earth,yang,produces,true,食神,Eating God
+丙,fire,yang,己,earth,yin,produces,false,伤官,Hurting Officer
+丙,fire,yang,庚,metal,yang,controls,true,偏财,Indirect Wealth
+丙,fire,yang,辛,metal,yin,controls,false,正财,Direct Wealth
+丙,fire,yang,壬,water,yang,controlled_by,true,七杀,Seven Killings
+丙,fire,yang,癸,water,yin,controlled_by,false,正官,Direct Officer
+丁,fire,yin,甲,wood,yang,produced_by,false,正印,Direct Resource
+丁,fire,yin,乙,wood,yin,produced_by,true,偏印,Indirect Resource
+丁,fire,yin,丙,fire,yang,same,false,劫财,Rob Wealth
+丁,fire,yin,丁,fire,yin,same,true,比肩,Friend
+丁,fire,yin,戊,earth,yang,produces,false,伤官,Hurting Officer
+丁,fire,yin,己,earth,yin,produces,true,食神,Eating God
+丁,fire,yin,庚,metal,yang,controls,false,正财,Direct Wealth
+丁,fire,yin,辛,metal,yin,controls,true,偏财,Indirect Wealth
+丁,fire,yin,壬,water,yang,controlled_by,false,正官,Direct Officer
+丁,fire,yin,癸,water,yin,controlled_by,true,七杀,Seven Killings
+戊,earth,yang,甲,wood,yang,controlled_by,true,七杀,Seven Killings
+戊,earth,yang,乙,wood,yin,controlled_by,false,正官,Direct Officer
+戊,earth,yang,丙,fire,yang,produced_by,true,偏印,Indirect Resource
+戊,earth,yang,丁,fire,yin,produced_by,false,正印,Direct Resource
+戊,earth,yang,戊,earth,yang,same,true,比肩,Friend
+戊,earth,yang,己,earth,yin,same,false,劫财,Rob Wealth
+戊,earth,yang,庚,metal,yang,produces,true,食神,Eating God
+戊,earth,yang,辛,metal,yin,produces,false,伤官,Hurting Officer
+戊,earth,yang,壬,water,yang,controls,true,偏财,Indirect Wealth
+戊,earth,yang,癸,water,yin,controls,false,正财,Direct Wealth
+己,earth,yin,甲,wood,yang,controlled_by,false,正官,Direct Officer
+己,earth,yin,乙,wood,yin,controlled_by,true,七杀,Seven Killings
+己,earth,yin,丙,fire,yang,produced_by,false,正印,Direct Resource
+己,earth,yin,丁,fire,yin,produced_by,true,偏印,Indirect Resource
+己,earth,yin,戊,earth,yang,same,false,劫财,Rob Wealth
+己,earth,yin,己,earth,yin,same,true,比肩,Friend
+己,earth,yin,庚,metal,yang,produces,false,伤官,Hurting Officer
+己,earth,yin,辛,metal,yin,produces,true,食神,Eating God
+己,earth,yin,壬,water,yang,controls,false,正财,Direct Wealth
+己,earth,yin,癸,water,yin,controls,true,偏财,Indirect Wealth
+庚,metal,yang,甲,wood,yang,controls,true,偏财,Indirect Wealth
+庚,metal,yang,乙,wood,yin,controls,false,正财,Direct Wealth
+庚,metal,yang,丙,fire,yang,controlled_by,true,七杀,Seven Killings
+庚,metal,yang,丁,fire,yin,controlled_by,false,正官,Direct Officer
+庚,metal,yang,戊,earth,yang,produced_by,true,偏印,Indirect Resource
+庚,metal,yang,己,earth,yin,produced_by,false,正印,Direct Resource
+庚,metal,yang,庚,metal,yang,same,true,比肩,Friend
+庚,metal,yang,辛,metal,yin,same,false,劫财,Rob Wealth
+庚,metal,yang,壬,water,yang,produces,true,食神,Eating God
+庚,metal,yang,癸,water,yin,produces,false,伤官,Hurting Officer
+辛,metal,yin,甲,wood,yang,controls,false,正财,Direct Wealth
+辛,metal,yin,乙,wood,yin,controls,true,偏财,Indirect Wealth
+辛,metal,yin,丙,fire,yang,controlled_by,false,正官,Direct Officer
+辛,metal,yin,丁,fire,yin,controlled_by,true,七杀,Seven Killings
+辛,metal,yin,戊,earth,yang,produced_by,false,正印,Direct Resource
+辛,metal,yin,己,earth,yin,produced_by,true,偏印,Indirect Resource
+辛,metal,yin,庚,metal,yang,same,false,劫财,Rob Wealth
+辛,metal,yin,辛,metal,yin,same,true,比肩,Friend
+辛,metal,yin,壬,water,yang,produces,false,伤官,Hurting Officer
+辛,metal,yin,癸,water,yin,produces,true,食神,Eating God
+壬,water,yang,甲,wood,yang,produces,true,食神,Eating God
+壬,water,yang,乙,wood,yin,produces,false,伤官,Hurting Officer
+壬,water,yang,丙,fire,yang,controls,true,偏财,Indirect Wealth
+壬,water,yang,丁,fire,yin,controls,false,正财,Direct Wealth
+壬,water,yang,戊,earth,yang,controlled_by,true,七杀,Seven Killings
+壬,water,yang,己,earth,yin,controlled_by,false,正官,Direct Officer
+壬,water,yang,庚,metal,yang,produced_by,true,偏印,Indirect Resource
+壬,water,yang,辛,metal,yin,produced_by,false,正印,Direct Resource
+壬,water,yang,壬,water,yang,same,true,比肩,Friend
+壬,water,yang,癸,water,yin,same,false,劫财,Rob Wealth
+癸,water,yin,甲,wood,yang,produces,false,伤官,Hurting Officer
+癸,water,yin,乙,wood,yin,produces,true,食神,Eating God
+癸,water,yin,丙,fire,yang,controls,false,正财,Direct Wealth
+癸,water,yin,丁,fire,yin,controls,true,偏财,Indirect Wealth
+癸,water,yin,戊,earth,yang,controlled_by,false,正官,Direct Officer
+癸,water,yin,己,earth,yin,controlled_by,true,七杀,Seven Killings
+癸,water,yin,庚,metal,yang,produced_by,false,正印,Direct Resource
+癸,water,yin,辛,metal,yin,produced_by,true,偏印,Indirect Resource
+癸,water,yin,壬,water,yang,same,false,劫财,Rob Wealth
+癸,water,yin,癸,water,yin,same,true,比肩,Friend
