@@ -1,2 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://prcrecluse.github.io/fatepal/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://prcrecluse.github.io/fatepal/</loc></url>
+<url><loc>https://prcrecluse.github.io/fatepal/data/</loc></url>
+<url><loc>https://prcrecluse.github.io/fatepal/zh-cn/data/</loc></url>
+<url><loc>https://prcrecluse.github.io/fatepal/zh-tw/data/</loc></url>
+<url><loc>https://prcrecluse.github.io/fatepal/data/four-pillars/</loc></url>
+<url><loc>https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/</loc></url>
+<url><loc>https://prcrecluse.github.io/fatepal/zh-tw/data/four-pillars/</loc></url>
+</urlset>

@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八字、紫微与西占的 168 组对照数据 · FatePal</title><meta name="description" content="用 168 组样例对照八字、紫微斗数和西洋占星。每组只改一个时间或地点参数，记录 18 个字段里哪些改变、哪些不变。可下载 JSONL 或 Parquet 复核。"><link rel="canonical" href="https://prcrecluse.github.io/fatepal/zh-cn/data/">
+<link rel="alternate" hreflang="en" href="https://prcrecluse.github.io/fatepal/data/">
+<link rel="alternate" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/data/">
+<link rel="alternate" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/data/">
+<link rel="alternate" hreflang="x-default" href="https://prcrecluse.github.io/fatepal/data/">
+<link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/zh-cn/data/index.md">
+<link rel="alternate" type="application/x-ndjson" href="https://prcrecluse.github.io/fatepal/pairs.jsonl">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FatePal"><meta property="og:url" content="https://prcrecluse.github.io/fatepal/zh-cn/data/">
+<meta property="og:title" content="八字、紫微与西占的 168 组对照数据 · FatePal"><meta property="og:description" content="用 168 组样例对照八字、紫微斗数和西洋占星。每组只改一个时间或地点参数，记录 18 个字段里哪些改变、哪些不变。可下载 JSONL 或 Parquet 复核。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://prcrecluse.github.io/fatepal/zh-cn/data/#page","name":"八字、紫微与西占的 168 组对照数据 · FatePal","url":"https://prcrecluse.github.io/fatepal/zh-cn/data/","description":"用 168 组样例对照八字、紫微斗数和西洋占星。每组只改一个时间或地点参数，记录 18 个字段里哪些改变、哪些不变。可下载 JSONL 或 Parquet 复核。","inLanguage":"zh-CN","mainEntity":{"@id":"https://prcrecluse.github.io/fatepal/data/#dataset"}},{"@type":"Dataset","@id":"https://prcrecluse.github.io/fatepal/data/#dataset","name":"FatePal Chart Pairs","description":"用 168 组样例对照八字、紫微斗数和西洋占星。每组只改一个时间或地点参数，记录 18 个字段里哪些改变、哪些不变。可下载 JSONL 或 Parquet 复核。","url":"https://prcrecluse.github.io/fatepal/zh-cn/data/","version":"1.0.0","alternateName":"八字、紫微与西占的 168 组对照数据","license":"https://creativecommons.org/licenses/by/4.0/","datePublished":"2026-12-28","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"isBasedOn":"https://github.com/PRCrecluse/fatepal/blob/v1.0.0/data/README.md","inLanguage":["zh","en"],"keywords":["BaZi","Zi Wei Dou Shu","Western astrology","time zones","synthetic data"],"variableMeasured":["instant","baziClock","pillars","day","hour","ziweiClock","ziweiDate","lifeBranch","lifeStars","bodyBranch","sun","moon","ascendant","ascendantSign","midheaven","baziMatches","ziweiMatches","westernMatches"],"distribution":[{"@type":"DataDownload","name":"pairs.jsonl","contentUrl":"https://prcrecluse.github.io/fatepal/pairs.jsonl","encodingFormat":"application/x-ndjson"},{"@type":"DataDownload","name":"pairs.parquet","contentUrl":"https://prcrecluse.github.io/fatepal/pairs.parquet","encodingFormat":"application/vnd.apache.parquet"}]}]}</script>
+<style>:root {
+  --paper: #f8f7f2;
+  --sheet: #fffefb;
+  --ink: #143f35;
+  --muted: #47645b;
+  --gold: #875b24;
+  --line: #d6dcd2;
+  --light: #e9efe7;
+  --sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft JhengHei', Arial,
+    sans-serif;
+  --serif: Georgia, 'Songti SC', 'Songti TC', serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.55 var(--sans);
+  scroll-padding-top: 24px;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+body {
+  min-width: 0;
+}
+header,
+.wrap,
+footer {
+  width: min(1140px, 92%);
+  margin: auto;
+}
+a {
+  color: #1b604f;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+  text-decoration-color: #779388;
+}
+a:hover {
+  color: #805123;
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 3px solid #a0692a;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.skip {
+  position: absolute;
+  top: -200px;
+  padding: 12px;
+  background: white;
+  z-index: 4;
+}
+.skip:focus {
+  top: 0;
+}
+header,
+.brand,
+nav,
+.choices,
+.files,
+.tools,
+.cta,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+header,
+footer {
+  justify-content: space-between;
+  min-height: 74px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+header .brand {
+  gap: 9px;
+  text-decoration: none;
+  font: 700 27px/1 var(--serif);
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+header .brand {
+  flex-wrap: nowrap;
+}
+header svg {
+  width: 35px;
+  height: 35px;
+}
+header a,
+nav a {
+  text-decoration: none;
+}
+nav a:hover,
+nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+[aria-current] {
+  font-weight: 650;
+  color: var(--ink);
+}
+header nav {
+  gap: 24px;
+}
+.choices {
+  gap: 13px;
+}
+nav {
+  font-size: 14px;
+}
+main {
+  margin: 30px auto 0;
+}
+.crumb {
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.crumb a {
+  color: var(--muted);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(32px, 5.6vw, 82px);
+  align-items: center;
+  margin: 28px 0 46px;
+}
+.eyebrow,
+.num {
+  font: 650 11px/1.5 var(--sans);
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3 {
+  font: 400 clamp(38px, 4.2vw, 56px)/1.08 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1 {
+  margin: 9px 0 18px;
+}
+h2 {
+  font-size: clamp(27px, 3vw, 35px);
+  margin: 8px 0 12px;
+}
+h3 {
+  font-size: 24px;
+  line-height: 1.24;
+  margin: 8px 0;
+}
+:lang(zh) :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.34;
+  font-weight: 550;
+}
+:lang(zh) h1 {
+  font-size: clamp(31px, 3.8vw, 48px);
+}
+:lang(zh) h2 {
+  font-size: clamp(25px, 2.6vw, 33px);
+}
+:lang(zh) h3 {
+  font-size: 21px;
+}
+:lang(zh) p {
+  line-height: 1.8;
+}
+p {
+  color: #304e46;
+  line-height: 1.66;
+  max-width: 76ch;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.62;
+}
+.files {
+  margin: 23px 0 13px;
+  gap: 10px;
+  font-size: 14px;
+}
+.files a,
+a.button,
+.tools button {
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #b9c7bd;
+  background: var(--sheet);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 550;
+}
+.files a:first-child,
+a.button {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.files a:hover,
+a.button:hover,
+.tools button:hover {
+  background: var(--light);
+  color: var(--ink);
+}
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.figure {
+  align-self: stretch;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.figure h2 {
+  font: 600 15px/1.45 var(--sans);
+  letter-spacing: 0;
+  margin: 0 0 2px;
+}
+.figure table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: separate;
+  border-spacing: 3px;
+  margin: 9px -3px 6px;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.figure th {
+  font-weight: 500;
+  padding: 1px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.figure th:first-child {
+  width: 36%;
+  text-align: left;
+}
+.figure tbody th {
+  font-size: 13px;
+  color: var(--ink);
+}
+.figure td {
+  font-weight: 550;
+  color: #143e34;
+  border-radius: 4px;
+  padding: 4px 0;
+  background: #f2f3ee;
+}
+.figure .mid {
+  background: #bad9c5;
+}
+.figure .high {
+  background: #27644f;
+  color: white;
+}
+.figure .low {
+  background: #e0ece1;
+}
+.figure tr:hover th {
+  font-weight: 650;
+}
+.figure .legend {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.bar {
+  height: 13px;
+  background: #e9ede7;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: #33735c;
+}
+.bar .review {
+  background: #af7636;
+}
+.figure table.barlist th {
+  width: 46%;
+}
+.figure table.barlist td {
+  padding: 4px 0;
+  background: transparent;
+}
+.barlist td:last-child {
+  width: 9%;
+  text-align: right;
+}
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+section {
+  margin-block: 42px;
+}
+.row {
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 13px;
+}
+.row h2 {
+  margin: 0;
+}
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding-block: 13px;
+  font-size: 14px;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+}
+article {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+article p {
+  font-size: 15px;
+  flex-grow: 1;
+}
+article:target,
+:is(section, aside):target h2,
+tr:target {
+  background: #f8edce;
+}
+.cta {
+  gap: 16px;
+  font-size: 13px;
+  margin-top: 13px;
+}
+.cta a {
+  font-weight: 500;
+}
+code,
+pre,
+.mono {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+pre {
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.65;
+  padding: 20px;
+  background: #143e34;
+  border-radius: 10px;
+  color: #faf9f2;
+  margin-block: 18px;
+}
+code {
+  font-size: 0.93em;
+}
+.info {
+  max-width: 860px;
+}
+.info p + p {
+  margin-top: 12px;
+}
+.tools {
+  margin: 18px 0 12px;
+  gap: 10px;
+  font-size: 14px;
+}
+.tools label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tools label:first-child {
+  flex: auto;
+  min-width: 0;
+}
+.tools input,
+.tools select,
+.tools button {
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #bbcabf;
+  background: var(--sheet);
+  border-radius: 7px;
+  padding: 9px 12px;
+  color: var(--ink);
+  height: 41px;
+  max-width: 100%;
+  min-width: 0;
+}
+.tools button,
+.tools output {
+  align-self: end;
+}
+.tools output {
+  font-variant-numeric: tabular-nums;
+  line-height: 41px;
+  padding: 0 2px;
+  min-width: 66px;
+  text-align: right;
+}
+.scroll {
+  max-height: 540px;
+  overflow: auto;
+  scroll-padding-top: 54px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+}
+.records {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 720px;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+.records :is(td, th) {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e4e8df;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.records thead th {
+  background: var(--light);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  vertical-align: middle;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.records th:first-child {
+  white-space: nowrap;
+}
+.records tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--sheet);
+  font-weight: 550;
+  box-shadow: 1px 0 #e4e8df;
+}
+.records thead th:first-child {
+  left: 0;
+  z-index: 2;
+}
+.records tbody tr:is(:target, :hover) > * {
+  background: #f7f1df;
+}
+.records .mono {
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.records .wide {
+  min-width: 145px;
+}
+.records .raw {
+  min-width: 190px;
+}
+.records .sm {
+  font-size: 12px;
+  line-height: 1.75;
+}
+.records .nobr {
+  white-space: nowrap;
+}
+.records td small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.cite {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 26px 0;
+  margin-bottom: 26px;
+}
+.hash {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+footer {
+  align-items: center;
+  border-bottom: 0;
+  padding-bottom: 26px;
+}
+footer small {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 940px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .figure {
+    padding: 16px;
+  }
+  .notes {
+    column-gap: 28px;
+  }
+  header nav {
+    gap: 13px;
+  }
+  .files a {
+    padding: 9px 11px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+}
+@media (max-width: 780px) {
+  header {
+    padding-block: 14px;
+    gap: 12px;
+  }
+  header nav.choices {
+    width: auto;
+    order: 2;
+  }
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  header .brand {
+    font-size: 24px;
+  }
+  header svg {
+    width: 29px;
+    height: 29px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    margin: 18px 0 28px;
+    gap: 22px;
+  }
+  .notes {
+    grid-template-columns: 1fr;
+  }
+  .tools label:first-child {
+    flex-basis: 100%;
+  }
+  .tools label {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1;
+  }
+  .tools input {
+    width: 100%;
+  }
+  .wrap,
+  .figure,
+  .hero > div,
+  .notes article {
+    min-width: 0;
+  }
+  .files {
+    margin-top: 15px;
+  }
+  .quick {
+    gap: 8px 14px;
+  }
+  section {
+    margin-block: 29px;
+  }
+  main {
+    margin-top: 20px;
+  }
+  h1 {
+    margin: 6px 0 13px;
+  }
+  article {
+    padding-block: 18px;
+  }
+  .records td,
+  .records th {
+    padding: 8px;
+  }
+  .choices {
+    font-size: 12px;
+  }
+  .figure {
+    padding: 15px;
+  }
+  .hero h1 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 450px) {
+  .tools output {
+    text-align: left;
+  }
+  .tools label,
+  .tools label:first-child {
+    flex: auto;
+    flex-basis: 100%;
+  }
+  .files,
+  .tools {
+    gap: 7px;
+  }
+  .files a {
+    font-size: 13px;
+  }
+  .figure th:first-child {
+    width: 35%;
+  }
+  .figure tbody th {
+    font-size: 12px;
+  }
+  .figure th,
+  .figure .legend {
+    font-size: 11px;
+  }
+  header nav {
+    font-size: 12px;
+    gap: 9px;
+  }
+  header .choices {
+    gap: 8px;
+  }
+  header .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .figure {
+    padding: 13px;
+  }
+  .figure td {
+    font-size: 12px;
+  }
+  .records {
+    font-size: 12px;
+  }
+  .row {
+    gap: 6px;
+  }
+  .cta {
+    gap: 8px 11px;
+  }
+}
+@media print {
+  .tools,
+  header nav,
+  .quick,
+  footer,
+  .files,
+  .skip {
+    display: none;
+  }
+  .hero,
+  .notes {
+    display: block;
+  }
+  .scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .records {
+    min-width: 0;
+    font-size: 9px;
+  }
+  .records :is(td, th) {
+    padding: 3px;
+    position: static !important;
+  }
+  tr,
+  article,
+  .figure {
+    break-inside: avoid;
+  }
+  pre {
+    overflow: visible;
+    white-space: pre-wrap;
+    color: black;
+  }
+  .records .raw,
+  .records .wide {
+    min-width: 0;
+  }
+  .records .mono {
+    font-size: 9px;
+  }
+  .figure td {
+    color: black !important;
+  }
+  a {
+    text-decoration: none;
+    color: black;
+  }
+}
+</style></head>
+<body><a class="skip" href="#records">全部记录</a><header><a href="https://prcrecluse.github.io/fatepal/#lang=zh-CN" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="17"/><path d="M20 1Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="#b58a46" stroke="none"/><circle cx="20" cy="20" r="11"/></svg>FatePal</a>
+<nav><a href="https://prcrecluse.github.io/fatepal/#lang=zh-CN">排盘实验室 ↗</a> <a href="https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/">四柱校验</a> <a href="https://github.com/PRCrecluse/fatepal">GitHub ↗</a></nav>
+<nav class="choices" aria-label="简体中文"><a href="https://prcrecluse.github.io/fatepal/data/" hreflang="en" lang="en">English</a> <a href="https://prcrecluse.github.io/fatepal/zh-cn/data/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文</a> <a href="https://prcrecluse.github.io/fatepal/zh-tw/data/" hreflang="zh-TW" lang="zh-TW">繁體中文</a></nav></header>
+<div class="wrap">
+<main><div class="crumb"><a href="https://fatepal.ai/developers">开发者工具</a><span>/</span>三盘对照数据</div>
+<div class="hero"><div><div class="eyebrow">FatePal Chart Pairs &nbsp; / &nbsp; v1.0.0</div>
+<h1>八字、紫微与西占的 168 组对照数据</h1><p class="lead">用 168 组样例对照八字、紫微斗数和西洋占星。每组只改一个时间或地点参数，记录 18 个字段里哪些改变、哪些不变。可下载 JSONL 或 Parquet 复核。</p>
+<div class="files"><a href="https://prcrecluse.github.io/fatepal/pairs.jsonl" download>下载 JSONL ↓</a> <a href="https://prcrecluse.github.io/fatepal/pairs.parquet" download>Parquet ↓</a> <a href="https://prcrecluse.github.io/fatepal/zh-cn/data/index.md">Markdown ↗</a></div>
+<div class="meta">2026-12-28 &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; · &nbsp; <a href="#citation">引用</a></div></div>
+<aside class="figure" id="overview"><h2>每个字段有几组发生了变化？</h2><table aria-label="每个字段有几组发生了变化？"><thead><tr><th scope="col">实验</th><th scope="col">日柱</th><th scope="col">时柱</th><th scope="col">上升星座</th><th scope="col">天顶</th></tr></thead>
+ <tbody><tr><th scope="row"><a href="#FPX-001-note">换日</a></th><td class="high">24</td><td class="">0</td><td class="">0</td><td class="">0</td></tr><tr><th scope="row"><a href="#FPX-025-note">真太阳时</a></th><td class="">0</td><td class="mid">14</td><td class="">0</td><td class="">0</td></tr><tr><th scope="row"><a href="#FPX-049-note">时钟回拨</a></th><td class="">0</td><td class="">0</td><td class="low">7</td><td class="high">24</td></tr><tr><th scope="row"><a href="#FPX-073-note">时辰边界</a></th><td class="">0</td><td class="high">24</td><td class="">0</td><td class="high">24</td></tr><tr><th scope="row"><a href="#FPX-099-note">相差 15 分钟</a></th><td class="">0</td><td class="">0</td><td class="low">5</td><td class="high">24</td></tr><tr><th scope="row"><a href="#FPX-121-note">纬度</a></th><td class="">0</td><td class="">0</td><td class="mid">12</td><td class="">0</td></tr><tr><th scope="row"><a href="#FPX-145-note">经度</a></th><td class="">0</td><td class="">0</td><td class="mid">13</td><td class="high">24</td></tr></tbody></table><p class="legend">每行 24 组，数字是该项发生变化的组数。</p></aside></div>
+<nav class="quick"><a href="#examples">逐例说明</a> <a href="#records">全部记录 (168)</a> <a href="#fields">来源与字段</a> <a href="#reproduce">Python 复现示例</a> <a href="#citation">引用</a></nav>
+<section id="examples"><div class="row"><h2>从样例读懂差异</h2></div><p>每组 24 对，刻意选了多种临界情形。统计只描述本测试集中的软件行为。参考结果由同一批引擎生成，复现成功不能独立证明算法准确性、现实发生频率或预测能力。</p><div class="notes"><article id="FPX-001-note"><a class="num" href="#FPX-001-note">FPX-001</a><h3>晚上十一点以后，日柱算哪一天？</h3><p>2024 年 2 月 29 日 23:55，东八区。原本到午夜才换日，日柱是癸亥。改为 23 点换日，日柱变成甲子，紫微安星日期也移到 3 月 1 日。这套算法排出的时柱始终是甲子。时刻和坐标都没变，上升点黄经同为 237.9188°。</p><div class="cta"><a href="#FPX-001">定位记录</a> <a href="https://prcrecluse.github.io/fatepal/#case=FPX-001&amp;lang=zh-CN">打开对照 ↗</a> <a href="https://fatepal.ai/learn/calendar/zi-hour-rollover">计算方法 ↗</a></div></article><article id="FPX-025-note"><a class="num" href="#FPX-025-note">FPX-025</a><h3>凌晨 1:04 为什么又回到子时？</h3><p>地点在东经 115°，比东八区的标准经线偏西 5°，经度项先减 20 分钟。再计入当天的均时差，真太阳时为 00:31:26，时柱由癸丑变为壬子。原始钟表时间只校正一次。</p><div class="cta"><a href="#FPX-025">定位记录</a> <a href="https://prcrecluse.github.io/fatepal/#case=FPX-025&amp;lang=zh-CN">打开对照 ↗</a> <a href="https://fatepal.ai/learn/calendar/mean-apparent-solar-time">计算方法 ↗</a></div></article><article id="FPX-049-note"><a class="num" href="#FPX-049-note">FPX-049</a><h3>同一天怎么会有两个凌晨 1:30？</h3><p>纽约在 2021 年 11 月 7 日回拨时钟，两个 01:30 对应 05:30 和 06:30 UTC。上升点黄经从 152.4349° 变为 164.2864°。豪勋爵岛的 FPX-065 却只相隔 30 分钟。未确认原始记录的时差前，请保留两个候选时刻。</p><div class="cta"><a href="#FPX-049">定位记录</a> <a href="https://prcrecluse.github.io/fatepal/#case=FPX-049&amp;lang=zh-CN">打开对照 ↗</a> <a href="https://fatepal.ai/learn/calendar/birth-time-zone-conversion">计算方法 ↗</a></div></article><article id="FPX-073-note"><a class="num" href="#FPX-073-note">FPX-073</a><h3>只差一分钟，时柱就会变吗？</h3><p>闰日这组样例里，00:59 还是壬子时，01:00 已是癸丑时。两次排盘的日柱没变，变的是时辰。这个分组专门挑了 24 组跨过时辰边界的时刻。</p><div class="cta"><a href="#FPX-073">定位记录</a> <a href="https://prcrecluse.github.io/fatepal/#case=FPX-073&amp;lang=zh-CN">打开对照 ↗</a> <a href="https://fatepal.ai/learn/bazi-basics/hour-pillar">计算方法 ↗</a></div></article><article id="FPX-099-note"><a class="num" href="#FPX-099-note">FPX-099</a><h3>相差 15 分钟，上升星座一定会变吗？</h3><p>2004 年 2 月 29 日，东经 120°、北纬 30.25°。时间从 02:22 移到 02:37，上升点从 268.8755° 移到 272.3361°，越过 270°，由射手进入摩羯。这 24 组里度数都变了，只有 5 组跨过星座分界。</p><div class="cta"><a href="#FPX-099">定位记录</a> <a href="https://prcrecluse.github.io/fatepal/#case=FPX-099&amp;lang=zh-CN">打开对照 ↗</a> <a href="https://fatepal.ai/learn/ascendant-birth-time">计算方法 ↗</a></div></article><article id="FPX-121-note"><a class="num" href="#FPX-121-note">FPX-121</a><h3>只改纬度，天顶会跟着移动吗？</h3><p>固定时刻和经度，从北纬 10° 移到北纬 45°，当地地平线改变，上升点黄经从 250.0475° 变成 234.7556°。在这套地心计算中，两地的天顶黄经都是 161.0221°。</p><div class="cta"><a href="#FPX-121">定位记录</a> <a href="https://prcrecluse.github.io/fatepal/#case=FPX-121&amp;lang=zh-CN">打开对照 ↗</a> <a href="https://fatepal.ai/learn/ascendant-birth-time">计算方法 ↗</a></div></article><article id="FPX-145-note"><a class="num" href="#FPX-145-note">FPX-145</a><h3>经度差 15°，天顶黄经也差 15° 吗？</h3><p>钟表时间、时差和纬度都固定，从东经 111° 到 126°，天顶黄经从 149.1038° 变为 165.0474°。地方恒星角和黄经的参考平面不同。太阳和月亮的地心黄经保持不变。</p><div class="cta"><a href="#FPX-145">定位记录</a> <a href="https://prcrecluse.github.io/fatepal/#case=FPX-145&amp;lang=zh-CN">打开对照 ↗</a> <a href="https://fatepal.ai/learn/midheaven-longitude">计算方法 ↗</a></div></article></div></section>
+<section id="records"><h2>全部记录 · 168</h2><p>点编号打开两张盘。字段筛选只保留该字段发生变化的记录。</p>
+<form hidden class="tools" id="filter" autocomplete="off" role="search" aria-label="筛选记录">
+<label>搜索表格<input name="search" type="search" placeholder="FPX-099, America/New_York, 2004"></label>
+<label>分类<select name="category"><option value="">全部</option><option value="rollover">换日</option><option value="solar">真太阳时</option><option value="fold">时钟回拨</option><option value="hour">时辰边界</option><option value="minutes">相差 15 分钟</option><option value="latitude">纬度</option><option value="longitude">经度</option></select></label> <label>变化字段<select name="field"><option value="">全部</option><option value="instant">instant</option><option value="baziClock">baziClock</option><option value="pillars">pillars</option><option value="day">day</option><option value="hour">hour</option><option value="ziweiClock">ziweiClock</option><option value="ziweiDate">ziweiDate</option><option value="lifeBranch">lifeBranch</option><option value="lifeStars">lifeStars</option><option value="bodyBranch">bodyBranch</option><option value="sun">sun</option><option value="moon">moon</option><option value="ascendant">ascendant</option><option value="ascendantSign">ascendantSign</option><option value="midheaven">midheaven</option><option value="baziMatches">baziMatches</option><option value="ziweiMatches">ziweiMatches</option><option value="westernMatches">westernMatches</option></select></label>
+<button type="reset">重置</button><output id="counter" aria-live="polite">168 / 168</output></form>
+<p id="empty" hidden>没有匹配记录，请调整筛选条件。</p>
+<div class="scroll" id="scroll" tabindex="0" role="region" aria-label="全部记录"><table class="records" aria-label="全部记录"><thead><tr><th scope="col">ID</th><th scope="col">分类</th><th scope="col">日期与 A 时间</th><th scope="col">输入 A → B</th><th scope="col">变化字段</th></tr></thead><tbody><tr id="FPX-001" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-001&amp;lang=zh-CN">FPX-001</a> <a href="#FPX-001" aria-label="FPX-001 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2024-02-29 23:55</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-002" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-002&amp;lang=zh-CN">FPX-002</a> <a href="#FPX-002" aria-label="FPX-002 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2000-02-29 23:08</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-003" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-003&amp;lang=zh-CN">FPX-003</a> <a href="#FPX-003" aria-label="FPX-003 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2004-02-29 23:21</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-004" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-004&amp;lang=zh-CN">FPX-004</a> <a href="#FPX-004" aria-label="FPX-004 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2020-02-29 23:34</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-005" data-category="rollover" data-tags="pillars day ziweiDate lifeStars ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-005&amp;lang=zh-CN">FPX-005</a> <a href="#FPX-005" aria-label="FPX-005 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2003-05-06 23:47</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, ziweiMatches</td></tr>
+<tr id="FPX-006" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-006&amp;lang=zh-CN">FPX-006</a> <a href="#FPX-006" aria-label="FPX-006 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2004-06-07 23:00</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-007" data-category="rollover" data-tags="pillars day ziweiDate lifeStars ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-007&amp;lang=zh-CN">FPX-007</a> <a href="#FPX-007" aria-label="FPX-007 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2005-07-08 23:13</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, ziweiMatches</td></tr>
+<tr id="FPX-008" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-008&amp;lang=zh-CN">FPX-008</a> <a href="#FPX-008" aria-label="FPX-008 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2006-08-09 23:26</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-009" data-category="rollover" data-tags="pillars day ziweiDate lifeBranch lifeStars bodyBranch baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-009&amp;lang=zh-CN">FPX-009</a> <a href="#FPX-009" aria-label="FPX-009 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2007-09-10 23:39</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeBranch, lifeStars, bodyBranch, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-010" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-010&amp;lang=zh-CN">FPX-010</a> <a href="#FPX-010" aria-label="FPX-010 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2008-10-11 23:52</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-011" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-011&amp;lang=zh-CN">FPX-011</a> <a href="#FPX-011" aria-label="FPX-011 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2009-11-12 23:05</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-012" data-category="rollover" data-tags="pillars day ziweiDate lifeStars ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-012&amp;lang=zh-CN">FPX-012</a> <a href="#FPX-012" aria-label="FPX-012 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2010-12-13 23:18</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, ziweiMatches</td></tr>
+<tr id="FPX-013" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-013&amp;lang=zh-CN">FPX-013</a> <a href="#FPX-013" aria-label="FPX-013 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2011-01-14 23:31</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-014" data-category="rollover" data-tags="pillars day ziweiDate lifeStars ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-014&amp;lang=zh-CN">FPX-014</a> <a href="#FPX-014" aria-label="FPX-014 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2012-02-15 23:44</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, ziweiMatches</td></tr>
+<tr id="FPX-015" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-015&amp;lang=zh-CN">FPX-015</a> <a href="#FPX-015" aria-label="FPX-015 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2013-03-16 23:57</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-016" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-016&amp;lang=zh-CN">FPX-016</a> <a href="#FPX-016" aria-label="FPX-016 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2014-04-17 23:10</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-017" data-category="rollover" data-tags="pillars day ziweiDate lifeStars ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-017&amp;lang=zh-CN">FPX-017</a> <a href="#FPX-017" aria-label="FPX-017 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2015-05-18 23:23</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, ziweiMatches</td></tr>
+<tr id="FPX-018" data-category="rollover" data-tags="pillars day ziweiDate lifeStars ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-018&amp;lang=zh-CN">FPX-018</a> <a href="#FPX-018" aria-label="FPX-018 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2016-06-19 23:36</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, ziweiMatches</td></tr>
+<tr id="FPX-019" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-019&amp;lang=zh-CN">FPX-019</a> <a href="#FPX-019" aria-label="FPX-019 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2017-07-20 23:49</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-020" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-020&amp;lang=zh-CN">FPX-020</a> <a href="#FPX-020" aria-label="FPX-020 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2018-08-02 23:02</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-021" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-021&amp;lang=zh-CN">FPX-021</a> <a href="#FPX-021" aria-label="FPX-021 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2019-09-03 23:15</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-022" data-category="rollover" data-tags="pillars day ziweiDate baziMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-022&amp;lang=zh-CN">FPX-022</a> <a href="#FPX-022" aria-label="FPX-022 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2020-10-04 23:28</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, baziMatches</td></tr>
+<tr id="FPX-023" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-023&amp;lang=zh-CN">FPX-023</a> <a href="#FPX-023" aria-label="FPX-023 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2021-11-05 23:41</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-024" data-category="rollover" data-tags="pillars day ziweiDate lifeStars baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-024&amp;lang=zh-CN">FPX-024</a> <a href="#FPX-024" aria-label="FPX-024 permalink">#</a></th><td>换日<small>rollover</small></td><td class="wide">2022-12-06 23:54</td><td class="nobr">midnight<small>true → false</small></td><td class="sm">pillars, day, ziweiDate, lifeStars, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-025" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch bodyBranch ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-025&amp;lang=zh-CN">FPX-025</a> <a href="#FPX-025" aria-label="FPX-025 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2024-02-29 01:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, bodyBranch, ziweiMatches</td></tr>
+<tr id="FPX-026" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-026&amp;lang=zh-CN">FPX-026</a> <a href="#FPX-026" aria-label="FPX-026 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2000-02-29 03:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-027" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-027&amp;lang=zh-CN">FPX-027</a> <a href="#FPX-027" aria-label="FPX-027 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2004-02-29 05:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-028" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-028&amp;lang=zh-CN">FPX-028</a> <a href="#FPX-028" aria-label="FPX-028 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2020-02-29 07:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-029" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-029&amp;lang=zh-CN">FPX-029</a> <a href="#FPX-029" aria-label="FPX-029 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2003-05-06 09:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-030" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-030&amp;lang=zh-CN">FPX-030</a> <a href="#FPX-030" aria-label="FPX-030 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2004-06-07 11:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, ziweiMatches</td></tr>
+<tr id="FPX-031" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch bodyBranch baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-031&amp;lang=zh-CN">FPX-031</a> <a href="#FPX-031" aria-label="FPX-031 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2005-07-08 13:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, bodyBranch, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-032" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-032&amp;lang=zh-CN">FPX-032</a> <a href="#FPX-032" aria-label="FPX-032 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2006-08-09 15:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-033" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-033&amp;lang=zh-CN">FPX-033</a> <a href="#FPX-033" aria-label="FPX-033 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2007-09-10 17:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, ziweiMatches</td></tr>
+<tr id="FPX-034" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-034&amp;lang=zh-CN">FPX-034</a> <a href="#FPX-034" aria-label="FPX-034 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2008-10-11 19:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, ziweiMatches</td></tr>
+<tr id="FPX-035" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-035&amp;lang=zh-CN">FPX-035</a> <a href="#FPX-035" aria-label="FPX-035 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2009-11-12 21:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-036" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-036&amp;lang=zh-CN">FPX-036</a> <a href="#FPX-036" aria-label="FPX-036 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2010-12-13 23:04</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, ziweiMatches</td></tr>
+<tr id="FPX-037" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-037&amp;lang=zh-CN">FPX-037</a> <a href="#FPX-037" aria-label="FPX-037 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2011-01-14 01:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-038" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-038&amp;lang=zh-CN">FPX-038</a> <a href="#FPX-038" aria-label="FPX-038 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2012-02-15 03:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-039" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-039&amp;lang=zh-CN">FPX-039</a> <a href="#FPX-039" aria-label="FPX-039 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2013-03-16 05:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, ziweiMatches</td></tr>
+<tr id="FPX-040" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-040&amp;lang=zh-CN">FPX-040</a> <a href="#FPX-040" aria-label="FPX-040 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2014-04-17 07:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, ziweiMatches</td></tr>
+<tr id="FPX-041" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-041&amp;lang=zh-CN">FPX-041</a> <a href="#FPX-041" aria-label="FPX-041 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2015-05-18 09:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-042" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-042&amp;lang=zh-CN">FPX-042</a> <a href="#FPX-042" aria-label="FPX-042 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2016-06-19 11:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, ziweiMatches</td></tr>
+<tr id="FPX-043" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-043&amp;lang=zh-CN">FPX-043</a> <a href="#FPX-043" aria-label="FPX-043 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2017-07-20 13:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-044" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-044&amp;lang=zh-CN">FPX-044</a> <a href="#FPX-044" aria-label="FPX-044 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2018-08-02 15:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-045" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-045&amp;lang=zh-CN">FPX-045</a> <a href="#FPX-045" aria-label="FPX-045 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2019-09-03 17:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-046" data-category="solar" data-tags="baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-046&amp;lang=zh-CN">FPX-046</a> <a href="#FPX-046" aria-label="FPX-046 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2020-10-04 19:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-047" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-047&amp;lang=zh-CN">FPX-047</a> <a href="#FPX-047" aria-label="FPX-047 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2021-11-05 21:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-048" data-category="solar" data-tags="baziClock ziweiClock"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-048&amp;lang=zh-CN">FPX-048</a> <a href="#FPX-048" aria-label="FPX-048 permalink">#</a></th><td>真太阳时<small>solar</small></td><td class="wide">2022-12-06 23:32</td><td class="nobr">solar<small>false → true</small></td><td class="sm">baziClock, ziweiClock</td></tr>
+<tr id="FPX-049" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-049&amp;lang=zh-CN">FPX-049</a> <a href="#FPX-049" aria-label="FPX-049 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2021-11-07 01:30<small>America/New_York</small></td><td class="nobr">offset<small>-4 → -5</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-050" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-050&amp;lang=zh-CN">FPX-050</a> <a href="#FPX-050" aria-label="FPX-050 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2022-11-06 01:30<small>America/New_York</small></td><td class="nobr">offset<small>-4 → -5</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-051" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-051&amp;lang=zh-CN">FPX-051</a> <a href="#FPX-051" aria-label="FPX-051 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2023-11-05 01:30<small>America/New_York</small></td><td class="nobr">offset<small>-4 → -5</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-052" data-category="fold" data-tags="instant sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-052&amp;lang=zh-CN">FPX-052</a> <a href="#FPX-052" aria-label="FPX-052 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2024-11-03 01:30<small>America/New_York</small></td><td class="nobr">offset<small>-4 → -5</small></td><td class="sm">instant, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-053" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-053&amp;lang=zh-CN">FPX-053</a> <a href="#FPX-053" aria-label="FPX-053 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2021-11-07 01:30<small>America/Los_Angeles</small></td><td class="nobr">offset<small>-7 → -8</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-054" data-category="fold" data-tags="instant sun moon ascendant midheaven westernMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-054&amp;lang=zh-CN">FPX-054</a> <a href="#FPX-054" aria-label="FPX-054 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2022-11-06 01:30<small>America/Los_Angeles</small></td><td class="nobr">offset<small>-7 → -8</small></td><td class="sm">instant, sun, moon, ascendant, midheaven, westernMatches</td></tr>
+<tr id="FPX-055" data-category="fold" data-tags="instant sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-055&amp;lang=zh-CN">FPX-055</a> <a href="#FPX-055" aria-label="FPX-055 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2023-11-05 01:30<small>America/Los_Angeles</small></td><td class="nobr">offset<small>-7 → -8</small></td><td class="sm">instant, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-056" data-category="fold" data-tags="instant sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-056&amp;lang=zh-CN">FPX-056</a> <a href="#FPX-056" aria-label="FPX-056 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2024-11-03 01:30<small>America/Los_Angeles</small></td><td class="nobr">offset<small>-7 → -8</small></td><td class="sm">instant, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-057" data-category="fold" data-tags="instant sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-057&amp;lang=zh-CN">FPX-057</a> <a href="#FPX-057" aria-label="FPX-057 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2021-10-31 01:30<small>Europe/London</small></td><td class="nobr">offset<small>1 → 0</small></td><td class="sm">instant, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-058" data-category="fold" data-tags="instant sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-058&amp;lang=zh-CN">FPX-058</a> <a href="#FPX-058" aria-label="FPX-058 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2022-10-30 01:30<small>Europe/London</small></td><td class="nobr">offset<small>1 → 0</small></td><td class="sm">instant, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-059" data-category="fold" data-tags="instant sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-059&amp;lang=zh-CN">FPX-059</a> <a href="#FPX-059" aria-label="FPX-059 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2023-10-29 01:30<small>Europe/London</small></td><td class="nobr">offset<small>1 → 0</small></td><td class="sm">instant, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-060" data-category="fold" data-tags="instant sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-060&amp;lang=zh-CN">FPX-060</a> <a href="#FPX-060" aria-label="FPX-060 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2024-10-27 01:30<small>Europe/London</small></td><td class="nobr">offset<small>1 → 0</small></td><td class="sm">instant, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-061" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-061&amp;lang=zh-CN">FPX-061</a> <a href="#FPX-061" aria-label="FPX-061 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2021-10-31 02:30<small>Europe/Berlin</small></td><td class="nobr">offset<small>2 → 1</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-062" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-062&amp;lang=zh-CN">FPX-062</a> <a href="#FPX-062" aria-label="FPX-062 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2022-10-30 02:30<small>Europe/Berlin</small></td><td class="nobr">offset<small>2 → 1</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-063" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-063&amp;lang=zh-CN">FPX-063</a> <a href="#FPX-063" aria-label="FPX-063 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2023-10-29 02:30<small>Europe/Berlin</small></td><td class="nobr">offset<small>2 → 1</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-064" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-064&amp;lang=zh-CN">FPX-064</a> <a href="#FPX-064" aria-label="FPX-064 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2024-10-27 02:30<small>Europe/Berlin</small></td><td class="nobr">offset<small>2 → 1</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-065" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-065&amp;lang=zh-CN">FPX-065</a> <a href="#FPX-065" aria-label="FPX-065 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2021-04-04 01:45<small>Australia/Lord_Howe</small></td><td class="nobr">offset<small>11 → 10.5</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-066" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-066&amp;lang=zh-CN">FPX-066</a> <a href="#FPX-066" aria-label="FPX-066 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2022-04-03 01:45<small>Australia/Lord_Howe</small></td><td class="nobr">offset<small>11 → 10.5</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-067" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-067&amp;lang=zh-CN">FPX-067</a> <a href="#FPX-067" aria-label="FPX-067 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2023-04-02 01:45<small>Australia/Lord_Howe</small></td><td class="nobr">offset<small>11 → 10.5</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-068" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-068&amp;lang=zh-CN">FPX-068</a> <a href="#FPX-068" aria-label="FPX-068 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2024-04-07 01:45<small>Australia/Lord_Howe</small></td><td class="nobr">offset<small>11 → 10.5</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-069" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-069&amp;lang=zh-CN">FPX-069</a> <a href="#FPX-069" aria-label="FPX-069 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2021-04-04 02:30<small>Pacific/Auckland</small></td><td class="nobr">offset<small>13 → 12</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-070" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-070&amp;lang=zh-CN">FPX-070</a> <a href="#FPX-070" aria-label="FPX-070 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2022-04-03 02:30<small>Pacific/Auckland</small></td><td class="nobr">offset<small>13 → 12</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-071" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-071&amp;lang=zh-CN">FPX-071</a> <a href="#FPX-071" aria-label="FPX-071 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2023-04-02 02:30<small>Pacific/Auckland</small></td><td class="nobr">offset<small>13 → 12</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-072" data-category="fold" data-tags="instant sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-072&amp;lang=zh-CN">FPX-072</a> <a href="#FPX-072" aria-label="FPX-072 permalink">#</a></th><td>时钟回拨<small>fold</small></td><td class="wide">2024-04-07 02:30<small>Pacific/Auckland</small></td><td class="nobr">offset<small>13 → 12</small></td><td class="sm">instant, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-073" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-073&amp;lang=zh-CN">FPX-073</a> <a href="#FPX-073" aria-label="FPX-073 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2024-02-29 00:59</td><td class="nobr">time<small>00:59 → 01:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-074" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-074&amp;lang=zh-CN">FPX-074</a> <a href="#FPX-074" aria-label="FPX-074 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2000-02-29 02:59</td><td class="nobr">time<small>02:59 → 03:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-075" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-075&amp;lang=zh-CN">FPX-075</a> <a href="#FPX-075" aria-label="FPX-075 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2004-02-29 04:59</td><td class="nobr">time<small>04:59 → 05:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-076" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-076&amp;lang=zh-CN">FPX-076</a> <a href="#FPX-076" aria-label="FPX-076 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2020-02-29 06:59</td><td class="nobr">time<small>06:59 → 07:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-077" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-077&amp;lang=zh-CN">FPX-077</a> <a href="#FPX-077" aria-label="FPX-077 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2003-05-06 08:59</td><td class="nobr">time<small>08:59 → 09:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-078" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-078&amp;lang=zh-CN">FPX-078</a> <a href="#FPX-078" aria-label="FPX-078 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2004-06-07 10:59</td><td class="nobr">time<small>10:59 → 11:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-079" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-079&amp;lang=zh-CN">FPX-079</a> <a href="#FPX-079" aria-label="FPX-079 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2005-07-08 12:59</td><td class="nobr">time<small>12:59 → 13:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-080" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-080&amp;lang=zh-CN">FPX-080</a> <a href="#FPX-080" aria-label="FPX-080 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2006-08-09 14:59</td><td class="nobr">time<small>14:59 → 15:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-081" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-081&amp;lang=zh-CN">FPX-081</a> <a href="#FPX-081" aria-label="FPX-081 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2007-09-10 16:59</td><td class="nobr">time<small>16:59 → 17:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-082" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-082&amp;lang=zh-CN">FPX-082</a> <a href="#FPX-082" aria-label="FPX-082 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2008-10-11 18:59</td><td class="nobr">time<small>18:59 → 19:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-083" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-083&amp;lang=zh-CN">FPX-083</a> <a href="#FPX-083" aria-label="FPX-083 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2009-11-12 20:59</td><td class="nobr">time<small>20:59 → 21:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-084" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-084&amp;lang=zh-CN">FPX-084</a> <a href="#FPX-084" aria-label="FPX-084 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2010-12-13 22:59</td><td class="nobr">time<small>22:59 → 23:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-085" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-085&amp;lang=zh-CN">FPX-085</a> <a href="#FPX-085" aria-label="FPX-085 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2011-01-14 00:59</td><td class="nobr">time<small>00:59 → 01:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-086" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-086&amp;lang=zh-CN">FPX-086</a> <a href="#FPX-086" aria-label="FPX-086 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2012-02-15 02:59</td><td class="nobr">time<small>02:59 → 03:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-087" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-087&amp;lang=zh-CN">FPX-087</a> <a href="#FPX-087" aria-label="FPX-087 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2013-03-16 04:59</td><td class="nobr">time<small>04:59 → 05:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-088" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-088&amp;lang=zh-CN">FPX-088</a> <a href="#FPX-088" aria-label="FPX-088 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2014-04-17 06:59</td><td class="nobr">time<small>06:59 → 07:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-089" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-089&amp;lang=zh-CN">FPX-089</a> <a href="#FPX-089" aria-label="FPX-089 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2015-05-18 08:59</td><td class="nobr">time<small>08:59 → 09:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-090" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-090&amp;lang=zh-CN">FPX-090</a> <a href="#FPX-090" aria-label="FPX-090 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2016-06-19 10:59</td><td class="nobr">time<small>10:59 → 11:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-091" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-091&amp;lang=zh-CN">FPX-091</a> <a href="#FPX-091" aria-label="FPX-091 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2017-07-20 12:59</td><td class="nobr">time<small>12:59 → 13:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-092" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-092&amp;lang=zh-CN">FPX-092</a> <a href="#FPX-092" aria-label="FPX-092 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2018-08-02 14:59</td><td class="nobr">time<small>14:59 → 15:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-093" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-093&amp;lang=zh-CN">FPX-093</a> <a href="#FPX-093" aria-label="FPX-093 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2019-09-03 16:59</td><td class="nobr">time<small>16:59 → 17:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-094" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-094&amp;lang=zh-CN">FPX-094</a> <a href="#FPX-094" aria-label="FPX-094 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2020-10-04 18:59</td><td class="nobr">time<small>18:59 → 19:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-095" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-095&amp;lang=zh-CN">FPX-095</a> <a href="#FPX-095" aria-label="FPX-095 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2021-11-05 20:59</td><td class="nobr">time<small>20:59 → 21:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, ziweiMatches</td></tr>
+<tr id="FPX-096" data-category="hour" data-tags="instant baziClock pillars hour ziweiClock lifeBranch lifeStars bodyBranch sun moon ascendant midheaven baziMatches ziweiMatches"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-096&amp;lang=zh-CN">FPX-096</a> <a href="#FPX-096" aria-label="FPX-096 permalink">#</a></th><td>时辰边界<small>hour</small></td><td class="wide">2022-12-06 22:59</td><td class="nobr">time<small>22:59 → 23:00</small></td><td class="sm">instant, baziClock, pillars, hour, ziweiClock, lifeBranch, lifeStars, bodyBranch, sun, moon, ascendant, midheaven, baziMatches, ziweiMatches</td></tr>
+<tr id="FPX-097" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-097&amp;lang=zh-CN">FPX-097</a> <a href="#FPX-097" aria-label="FPX-097 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2024-02-29 00:22</td><td class="nobr">time<small>00:22 → 00:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-098" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-098&amp;lang=zh-CN">FPX-098</a> <a href="#FPX-098" aria-label="FPX-098 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2000-02-29 01:22</td><td class="nobr">time<small>01:22 → 01:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-099" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-099&amp;lang=zh-CN">FPX-099</a> <a href="#FPX-099" aria-label="FPX-099 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2004-02-29 02:22</td><td class="nobr">time<small>02:22 → 02:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-100" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-100&amp;lang=zh-CN">FPX-100</a> <a href="#FPX-100" aria-label="FPX-100 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2020-02-29 03:22</td><td class="nobr">time<small>03:22 → 03:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-101" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-101&amp;lang=zh-CN">FPX-101</a> <a href="#FPX-101" aria-label="FPX-101 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2003-05-06 04:22</td><td class="nobr">time<small>04:22 → 04:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-102" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-102&amp;lang=zh-CN">FPX-102</a> <a href="#FPX-102" aria-label="FPX-102 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2004-06-07 05:22</td><td class="nobr">time<small>05:22 → 05:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-103" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-103&amp;lang=zh-CN">FPX-103</a> <a href="#FPX-103" aria-label="FPX-103 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2005-07-08 06:22</td><td class="nobr">time<small>06:22 → 06:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-104" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-104&amp;lang=zh-CN">FPX-104</a> <a href="#FPX-104" aria-label="FPX-104 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2006-08-09 07:22</td><td class="nobr">time<small>07:22 → 07:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-105" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-105&amp;lang=zh-CN">FPX-105</a> <a href="#FPX-105" aria-label="FPX-105 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2007-09-10 08:22</td><td class="nobr">time<small>08:22 → 08:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-106" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-106&amp;lang=zh-CN">FPX-106</a> <a href="#FPX-106" aria-label="FPX-106 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2008-10-11 09:22</td><td class="nobr">time<small>09:22 → 09:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-107" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-107&amp;lang=zh-CN">FPX-107</a> <a href="#FPX-107" aria-label="FPX-107 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2009-11-12 10:22</td><td class="nobr">time<small>10:22 → 10:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-108" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-108&amp;lang=zh-CN">FPX-108</a> <a href="#FPX-108" aria-label="FPX-108 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2010-12-13 11:22</td><td class="nobr">time<small>11:22 → 11:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-109" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-109&amp;lang=zh-CN">FPX-109</a> <a href="#FPX-109" aria-label="FPX-109 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2011-01-14 12:22</td><td class="nobr">time<small>12:22 → 12:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-110" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-110&amp;lang=zh-CN">FPX-110</a> <a href="#FPX-110" aria-label="FPX-110 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2012-02-15 13:22</td><td class="nobr">time<small>13:22 → 13:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-111" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-111&amp;lang=zh-CN">FPX-111</a> <a href="#FPX-111" aria-label="FPX-111 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2013-03-16 14:22</td><td class="nobr">time<small>14:22 → 14:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-112" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-112&amp;lang=zh-CN">FPX-112</a> <a href="#FPX-112" aria-label="FPX-112 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2014-04-17 15:22</td><td class="nobr">time<small>15:22 → 15:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-113" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-113&amp;lang=zh-CN">FPX-113</a> <a href="#FPX-113" aria-label="FPX-113 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2015-05-18 16:22</td><td class="nobr">time<small>16:22 → 16:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-114" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-114&amp;lang=zh-CN">FPX-114</a> <a href="#FPX-114" aria-label="FPX-114 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2016-06-19 17:22</td><td class="nobr">time<small>17:22 → 17:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-115" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-115&amp;lang=zh-CN">FPX-115</a> <a href="#FPX-115" aria-label="FPX-115 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2017-07-20 18:22</td><td class="nobr">time<small>18:22 → 18:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-116" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-116&amp;lang=zh-CN">FPX-116</a> <a href="#FPX-116" aria-label="FPX-116 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2018-08-02 19:22</td><td class="nobr">time<small>19:22 → 19:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-117" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-117&amp;lang=zh-CN">FPX-117</a> <a href="#FPX-117" aria-label="FPX-117 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2019-09-03 20:22</td><td class="nobr">time<small>20:22 → 20:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-118" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-118&amp;lang=zh-CN">FPX-118</a> <a href="#FPX-118" aria-label="FPX-118 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2020-10-04 21:22</td><td class="nobr">time<small>21:22 → 21:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-119" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-119&amp;lang=zh-CN">FPX-119</a> <a href="#FPX-119" aria-label="FPX-119 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2021-11-05 22:22</td><td class="nobr">time<small>22:22 → 22:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-120" data-category="minutes" data-tags="instant baziClock ziweiClock sun moon ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-120&amp;lang=zh-CN">FPX-120</a> <a href="#FPX-120" aria-label="FPX-120 permalink">#</a></th><td>相差 15 分钟<small>minutes</small></td><td class="wide">2022-12-06 23:22</td><td class="nobr">time<small>23:22 → 23:37</small></td><td class="sm">instant, baziClock, ziweiClock, sun, moon, ascendant, midheaven</td></tr>
+<tr id="FPX-121" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-121&amp;lang=zh-CN">FPX-121</a> <a href="#FPX-121" aria-label="FPX-121 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2024-02-29 00:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-122" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-122&amp;lang=zh-CN">FPX-122</a> <a href="#FPX-122" aria-label="FPX-122 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2000-02-29 01:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-123" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-123&amp;lang=zh-CN">FPX-123</a> <a href="#FPX-123" aria-label="FPX-123 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2004-02-29 02:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-124" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-124&amp;lang=zh-CN">FPX-124</a> <a href="#FPX-124" aria-label="FPX-124 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2020-02-29 03:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-125" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-125&amp;lang=zh-CN">FPX-125</a> <a href="#FPX-125" aria-label="FPX-125 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2003-05-06 04:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-126" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-126&amp;lang=zh-CN">FPX-126</a> <a href="#FPX-126" aria-label="FPX-126 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2004-06-07 05:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-127" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-127&amp;lang=zh-CN">FPX-127</a> <a href="#FPX-127" aria-label="FPX-127 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2005-07-08 06:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-128" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-128&amp;lang=zh-CN">FPX-128</a> <a href="#FPX-128" aria-label="FPX-128 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2006-08-09 07:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-129" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-129&amp;lang=zh-CN">FPX-129</a> <a href="#FPX-129" aria-label="FPX-129 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2007-09-10 08:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-130" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-130&amp;lang=zh-CN">FPX-130</a> <a href="#FPX-130" aria-label="FPX-130 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2008-10-11 09:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-131" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-131&amp;lang=zh-CN">FPX-131</a> <a href="#FPX-131" aria-label="FPX-131 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2009-11-12 10:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-132" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-132&amp;lang=zh-CN">FPX-132</a> <a href="#FPX-132" aria-label="FPX-132 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2010-12-13 11:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-133" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-133&amp;lang=zh-CN">FPX-133</a> <a href="#FPX-133" aria-label="FPX-133 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2011-01-14 12:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-134" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-134&amp;lang=zh-CN">FPX-134</a> <a href="#FPX-134" aria-label="FPX-134 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2012-02-15 13:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-135" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-135&amp;lang=zh-CN">FPX-135</a> <a href="#FPX-135" aria-label="FPX-135 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2013-03-16 14:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-136" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-136&amp;lang=zh-CN">FPX-136</a> <a href="#FPX-136" aria-label="FPX-136 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2014-04-17 15:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-137" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-137&amp;lang=zh-CN">FPX-137</a> <a href="#FPX-137" aria-label="FPX-137 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2015-05-18 16:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-138" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-138&amp;lang=zh-CN">FPX-138</a> <a href="#FPX-138" aria-label="FPX-138 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2016-06-19 17:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-139" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-139&amp;lang=zh-CN">FPX-139</a> <a href="#FPX-139" aria-label="FPX-139 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2017-07-20 18:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-140" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-140&amp;lang=zh-CN">FPX-140</a> <a href="#FPX-140" aria-label="FPX-140 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2018-08-02 19:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-141" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-141&amp;lang=zh-CN">FPX-141</a> <a href="#FPX-141" aria-label="FPX-141 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2019-09-03 20:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-142" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-142&amp;lang=zh-CN">FPX-142</a> <a href="#FPX-142" aria-label="FPX-142 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2020-10-04 21:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-143" data-category="latitude" data-tags="ascendant ascendantSign"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-143&amp;lang=zh-CN">FPX-143</a> <a href="#FPX-143" aria-label="FPX-143 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2021-11-05 22:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant, ascendantSign</td></tr>
+<tr id="FPX-144" data-category="latitude" data-tags="ascendant"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-144&amp;lang=zh-CN">FPX-144</a> <a href="#FPX-144" aria-label="FPX-144 permalink">#</a></th><td>纬度<small>latitude</small></td><td class="wide">2022-12-06 23:18</td><td class="nobr">latitude<small>10 → 45</small></td><td class="sm">ascendant</td></tr>
+<tr id="FPX-145" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-145&amp;lang=zh-CN">FPX-145</a> <a href="#FPX-145" aria-label="FPX-145 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2024-02-29 00:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-146" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-146&amp;lang=zh-CN">FPX-146</a> <a href="#FPX-146" aria-label="FPX-146 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2000-02-29 01:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-147" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-147&amp;lang=zh-CN">FPX-147</a> <a href="#FPX-147" aria-label="FPX-147 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2004-02-29 02:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-148" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-148&amp;lang=zh-CN">FPX-148</a> <a href="#FPX-148" aria-label="FPX-148 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2020-02-29 03:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-149" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-149&amp;lang=zh-CN">FPX-149</a> <a href="#FPX-149" aria-label="FPX-149 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2003-05-06 04:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-150" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-150&amp;lang=zh-CN">FPX-150</a> <a href="#FPX-150" aria-label="FPX-150 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2004-06-07 05:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-151" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-151&amp;lang=zh-CN">FPX-151</a> <a href="#FPX-151" aria-label="FPX-151 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2005-07-08 06:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-152" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-152&amp;lang=zh-CN">FPX-152</a> <a href="#FPX-152" aria-label="FPX-152 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2006-08-09 07:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-153" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-153&amp;lang=zh-CN">FPX-153</a> <a href="#FPX-153" aria-label="FPX-153 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2007-09-10 08:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-154" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-154&amp;lang=zh-CN">FPX-154</a> <a href="#FPX-154" aria-label="FPX-154 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2008-10-11 09:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-155" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-155&amp;lang=zh-CN">FPX-155</a> <a href="#FPX-155" aria-label="FPX-155 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2009-11-12 10:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-156" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-156&amp;lang=zh-CN">FPX-156</a> <a href="#FPX-156" aria-label="FPX-156 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2010-12-13 11:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-157" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-157&amp;lang=zh-CN">FPX-157</a> <a href="#FPX-157" aria-label="FPX-157 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2011-01-14 12:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-158" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-158&amp;lang=zh-CN">FPX-158</a> <a href="#FPX-158" aria-label="FPX-158 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2012-02-15 13:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-159" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-159&amp;lang=zh-CN">FPX-159</a> <a href="#FPX-159" aria-label="FPX-159 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2013-03-16 14:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-160" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-160&amp;lang=zh-CN">FPX-160</a> <a href="#FPX-160" aria-label="FPX-160 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2014-04-17 15:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-161" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-161&amp;lang=zh-CN">FPX-161</a> <a href="#FPX-161" aria-label="FPX-161 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2015-05-18 16:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-162" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-162&amp;lang=zh-CN">FPX-162</a> <a href="#FPX-162" aria-label="FPX-162 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2016-06-19 17:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-163" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-163&amp;lang=zh-CN">FPX-163</a> <a href="#FPX-163" aria-label="FPX-163 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2017-07-20 18:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-164" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-164&amp;lang=zh-CN">FPX-164</a> <a href="#FPX-164" aria-label="FPX-164 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2018-08-02 19:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-165" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-165&amp;lang=zh-CN">FPX-165</a> <a href="#FPX-165" aria-label="FPX-165 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2019-09-03 20:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-166" data-category="longitude" data-tags="ascendant midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-166&amp;lang=zh-CN">FPX-166</a> <a href="#FPX-166" aria-label="FPX-166 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2020-10-04 21:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, midheaven</td></tr>
+<tr id="FPX-167" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-167&amp;lang=zh-CN">FPX-167</a> <a href="#FPX-167" aria-label="FPX-167 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2021-11-05 22:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr>
+<tr id="FPX-168" data-category="longitude" data-tags="ascendant ascendantSign midheaven"><th scope="row"><a href="https://prcrecluse.github.io/fatepal/#case=FPX-168&amp;lang=zh-CN">FPX-168</a> <a href="#FPX-168" aria-label="FPX-168 permalink">#</a></th><td>经度<small>longitude</small></td><td class="wide">2022-12-06 23:09</td><td class="nobr">longitude<small>111 → 126</small></td><td class="sm">ascendant, ascendantSign, midheaven</td></tr></tbody></table></div></section>
+<section class="info" id="fields"><h2>来源与字段</h2><p>a 和 b 保存两套完整输入。东经、北纬为正，offset 为相对 UTC 的时差小时数，向东为正。left 和 right 中的 instant 是 UTC 时刻，baziClock 和 ziweiClock 是排盘采用的当地时间，ziweiDate 是安星日期。黄经从白羊座 0° 起算，以十进制度数表示。changed 和 stable 把 18 个字段分为变化和不变两类，包括匹配的规则编号。</p><p><a href="https://github.com/PRCrecluse/fatepal/blob/v1.0.0/data/README.md">FatePal Chart Pairs · 1.0.0 ↗</a> · <a href="https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/">四柱校验 ↗</a></p></section>
+<section id="reproduce" class="info"><h2>Python 复现示例</h2><p>把 JSONL 文件下载到当前目录。这段代码只依赖 Python 3 标准库。</p><pre tabindex="0"><code>import json
+from pathlib import Path
+
+rows = [json.loads(s) for s in Path(&quot;pairs.jsonl&quot;).read_text(encoding=&quot;utf-8&quot;).splitlines()]
+m = [r for r in rows if r[&quot;topic&quot;] == &quot;minutes&quot;]
+hits = [r[&quot;id&quot;] for r in m if &quot;ascendantSign&quot; in r[&quot;changed&quot;]]
+assert len(m) == 24
+assert hits == [&quot;FPX-099&quot;, &quot;FPX-101&quot;, &quot;FPX-110&quot;, &quot;FPX-113&quot;, &quot;FPX-117&quot;]
+print(hits)</code></pre>
+<p class="hash mono">SHA-256 &nbsp; pairs.jsonl &nbsp; a53318b5febfc01f37f97406bf299eb55457762cf7c7b1a2d6975d7fececacb5</p></section>
+<section class="cite" id="citation"><h2>引用</h2><p><strong>FatePal contributors. <cite>FatePal Chart Pairs 1.0.0.</cite></strong> 引用时请注明版本和记录编号。 FatePal 设计对照样例，整理 OpenFate 八字 2.2.0、紫微 0.3.0、西占 0.3.0 的计算结果。请保留署名并说明改动。</p>
+<div class="cta"><a href="https://github.com/PRCrecluse/fatepal/blob/v1.0.0/data/README.md">来源与字段</a> <a href="https://prcrecluse.github.io/fatepal/CITATION.cff">CITATION.cff</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <a href="https://prcrecluse.github.io/fatepal/SHA256SUMS">SHA256SUMS</a> <a href="https://github.com/PRCrecluse/fatepal/blob/v1.0.0/NOTICE.md">OpenFate · 署名</a> <a href="https://prcrecluse.github.io/fatepal/schema.json">JSON Schema</a> <a href="https://prcrecluse.github.io/fatepal/rules.json">147 条规则</a> <a href="https://github.com/PRCrecluse/fatepal/blob/v1.0.0/scripts/generate.mjs">generate.mjs</a></div></section></main>
+<footer><a href="https://prcrecluse.github.io/fatepal/#lang=zh-CN">FatePal · 排盘实验室 ↗</a><small>FatePal Chart Pairs · 1.0.0 · 2026-12-28</small></footer></div>
+<script>// Progressive enhancement. All rows, stable fragments and links work without JavaScript.
+;(() => {
+  const $ = (id) => document.getElementById(id)
+  const records = Array.from(document.querySelectorAll('.records tbody tr'), (row) => ({
+    row,
+    value: (row.innerText + ' ' + row.dataset.tags).toLocaleLowerCase(),
+  }))
+  const { search, category, field } = $('filter').elements
+  const filter = () => {
+    const q = search.value.trim().toLocaleLowerCase()
+    let n = 0
+    for (const { row, value } of records) {
+      const shown =
+        value.includes(q) &&
+        (!category.value || row.dataset.category === category.value) &&
+        (!field.value || row.dataset.tags.split(' ').includes(field.value))
+      row.hidden = !shown
+      if (shown) n++
+    }
+    $('counter').textContent = n + ' / ' + records.length
+    $('empty').hidden = n !== 0
+    $('scroll').scrollTop = 0
+  }
+  $('filter').hidden = false
+  $('filter').addEventListener('input', filter)
+  $('filter').addEventListener('submit', (e) => e.preventDefault())
+  $('filter').addEventListener('reset', (event) => {
+    event.preventDefault()
+    search.value = category.value = field.value = ''
+    filter()
+  })
+  const reveal = () => {
+    const row = $(location.hash.slice(1))
+    if (!row || row.tagName !== 'TR') return
+    if (row.hidden) $('filter').reset()
+    requestAnimationFrame(() => row.scrollIntoView({ block: 'center' }))
+  }
+  window.addEventListener('hashchange', reveal)
+  for (const a of document.querySelectorAll('a[href^="#FP"]')) {
+    a.addEventListener('click', () => {
+      if (a.hash === location.hash) reveal()
+    })
+  }
+  reveal()
+})()
+</script></body></html>

@@ -12,7 +12,23 @@
 
 ## Dataset
 
-- [FatePal Chart Pairs 1.0.0](https://github.com/PRCrecluse/fatepal/tree/v1.0.0/data)
+- [FatePal Chart Pairs 1.0.0](https://prcrecluse.github.io/fatepal/data/)
+- [Seven control groups and case explanations](https://prcrecluse.github.io/fatepal/data/index.md)
+- [简体中文对照说明](https://prcrecluse.github.io/fatepal/zh-cn/data/index.md)
+- [繁體中文對照說明](https://prcrecluse.github.io/fatepal/zh-tw/data/index.md)
+- [168 synthetic pairs, Parquet](https://prcrecluse.github.io/fatepal/pairs.parquet)
 - [168 synthetic pairs, JSON Lines](https://prcrecluse.github.io/fatepal/pairs.jsonl)
 - [Field definitions](https://prcrecluse.github.io/fatepal/schema.json)
-- [License, OpenFate sources and attribution](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/NOTICE.md)
+- [Rule identifiers](https://prcrecluse.github.io/fatepal/rules.json)
+- [License, OpenFate sources and attribution](https://prcrecluse.github.io/fatepal/attribution.txt)
+
+## Four Pillars input checks
+
+- [48 synthetic transcription cases](https://prcrecluse.github.io/fatepal/data/four-pillars/)
+- [Expected results and parser examples](https://prcrecluse.github.io/fatepal/data/four-pillars/index.md)
+- [简体中文录入测试](https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/index.md)
+- [繁體中文輸入檢查](https://prcrecluse.github.io/fatepal/zh-tw/data/four-pillars/index.md)
+- [48 parser cases, JSON Lines](https://prcrecluse.github.io/fatepal/checks/cases.jsonl)
+- [48 parser cases, Parquet](https://prcrecluse.github.io/fatepal/checks/cases.parquet)
+- [MIT license for the parser cases](https://prcrecluse.github.io/fatepal/checks/LICENSE)
+- [All data file hashes](https://prcrecluse.github.io/fatepal/SHA256SUMS)

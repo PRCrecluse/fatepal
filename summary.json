@@ -1,0 +1,86 @@
+[
+  {
+    "topic": "rollover",
+    "pairs": 24,
+    "changed": {
+      "day": 24,
+      "hour": 0,
+      "lifeStars": 23,
+      "ascendant": 0,
+      "ascendantSign": 0,
+      "midheaven": 0
+    }
+  },
+  {
+    "topic": "solar",
+    "pairs": 24,
+    "changed": {
+      "day": 0,
+      "hour": 14,
+      "lifeStars": 12,
+      "ascendant": 0,
+      "ascendantSign": 0,
+      "midheaven": 0
+    }
+  },
+  {
+    "topic": "fold",
+    "pairs": 24,
+    "changed": {
+      "day": 0,
+      "hour": 0,
+      "lifeStars": 0,
+      "ascendant": 24,
+      "ascendantSign": 7,
+      "midheaven": 24
+    }
+  },
+  {
+    "topic": "hour",
+    "pairs": 24,
+    "changed": {
+      "day": 0,
+      "hour": 24,
+      "lifeStars": 22,
+      "ascendant": 24,
+      "ascendantSign": 0,
+      "midheaven": 24
+    }
+  },
+  {
+    "topic": "minutes",
+    "pairs": 24,
+    "changed": {
+      "day": 0,
+      "hour": 0,
+      "lifeStars": 0,
+      "ascendant": 24,
+      "ascendantSign": 5,
+      "midheaven": 24
+    }
+  },
+  {
+    "topic": "latitude",
+    "pairs": 24,
+    "changed": {
+      "day": 0,
+      "hour": 0,
+      "lifeStars": 0,
+      "ascendant": 24,
+      "ascendantSign": 12,
+      "midheaven": 0
+    }
+  },
+  {
+    "topic": "longitude",
+    "pairs": 24,
+    "changed": {
+      "day": 0,
+      "hour": 0,
+      "lifeStars": 0,
+      "ascendant": 24,
+      "ascendantSign": 13,
+      "midheaven": 24
+    }
+  }
+]

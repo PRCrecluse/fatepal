@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the release and case identifiers. Credit the OpenFate engines listed in NOTICE.md."
+type: dataset
+title: "FatePal Chart Pairs"
+authors:
+  - name: "FatePal contributors"
+    website: "https://fatepal.ai"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/PRCrecluse/fatepal"
+url: "https://prcrecluse.github.io/fatepal/data/"
+license: CC-BY-4.0

@@ -1,0 +1,1130 @@
+[
+  {
+    "system": "bazi",
+    "id": "officer",
+    "name": "正官格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "killings",
+    "name": "七殺格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "wealth",
+    "name": "正財格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "indirect-wealth",
+    "name": "偏財格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "seal",
+    "name": "正印格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "indirect-seal",
+    "name": "偏印格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "food",
+    "name": "食神格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "hurting",
+    "name": "傷官格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "peer",
+    "name": "比肩月令",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "rob",
+    "name": "月劫格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "lu",
+    "name": "建祿格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "blade",
+    "name": "月刃格",
+    "group": "月令",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "transform-wood",
+    "name": "化木格",
+    "group": "化氣",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "transform-fire",
+    "name": "化火格",
+    "group": "化氣",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "transform-earth",
+    "name": "化土格",
+    "group": "化氣",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "transform-metal",
+    "name": "化金格",
+    "group": "化氣",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "transform-water",
+    "name": "化水格",
+    "group": "化氣",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "follow-wealth",
+    "name": "從財格",
+    "group": "從格",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "follow-power",
+    "name": "從殺格",
+    "group": "從格",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "follow-output",
+    "name": "從兒格",
+    "group": "從格",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "follow-mixed",
+    "name": "從勢格",
+    "group": "從格",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "follow-strength",
+    "name": "從強格",
+    "group": "從格",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "follow-dominant",
+    "name": "從旺格",
+    "group": "從格",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "dominant-wood",
+    "name": "曲直格",
+    "group": "專旺",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "dominant-fire",
+    "name": "炎上格",
+    "group": "專旺",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "dominant-earth",
+    "name": "稼穡格",
+    "group": "專旺",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "dominant-metal",
+    "name": "從革格",
+    "group": "專旺",
+    "aliases": []
+  },
+  {
+    "system": "bazi",
+    "id": "dominant-water",
+    "name": "潤下格",
+    "group": "專旺",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "wealth-shade-seal",
+    "name": "財蔭夾印",
+    "group": "定富局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lights-flank-wealth",
+    "name": "日月夾財",
+    "group": "定富局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "wealth-lu-horse",
+    "name": "財祿夾馬",
+    "group": "定富局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "shade-seal-body",
+    "name": "蔭印拱身",
+    "group": "定富局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lights-at-home",
+    "name": "日月照璧",
+    "group": "定富局",
+    "aliases": [
+      "日月照壁"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "sun-at-noon",
+    "name": "金燦光輝",
+    "group": "定富局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lights-flank-life",
+    "name": "日月夾命",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "sun-at-mao",
+    "name": "日出扶桑",
+    "group": "定貴局",
+    "aliases": [
+      "日照雷門"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "moon-at-hai",
+    "name": "月落亥宮",
+    "group": "定貴局",
+    "aliases": [
+      "月朗天門"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "moon-at-zi-property",
+    "name": "月生滄海",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "assistants-emperor",
+    "name": "輔弼拱主",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "court-assembly",
+    "name": "君臣慶會",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "wealth-seal-lu",
+    "name": "財印夾祿",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lu-horse-seal",
+    "name": "祿馬佩印",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "nobles-opposite",
+    "name": "坐貴向貴",
+    "group": "定貴局",
+    "aliases": [
+      "天乙拱命"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "horse-and-blade",
+    "name": "馬頭帶劍",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "seven-kill-north",
+    "name": "七殺朝斗",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lights-both-bright",
+    "name": "日月並明",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "pearl-at-sea",
+    "name": "明珠出海",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lights-together",
+    "name": "日月同臨",
+    "group": "定貴局",
+    "aliases": [
+      "日月同宮"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "punishment-prison",
+    "name": "刑囚夾印",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "three-transformations",
+    "name": "科權祿拱",
+    "group": "定貴局",
+    "aliases": [
+      "三奇嘉會",
+      "三奇加會"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "fire-greedy",
+    "name": "貪火相逢",
+    "group": "定貴局",
+    "aliases": [
+      "火貪廟旺"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "martial-at-mao",
+    "name": "武曲守垣",
+    "group": "定貴局",
+    "aliases": [
+      "將星得地"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "treasury-minister",
+    "name": "府相朝垣",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "emperor-treasury-court",
+    "name": "紫府朝垣",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "hidden-literary",
+    "name": "文星暗拱",
+    "group": "定貴局",
+    "aliases": [
+      "昌曲夾命"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "power-lu-in-life",
+    "name": "權祿生逢",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "blade-temple",
+    "name": "羊刃入廟",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "gate-machine-mao",
+    "name": "巨機居卯",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "visible-hidden-lu",
+    "name": "明祿暗祿",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "visible-ke-hidden-lu",
+    "name": "科明暗祿",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lights-emperor",
+    "name": "金輿扶駕",
+    "group": "定貴局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lianzhen-void",
+    "name": "生不逢時",
+    "group": "定貧賤局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lu-two-malefics",
+    "name": "祿逢兩殺",
+    "group": "定貧賤局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "horse-void",
+    "name": "馬落空亡",
+    "group": "定貧賤局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lights-obscured",
+    "name": "日月藏輝",
+    "group": "定貧賤局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "wealth-prison",
+    "name": "財與囚仇",
+    "group": "定貧賤局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "broken-army-fallen",
+    "name": "一生孤貧",
+    "group": "定貧賤局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "four-malefics",
+    "name": "君子在野",
+    "group": "定貧賤局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "two-lu-void",
+    "name": "兩重華蓋",
+    "group": "定貧賤局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "wind-cloud",
+    "name": "風雲際會",
+    "group": "定雜局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "brocade",
+    "name": "錦上添花",
+    "group": "定雜局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "horse-weary",
+    "name": "祿衰馬困",
+    "group": "定雜局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "return-in-glory",
+    "name": "衣錦還鄉",
+    "group": "定雜局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "successive-limits",
+    "name": "步數無依",
+    "group": "定雜局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "water-stars",
+    "name": "水上駕星",
+    "group": "定雜局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "mixed-limits",
+    "name": "吉凶相伴",
+    "group": "定雜局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "spring-after-winter",
+    "name": "枯木逢春",
+    "group": "定雜局",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "emperor-treasury",
+    "name": "紫府同宮",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "war-wolf",
+    "name": "殺破狼",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "machine-moon",
+    "name": "機月同梁",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "sun-beam-literary-lu",
+    "name": "陽梁昌祿",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "sun-gate",
+    "name": "巨日同宮",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "jade-in-stone",
+    "name": "石中隱玉",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "martial-greedy",
+    "name": "武貪同行",
+    "group": "補充星系與結構",
+    "aliases": [
+      "武貪格"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "martial-seven-kill",
+    "name": "武殺同宮",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lian-minister",
+    "name": "廉相同宮",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "companion-beam",
+    "name": "同梁同宮",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "fire-greedy-seated",
+    "name": "火貪同宮",
+    "group": "補充星系與結構",
+    "aliases": [
+      "火貪格"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "bell-greedy",
+    "name": "鈴貪同宮",
+    "group": "補充星系與結構",
+    "aliases": [
+      "鈴貪格"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "flanking-assistants",
+    "name": "左右夾命",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "flanking-nobles",
+    "name": "魁鉞夾命",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "flanking-fire-bell",
+    "name": "火鈴夾命",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "flanking-void",
+    "name": "空劫夾命",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "blade-flanks-ji",
+    "name": "羊陀夾忌",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "double-lu",
+    "name": "雙祿朝垣",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "lu-horse",
+    "name": "祿馬交馳",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "blade-at-noon",
+    "name": "馬頭帶箭（午宮式）",
+    "group": "補充星系與結構",
+    "aliases": [
+      "馬頭帶箭"
+    ]
+  },
+  {
+    "system": "ziwei",
+    "id": "lian-kill-blade",
+    "name": "廉殺羊",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "gate-fire-blade",
+    "name": "巨火羊",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "bell-chang-tuo-wu",
+    "name": "鈴昌陀武",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "literary-pair",
+    "name": "文桂文華",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "assisting-pair",
+    "name": "左右同宮",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "sun-beam-at-mao",
+    "name": "日梁同宮",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "emperor-noon",
+    "name": "極向離明",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "emperor-life",
+    "name": "紫微入命",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "born-lu-wealth",
+    "name": "化祿入財",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "born-power-career",
+    "name": "化權入官",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "machine-moon-three",
+    "name": "機月同梁三星會",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "assistants-meet",
+    "name": "輔弼同會",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "nobles-meet",
+    "name": "魁鉞同會",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "ziwei",
+    "id": "ke-power",
+    "name": "科權雙會",
+    "group": "補充星系與結構",
+    "aliases": []
+  },
+  {
+    "system": "western",
+    "id": "grand-trine",
+    "name": "大三角",
+    "group": "相位圖形",
+    "aliases": [
+      "Grand Trine"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "t-square",
+    "name": "T 三角",
+    "group": "相位圖形",
+    "aliases": [
+      "T-Square"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "minor-grand-trine",
+    "name": "小三角",
+    "group": "相位圖形",
+    "aliases": [
+      "Minor Grand Trine"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "wedge",
+    "name": "調停三角",
+    "group": "相位圖形",
+    "aliases": [
+      "Wedge"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "grand-cross",
+    "name": "大十字",
+    "group": "相位圖形",
+    "aliases": [
+      "Grand Cross"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "kite",
+    "name": "風箏",
+    "group": "相位圖形",
+    "aliases": [
+      "Kite"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "mystic-rectangle",
+    "name": "神祕矩形",
+    "group": "相位圖形",
+    "aliases": [
+      "Mystic Rectangle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "cradle",
+    "name": "搖籃",
+    "group": "相位圖形",
+    "aliases": [
+      "Cradle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "grand-sextile",
+    "name": "大六分相",
+    "group": "相位圖形",
+    "aliases": [
+      "Grand Sextile"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "yod",
+    "name": "上帝之指",
+    "group": "相位圖形",
+    "aliases": [
+      "Yod"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "boomerang",
+    "name": "迴力鏢",
+    "group": "相位圖形",
+    "aliases": [
+      "Boomerang Yod"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "thors-hammer",
+    "name": "雷神之鎚",
+    "group": "相位圖形",
+    "aliases": [
+      "Thor’s Hammer"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "golden-yod",
+    "name": "黃金指向",
+    "group": "相位圖形",
+    "aliases": [
+      "Golden Yod"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "eye",
+    "name": "眼形三角",
+    "group": "相位圖形",
+    "aliases": [
+      "Eye"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "irritation-triangle",
+    "name": "刺激三角",
+    "group": "相位圖形",
+    "aliases": [
+      "Irritation Triangle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "small-learning",
+    "name": "小學習三角",
+    "group": "相位圖形",
+    "aliases": [
+      "Small Learning Triangle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "medium-learning",
+    "name": "中學習三角（30° 式）",
+    "group": "相位圖形",
+    "aliases": [
+      "Medium Learning Triangle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "learning-60-90-150",
+    "name": "學習三角（60° 式）",
+    "group": "相位圖形",
+    "aliases": [
+      "60–90–150 Learning Triangle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "search-triangle",
+    "name": "尋索三角",
+    "group": "相位圖形",
+    "aliases": [
+      "Search Triangle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "trapeze",
+    "name": "梯形",
+    "group": "相位圖形",
+    "aliases": [
+      "Trapeze"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "irritation-rectangle",
+    "name": "刺激矩形",
+    "group": "相位圖形",
+    "aliases": [
+      "Irritation Rectangle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "striving",
+    "name": "奮進形",
+    "group": "相位圖形",
+    "aliases": [
+      "Striving Figure"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "double-ambivalence",
+    "name": "雙重調停形",
+    "group": "相位圖形",
+    "aliases": [
+      "Double Ambivalence Figure"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "large-learning",
+    "name": "大學習三角",
+    "group": "相位圖形",
+    "aliases": [
+      "Large Learning Triangle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "quintile-triangle",
+    "name": "五分相三角",
+    "group": "相位圖形",
+    "aliases": [
+      "Quintile Triangle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "pentagram",
+    "name": "五芒星",
+    "group": "相位圖形",
+    "aliases": [
+      "Grand Quintile"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "sign-stellium",
+    "name": "同星座群星",
+    "group": "群星",
+    "aliases": [
+      "Sign Stellium"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "house-stellium",
+    "name": "同宮群星",
+    "group": "群星",
+    "aliases": [
+      "House Stellium"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "conjunction-cluster",
+    "name": "緊密合相群",
+    "group": "群星",
+    "aliases": [
+      "Conjunction Cluster"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "bundle",
+    "name": "束狀",
+    "group": "全盤分布",
+    "aliases": [
+      "Bundle"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "bowl",
+    "name": "碗狀",
+    "group": "全盤分布",
+    "aliases": [
+      "Bowl"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "bucket",
+    "name": "桶狀",
+    "group": "全盤分布",
+    "aliases": [
+      "Bucket"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "locomotive",
+    "name": "火車頭",
+    "group": "全盤分布",
+    "aliases": [
+      "Locomotive"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "seesaw",
+    "name": "蹺蹺板",
+    "group": "全盤分布",
+    "aliases": [
+      "Seesaw"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "splay",
+    "name": "三足形",
+    "group": "全盤分布",
+    "aliases": [
+      "Splay"
+    ]
+  },
+  {
+    "system": "western",
+    "id": "splash",
+    "name": "散點形",
+    "group": "全盤分布",
+    "aliases": [
+      "Splash"
+    ]
+  }
+]
