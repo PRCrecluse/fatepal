@@ -1,0 +1,15 @@
+FatePal Chart Pairs 1.0.0 · 2026-12-28
+FatePal contributors · https://github.com/PRCrecluse/fatepal/tree/v1.0.0/data
+License for the dataset and rule catalog · CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+FatePal designed synthetic paired inputs, combined chart fields, recorded rule IDs,
+compared both sides and added field-level differences. There are no personal records.
+
+Calculated with OpenFate Engineering's BaZi 2.2.0, Zi Wei 0.3.0 and Western 0.3.0.
+Credit OpenFate for the original reading rules, names, annotations and references.
+https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0
+https://github.com/openfate-ai/ziwei-engine/releases/tag/corpus-v1.0.0
+https://github.com/openfate-ai/astrology-engine/releases/tag/corpus-v1.0.0
+See https://github.com/PRCrecluse/fatepal/blob/v1.0.0/NOTICE.md for source revisions.
+Please retain the above credit and describe any changes when redistributing.

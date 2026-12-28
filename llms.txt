@@ -1,0 +1,18 @@
+# FatePal Chart Lab
+
+> Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
+
+## Calculation and documentation
+
+- [Seven worked pairs](https://prcrecluse.github.io/fatepal/#examples)
+- [Full source, CLI and offline app](https://github.com/PRCrecluse/fatepal)
+- [FatePal developer guide](https://fatepal.ai/en/developers.md)
+- [Local MCP tools](https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md)
+- [Worked examples in Chinese](https://github.com/PRCrecluse/fatepal/blob/main/README.zh-CN.md)
+
+## Dataset
+
+- [FatePal Chart Pairs 1.0.0](https://github.com/PRCrecluse/fatepal/tree/v1.0.0/data)
+- [168 synthetic pairs, JSON Lines](https://prcrecluse.github.io/fatepal/pairs.jsonl)
+- [Field definitions](https://prcrecluse.github.io/fatepal/schema.json)
+- [License, OpenFate sources and attribution](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/NOTICE.md)

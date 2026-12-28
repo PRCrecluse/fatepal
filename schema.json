@@ -1,0 +1,289 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FatePal Chart Pairs 1.0.0",
+  "description": "One controlled change across two synthetic inputs. Check data/README.md for units and limits.",
+  "definitions": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "gender": {
+          "enum": [
+            "female",
+            "male"
+          ]
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "latitude": {
+          "type": "number",
+          "exclusiveMinimum": -90,
+          "exclusiveMaximum": 90
+        },
+        "offset": {
+          "type": "number",
+          "minimum": -12,
+          "maximum": 14
+        },
+        "solar": {
+          "type": "boolean"
+        },
+        "midnight": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "date",
+        "time",
+        "gender",
+        "longitude",
+        "latitude",
+        "offset",
+        "solar",
+        "midnight"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "instant": {
+          "type": "string"
+        },
+        "baziClock": {
+          "type": "string"
+        },
+        "pillars": {
+          "type": "string"
+        },
+        "day": {
+          "type": "string"
+        },
+        "hour": {
+          "type": "string"
+        },
+        "ziweiClock": {
+          "type": "string"
+        },
+        "ziweiDate": {
+          "type": "string"
+        },
+        "lifeBranch": {
+          "type": "string"
+        },
+        "lifeStars": {
+          "type": "string"
+        },
+        "bodyBranch": {
+          "type": "string"
+        },
+        "sun": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "moon": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "ascendant": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "ascendantSign": {
+          "type": "string"
+        },
+        "midheaven": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "baziMatches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "ziweiMatches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "westernMatches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "instant",
+        "baziClock",
+        "pillars",
+        "day",
+        "hour",
+        "ziweiClock",
+        "ziweiDate",
+        "lifeBranch",
+        "lifeStars",
+        "bodyBranch",
+        "sun",
+        "moon",
+        "ascendant",
+        "ascendantSign",
+        "midheaven",
+        "baziMatches",
+        "ziweiMatches",
+        "westernMatches"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^FPX-[0-9]{3}$"
+    },
+    "topic": {
+      "enum": [
+        "fold",
+        "hour",
+        "latitude",
+        "longitude",
+        "minutes",
+        "rollover",
+        "solar"
+      ]
+    },
+    "a": {
+      "$ref": "#/definitions/input"
+    },
+    "b": {
+      "$ref": "#/definitions/input"
+    },
+    "zone": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "guide": {
+      "type": "string",
+      "format": "uri"
+    },
+    "version": {
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "changedInputs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "date",
+          "time",
+          "gender",
+          "longitude",
+          "latitude",
+          "offset",
+          "solar",
+          "midnight"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "left": {
+      "$ref": "#/definitions/summary"
+    },
+    "right": {
+      "$ref": "#/definitions/summary"
+    },
+    "changed": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "instant",
+          "baziClock",
+          "pillars",
+          "day",
+          "hour",
+          "ziweiClock",
+          "ziweiDate",
+          "lifeBranch",
+          "lifeStars",
+          "bodyBranch",
+          "sun",
+          "moon",
+          "ascendant",
+          "ascendantSign",
+          "midheaven",
+          "baziMatches",
+          "ziweiMatches",
+          "westernMatches"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "stable": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "instant",
+          "baziClock",
+          "pillars",
+          "day",
+          "hour",
+          "ziweiClock",
+          "ziweiDate",
+          "lifeBranch",
+          "lifeStars",
+          "bodyBranch",
+          "sun",
+          "moon",
+          "ascendant",
+          "ascendantSign",
+          "midheaven",
+          "baziMatches",
+          "ziweiMatches",
+          "westernMatches"
+        ]
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "id",
+    "topic",
+    "a",
+    "b",
+    "zone",
+    "guide",
+    "version",
+    "changedInputs",
+    "left",
+    "right",
+    "changed",
+    "stable"
+  ],
+  "additionalProperties": false
+}
