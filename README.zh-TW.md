@@ -1,6 +1,6 @@
 # FatePal 排盤實驗室
 
-[**線上試算**](https://prcrecluse.github.io/fatepal/#lang=zh-TW) · [English](README.md) · [简体中文](README.zh-CN.md) · [開發者指南](https://fatepal.ai/zh-tw/developers) · [下載離線版](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html)
+[**線上試算**](https://prcrecluse.github.io/fatepal/#lang=zh-TW) · [English](README.md) · [简体中文](README.zh-CN.md) · [開發者指南](https://fatepal.ai/zh-tw/developers) · [下載離線版](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
 
 FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。想知道兩份命盤為什麼不同，先固定其他條件，只改動一項設定。你可以逐欄查看差異，或開啟其中一張命盤，查閱各章引用的星曜、宮位與干支。
 
@@ -32,15 +32,23 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [開啟紐約範例](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=zh-TW) · [核對 336 筆資料](https://prcrecluse.github.io/fatepal/zh-tw/verification/) · [獨立驗算程式](verification/check.py) · [逐筆差異表](verification/rows.csv)
 
-使用 Skyfield、JPL DE421 星曆和時區資料重新計算，336 筆中有 4 筆的月柱不同。年柱、日柱、時柱、UTC 時刻、上升星座和紫微安星日期皆相符。可執行 `node src/cli.mjs verify FPX-049`，或使用 MCP 1.2.0 的 `verify_case`。核對範圍限於上述項目，無法證明解讀有預測效力。
+使用 Skyfield、JPL DE421 星曆和時區資料重新計算，336 筆中有 4 筆的月柱不同。年柱、日柱、時柱、UTC 時刻、上升星座和紫微安星日期皆相符。可執行 `node src/cli.mjs verify FPX-049`，或使用 MCP 1.3.0 的 `verify_case`。核對範圍限於上述項目，無法證明解讀有預測效力。
+
+## 月支藏干相同，為什麼十神會變？
+
+[FPX-001 的 A 盤](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-TW&side=A&system=bazi&chapter=temperament)在午夜換日，日干是癸。寅月以甲木為本氣，對癸水來說是傷官。[B 盤](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-TW&side=B&system=bazi&chapter=temperament)改在晚上 11 點換日，日干變成甲。藏干與日干相同，十神就變成比肩。展開第一章的命盤依據，可以逐一核對。
+
+[紫微命宮](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-TW&side=A&system=ziwei&chapter=life)沒有主星，天機、太陰落在對宮的遷移宮。[西洋占星的相位](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-TW&side=A&system=western&chapter=aspect)顯示，水星與木星相距 59.5664°，與精確的六分相相差 0.4336°。
+
+切換至 English 可閱讀 FatePal 依相同主題撰寫的 [39 章英文說明](docs/english.md)，也能展開中文原文。每一章都分開呈現計算結果、傳統解讀與自我觀察的問題。只有公開範例提供章節連結。下載的個人報告含有出生資料，請妥善保管。
 
 ## 如何試算？
 
-下載 [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html)，用瀏覽器開啟後選擇繁體中文。選一組實驗，切換範例編號，勾選「僅看變化」。開啟 A 盤或 B 盤後，每套命盤各有 13 章中文解讀，並可下載 Markdown 檔。
+下載 [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)，用瀏覽器開啟後選擇繁體中文。選一組實驗，切換範例編號，勾選「僅看變化」。開啟 A 盤或 B 盤後，每套命盤各有 13 章中文解讀，並可下載 Markdown 檔。
 
 開發者可安裝 Node.js 20 以上版本及 npm，執行下列指令。
 
-主分支包含最新範例與資料讀取程式。[v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) 提供交節核對與 7 個工具。若要重現舊版，可選有 6 個工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或保留原有 4 個工具與計算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
+[v1.2.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.2.0) 包含英文報告、8 個 MCP 工具、最新範例與資料讀取程式。[v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) 提供交節核對與 7 個工具。若要重現舊版，可選有 6 個工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或保留原有 4 個工具與計算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
 
 ```sh
 git clone --depth 1 https://github.com/PRCrecluse/fatepal.git
@@ -65,9 +73,9 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 ## 在 AI 用戶端使用本機排盤工具
 
-[下載 MCP 擴充套件 1.2.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/fatepal-chart-lab-1.2.0.mcpb) · [檔案校驗值](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/SHA256SUMS) · [設定與範例](docs/agents.md)
+[下載 MCP 擴充套件 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [檔案校驗值](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [設定與範例](docs/agents.md)
 
-若用戶端支援未簽署的 Node 擴充套件，可直接匯入 .mcpb 檔。安裝原始碼所需的套件後，也能以 `node src/mcp.mjs` 啟動。7 個唯讀工具只接受範例編號、選項和規則代碼，無須提供個人出生資料。
+若用戶端支援未簽署的 Node 擴充套件，可直接匯入 .mcpb 檔。安裝原始碼所需的套件後，也能以 `node src/mcp.mjs` 啟動。用 `english_chapter` 可以查詢同一範例的英文說明、欄位依據與章節連結。8 個唯讀工具只接受範例編號、選項和規則代碼，無須提供個人出生資料。
 
 可以問「校正真太陽時後，24 組中有幾組的時柱改變？請列出編號，並說明 FPX-025。」以 `summarize_changes` 查詢 `solar` 和 `hour`，會得到 14 組。再用 `compare_case` 可核對 01:04 如何校正為 00:31:26，時柱從癸丑變成壬子。[查看這組範例](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-025-note)
 

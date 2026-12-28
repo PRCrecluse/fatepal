@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
-import { project, appVersion, version } from '../src/index.mjs'
+import { project, verificationVersion as appVersion, version } from '../src/index.mjs'
 import { locales } from './reference.mjs'
 import { copy } from '../web/reference/verification.mjs'
 

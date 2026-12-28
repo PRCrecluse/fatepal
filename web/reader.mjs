@@ -1,3 +1,6 @@
+import { translate as enLabel, ruleTitle, englishTable, clockNote } from './reader-en.mjs'
+import { scope, noteSources, englishNotes, systemNames, chapterURL } from '../src/notes.mjs'
+import { appVersion } from '../src/timing.mjs'
 import { readAll, offsetText } from '../src/engines.mjs'
 import { reportTiming, auditURL } from '../src/timing.mjs'
 import { notice, showNotes } from './timing.mjs'
@@ -11,16 +14,26 @@ const make = (tag, value, cls = '') => {
   el.className = cls
   return el
 }
-let tw = false,
+const systems = Object.keys(systemNames)
+const attributes = [...document.querySelectorAll('#reader [aria-label]')].map((el) => [
+  el,
+  el.getAttribute('aria-label'),
+])
+let en = false,
+  language = 'zh-CN',
+  notes,
+  tw = false,
   mode = 0,
   ix = [0, 0, 0],
   result,
   input,
   example
 const t = (x) =>
-  tw
-    ? traditional(String(x).replaceAll('丑', '\uE190')).replaceAll('\uE190', '丑')
-    : simplify(String(x))
+  en
+    ? String(enLabel(x))
+    : tw
+      ? traditional(String(x).replaceAll('丑', '\uE190')).replaceAll('\uE190', '丑')
+      : simplify(String(x))
 export const traditionalize = (x) =>
   traditional(String(x).replaceAll('丑', '\uE190')).replaceAll('\uE190', '丑')
 const text = (id, x) => {
@@ -86,7 +99,12 @@ function compute(isSample) {
   try {
     result = readAll(next)
   } catch (err) {
-    text('error', '无法排盘。请检查日期、时差与经纬度。 ' + err.message)
+    text(
+      'error',
+      (en
+        ? 'Check the date, UTC offset and coordinates. '
+        : '无法排盘。请检查日期、时差与经纬度。 ') + err.message,
+    )
     return
   }
   input = next
@@ -111,14 +129,23 @@ const rank = { ok: 0, wait: 1, miss: 2 }
 function renderPatterns() {
   const data = result[mode].patterns
   const yes = data.filter((p) => statusKey(p.status) === 'ok').length
-  text('libTitle', names[mode] + '规则库　' + data.length + ' 条 · ' + yes + ' 条符合本盘')
+  text(
+    'libTitle',
+    en
+      ? systemNames[systems[mode]] + ' · ' + data.length + ' rules · ' + yes + ' matched'
+      : names[mode] + '规则库　' + data.length + ' 条 · ' + yes + ' 条符合本盘',
+  )
   const query = simplify($('query').value.trim()).toLowerCase()
   const filter = $('filter').value
   const list = data
     .filter(
       (p) =>
         (filter === 'all' || filter === statusKey(p.status)) &&
-        simplify([p.name, p.group, p.id, p.english, p.family, ...(p.aliases || [])].join(' '))
+        simplify(
+          [p.name, p.group, p.id, p.english, ruleTitle(p), p.family, ...(p.aliases || [])].join(
+            ' ',
+          ),
+        )
           .toLowerCase()
           .includes(query),
     )
@@ -129,13 +156,14 @@ function renderPatterns() {
   if (!list.length) root.append(make('p', t('没有符合筛选条件的规则。')))
   for (const p of list) {
     const entry = make('details', ''),
-      head = make('summary', t(p.name))
+      head = make('summary', (en ? ruleTitle(p) + ' · ' : '') + t(p.name))
     head.append(make('span', t(describe(p.status)), 'status ' + statusKey(p.status)))
     entry.append(
       head,
       make('small', t([p.group || p.family, p.english, p.id].filter(Boolean).join(' · '))),
       make('p', t(p.reading || p.description)),
     )
+    if (en) entry.querySelector('p').lang = 'zh-CN'
     function checks(group) {
       const ul = make('ul', '')
       for (const x of group) {
@@ -149,7 +177,8 @@ function renderPatterns() {
     }
     if (p.checks) entry.append(checks(Array.isArray(p.checks) ? p.checks : [p.checks]))
     for (const g of p.instances || []) {
-      if (g.bodies?.length) entry.append(make('strong', t(g.bodies.map(star).join('、'))))
+      if (g.bodies?.length)
+        entry.append(make('strong', en ? g.bodies.join(', ') : t(g.bodies.map(star).join('、'))))
       if (Array.isArray(g.checks)) entry.append(checks(g.checks))
     }
     const link = make('a', t('查阅来源'))
@@ -172,7 +201,9 @@ function render() {
   $('filter').value = 'all'
   renderPatterns()
   tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(mode === i)))
-  const { chart: c, chapters } = result[mode]
+  const { chart: c } = result[mode]
+  notes = en ? englishNotes(systems[mode], result[mode]) : result[mode].chapters
+  const chapters = notes
   const { date, time, offset, gender, longitude, latitude, solar, midnight } = input
   const clock = solar ? '真太阳时' : '当地钟表时间'
   text(
@@ -180,12 +211,12 @@ function render() {
     [
       date + ' ' + time,
       'UTC' + offsetText(offset),
-      gender === 'female' ? '女' : '男',
+      en ? (gender === 'female' ? 'Female' : 'Male') : gender === 'female' ? '女' : '男',
       longitude + '° / ' + latitude + '°',
     ].join('  ·  '),
   )
   text('badge', typeof example === 'string' ? example : example ? '示例命盘' : '本次排盘')
-  const translate = (_, zh) => t(zh)
+  const translate = (english, zh) => (en ? english : t(zh))
   const audit = reportTiming(result)
   const message =
     mode === 0
@@ -193,11 +224,16 @@ function render() {
       : mode === 1 && audit.clockDeltaSeconds
         ? notice({ ...audit, different: [], onset: null }, translate)
         : ''
-  showNotes($('reportTiming'), [message], tw ? 'zh-TW' : 'zh-CN', translate)
+  showNotes($('reportTiming'), [message], language, translate)
   const cells = [],
     rows = []
   let note
-  if (mode === 0) {
+  if (en) {
+    const translated = englishTable(c, mode)
+    rows.push(...translated.rows)
+    cells.push(...translated.cells)
+    note = clockNote(c, mode, solar, midnight)
+  } else if (mode === 0) {
     note = [
       clock + (solar ? ' ' + c.trueSolarDateTime : ''),
       midnight ? '午夜换日' : '子初换日',
@@ -272,7 +308,8 @@ function render() {
   show(ix[mode])
 }
 function show(n) {
-  const { chart, chapters } = result[mode]
+  const { chart } = result[mode]
+  const chapters = notes
   const i = (ix[mode] = (n + chapters.length) % chapters.length)
   $('chapters').selectedIndex = i
   const c = chapters[i]
@@ -286,6 +323,27 @@ function show(n) {
       story.append(sec)
     })
   } else story.append(make('p', t(c.text), 'reading'))
+  $('enContext').hidden = !en
+  if (en) {
+    $('enScope').textContent = scope
+    $('original').open = false
+    const source = result[mode].chapters[i]
+    const original = $('originalText')
+    original.replaceChildren(make('h3', simplify(source.title)))
+    if (source.parts)
+      for (const x of source.parts)
+        original.append(make('h4', simplify(x.name)), make('p', simplify(x.text)))
+    else original.append(make('p', simplify(source.text)))
+  }
+  // Only synthetic A/B labels can ever produce a link. Never serialize input fields.
+  const label = typeof example === 'string' && /^(FPX-\d{3}) · ([AB])$/.exec(example)
+  $('linkLine').hidden = !label
+  $('linkCase').removeAttribute('href')
+  $('linkCase').textContent = ''
+  if (label) {
+    $('linkCase').href = chapterURL(label[1], language, label[2], systems[mode], c.id)
+    $('linkCase').textContent = en ? 'Link to this example chapter ↗' : t('本示例章节链接 ↗')
+  }
   const lines = (c.evidence || c.refs).map(
     (ref) =>
       ref +
@@ -331,16 +389,36 @@ $('sample').onclick = () => {
   compute(true)
 }
 $('print').onclick = () => window.print()
-export function switchScript(useTW) {
-  tw = useTW
-  $('reader').lang = $('footZh').lang = tw ? 'zh-TW' : 'zh-CN'
-  for (const [e, v] of fixed) e.data = t(v)
+export function selectChapter(key, id) {
+  const idx = systems.indexOf(key)
+  if (idx < 0) return
+  mode = idx
+  ix[mode] = Math.max(
+    0,
+    result[mode].chapters.findIndex((c) => c.id === id),
+  )
+  render()
+}
+export function switchScript(locale) {
+  en = locale === 'en'
+  tw = locale === 'zh-TW'
+  language = locale
+  $('reader').lang = locale
+  $('footZh').lang = tw ? 'zh-TW' : 'zh-CN'
+  for (const [e, v] of fixed) {
+    e.data = en && e.parentElement?.closest('#footZh') ? simplify(v) : t(v)
+  }
+  for (const [node, raw] of attributes) node.setAttribute('aria-label', t(raw))
+  if ($('modified').textContent)
+    text('modified', '资料已修改，当前仍显示上一次排盘。请重新生成报告。')
+  if ($('error').textContent)
+    text('error', en ? 'Check the date, UTC offset and coordinates.' : '请检查日期、时差与经纬度。')
   $('query').placeholder = t('查名称、分组或别名')
   $('zoneFeedback').replaceChildren()
   if (result) render()
 }
 $('save').onclick = () => {
-  const chapters = result[mode].chapters.map(
+  const chapters = notes.map(
     (c, i) =>
       '## ' +
       (i + 1) +
@@ -349,10 +427,13 @@ $('save').onclick = () => {
       '\n\n' +
       (c.parts
         ? c.parts.map((p) => '### ' + t(p.name) + '\n\n' + t(p.text)).join('\n\n')
-        : t(c.text)),
+        : t(c.text)) +
+      (en
+        ? '\n\nFields in this chart · ' + c.evidence.map((path) => '`' + path + '`').join(', ')
+        : ''),
   )
   const info = [
-    'FatePal 1.1.0 · https://github.com/PRCrecluse/fatepal',
+    'FatePal ' + appVersion + ' · https://github.com/PRCrecluse/fatepal',
     $('stamp').textContent,
     $('clock').textContent,
     ...Array.from($('table').querySelectorAll('tr')).map((row) =>
@@ -362,16 +443,19 @@ $('save').onclick = () => {
     ),
   ].join('\n')
   const content = [
-    '# FatePal · ' + t(names[mode]),
+    '# FatePal · ' + (en ? systemNames[systems[mode]] : t(names[mode])),
     info,
     ...Array.from(
       $('reportTiming').querySelectorAll('p'),
       (p) => p.textContent + ' ' + ($('reportTiming').querySelector('a')?.href || auditURL),
     ),
+    ...(en ? [scope] : []),
     ...chapters,
     origin + refs[mode],
-    t('采用公开规则按输入生成，含排版与简繁转换。仅供文化和自我观察参考。') +
-      ' CC BY 4.0 https://creativecommons.org/licenses/by/4.0/',
+    (en
+      ? noteSources
+      : t('采用公开规则按输入生成，含排版与简繁转换。仅供文化和自我观察参考。') + ' CC BY 4.0') +
+      ' https://creativecommons.org/licenses/by/4.0/',
   ].join('\n\n')
   download('FatePal-' + t(names[mode]) + '-' + input.date + '.md', content, 'text/markdown')
 }

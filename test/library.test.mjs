@@ -102,7 +102,7 @@ test('MCP library reads only published resources and returns structured test res
   const results = proc.stdout.trim().split('\n').map(JSON.parse)
   const r = (id) => results.find((o) => o.id === id)
   assert.equal(results.length, 14)
-  assert.equal(r(1).result.serverInfo.version, '1.2.0')
+  assert.equal(r(1).result.serverInfo.version, '1.3.0')
   assert.equal(r(2).result.resources.length, 5)
   assert.equal(r(3).result.resourceTemplates.length, 2)
   assert.equal(r(4).result.structuredContent.changedCount, 5)

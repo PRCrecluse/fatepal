@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs'
 import { version, chart, compare, resolveCivilTime, project, source } from './index.mjs'
+import { englishReport } from './english.mjs'
 import { appVersion } from './timing.mjs'
 import { verifyCase } from './library.mjs'
 import { cases, example } from './cases.mjs'
@@ -14,6 +15,7 @@ const help =
   node src/cli.mjs timing [input.json|-]        Compare chart clock and solar terms
   node src/cli.mjs list [topic]                 List case IDs and their question groups
   node src/cli.mjs chart [input.json|-]         Full report, default is a synthetic example
+  node src/cli.mjs english [input.json|-]       English notes for 39 chapters and their chart fields
   node src/cli.mjs compare a.json b.json        Diff the summary fields
   node src/cli.mjs time LOCAL IANA_ZONE         Detect a gap, fold or unique time
   node src/cli.mjs rules                        List rule IDs by system
@@ -38,6 +40,7 @@ function run([cmd, ...args]) {
     timing: [0, 1],
     case: [1, 1],
     chart: [0, 1],
+    english: [0, 1],
     compare: [2, 2],
     time: [2, 2],
     rules: [0, 0],
@@ -64,6 +67,8 @@ function run([cmd, ...args]) {
     }
     case 'time':
       return resolveCivilTime({ local: args[0], timeZone: args[1] })
+    case 'english':
+      return englishReport(load(args[0]))
     case 'chart':
       return chart(load(args[0]))
     case 'compare':

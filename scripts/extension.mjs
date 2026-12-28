@@ -59,7 +59,7 @@ add(
   'NOTICE.md',
   read('NOTICE.md').replace(
     /\]\((?!https?:)([^)]+)\)/g,
-    '](https://github.com/PRCrecluse/fatepal/blob/v1.1.0/$1)',
+    '](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/$1)',
   ),
 )
 add('manifest.json', read('extension/manifest.json'))

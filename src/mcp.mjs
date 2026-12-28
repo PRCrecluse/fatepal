@@ -2,6 +2,8 @@
 // FatePal synthetic case explorer. Transport adapted from PRCrecluse/fatepal-mcp v1.0.0 (MIT).
 import { createInterface } from 'node:readline'
 import { chart, compare, evidence, version, project } from './index.mjs'
+import { englishReport } from './english.mjs'
+import { chapterURL } from './notes.mjs'
 import { cases, topics } from './cases.mjs'
 import {
   serverVersion,
@@ -138,6 +140,31 @@ register(
       system: args.system,
       reading,
       fields: evidence(row, reading),
+      attribution: report.attribution,
+    }
+  },
+)
+register(
+  'english_chapter',
+  'Read one English chapter for a synthetic chart. Returns the computed fields, interpretation, reflection prompt, caveats, public chapter URL and source credit.',
+  { id, side, system, chapter: { type: 'integer', minimum: 1, maximum: 13 } },
+  (args) => {
+    const pair = lookup(args.id)
+    const report = englishReport(pair[args.side])
+    const row = report.systems[args.system]
+    const reading = row.chapters[args.chapter - 1]
+    return {
+      ...cite(pair),
+      appVersion: report.appVersion,
+      language: 'en',
+      side: args.side,
+      system: args.system,
+      chapter: args.chapter,
+      reading,
+      fields: evidence(row, reading),
+      chapterURL: chapterURL(pair.id, 'en', args.side, args.system, reading.id),
+      timingAudit: report.timingAudit,
+      scope: report.scope,
       attribution: report.attribution,
     }
   },

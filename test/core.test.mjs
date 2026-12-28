@@ -133,7 +133,7 @@ test('MCP handles listing, the original four tools, errors and notifications', (
   assert.equal(out.status, 0)
   const r = out.stdout.trim().split('\n').map(JSON.parse)
   assert.equal(r.length, 8)
-  assert.equal(r[1].result.tools.length, 7)
+  assert.equal(r[1].result.tools.length, 8)
   assert.equal(r[2].result.structuredContent.cases.length, 24)
   assert.equal(r[3].result.structuredContent.left.day, '癸亥')
   assert.equal(r[4].result.structuredContent.result.id, 'hurting')

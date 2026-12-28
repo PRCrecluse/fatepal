@@ -1,6 +1,6 @@
 # FatePal 排盘实验室
 
-[**在线试算**](https://prcrecluse.github.io/fatepal/#lang=zh-CN) · [English](README.md) · [繁體中文](README.zh-TW.md) · [开发者指南](https://fatepal.ai/developers) · [下载离线版](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html)
+[**在线试算**](https://prcrecluse.github.io/fatepal/#lang=zh-CN) · [English](README.md) · [繁體中文](README.zh-TW.md) · [开发者指南](https://fatepal.ai/developers) · [下载离线版](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
 
 FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对照工具。固定出生时间、时差和坐标，每次只改一个条件，就能看到哪些字段变化。比较结果可以下载成 JSON，三套中文解读各有 13 章，每章都能展开核对依据。
 
@@ -32,15 +32,23 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 [打开纽约案例](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=zh-CN) · [查看 336 条输入的复核结果](https://prcrecluse.github.io/fatepal/zh-cn/verification/) · [独立复算脚本](verification/check.py) · [逐条差异表](verification/rows.csv)
 
-用 Skyfield、JPL DE421 星历和时区数据独立复算，336 条里有 4 条月柱不同。年柱、日柱、时柱、UTC 时刻、上升星座和紫微安星日期全部吻合。可运行 `node src/cli.mjs verify FPX-049`，也可用 MCP 1.2.0 的 `verify_case`。复核只覆盖这些计算项目，无法证明解读有预测效力。
+用 Skyfield、JPL DE421 星历和时区数据独立复算，336 条里有 4 条月柱不同。年柱、日柱、时柱、UTC 时刻、上升星座和紫微安星日期全部吻合。可运行 `node src/cli.mjs verify FPX-049`，也可用 MCP 1.3.0 的 `verify_case`。复核只覆盖这些计算项目，无法证明解读有预测效力。
+
+## 月支藏干没变，为什么十神变了？
+
+[FPX-001 A 盘](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-CN&side=A&system=bazi&chapter=temperament)按午夜换日，日干为癸。寅月的本气甲木相对癸水是伤官。[B 盘](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-CN&side=B&system=bazi&chapter=temperament)改为 23 点换日，日干变成甲。同一藏干与日干相同，十神就变成比肩。展开第一章依据可以核对两盘的日干和月支藏干。
+
+再看[紫微命宫](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-CN&side=A&system=ziwei&chapter=life)。命宫没有主星，天机和太阴在对面的迁移宫。[西占相位](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=zh-CN&side=A&system=western&chapter=aspect)中，水星与木星相距 59.5664°，与精确六分相相差 0.4336°。
+
+切换到 English 可读 FatePal 为相同主题撰写的 [39 章英文讲解](docs/english.md)，也可展开中文原文。每章区分计算结果、传统读法和自我观察问题。只有公开示例提供章节链接。个人报告下载后包含出生资料，请妥善保管。
 
 ## 怎样复算？
 
-下载 [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html) 后在浏览器打开，选择简体中文。点选实验，切换样例编号，勾选「仅看变化」。点「查看 A 盘」或「查看 B 盘」可以继续查盘面、判定条件和章节依据。
+下载 [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html) 后在浏览器打开，选择简体中文。点选实验，切换样例编号，勾选「仅看变化」。点「查看 A 盘」或「查看 B 盘」可以继续查盘面、判定条件和章节依据。
 
 开发者使用 Node.js 20 或更高版本和 npm。
 
-主分支包括最新案例和数据读取示例。[v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) 包含交节复核和 7 个工具。要复现旧版，可选含 6 个工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或含初版 4 个工具与计算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
+[v1.2.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.2.0) 包括英文报告、8 个 MCP 工具、最新案例和数据读取示例。[v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) 包含交节复核和 7 个工具。要复现旧版，可选含 6 个工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或含初版 4 个工具与计算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
 
 ```sh
 git clone --depth 1 https://github.com/PRCrecluse/fatepal.git
@@ -67,9 +75,9 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 ## 给 AI 客户端接入本地排盘工具
 
-[下载 MCP 扩展包 1.2.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/fatepal-chart-lab-1.2.0.mcpb) · [校验值](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/SHA256SUMS) · [配置与示例](docs/agents.md)
+[下载 MCP 扩展包 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [校验值](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [配置与示例](docs/agents.md)
 
-支持未签名 Node 扩展的客户端可以导入 .mcpb 文件。装好源码依赖后，也可以通过 `node src/mcp.mjs` 启动。7 个只读工具只接收编号、选项和规则标识，不需要上传个人出生资料。
+支持未签名 Node 扩展的客户端可以导入 .mcpb 文件。装好源码依赖后，也可以通过 `node src/mcp.mjs` 启动。可用 `english_chapter` 查看同一示例的英文解说、字段依据和章节链接。8 个只读工具只接收编号、选项和规则标识，不需要上传个人出生资料。
 
 试着问「真太阳时校正后，24 组里有几组时柱变了？请列编号，再解释 FPX-025。」先用 `summarize_changes` 查询 `solar` 和 `hour`，结果应为 14 组。再用 `compare_case` 可查到 01:04 校正为 00:31:26，时柱从癸丑变为壬子。[回查这一组](https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-025-note)
 

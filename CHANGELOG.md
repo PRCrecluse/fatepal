@@ -1,5 +1,12 @@
 # Changelog
 
+## Chart Lab 1.2.0 and MCP 1.3.0 · 2026-12-28
+
+- Add [39 English chapters](docs/english.md) with field references, searchable English rule labels, local Markdown downloads and the original Chinese text available alongside. Keep the calculation engines, original Chinese chapters and datasets unchanged.
+- Open a public A/B example directly at a chapter. Personal inputs stay outside chapter links.
+- Add `englishReport`, the `english` CLI command, the reproducible [example export](examples/english-report.mjs) and the read-only `english_chapter` MCP tool. Existing tools keep their original request format.
+- Distinguish the 1.1.0 [clock verification](verification/README.md) from the reading application’s version.
+
 ## Notebook on main · 2026-12-28
 
 - Add an [executed Hugging Face Datasets notebook](examples/chart_comparisons.ipynb) with a seven-group comparison chart, independent reference rows and a transcription check.

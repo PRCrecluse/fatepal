@@ -1,6 +1,6 @@
 # FatePal Chart Lab
 
-[**Try the live comparison**](https://prcrecluse.github.io/fatepal/) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html)
+[**Try the live comparison**](https://prcrecluse.github.io/fatepal/) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
 
 **FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu (Ziwei) and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
 
@@ -49,15 +49,27 @@ For the two New York readings of **01:30 on 7 November 2021**, the answer is no 
 
 [Compare both instants](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) · [Check all 336 inputs](https://prcrecluse.github.io/fatepal/verification/) · [Reproduce with Skyfield and JPL DE421](verification/README.md) · [Download the differences](verification/rows.csv)
 
-The independent script found four month differences in 336 inputs. The calendar year, day and hour pillars, UTC instants, rising signs and Zi Wei placement dates agreed throughout the selected test cases. Use `node src/cli.mjs verify FPX-049` for both reference rows or `verify_case` in MCP 1.2.0. This check covers named calculation fields only. It does not establish predictive validity.
+The independent script found four month differences in 336 inputs. The calendar year, day and hour pillars, UTC instants, rising signs and Zi Wei placement dates agreed throughout the selected test cases. Use `node src/cli.mjs verify FPX-049` for both reference rows or `verify_case` in MCP 1.3.0. This check covers named calculation fields only. It does not establish predictive validity.
+
+## How do I read my BaZi, Zi Wei Dou Shu and Western birth chart in English?
+
+Open the [chart reader](https://prcrecluse.github.io/fatepal/#view=reader&lang=en), check the local time and UTC offset, and choose **Read all three charts**. Each system has 13 chapters. Expand the evidence under any chapter to see the calculated fields. You can also switch to Chinese or [download the 39-chapter synthetic example](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-FPX-001-A.md).
+
+| Question | What the example shows | Check the original fields |
+| --- | --- | --- |
+| Can the same hidden stem have two roles? | At 23:55, 甲 stays in the month branch. Changing the day boundary from midnight to 23:00 changes its role from Hurting Officer to Peer. | [FPX-001 A](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=bazi&chapter=temperament) · [B](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=B&system=bazi&chapter=temperament) |
+| What does an empty Life palace mean? | In this chart the principal-star list is empty. Tian Ji and Tai Yin sit opposite, in Travel. | [Life and its opposite](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life) |
+| Which aspect is closest to exact? | Mercury and Jupiter are 59.5664° apart, 0.4336° from an exact sextile. | [Inspect separation and orb](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=western&chapter=aspect) |
+
+[English reading guide](docs/english.md) · [JavaScript and CLI](docs/api.md#english-field-notes) · [Ask an MCP client](docs/agents.md#reading-a-chapter-in-english)
 
 ## Quick start
 
-**Without a terminal** download [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/FatePal-Chart-Lab.html) and open it in a modern browser. Choose an experiment, filter changed fields or open either chart. The comparison view supports English, simplified Chinese and traditional Chinese. The 39 reading chapters are in Chinese.
+**Without a terminal** download [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html) and open it in a modern browser. Choose an experiment, filter changed fields or open either chart. The comparison view supports English, simplified Chinese and traditional Chinese. Read all 39 chapters in English or Chinese and download one system at a time.
 
 **With Node.js 20+ and npm** run these commands from a clean directory.
 
-The main branch includes the nine local guides and data loaders. Use [v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) for the clock checks and seven tools. Earlier releases include [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0) for the six-tool extension or [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0) for the original four tools and calculator.
+[v1.2.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.2.0) includes the English reader, eight MCP tools, nine local guides and data loaders. Use [v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) for the clock checks and seven tools. Earlier releases include [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0) for the six-tool extension or [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0) for the original four tools and calculator.
 
 ```sh
 git clone --depth 1 https://github.com/PRCrecluse/fatepal.git
@@ -91,9 +103,11 @@ The **168 synthetic pairs** span seven controlled comparisons. None are user rec
 
 ## How can an AI client check the calculation?
 
-[Download the local MCP extension](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/fatepal-chart-lab-1.2.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/v1.1.0/SHA256SUMS) · [Client setup and examples](docs/agents.md) · [Agent skill](skills/fatepal/SKILL.md)
+[Download the local MCP extension](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [Client setup and examples](docs/agents.md) · [Agent skill](skills/fatepal/SKILL.md)
 
-**FatePal Chart Lab MCP 1.2.0** includes seven read-only tools and 216 synthetic records. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
+**FatePal Chart Lab MCP 1.3.0** includes eight read-only tools and 216 synthetic records. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
+
+Use `english_chapter` to inspect the [English chapter and supporting fields](docs/agents.md#reading-a-chapter-in-english) for a published example. Use `chapter_evidence` for its Chinese counterpart.
 
 Ask which quarter-hour shifts change the rising sign. `summarize_changes` gives the five IDs. `compare_case` explains [why FPX-099 crosses 270°](https://prcrecluse.github.io/fatepal/data/#FPX-099-note). For a different kind of problem, `input_check_case` shows [why an empty month can coexist with a day–hour error](https://prcrecluse.github.io/fatepal/data/four-pillars/#FP-044-note). The result links to the case in three languages.
 
@@ -103,7 +117,7 @@ Follow [nine worked examples](docs/places/README.md) with local clock readings, 
 
 [日本語 · 東京](docs/places/ja.md) · [한국어 · 서울](docs/places/ko.md) · [Tiếng Việt · TP.HCM](docs/places/vi.md) · [Português · São Paulo](docs/places/pt-br.md) · [Español · Madrid](docs/places/es.md) · [Français · Paris](docs/places/fr.md) · [Deutsch · Berlin](docs/places/de.md) · [Italiano · Roma](docs/places/it.md) · [Bahasa Indonesia · Jakarta](docs/places/id.md)
 
-The guides use synthetic inputs separate from the test splits. The comparison interface supports English and both Chinese scripts. The full readings are in Chinese.
+The guides use synthetic inputs separate from the test splits. The comparison interface supports English and both Chinese scripts. The reader includes original English notes and Chinese readings. Detailed rule conditions retain the source Chinese.
 
 ## Load with Hugging Face Datasets
 

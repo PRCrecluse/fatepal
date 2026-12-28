@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { chart, timingAudit, appVersion, version } from '../src/index.mjs'
+import { chart, timingAudit, appVersion, verificationVersion, version } from '../src/index.mjs'
 import { example } from '../src/cases.mjs'
 import { notice } from '../web/timing.mjs'
 import { resource, verifyCase } from '../src/library.mjs'
@@ -21,7 +21,8 @@ test('each stored cross-check belongs to the original side and agrees with the t
   for (const p of pairs) {
     const info = verifyCase(p.id)
     assert.equal(info.datasetVersion, p.version)
-    assert.equal(info.software, appVersion)
+    assert.equal(verificationVersion, '1.1.0')
+    assert.equal(info.software, verificationVersion)
     for (const [i, key] of ['left', 'right'].entries()) {
       const row = info.rows[i],
         src = p[key],

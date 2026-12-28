@@ -38,6 +38,25 @@ console.log(local.status, local.candidates.map(c => c.chartOffset)) // fold [-4,
 
 `evidence` resolves each chapter pointer relative to that system's chart. It throws if a field is missing. Western calculations use a tropical geocentric chart with whole-sign houses and a 6° major aspect setting. Pattern-specific orbs can differ. Zi Wei uses the pinned Zhongzhou placement profile with the engine's split-halves leap month convention. To avoid mixing global placement settings, run the included Zi Wei adapter in an isolated process if another library reconfigures iztro.
 
+## English field notes
+
+```js
+import { englishReport } from './src/english.mjs'
+import { evidence } from './src/index.mjs'
+import { cases } from './src/cases.mjs'
+
+const report = englishReport(cases[0].a)
+const system = report.systems.ziwei
+const note = system.chapters[0]
+console.log(note.parts[0].text)
+console.log(evidence(system, note).map(item => item.pointer))
+// [ '/palaces/0', '/palaces/6', '/palaces/4', '/palaces/8' ]
+```
+
+This is [FPX-001 A, Life palace](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life). `englishReport(input)` accepts the same object as `chart(input)`. It returns an English report with the same `summary`, `timingAudit` and three system charts. Each chapter contains an ID, title, three named parts and a list of evidence paths. Use `chart(input)` for the Chinese chapters, rule conditions and pattern decisions.
+
+The English output uses Chart Lab `appVersion` 1.2.0. The `version` field identifies the 1.0.0 calculation fixtures. [Reading guide](english.md) · [Rebuild the Markdown example](../examples/english-report.mjs)
+
 ## CLI
 
 ```sh
@@ -46,6 +65,8 @@ node src/cli.mjs list fold
 node src/cli.mjs case FPX-065
 node src/cli.mjs chart examples/leap-day.json
 node src/cli.mjs chart - < examples/fold.json
+node src/cli.mjs english examples/leap-day.json
+node examples/english-report.mjs FPX-001 A
 node src/cli.mjs compare examples/leap-day.json examples/fold.json
 node src/cli.mjs time 2021-11-07T01:30 America/New_York
 node src/cli.mjs rules

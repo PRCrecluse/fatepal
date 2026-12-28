@@ -31,6 +31,8 @@ The Zi Wei and Western JavaScript sources, notices and the bundled iztro distrib
 
 The [MCP extension](extension/README.md) has its own version. Version 1.1.0 adds offline dataset resources, grouped field counts, Four Pillars test results and links to each published example. The underlying chart algorithms, version 1.0.0 data and credit requirements remain unchanged.
 
+The [English notes](src/notes.mjs) in Chart Lab 1.2.0 follow the same topics and chart fields. FatePal contributors wrote new explanations, glossary labels and reflection questions. The original Chinese chapters remain available. Retain the OpenFate source acknowledgements above and the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) notice when redistributing reading text. MCP server 1.3.0 adds English chapter lookup. The 336 independent cross-checks still refer to the 1.1.0 calculation release.
+
 ## Integrity
 
 Check [data/checksums.sha256](data/checksums.sha256) from the project root using `shasum -a 256 -c data/checksums.sha256` or `sha256sum -c data/checksums.sha256`. The separate release assets include their own SHA-256 manifest.

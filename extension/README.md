@@ -1,8 +1,10 @@
 # FatePal Chart Lab for MCP
 
-This local server exposes seven read-only tools, five static JSON resources and two templates for synthetic records. Server 1.2.0 includes two version 1.0.0 datasets. It uses Node.js 20 or later. No API key, login or personal birth input is required.
+This local server exposes eight read-only tools, five static JSON resources and two templates for synthetic records. Server 1.3.0 includes two version 1.0.0 datasets. It uses Node.js 20 or later. No API key, login or personal birth input is required.
 
 ## Try a question
+
+- **Why is the Life palace empty in FPX-001 A?** Use `english_chapter` with system `ziwei`, side `a` and chapter `1`. The star list is empty in Life. The opposite palace, Travel, contains Tian Ji and Tai Yin. The tool returns both locations plus the two trines. Use `chapter_evidence` for the Chinese text on this topic.
 
 - **Why are there two month pillars in FPX-049?** Use `verify_case`. Both New York instants occur after the November solar term. The original chart-clock month is 戊戌. The instant-based lookup gives 己亥. Keep the reported values and comparison separate. [Reproduce the check](https://prcrecluse.github.io/fatepal/verification/).
 

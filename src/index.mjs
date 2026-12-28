@@ -4,7 +4,7 @@ import { directions } from '../vendor/fatepal/palaces.mjs'
 export { resolveCivilTime, directions, offsetText }
 
 import { reportTiming } from './timing.mjs'
-export { appVersion, timingAudit } from './timing.mjs'
+export { appVersion, verificationVersion, timingAudit } from './timing.mjs'
 // Keep this value tied to the chart data and report engine for stable exports.
 export const version = '1.0.0'
 export const project = 'https://github.com/PRCrecluse/fatepal'

@@ -1,7 +1,7 @@
 import { cases, topics } from '../src/cases.mjs'
 import { notice, showNotes } from './timing.mjs'
 import { compare, resolveZone, offsetText, timingAudit } from '../src/index.mjs'
-import { loadReport, switchScript, traditionalize, download } from './reader.mjs'
+import { loadReport, selectChapter, switchScript, traditionalize, download } from './reader.mjs'
 
 const $ = (id) => document.getElementById(id)
 const put = (id, value) => {
@@ -19,7 +19,7 @@ let lang = 'en',
 const tr = (en, zh) => (lang === 'en' ? en : lang === 'zh-TW' ? traditionalize(zh) : zh)
 const staticLabels = {
   viewLab: ['Compare', '对照实验'],
-  viewRead: ['Chart reader · 中文', '三盘对读'],
+  viewRead: ['Chart reader', '三盘对读'],
   kicker: ['FATEPAL  /  CHART LAB', 'FATEPAL  /  排盘实验室'],
   title: ['What changes in a chart?', '改一个参数，盘面哪里会变？'],
   lede: [
@@ -37,7 +37,7 @@ const staticLabels = {
   openA: ['Read chart A →', '查看 A 盘 →'],
   openB: ['Read chart B →', '查看 B 盘 →'],
   readerNote: [
-    'The full reports and interpretation text are in Chinese.',
+    'Read the chart in English or Chinese. You can inspect the exact fields behind each chapter.',
     '展开任一盘面，查看 39 章中文解读和 147 条规则的判定依据。',
   ],
   replayLabel: ['Replay offline', '离线复算'],
@@ -275,7 +275,7 @@ function selectLanguage() {
   document.documentElement.lang = lang
   $('lab').lang = lang
   for (const [k, pair] of Object.entries(staticLabels)) put(k, tr(...pair))
-  switchScript(lang === 'zh-TW')
+  switchScript(lang)
   choose(selected || cases[0])
 }
 function view(reader) {
@@ -394,4 +394,12 @@ $('language').value = locale.startsWith('zh')
     : 'zh-CN'
   : 'en'
 selectLanguage()
-view(entry.get('view') === 'reader')
+// Deep links accept only published case IDs. Never take personal birth details from a URL.
+const side = entry.get('side')
+const preset = selected.id === entry.get('case') && ['A', 'B'].includes(side)
+if (preset) {
+  loadReport(selected[side.toLowerCase()], selected.id + ' · ' + side)
+  selectChapter(entry.get('system'), entry.get('chapter'))
+}
+view(preset || entry.get('view') === 'reader')
+if (preset && innerWidth < 801) $('main').scrollIntoView()

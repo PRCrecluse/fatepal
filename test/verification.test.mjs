@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { buildVerification } from '../scripts/verification.mjs'
-import { appVersion } from '../src/index.mjs'
+import { verificationVersion } from '../src/index.mjs'
 
 test('the three clock studies publish the same readings, units, citations and signed differences', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'fatepal-crosscheck-'))
@@ -41,7 +41,8 @@ test('the three clock studies publish the same readings, units, citations and si
       '@graph'
     ]
     const dataset = graph.find((o) => o['@type'] === 'Dataset')
-    assert.equal(dataset.version, appVersion)
+    assert.equal(dataset.version, verificationVersion)
+    assert.equal(dataset.version, '1.1.0')
     assert.equal(dataset.url, url)
     assert.equal(dataset.distribution.length, 3)
     assert.equal((html.match(/hreflang=/g) || []).length, 7)

@@ -92,6 +92,13 @@ const extra = `<section class="reference" id="examples" lang="en">
 <div class="table" tabindex="0" role="region" aria-label="Case results"><table><thead><tr><th>Case</th><th>Method</th><th>Field</th><th>A</th><th>B</th></tr></thead><tbody>${tr}</tbody></table></div>
 <p>The angle columns use decimal degrees. FPX-049 records New York during a clock rollback. Both UTC instants correspond to the same local time. The 15-minute shift in FPX-099 crosses a sign boundary at 270°. In this set only 5 of the 24 quarter-hour pairs change rising sign.</p>
 <p><a href="${project}/blob/main/README.zh-CN.md" lang="zh-CN">八字、紫微与西占排盘说明</a> · <a href="${project}/blob/main/README.zh-TW.md" lang="zh-TW">繁體中文使用說明</a> · <a href="https://fatepal.ai/en/developers">FatePal developer tools</a></p>
+<h2 id="english-notes">How do I verify an English chart reading?</h2>
+<p>Open a public example and expand the chart fields under the chapter. Each system has 13 chapters. The English notes and Chinese readings cover the same topics. We separate calculated values, traditional interpretations and questions for reflection.</p>
+<ul><li>In BaZi the hidden stem 甲 stays in the month branch. Its role changes from Hurting Officer to Peer when the reference day stem changes from 癸 to 甲. Compare <a href="#case=FPX-001&amp;lang=en&amp;side=A&amp;system=bazi&amp;chapter=temperament" target="_blank" rel="noreferrer">midnight</a> with <a href="#case=FPX-001&amp;lang=en&amp;side=B&amp;system=bazi&amp;chapter=temperament" target="_blank" rel="noreferrer">23:00</a>.</li>
+<li>In <a href="#case=FPX-001&amp;lang=en&amp;side=A&amp;system=ziwei&amp;chapter=life" target="_blank" rel="noreferrer">Zi Wei chapter 1</a>, Life has no principal stars. Tian Ji and Tai Yin are in the opposite palace, Travel.</li>
+<li>In <a href="#case=FPX-001&amp;lang=en&amp;side=A&amp;system=western&amp;chapter=aspect" target="_blank" rel="noreferrer">Western chapter 13</a>, Mercury and Jupiter are 59.5664° apart. The difference from an exact 60° sextile is 0.4336°.</li></ul>
+<p><a href="${project}/blob/main/docs/english.md">English reading guide</a> · <a href="${project}/releases/download/v${appVersion}/FatePal-FPX-001-A.md">Download 39 chapters as Markdown</a> · <a href="${project}/blob/main/docs/agents.md#reading-a-chapter-in-english">Ask a local MCP client</a></p>
+
 <h2 id="verification">Why can the month pillar differ at a clock rollback?</h2>
 <p>In New York and Los Angeles on 7 November 2021, the local chart clock gives 戊戌. The two UTC instants in each pair both follow the solar term and give 己亥. The report keeps the original month and names the difference.</p>
 <p><a href="verification/">Check the 336 inputs against Skyfield, JPL DE421 and named time zones</a> · <a href="zh-cn/verification/" lang="zh-CN">复核节气与月柱</a> · <a href="zh-tw/verification/" lang="zh-TW">核對節氣與月柱</a></p>
@@ -138,6 +145,9 @@ save(
 - [Seven worked pairs](${root}#examples)
 - [Full source, CLI and offline app](${project})
 - [FatePal developer guide](https://fatepal.ai/en/developers.md)
+- [English reading guide with exact field paths](${project}/blob/main/docs/english.md)
+- [Read all 39 chapters for FPX-001 A as Markdown](${project}/releases/download/v${appVersion}/FatePal-FPX-001-A.md)
+- [Life palace and its opposite](${root}#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life)
 - [Local MCP tools](${project}/blob/main/docs/agents.md)
 - [Worked examples in Chinese](${project}/blob/main/README.zh-CN.md)
 

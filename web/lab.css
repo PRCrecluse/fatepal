@@ -167,3 +167,36 @@ header a{text-decoration:none;color:#36554b}
 #reportTiming{margin:0 0 18px}
 #pairTiming{margin:14px 0}
 @media print{.clockReview a{display:none}.clockReview{break-inside:avoid}}
+
+/* English labels and synthetic chapter links. */
+#reader:lang(en) .heading h1,#reader:lang(en) .cell strong{letter-spacing:0}
+#reader:lang(en) #form .row{gap:8px;flex-wrap:wrap}
+#reader:lang(en) #form .row h3{font-size:20px}
+#reader:lang(en) .controls label{min-width:0}
+#reader:lang(en) .pillars{align-items:flex-start}
+#reader:lang(en) .cell{min-width:0;line-height:1.4}
+#reader:lang(en) .cell strong{font-size:clamp(18px,2.1vw,27px)}
+#reader:lang(en) .cell span{display:block;line-height:1.45}
+#reader:lang(en) nav{display:flex;flex-wrap:wrap;gap:5px 21px}
+#reader:lang(en) #story h2,#reader:lang(en) #story h3,#reader:lang(en) h1{font-family:Georgia,serif}
+#reader:lang(en) #story h3{font-size:19px;font-weight:600}
+#reader:lang(en) #story #originalText{font-size:15px}
+#reader:lang(en) #story p{line-height:1.67}
+#enContext{font-size:14px;color:#52655e;margin:0 0 16px}
+#enContext details{margin:11px 0 5px}
+#originalText{padding:0 10px 4px;color:#27433a}
+#originalText p{white-space:pre-line}
+#originalText h3,#originalText h4{margin:12px 0 6px}
+#linkLine{font-size:14px;margin:0 0 12px}
+#linkCase{color:#19604f;text-underline-offset:3px}
+#reader:lang(en) #library #matches summary{flex-wrap:wrap;gap:5px}
+@media(max-width:590px){
+ #reader:lang(en) .pillars .cell{min-width:50%;padding:0 5px}
+ #reader:lang(en) .pillars .cell:nth-child(2){border-right:0}
+ #reader:lang(en) nav{gap:3px 15px;font-size:14px}
+ #reader:lang(en) #form .controls{flex-wrap:wrap}
+ #reader:lang(en) #form .controls label{flex:1 1 122px}
+ #reader:lang(en) .actions{gap:10px}
+ #reader:lang(en) .actions button{font-size:14px}
+}
+@media print{#linkLine{display:none}}
