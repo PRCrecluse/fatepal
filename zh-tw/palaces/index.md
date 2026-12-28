@@ -1,6 +1,6 @@
 # 紫微斗數十二宮排盤
 
-[English](https://prcrecluse.github.io/fatepal/palaces/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/palaces/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/palaces/)
+[English](https://prcrecluse.github.io/fatepal/palaces/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/palaces/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/palaces/) · [日本語](https://prcrecluse.github.io/fatepal/ja/palaces/) · [한국어](https://prcrecluse.github.io/fatepal/ko/palaces/) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/palaces/) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/palaces/) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/palaces/) · [Español](https://prcrecluse.github.io/fatepal/es/palaces/) · [Français](https://prcrecluse.github.io/fatepal/fr/palaces/) · [Deutsch](https://prcrecluse.github.io/fatepal/de/palaces/) · [Italiano](https://prcrecluse.github.io/fatepal/it/palaces/)
 
 在瀏覽器內排出紫微斗數命盤，逐宮查看本宮、對宮與兩個三合宮。從官祿宮無主星的例子，核對借星來源、廟旺與生年四化。
 

@@ -14,6 +14,36 @@
 - [紫微斗數單宮查詢](https://prcrecluse.github.io/fatepal/zh-tw/palaces/index.md)
 - [整宮制與等宮制比較](https://prcrecluse.github.io/fatepal/zh-tw/houses/index.md)
 
+## Local time questions in nine languages
+
+- [札幌と東京 · 四柱から時刻を逆引き](https://prcrecluse.github.io/fatepal/ja/reverse-bazi/index.md)
+- [札幌と東京 · 紫微斗数の十二宮](https://prcrecluse.github.io/fatepal/ja/palaces/index.md)
+- [札幌と東京 · ハウス方式を比較](https://prcrecluse.github.io/fatepal/ja/houses/index.md)
+- [부산과 서울 · 사주로 시간대 찾기](https://prcrecluse.github.io/fatepal/ko/reverse-bazi/index.md)
+- [부산과 서울 · 자미두수 궁별 확인](https://prcrecluse.github.io/fatepal/ko/palaces/index.md)
+- [부산과 서울 · 하우스 체계 비교](https://prcrecluse.github.io/fatepal/ko/houses/index.md)
+- [Jakarta · Cari waktu dari empat pilar BaZi](https://prcrecluse.github.io/fatepal/id/reverse-bazi/index.md)
+- [Jakarta · Periksa satu istana Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/id/palaces/index.md)
+- [Jakarta · Bandingkan dua sistem rumah](https://prcrecluse.github.io/fatepal/id/houses/index.md)
+- [TP.HCM · Tra ngược giờ từ tứ trụ](https://prcrecluse.github.io/fatepal/vi/reverse-bazi/index.md)
+- [TP.HCM · Xem từng cung Tử Vi](https://prcrecluse.github.io/fatepal/vi/palaces/index.md)
+- [TP.HCM · So sánh hai hệ nhà](https://prcrecluse.github.io/fatepal/vi/houses/index.md)
+- [Cuiabá · Buscar horários pelos quatro pilares](https://prcrecluse.github.io/fatepal/pt-br/reverse-bazi/index.md)
+- [Cuiabá · Examinar um palácio de Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/pt-br/palaces/index.md)
+- [Cuiabá · Comparar sistemas de casas](https://prcrecluse.github.io/fatepal/pt-br/houses/index.md)
+- [Las Palmas · Buscar horas a partir de los cuatro pilares](https://prcrecluse.github.io/fatepal/es/reverse-bazi/index.md)
+- [Las Palmas · Consultar un palacio de Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/es/palaces/index.md)
+- [Las Palmas · Comparar dos sistemas de casas](https://prcrecluse.github.io/fatepal/es/houses/index.md)
+- [Brest · Retrouver les heures compatibles avec les quatre piliers](https://prcrecluse.github.io/fatepal/fr/reverse-bazi/index.md)
+- [Brest · Examiner un palais du Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/fr/palaces/index.md)
+- [Brest · Comparer deux systèmes de maisons](https://prcrecluse.github.io/fatepal/fr/houses/index.md)
+- [Berlin · Uhrzeiten aus den vier Säulen ermitteln](https://prcrecluse.github.io/fatepal/de/reverse-bazi/index.md)
+- [Berlin · Einen Zi-Wei-Palast untersuchen](https://prcrecluse.github.io/fatepal/de/palaces/index.md)
+- [Berlin · Zwei Häusersysteme vergleichen](https://prcrecluse.github.io/fatepal/de/houses/index.md)
+- [Napoli · Risali agli orari compatibili con i quattro pilastri](https://prcrecluse.github.io/fatepal/it/reverse-bazi/index.md)
+- [Napoli · Esamina un palazzo dello Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/it/palaces/index.md)
+- [Napoli · Confronta due sistemi di case](https://prcrecluse.github.io/fatepal/it/houses/index.md)
+
 ## Calculation and documentation
 
 - [Seven worked pairs](https://prcrecluse.github.io/fatepal/#examples)

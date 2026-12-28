@@ -77,11 +77,11 @@ Kontributor FatePal menyusun perbandingan ini dengan mesin hitung dan aturan pen
 
 ## Tiga cara memeriksa perbedaan hasil
 
-- [Cari waktu dari empat pilar BaZi](https://prcrecluse.github.io/fatepal/reverse-bazi/) Pada 15 Juni 1995, pukul 09.00 hingga 10.59 menghasilkan empat pilar yang sama pada 120° BT dan UTC+08.00. Pukul 09.37 hanya salah satu kemungkinan.
-- [Periksa satu istana Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/palaces/) Pada bagan B FPX-018, istana Karier tidak memiliki bintang utama. Wen Chang dengan Hua Ke tetap berada di sana. Tian Ji dan Tian Liang berada di istana seberangnya.
-- [Bandingkan dua sistem rumah](https://prcrecluse.github.io/fatepal/houses/) Dalam contoh Taipei, bujur Venus tetap. Venus berada di rumah ke-3 menurut sistem tanda utuh dan rumah ke-2 menurut sistem rumah sama besar yang dimulai dari asenden.
+- [Cari waktu dari empat pilar BaZi](https://prcrecluse.github.io/fatepal/id/reverse-bazi/) Pada 15 Juni 1995, pukul 09.00 hingga 10.59 menghasilkan empat pilar yang sama pada 120° BT dan UTC+08.00. Pukul 09.37 hanya salah satu kemungkinan.
+- [Periksa satu istana Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/id/palaces/) Pada bagan B FPX-018, istana Karier tidak memiliki bintang utama. Wen Chang dengan Hua Ke tetap berada di sana. Tian Ji dan Tian Liang berada di istana seberangnya.
+- [Bandingkan dua sistem rumah](https://prcrecluse.github.io/fatepal/id/houses/) Dalam contoh Taipei, bujur Venus tetap. Venus berada di rumah ke-3 menurut sistem tanda utuh dan rumah ke-2 menurut sistem rumah sama besar yang dimulai dari asenden.
 
-Ketiga tautan membuka alat berbahasa Inggris dengan data simulasi.
+Di Jakarta, kapan jam Kuda berakhir? Ubah menit kelahiran pada contoh BaZi, lalu periksa istana pada bagan Zi Wei Dou Shu. Pada contoh astrologi Barat, cari tahu mengapa Venus tetap di rumah 3 meskipun sistem rumah berubah. Semua data contoh bersifat fiktif.
 
 [FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
 

@@ -2,7 +2,7 @@
 
 輸入 UTC 時刻及經緯度，在瀏覽器內比較同一張西洋星盤的整宮制與等宮制。查看十二宮宮頭、十個天體的落宮及原始黃經。地點不詳時可單獨計算地心黃經。
 
-[整宮制與等宮制星盤比較工具 · FatePal](https://prcrecluse.github.io/fatepal/zh-tw/houses/) · [English](https://prcrecluse.github.io/fatepal/houses/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/houses/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/houses/index.md)
+[整宮制與等宮制星盤比較工具 · FatePal](https://prcrecluse.github.io/fatepal/zh-tw/houses/) · [English](https://prcrecluse.github.io/fatepal/houses/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/houses/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/houses/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/houses/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/houses/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/houses/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/houses/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/houses/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/houses/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/houses/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/houses/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/houses/index.md)
 
 請先換算為 UTC，並確認換算後的日期。若當地時間重複出現，須先確認是哪一次。 在本頁計算，不儲存輸入，也不寫入網址。
 

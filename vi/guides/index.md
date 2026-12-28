@@ -73,11 +73,11 @@ FatePal contributors xây dựng công cụ đối chiếu. Các bộ tính và 
 
 ## Ba cách kiểm tra kết quả lá số
 
-- [Tra ngược giờ từ tứ trụ](https://prcrecluse.github.io/fatepal/reverse-bazi/) Với kinh độ 120° Đông và múi giờ UTC+08:00, từ 09:00 đến 10:59 ngày 15/06/1995 đều cho cùng một tứ trụ. 09:37 chỉ là một trong các thời điểm phù hợp.
-- [Xem từng cung Tử Vi](https://prcrecluse.github.io/fatepal/palaces/) Ở lá số B của FPX-018, cung Quan Lộc vô chính diệu vẫn có Văn Xương hóa Khoa. Thiên Cơ và Thiên Lương nằm ở cung Phu Thê đối diện.
-- [So sánh hai hệ nhà](https://prcrecluse.github.io/fatepal/houses/) Trong ví dụ Đài Bắc, kinh độ của sao Kim không đổi. Sao Kim nằm ở nhà 3 theo hệ toàn cung và nhà 2 theo hệ chia đều bắt đầu từ điểm mọc.
+- [Tra ngược giờ từ tứ trụ](https://prcrecluse.github.io/fatepal/vi/reverse-bazi/) Với kinh độ 120° Đông và múi giờ UTC+08:00, từ 09:00 đến 10:59 ngày 15/06/1995 đều cho cùng một tứ trụ. 09:37 chỉ là một trong các thời điểm phù hợp.
+- [Xem từng cung Tử Vi](https://prcrecluse.github.io/fatepal/vi/palaces/) Ở lá số B của FPX-018, cung Quan Lộc vô chính diệu vẫn có Văn Xương hóa Khoa. Thiên Cơ và Thiên Lương nằm ở cung Phu Thê đối diện.
+- [So sánh hai hệ nhà](https://prcrecluse.github.io/fatepal/vi/houses/) Trong ví dụ Đài Bắc, kinh độ của sao Kim không đổi. Sao Kim nằm ở nhà 3 theo hệ toàn cung và nhà 2 theo hệ chia đều bắt đầu từ điểm mọc.
 
-Cả ba công cụ đều có giao diện tiếng Anh và dùng dữ liệu giả lập.
+Từ 23:22 đến 23:37 ở TP.HCM có 16 mốc phút nếu tính cả hai đầu. Hãy đối chiếu Bát tự và 12 cung Tử Vi ở các mốc này. Với ví dụ chiêm tinh phương Tây, thử chuyển từ 23:24 sang 23:25 để xem số thiên thể đổi nhà giảm từ 10 xuống 0. Các ví dụ đều dùng dữ liệu giả định.
 
 [FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
 

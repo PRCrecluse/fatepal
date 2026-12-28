@@ -90,11 +90,11 @@ node fatepal-local.mjs --allow-local-inputs < requests.jsonl
 
 ## 시각과 계산 방식에 따라 달라지는 세 가지 결과
 
-- [사주로 시간대 찾기](https://prcrecluse.github.io/fatepal/reverse-bazi/) 동경 120도, UTC+08:00의 표준시로 계산하면 1995년 6월 15일 09:00부터 10:59까지 사주가 乙亥 壬午 丁丑 乙巳로 같습니다. 09:37도 여기에 포함됩니다.
-- [자미두수 궁별 확인](https://prcrecluse.github.io/fatepal/palaces/) FPX-018의 B 명반은 관록궁에 주성이 없어도 문창화과가 있습니다. 대궁인 부부궁의 천기와 천량은 따로 표시됩니다.
-- [하우스 체계 비교](https://prcrecluse.github.io/fatepal/houses/) 타이베이 예시에서 금성의 황경은 그대로입니다. 홀 사인 방식에서는 3하우스에, 상승점을 기준으로 한 이퀄 하우스 방식에서는 2하우스에 놓입니다.
+- [사주로 시간대 찾기](https://prcrecluse.github.io/fatepal/ko/reverse-bazi/) 동경 120도, UTC+08:00의 표준시로 계산하면 1995년 6월 15일 09:00부터 10:59까지 사주가 乙亥 壬午 丁丑 乙巳로 같습니다. 09:37도 여기에 포함됩니다.
+- [자미두수 궁별 확인](https://prcrecluse.github.io/fatepal/ko/palaces/) FPX-018의 B 명반은 관록궁에 주성이 없어도 문창화과가 있습니다. 대궁인 부부궁의 천기와 천량은 따로 표시됩니다.
+- [하우스 체계 비교](https://prcrecluse.github.io/fatepal/ko/houses/) 타이베이 예시에서 금성의 황경은 그대로입니다. 홀 사인 방식에서는 3하우스에, 상승점을 기준으로 한 이퀄 하우스 방식에서는 2하우스에 놓입니다.
 
-세 도구 모두 가상 자료를 사용하며 링크를 열면 영어 화면이 나옵니다.
+부산의 0시 12분을 태양시로 보정하면 명궁은 그대로인데 주성이 달라집니다. 서울의 예에서는 새벽 3시와 4시에 태양이 어느 하우스에 놓이는지 비교해 보세요. 모두 가상으로 만든 예시입니다.
 
 [FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
 

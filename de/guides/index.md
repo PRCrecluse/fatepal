@@ -92,11 +92,11 @@ Die Mitwirkenden von FatePal haben die Vergleiche entwickelt. Die Rechenprogramm
 
 ## Drei Rechenbeispiele zum Nachprüfen
 
-- [Uhrzeiten aus den vier Säulen ermitteln](https://prcrecluse.github.io/fatepal/reverse-bazi/) Am 15. Juni 1995 ergeben alle Minuten von 09:00 bis 10:59 Uhr dieselben vier Säulen. Das gilt für 120° Ost und die Ortszeit mit UTC+08:00. Auch 09:37 Uhr passt.
-- [Einen Zi-Wei-Palast untersuchen](https://prcrecluse.github.io/fatepal/palaces/) Im Beispiel FPX-018 B enthält der Berufspalast keinen Hauptstern. Wen Chang mit Hua Ke steht trotzdem dort. Tian Ji und Tian Liang stehen im gegenüberliegenden Palast.
-- [Zwei Häusersysteme vergleichen](https://prcrecluse.github.io/fatepal/houses/) Im Beispiel für Taipeh bleibt die ekliptikale Länge der Venus gleich. Im Ganzzeichensystem steht sie im dritten Haus, bei gleich großen Häusern ab dem Aszendenten im zweiten.
+- [Uhrzeiten aus den vier Säulen ermitteln](https://prcrecluse.github.io/fatepal/de/reverse-bazi/) Am 15. Juni 1995 ergeben alle Minuten von 09:00 bis 10:59 Uhr dieselben vier Säulen. Das gilt für 120° Ost und die Ortszeit mit UTC+08:00. Auch 09:37 Uhr passt.
+- [Einen Zi-Wei-Palast untersuchen](https://prcrecluse.github.io/fatepal/de/palaces/) Im Beispiel FPX-018 B enthält der Berufspalast keinen Hauptstern. Wen Chang mit Hua Ke steht trotzdem dort. Tian Ji und Tian Liang stehen im gegenüberliegenden Palast.
+- [Zwei Häusersysteme vergleichen](https://prcrecluse.github.io/fatepal/de/houses/) Im Beispiel für Taipeh bleibt die ekliptikale Länge der Venus gleich. Im Ganzzeichensystem steht sie im dritten Haus, bei gleich großen Häusern ab dem Aszendenten im zweiten.
 
-Alle drei Links öffnen englischsprachige Rechner mit synthetischen Beispielen.
+Am 26. Oktober 2025 gab es in Berlin zweimal 02:55 Uhr. Prüfe, bei welchem der beiden Zeitpunkte der Lebenspalast keinen Hauptstern enthält und warum die Venus im äqualen Häusersystem das Haus wechselt. Die Geburtsdaten sind frei erfunden.
 
 [FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
 

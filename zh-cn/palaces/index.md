@@ -1,6 +1,6 @@
 # 紫微斗数十二宫排盘
 
-[English](https://prcrecluse.github.io/fatepal/palaces/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/palaces/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/palaces/)
+[English](https://prcrecluse.github.io/fatepal/palaces/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/palaces/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/palaces/) · [日本語](https://prcrecluse.github.io/fatepal/ja/palaces/) · [한국어](https://prcrecluse.github.io/fatepal/ko/palaces/) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/palaces/) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/palaces/) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/palaces/) · [Español](https://prcrecluse.github.io/fatepal/es/palaces/) · [Français](https://prcrecluse.github.io/fatepal/fr/palaces/) · [Deutsch](https://prcrecluse.github.io/fatepal/de/palaces/) · [Italiano](https://prcrecluse.github.io/fatepal/it/palaces/)
 
 在浏览器本地排出紫微斗数命盘，逐宫核对本宫、对宫和两个三合宫。通过官禄宫空宫实例查清借星来源、庙旺与生年四化。
 
