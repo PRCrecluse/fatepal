@@ -2,6 +2,18 @@
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
 
+## Personal reports and clock settings
+
+- [Personal chart report](https://prcrecluse.github.io/fatepal/personal-report/index.md)
+- [个人命盘报告](https://prcrecluse.github.io/fatepal/zh-cn/personal-report/index.md)
+- [個人命盤報告](https://prcrecluse.github.io/fatepal/zh-tw/personal-report/index.md)
+- [Inspect the report API and example inputs](https://github.com/PRCrecluse/fatepal/blob/main/docs/personal-report.md)
+- [Four Pillars, Zi Wei palaces and house systems via local MCP](https://github.com/PRCrecluse/fatepal/blob/main/docs/local-chart-studies.md)
+- [Local reports via an explicit MCP option](https://github.com/PRCrecluse/fatepal/blob/main/docs/local-personal-report.md)
+- [FPX-036 and FPX-048 under four clock settings](https://github.com/PRCrecluse/fatepal/blob/main/experiments/clock-settings/README.md)
+- [The 32 minutes an hourly search can miss](https://github.com/PRCrecluse/fatepal/blob/main/experiments/clock-resolution/README.md)
+- [Chart Studies for Hugging Face Datasets](https://github.com/PRCrecluse/fatepal/blob/main/huggingface/studies/README.md)
+
 ## Three chart studies
 
 - [Reverse BaZi search](https://prcrecluse.github.io/fatepal/reverse-bazi/index.md)
