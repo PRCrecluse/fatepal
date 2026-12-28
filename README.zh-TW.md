@@ -10,6 +10,14 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [查詢十神、藏干與納音](https://prcrecluse.github.io/fatepal/zh-tw/pillars/) · [35 個紫微斗數範例](experiments/ziwei/README.md)
 
+## 怎麼反查四柱、查紫微單宮和比較宮位制？
+
+- [八字四柱反查](https://prcrecluse.github.io/fatepal/zh-tw/reverse-bazi/)　在東經 120°、UTC+08:00 的設定下，採用鐘錶時間排盤，1995 年 6 月 15 日共有 120 個整分符合「乙亥 壬午 丁丑 乙巳」。09:00 和 09:37 都符合，無法只憑四柱推定出生的確切分鐘。
+- [紫微斗數單宮查詢](https://prcrecluse.github.io/fatepal/zh-tw/palaces/)　為什麼空宮也有四化？FPX-018 的 B 盤官祿宮沒有主星，仍有文昌化科。借來的天機、天梁位於對宮夫妻宮，天機化權也留在夫妻宮。
+- [整宮制與等宮制比較](https://prcrecluse.github.io/fatepal/zh-tw/houses/)　臺北範例中，金星的黃經維持在 4.42743609°。把第一宮宮頭從上升星座的起點改為上升點，金星就從第 3 宮改落第 2 宮。
+
+請參閱[計算步驟](docs/chart-studies.zh-TW.md)，以模擬資料重算三個範例。
+
 ## 如何透過 MCP 在本機排八字、查紫微命盤？
 
 [本機版的 7 項工具](https://prcrecluse.github.io/fatepal/zh-tw/local-mcp/)可核對指定時刻、八字起運、紫微宮位和西洋占星相位。下載[獨立壓縮檔](https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/FatePal-Local-MCP-1.5.0.zip)，解壓縮後，在該資料夾用 Node.js 20 或更新版本執行 15 個模擬範例。

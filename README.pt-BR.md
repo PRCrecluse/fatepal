@@ -65,3 +65,11 @@ Os capítulos trazem o original em chinês e notas escritas separadamente em ing
 O registro de Cuiabá é fictício e não faz parte da [base pública de comparações](data/README.md). O teste mostra o efeito das escolhas de cálculo. Ele não identifica qual ocorrência foi registrada nem comprova previsões. Depois da instalação, os comandos funcionam sem internet. Evite deixar dados pessoais no histórico do terminal ou em relatórios públicos.
 
 Os colaboradores do FatePal criaram os testes e a comparação. Os motores de cálculo e as regras originais de interpretação vêm do OpenFate. O código usa a [licença MIT](LICENSE). A base [Chart Pairs](data/attribution.txt), o catálogo de regras e as interpretações adaptadas estão sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ao reutilizar esse material, mantenha os [créditos e as fontes](NOTICE.md), indique a licença e descreva as alterações.
+
+## Três cálculos para conferir no navegador
+
+- [Buscar horários pelos quatro pilares](https://prcrecluse.github.io/fatepal/reverse-bazi/) A 120° de longitude leste, com o relógio em UTC+08:00, todos os minutos das 09:00 às 10:59 de 15 de junho de 1995 produzem os mesmos quatro pilares. 09:37 é uma das possibilidades.
+- [Examinar um palácio de Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/palaces/) No mapa B de FPX-018, o palácio da Carreira não tem estrela principal. Wen Chang com Hua Ke continua ali. Tian Ji e Tian Liang ficam no palácio oposto.
+- [Comparar sistemas de casas](https://prcrecluse.github.io/fatepal/houses/) No exemplo de Taipé, a longitude de Vênus permanece a mesma. Vênus ocupa a casa 3 no sistema de signos inteiros e a casa 2 no de casas iguais a partir do Ascendente.
+
+Os três links abrem ferramentas em inglês com dados simulados.

@@ -1,6 +1,9 @@
 // Optional static distribution. Run after npm run build.
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { buildReverseLab } from './reverse-lab.mjs'
+import { buildPalaceLab } from './palace-lab.mjs'
+import { buildHouseLab } from './house-lab.mjs'
 import { buildLocalSite } from './local-site.mjs'
 import { buildZiweiConstraints } from './ziwei-constraints.mjs'
 import { buildPatterns } from './patterns.mjs'
@@ -28,7 +31,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out))]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -130,6 +133,12 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="mcp-minute">Can an MCP server tell the two occurrences of 01:30 apart?</h2>
 <p>Yes. The New York example returns two UTC instants, two offsets and two JSON pointers for the same clock label. Preview the evidence and download the exact stdio request. The server accepts only public examples.</p>
 <p><a href="mcp/">BaZi and Zi Wei Dou Shu MCP examples</a> · <a href="zh-cn/mcp/" lang="zh-CN">八字与紫微斗数 MCP 工具</a> · <a href="zh-tw/mcp/" lang="zh-TW">八字與紫微斗數 MCP 工具</a> · <a href="birth-time/cases/index.json">Case files and SHA-256</a></p>
+<h2 id="chart-studies">Can I recover a minute or explain a missing placement?</h2>
+<p><a href="reverse-bazi/">Reverse the Four Pillars</a>. At UTC+08:00 on 15 June 1995, 09:00 and 09:37 produce the same four pillars. Search every minute and verify the ends of the interval.</p>
+<p><a href="palaces/">Inspect a Zi Wei palace</a>. FPX-018 B has no principal star in Career. Follow Wen Chang and its transformation, then check which stars belong to the opposite palace.</p>
+<p><a href="houses/">Compare whole-sign and equal houses</a>. In Taipei the same Venus longitude gives house 3 or 2. Move the first cusp and trace every placement.</p>
+<p lang="zh-CN"><a href="zh-cn/reverse-bazi/">四柱反查</a> · <a href="zh-cn/palaces/">紫微斗数单宫查询</a> · <a href="zh-cn/houses/">西占整宫制和等宫制对照</a></p>
+<p lang="zh-TW"><a href="zh-tw/reverse-bazi/">四柱反查</a> · <a href="zh-tw/palaces/">紫微斗數單宮查詢</a> · <a href="zh-tw/houses/">西洋占星整宮制與等宮制比較</a></p>
 <h2 id="local-tools">How can a client check a custom chart?</h2>
 <p>The <a href="local-mcp/">optional local MCP server</a> runs seven tools for supplied times. Try two different UTC offsets for <a href="local-mcp/#fold">01:30 in New York</a>, or check the <a href="local-mcp/#cycle">first BaZi cycle</a> with its source fields. Use a trusted client, which may record or forward data. The twelve public tools above use published examples only.</p>
 <p><a href="zh-cn/local-mcp/" lang="zh-CN">在本机复算八字和紫微命盘</a> · <a href="zh-tw/local-mcp/" lang="zh-TW">在本機重算八字與紫微命盤</a></p>
@@ -176,6 +185,18 @@ save(
   `# FatePal Chart Lab
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
+
+## Three chart studies
+
+- [Reverse BaZi search](${root}reverse-bazi/index.md)
+- [Zi Wei Dou Shu palace lookup](${root}palaces/index.md)
+- [Whole-sign and equal houses](${root}houses/index.md)
+- [八字四柱反查](${root}zh-cn/reverse-bazi/index.md)
+- [紫微斗数单宫查询](${root}zh-cn/palaces/index.md)
+- [整宫制与等宫制对照](${root}zh-cn/houses/index.md)
+- [八字四柱反查](${root}zh-tw/reverse-bazi/index.md)
+- [紫微斗數單宮查詢](${root}zh-tw/palaces/index.md)
+- [整宮制與等宮制比較](${root}zh-tw/houses/index.md)
 
 ## Calculation and documentation
 

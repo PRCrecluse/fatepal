@@ -1,0 +1,902 @@
+{
+  "version": "1.0.0",
+  "hourly": [
+    "1995-06-15T09:00",
+    "1995-06-15T10:00"
+  ],
+  "examples": {
+    "year": {
+      "query": {
+        "pillars": "乙亥 壬午 丁丑 乙巳",
+        "from": "1995-01-01T00:00",
+        "to": "1995-12-31T23:59",
+        "longitude": 120,
+        "solar": false,
+        "midnight": false,
+        "offset": 8,
+        "probe": "1995-06-15T09:37"
+      },
+      "status": "matched",
+      "coverage": {
+        "wallMinutes": 525600,
+        "gapMinutes": 0,
+        "foldMinutes": 0,
+        "instants": 525600,
+        "unsupported": 0,
+        "checked": 525600,
+        "matchingMinutes": 120,
+        "matchingInstants": 120
+      },
+      "matches": [
+        {
+          "occurrence": 1,
+          "candidates": 1,
+          "offset": 8,
+          "minutes": 120,
+          "first": {
+            "local": "1995-06-15T09:00",
+            "utc": "1995-06-15T01:00:00Z",
+            "baziClock": "1995-06-15T09:00:00",
+            "pillars": "乙亥 壬午 丁丑 乙巳"
+          },
+          "last": {
+            "local": "1995-06-15T10:59",
+            "utc": "1995-06-15T02:59:00Z",
+            "baziClock": "1995-06-15T10:59:00",
+            "pillars": "乙亥 壬午 丁丑 乙巳"
+          }
+        }
+      ],
+      "anomalies": [],
+      "probe": {
+        "local": "1995-06-15T09:37",
+        "status": "unique",
+        "candidates": [
+          {
+            "occurrence": 1,
+            "offsetSeconds": 28800,
+            "offset": 8,
+            "match": true,
+            "local": "1995-06-15T09:37",
+            "utc": "1995-06-15T01:37:00Z",
+            "baziClock": "1995-06-15T09:37:00",
+            "pillars": "乙亥 壬午 丁丑 乙巳"
+          }
+        ]
+      }
+    },
+    "apparent": {
+      "query": {
+        "pillars": "乙亥 壬午 丁丑 乙巳",
+        "from": "1995-06-15T08:30",
+        "to": "1995-06-15T11:30",
+        "longitude": 120,
+        "solar": true,
+        "midnight": false,
+        "offset": 8,
+        "probe": "1995-06-15T09:37"
+      },
+      "status": "matched",
+      "coverage": {
+        "wallMinutes": 181,
+        "gapMinutes": 0,
+        "foldMinutes": 0,
+        "instants": 181,
+        "unsupported": 0,
+        "checked": 181,
+        "matchingMinutes": 120,
+        "matchingInstants": 120
+      },
+      "matches": [
+        {
+          "occurrence": 1,
+          "candidates": 1,
+          "offset": 8,
+          "minutes": 120,
+          "first": {
+            "local": "1995-06-15T09:01",
+            "utc": "1995-06-15T01:01:00Z",
+            "baziClock": "1995-06-15T09:00:44",
+            "pillars": "乙亥 壬午 丁丑 乙巳"
+          },
+          "last": {
+            "local": "1995-06-15T11:00",
+            "utc": "1995-06-15T03:00:00Z",
+            "baziClock": "1995-06-15T10:59:43",
+            "pillars": "乙亥 壬午 丁丑 乙巳"
+          }
+        }
+      ],
+      "anomalies": [],
+      "probe": {
+        "local": "1995-06-15T09:37",
+        "status": "unique",
+        "candidates": [
+          {
+            "occurrence": 1,
+            "offsetSeconds": 28800,
+            "offset": 8,
+            "match": true,
+            "local": "1995-06-15T09:37",
+            "utc": "1995-06-15T01:37:00Z",
+            "baziClock": "1995-06-15T09:36:44",
+            "pillars": "乙亥 壬午 丁丑 乙巳"
+          }
+        ]
+      }
+    },
+    "fold": {
+      "query": {
+        "pillars": "甲辰 甲戌 辛未 己丑",
+        "from": "2024-11-03T00:30",
+        "to": "2024-11-03T03:15",
+        "longitude": -74.006,
+        "solar": false,
+        "midnight": false,
+        "timeZone": "America/New_York",
+        "probe": "2024-11-03T01:30"
+      },
+      "status": "matched",
+      "coverage": {
+        "wallMinutes": 166,
+        "gapMinutes": 0,
+        "foldMinutes": 60,
+        "instants": 226,
+        "unsupported": 0,
+        "checked": 226,
+        "matchingMinutes": 120,
+        "matchingInstants": 180
+      },
+      "matches": [
+        {
+          "occurrence": 1,
+          "candidates": 2,
+          "offset": -4,
+          "minutes": 60,
+          "first": {
+            "local": "2024-11-03T01:00",
+            "utc": "2024-11-03T05:00:00Z",
+            "baziClock": "2024-11-03T01:00:00",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          },
+          "last": {
+            "local": "2024-11-03T01:59",
+            "utc": "2024-11-03T05:59:00Z",
+            "baziClock": "2024-11-03T01:59:00",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          }
+        },
+        {
+          "occurrence": 2,
+          "candidates": 2,
+          "offset": -5,
+          "minutes": 60,
+          "first": {
+            "local": "2024-11-03T01:00",
+            "utc": "2024-11-03T06:00:00Z",
+            "baziClock": "2024-11-03T01:00:00",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          },
+          "last": {
+            "local": "2024-11-03T01:59",
+            "utc": "2024-11-03T06:59:00Z",
+            "baziClock": "2024-11-03T01:59:00",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          }
+        },
+        {
+          "occurrence": 1,
+          "candidates": 1,
+          "offset": -5,
+          "minutes": 60,
+          "first": {
+            "local": "2024-11-03T02:00",
+            "utc": "2024-11-03T07:00:00Z",
+            "baziClock": "2024-11-03T02:00:00",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          },
+          "last": {
+            "local": "2024-11-03T02:59",
+            "utc": "2024-11-03T07:59:00Z",
+            "baziClock": "2024-11-03T02:59:00",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          }
+        }
+      ],
+      "anomalies": [
+        {
+          "from": "2024-11-03T01:00",
+          "to": "2024-11-03T01:59",
+          "minutes": 60,
+          "status": "fold",
+          "offsets": [
+            {
+              "seconds": -14400,
+              "chartOffset": -4
+            },
+            {
+              "seconds": -18000,
+              "chartOffset": -5
+            }
+          ]
+        }
+      ],
+      "probe": {
+        "local": "2024-11-03T01:30",
+        "status": "fold",
+        "candidates": [
+          {
+            "occurrence": 1,
+            "offsetSeconds": -14400,
+            "offset": -4,
+            "match": true,
+            "local": "2024-11-03T01:30",
+            "utc": "2024-11-03T05:30:00Z",
+            "baziClock": "2024-11-03T01:30:00",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          },
+          {
+            "occurrence": 2,
+            "offsetSeconds": -18000,
+            "offset": -5,
+            "match": true,
+            "local": "2024-11-03T01:30",
+            "utc": "2024-11-03T06:30:00Z",
+            "baziClock": "2024-11-03T01:30:00",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          }
+        ]
+      }
+    },
+    "apparentFold": {
+      "query": {
+        "pillars": "甲辰 甲戌 辛未 己丑",
+        "from": "2024-11-03T00:30",
+        "to": "2024-11-03T03:15",
+        "longitude": -74.006,
+        "solar": true,
+        "midnight": false,
+        "timeZone": "America/New_York",
+        "probe": "2024-11-03T01:30"
+      },
+      "status": "matched",
+      "coverage": {
+        "wallMinutes": 166,
+        "gapMinutes": 0,
+        "foldMinutes": 60,
+        "instants": 226,
+        "unsupported": 0,
+        "checked": 226,
+        "matchingMinutes": 100,
+        "matchingInstants": 120
+      },
+      "matches": [
+        {
+          "occurrence": 1,
+          "candidates": 2,
+          "offset": -4,
+          "minutes": 20,
+          "first": {
+            "local": "2024-11-03T01:40",
+            "utc": "2024-11-03T05:40:00Z",
+            "baziClock": "2024-11-03T01:00:27",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          },
+          "last": {
+            "local": "2024-11-03T01:59",
+            "utc": "2024-11-03T05:59:00Z",
+            "baziClock": "2024-11-03T01:19:27",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          }
+        },
+        {
+          "occurrence": 2,
+          "candidates": 2,
+          "offset": -5,
+          "minutes": 60,
+          "first": {
+            "local": "2024-11-03T01:00",
+            "utc": "2024-11-03T06:00:00Z",
+            "baziClock": "2024-11-03T01:20:27",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          },
+          "last": {
+            "local": "2024-11-03T01:59",
+            "utc": "2024-11-03T06:59:00Z",
+            "baziClock": "2024-11-03T02:19:27",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          }
+        },
+        {
+          "occurrence": 1,
+          "candidates": 1,
+          "offset": -5,
+          "minutes": 40,
+          "first": {
+            "local": "2024-11-03T02:00",
+            "utc": "2024-11-03T07:00:00Z",
+            "baziClock": "2024-11-03T02:20:27",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          },
+          "last": {
+            "local": "2024-11-03T02:39",
+            "utc": "2024-11-03T07:39:00Z",
+            "baziClock": "2024-11-03T02:59:27",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          }
+        }
+      ],
+      "anomalies": [
+        {
+          "from": "2024-11-03T01:00",
+          "to": "2024-11-03T01:59",
+          "minutes": 60,
+          "status": "fold",
+          "offsets": [
+            {
+              "seconds": -14400,
+              "chartOffset": -4
+            },
+            {
+              "seconds": -18000,
+              "chartOffset": -5
+            }
+          ]
+        }
+      ],
+      "probe": {
+        "local": "2024-11-03T01:30",
+        "status": "fold",
+        "candidates": [
+          {
+            "occurrence": 1,
+            "offsetSeconds": -14400,
+            "offset": -4,
+            "match": false,
+            "local": "2024-11-03T01:30",
+            "utc": "2024-11-03T05:30:00Z",
+            "baziClock": "2024-11-03T00:50:27",
+            "pillars": "甲辰 甲戌 辛未 戊子"
+          },
+          {
+            "occurrence": 2,
+            "offsetSeconds": -18000,
+            "offset": -5,
+            "match": true,
+            "local": "2024-11-03T01:30",
+            "utc": "2024-11-03T06:30:00Z",
+            "baziClock": "2024-11-03T01:50:27",
+            "pillars": "甲辰 甲戌 辛未 己丑"
+          }
+        ]
+      }
+    },
+    "gap": {
+      "query": {
+        "pillars": "甲辰 丁卯 癸酉 癸丑",
+        "from": "2024-03-10T01:50",
+        "to": "2024-03-10T03:10",
+        "longitude": -74.006,
+        "solar": false,
+        "midnight": false,
+        "timeZone": "America/New_York",
+        "probe": "2024-03-10T02:30"
+      },
+      "status": "matched",
+      "coverage": {
+        "wallMinutes": 81,
+        "gapMinutes": 60,
+        "foldMinutes": 0,
+        "instants": 21,
+        "unsupported": 0,
+        "checked": 21,
+        "matchingMinutes": 10,
+        "matchingInstants": 10
+      },
+      "matches": [
+        {
+          "occurrence": 1,
+          "candidates": 1,
+          "offset": -5,
+          "minutes": 10,
+          "first": {
+            "local": "2024-03-10T01:50",
+            "utc": "2024-03-10T06:50:00Z",
+            "baziClock": "2024-03-10T01:50:00",
+            "pillars": "甲辰 丁卯 癸酉 癸丑"
+          },
+          "last": {
+            "local": "2024-03-10T01:59",
+            "utc": "2024-03-10T06:59:00Z",
+            "baziClock": "2024-03-10T01:59:00",
+            "pillars": "甲辰 丁卯 癸酉 癸丑"
+          }
+        }
+      ],
+      "anomalies": [
+        {
+          "from": "2024-03-10T02:00",
+          "to": "2024-03-10T02:59",
+          "minutes": 60,
+          "status": "gap",
+          "offsets": []
+        }
+      ],
+      "probe": {
+        "local": "2024-03-10T02:30",
+        "status": "gap",
+        "candidates": []
+      }
+    },
+    "term": {
+      "query": {
+        "pillars": "甲辰 丙寅 戊戌 庚申",
+        "from": "2024-02-04T16:10",
+        "to": "2024-02-04T16:45",
+        "longitude": 120,
+        "solar": false,
+        "midnight": true,
+        "offset": 8,
+        "probe": "2024-02-04T16:27"
+      },
+      "status": "matched",
+      "coverage": {
+        "wallMinutes": 36,
+        "gapMinutes": 0,
+        "foldMinutes": 0,
+        "instants": 36,
+        "unsupported": 0,
+        "checked": 36,
+        "matchingMinutes": 18,
+        "matchingInstants": 18
+      },
+      "matches": [
+        {
+          "occurrence": 1,
+          "candidates": 1,
+          "offset": 8,
+          "minutes": 18,
+          "first": {
+            "local": "2024-02-04T16:28",
+            "utc": "2024-02-04T08:28:00Z",
+            "baziClock": "2024-02-04T16:28:00",
+            "pillars": "甲辰 丙寅 戊戌 庚申"
+          },
+          "last": {
+            "local": "2024-02-04T16:45",
+            "utc": "2024-02-04T08:45:00Z",
+            "baziClock": "2024-02-04T16:45:00",
+            "pillars": "甲辰 丙寅 戊戌 庚申"
+          }
+        }
+      ],
+      "anomalies": [],
+      "probe": {
+        "local": "2024-02-04T16:27",
+        "status": "unique",
+        "candidates": [
+          {
+            "occurrence": 1,
+            "offsetSeconds": 28800,
+            "offset": 8,
+            "match": false,
+            "local": "2024-02-04T16:27",
+            "utc": "2024-02-04T08:27:00Z",
+            "baziClock": "2024-02-04T16:27:00",
+            "pillars": "癸卯 乙丑 戊戌 庚申"
+          }
+        ]
+      }
+    },
+    "midnight": {
+      "query": {
+        "pillars": "甲辰 丙寅 甲子 甲子",
+        "from": "2024-02-29T22:55",
+        "to": "2024-03-01T01:05",
+        "longitude": 120,
+        "solar": false,
+        "midnight": true,
+        "offset": 8,
+        "probe": "2024-02-29T23:55"
+      },
+      "status": "matched",
+      "coverage": {
+        "wallMinutes": 131,
+        "gapMinutes": 0,
+        "foldMinutes": 0,
+        "instants": 131,
+        "unsupported": 0,
+        "checked": 131,
+        "matchingMinutes": 60,
+        "matchingInstants": 60
+      },
+      "matches": [
+        {
+          "occurrence": 1,
+          "candidates": 1,
+          "offset": 8,
+          "minutes": 60,
+          "first": {
+            "local": "2024-03-01T00:00",
+            "utc": "2024-02-29T16:00:00Z",
+            "baziClock": "2024-03-01T00:00:00",
+            "pillars": "甲辰 丙寅 甲子 甲子"
+          },
+          "last": {
+            "local": "2024-03-01T00:59",
+            "utc": "2024-02-29T16:59:00Z",
+            "baziClock": "2024-03-01T00:59:00",
+            "pillars": "甲辰 丙寅 甲子 甲子"
+          }
+        }
+      ],
+      "anomalies": [],
+      "probe": {
+        "local": "2024-02-29T23:55",
+        "status": "unique",
+        "candidates": [
+          {
+            "occurrence": 1,
+            "offsetSeconds": 28800,
+            "offset": 8,
+            "match": false,
+            "local": "2024-02-29T23:55",
+            "utc": "2024-02-29T15:55:00Z",
+            "baziClock": "2024-02-29T23:55:00",
+            "pillars": "甲辰 丙寅 癸亥 甲子"
+          }
+        ]
+      }
+    },
+    "ziHour": {
+      "query": {
+        "pillars": "甲辰 丙寅 甲子 甲子",
+        "from": "2024-02-29T22:55",
+        "to": "2024-03-01T01:05",
+        "longitude": 120,
+        "solar": false,
+        "midnight": false,
+        "offset": 8,
+        "probe": "2024-02-29T23:55"
+      },
+      "status": "matched",
+      "coverage": {
+        "wallMinutes": 131,
+        "gapMinutes": 0,
+        "foldMinutes": 0,
+        "instants": 131,
+        "unsupported": 0,
+        "checked": 131,
+        "matchingMinutes": 120,
+        "matchingInstants": 120
+      },
+      "matches": [
+        {
+          "occurrence": 1,
+          "candidates": 1,
+          "offset": 8,
+          "minutes": 120,
+          "first": {
+            "local": "2024-02-29T23:00",
+            "utc": "2024-02-29T15:00:00Z",
+            "baziClock": "2024-02-29T23:00:00",
+            "pillars": "甲辰 丙寅 甲子 甲子"
+          },
+          "last": {
+            "local": "2024-03-01T00:59",
+            "utc": "2024-02-29T16:59:00Z",
+            "baziClock": "2024-03-01T00:59:00",
+            "pillars": "甲辰 丙寅 甲子 甲子"
+          }
+        }
+      ],
+      "anomalies": [],
+      "probe": {
+        "local": "2024-02-29T23:55",
+        "status": "unique",
+        "candidates": [
+          {
+            "occurrence": 1,
+            "offsetSeconds": 28800,
+            "offset": 8,
+            "match": true,
+            "local": "2024-02-29T23:55",
+            "utc": "2024-02-29T15:55:00Z",
+            "baziClock": "2024-02-29T23:55:00",
+            "pillars": "甲辰 丙寅 甲子 甲子"
+          }
+        ]
+      }
+    },
+    "mixedOffsets": {
+      "query": {
+        "pillars": "辛亥 辛卯 己卯 丙子",
+        "from": "1911-03-10T23:50",
+        "to": "1911-03-11T00:01",
+        "longitude": 2.35,
+        "solar": false,
+        "midnight": true,
+        "timeZone": "Europe/Paris",
+        "probe": "1911-03-10T23:55"
+      },
+      "status": "incomplete",
+      "coverage": {
+        "wallMinutes": 12,
+        "gapMinutes": 0,
+        "foldMinutes": 9,
+        "instants": 21,
+        "unsupported": 10,
+        "checked": 11,
+        "matchingMinutes": 9,
+        "matchingInstants": 9
+      },
+      "matches": [
+        {
+          "occurrence": 2,
+          "candidates": 2,
+          "offset": 0,
+          "minutes": 9,
+          "first": {
+            "local": "1911-03-10T23:51",
+            "utc": "1911-03-10T23:51:00Z",
+            "baziClock": "1911-03-10T23:51:00",
+            "pillars": "辛亥 辛卯 己卯 丙子"
+          },
+          "last": {
+            "local": "1911-03-10T23:59",
+            "utc": "1911-03-10T23:59:00Z",
+            "baziClock": "1911-03-10T23:59:00",
+            "pillars": "辛亥 辛卯 己卯 丙子"
+          }
+        }
+      ],
+      "anomalies": [
+        {
+          "from": "1911-03-10T23:50",
+          "to": "1911-03-10T23:50",
+          "minutes": 1,
+          "status": "unique",
+          "offsets": [
+            {
+              "seconds": 561,
+              "chartOffset": null,
+              "reason": "second-offset"
+            }
+          ]
+        },
+        {
+          "from": "1911-03-10T23:51",
+          "to": "1911-03-10T23:59",
+          "minutes": 9,
+          "status": "fold",
+          "offsets": [
+            {
+              "seconds": 561,
+              "chartOffset": null,
+              "reason": "second-offset"
+            },
+            {
+              "seconds": 0,
+              "chartOffset": 0
+            }
+          ]
+        }
+      ],
+      "probe": {
+        "local": "1911-03-10T23:55",
+        "status": "fold",
+        "candidates": [
+          {
+            "occurrence": 1,
+            "offsetSeconds": 561,
+            "offset": null,
+            "utc": "1911-03-10T23:45:39Z",
+            "match": null,
+            "reason": "second-offset"
+          },
+          {
+            "occurrence": 2,
+            "offsetSeconds": 0,
+            "offset": 0,
+            "match": true,
+            "local": "1911-03-10T23:55",
+            "utc": "1911-03-10T23:55:00Z",
+            "baziClock": "1911-03-10T23:55:00",
+            "pillars": "辛亥 辛卯 己卯 丙子"
+          }
+        ]
+      }
+    },
+    "historical": {
+      "query": {
+        "pillars": "庚子 戊子 己卯 甲子",
+        "from": "1901-01-01T00:00",
+        "to": "1901-01-01T00:01",
+        "longitude": 2.35,
+        "solar": false,
+        "midnight": false,
+        "timeZone": "Europe/Paris",
+        "probe": "1901-01-01T00:00"
+      },
+      "status": "incomplete",
+      "coverage": {
+        "wallMinutes": 2,
+        "gapMinutes": 0,
+        "foldMinutes": 0,
+        "instants": 2,
+        "unsupported": 2,
+        "checked": 0,
+        "matchingMinutes": 0,
+        "matchingInstants": 0
+      },
+      "matches": [],
+      "anomalies": [
+        {
+          "from": "1901-01-01T00:00",
+          "to": "1901-01-01T00:01",
+          "minutes": 2,
+          "status": "unique",
+          "offsets": [
+            {
+              "seconds": 561,
+              "chartOffset": null,
+              "reason": "second-offset"
+            }
+          ]
+        }
+      ],
+      "probe": {
+        "local": "1901-01-01T00:00",
+        "status": "unique",
+        "candidates": [
+          {
+            "occurrence": 1,
+            "offsetSeconds": 561,
+            "offset": null,
+            "utc": "1900-12-31T23:50:39Z",
+            "match": null,
+            "reason": "second-offset"
+          }
+        ]
+      }
+    }
+  },
+  "windows": [
+    {
+      "id": "FPW-001",
+      "targets": 2,
+      "wallMinutes": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "instants": 31
+    },
+    {
+      "id": "FPW-002",
+      "targets": 2,
+      "wallMinutes": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "instants": 31
+    },
+    {
+      "id": "FPW-003",
+      "targets": 1,
+      "wallMinutes": 21,
+      "skipped": 0,
+      "repeated": 21,
+      "instants": 42
+    },
+    {
+      "id": "FPW-004",
+      "targets": 2,
+      "wallMinutes": 21,
+      "skipped": 0,
+      "repeated": 21,
+      "instants": 42
+    },
+    {
+      "id": "FPW-005",
+      "targets": 2,
+      "wallMinutes": 71,
+      "skipped": 60,
+      "repeated": 0,
+      "instants": 11
+    },
+    {
+      "id": "FPW-006",
+      "targets": 0,
+      "wallMinutes": 6,
+      "skipped": 6,
+      "repeated": 0,
+      "instants": 0
+    },
+    {
+      "id": "FPW-007",
+      "targets": 1,
+      "wallMinutes": 61,
+      "skipped": 0,
+      "repeated": 30,
+      "instants": 91
+    },
+    {
+      "id": "FPW-008",
+      "targets": 1,
+      "wallMinutes": 61,
+      "skipped": 30,
+      "repeated": 0,
+      "instants": 31
+    },
+    {
+      "id": "FPW-009",
+      "targets": 2,
+      "wallMinutes": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "instants": 31
+    },
+    {
+      "id": "FPW-010",
+      "targets": 2,
+      "wallMinutes": 36,
+      "skipped": 0,
+      "repeated": 0,
+      "instants": 36
+    },
+    {
+      "id": "FPW-011",
+      "targets": 2,
+      "wallMinutes": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "instants": 31
+    },
+    {
+      "id": "FPW-012",
+      "targets": 0,
+      "wallMinutes": 1440,
+      "skipped": 1440,
+      "repeated": 0,
+      "instants": 0
+    },
+    {
+      "id": "FPW-013",
+      "targets": 1,
+      "wallMinutes": 30,
+      "skipped": 15,
+      "repeated": 0,
+      "instants": 15
+    },
+    {
+      "id": "FPW-014",
+      "targets": 13,
+      "wallMinutes": 1440,
+      "skipped": 0,
+      "repeated": 0,
+      "instants": 1440
+    },
+    {
+      "id": "FPW-015",
+      "targets": 1,
+      "wallMinutes": 3,
+      "skipped": 0,
+      "repeated": 0,
+      "instants": 3
+    },
+    {
+      "id": "FPW-016",
+      "targets": 2,
+      "wallMinutes": 3,
+      "skipped": 0,
+      "repeated": 0,
+      "instants": 3
+    },
+    {
+      "id": "FPW-017",
+      "targets": 2,
+      "wallMinutes": 3,
+      "skipped": 0,
+      "repeated": 0,
+      "instants": 3
+    }
+  ]
+}

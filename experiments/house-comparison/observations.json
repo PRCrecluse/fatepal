@@ -1,0 +1,232 @@
+{
+  "version": "1.0.0",
+  "units": "degrees",
+  "decimalsInExample": 8,
+  "sources": {
+    "inputs": "data/pairs.jsonl",
+    "calculation": "vendor/openfate/astrology-engine/src/index.cjs",
+    "profile": "openfate-western-natal/1",
+    "ephemeris": "astronomy-engine@2.1.19",
+    "credit": "FatePal contributors, OpenFate Engineering, OpenFate and Donald Cross",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "selected": {
+    "query": {
+      "datetime": "2024-04-09T02:00:00+08:00",
+      "latitude": 25.033,
+      "longitude": 121.5654
+    },
+    "instant": "2024-04-08T18:00:00.000Z",
+    "frame": "geocentric-true-ecliptic-of-date",
+    "ascendant": 307.73473863,
+    "midheaven": 231.47417552,
+    "wholeSignCusps": [
+      300,
+      330,
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270
+    ],
+    "equalCusps": [
+      307.73473863,
+      337.73473863,
+      7.73473863,
+      37.73473863,
+      67.73473863,
+      97.73473863,
+      127.73473863,
+      157.73473863,
+      187.73473863,
+      217.73473863,
+      247.73473863,
+      277.73473863
+    ],
+    "positions": [
+      {
+        "body": "Sun",
+        "longitude": 19.38616923,
+        "wholeSignHouse": 3,
+        "equalHouse": 3
+      },
+      {
+        "body": "Moon",
+        "longitude": 19.18340742,
+        "wholeSignHouse": 3,
+        "equalHouse": 3
+      },
+      {
+        "body": "Mercury",
+        "longitude": 24.8048453,
+        "wholeSignHouse": 3,
+        "equalHouse": 3
+      },
+      {
+        "body": "Venus",
+        "longitude": 4.42743609,
+        "wholeSignHouse": 3,
+        "equalHouse": 2
+      },
+      {
+        "body": "Mars",
+        "longitude": 343.04021064,
+        "wholeSignHouse": 2,
+        "equalHouse": 2
+      },
+      {
+        "body": "Jupiter",
+        "longitude": 49.04157185,
+        "wholeSignHouse": 4,
+        "equalHouse": 4
+      },
+      {
+        "body": "Saturn",
+        "longitude": 344.45219617,
+        "wholeSignHouse": 2,
+        "equalHouse": 2
+      },
+      {
+        "body": "Uranus",
+        "longitude": 51.17027714,
+        "wholeSignHouse": 4,
+        "equalHouse": 4
+      },
+      {
+        "body": "Neptune",
+        "longitude": 358.19277364,
+        "wholeSignHouse": 2,
+        "equalHouse": 2
+      },
+      {
+        "body": "Pluto",
+        "longitude": 301.96714371,
+        "wholeSignHouse": 1,
+        "equalHouse": 12
+      }
+    ],
+    "changed": [
+      "Venus",
+      "Pluto"
+    ],
+    "withoutLocation": {
+      "query": {
+        "datetime": "2024-04-08T18:00:00Z"
+      },
+      "angles": null,
+      "houses": [],
+      "houseSystem": null,
+      "equalGeocentricLongitudes": 10
+    }
+  },
+  "dateLine": {
+    "a": {
+      "datetime": "2024-01-01T00:25:00+14:00",
+      "longitude": 180,
+      "latitude": 5
+    },
+    "b": {
+      "datetime": "2023-12-31T00:25:00-10:00",
+      "longitude": -180,
+      "latitude": 5
+    },
+    "instant": "2023-12-31T10:25:00.000Z",
+    "ascendant": 165.18091273,
+    "changedBodies": [
+      "Sun",
+      "Venus",
+      "Jupiter",
+      "Saturn"
+    ]
+  },
+  "endpoints": {
+    "charts": 336,
+    "bodyPlacements": 3360,
+    "changed": 1659,
+    "unchanged": 1701,
+    "byBody": {
+      "Sun": 151,
+      "Moon": 162,
+      "Mercury": 193,
+      "Venus": 175,
+      "Mars": 183,
+      "Jupiter": 163,
+      "Saturn": 170,
+      "Uranus": 179,
+      "Neptune": 148,
+      "Pluto": 135
+    },
+    "histogram": [
+      42,
+      33,
+      22,
+      30,
+      33,
+      30,
+      15,
+      34,
+      28,
+      32,
+      37
+    ]
+  },
+  "distinct": {
+    "charts": 288,
+    "bodyPlacements": 2880,
+    "changed": 1375,
+    "unchanged": 1505,
+    "byBody": {
+      "Sun": 123,
+      "Moon": 137,
+      "Mercury": 162,
+      "Venus": 147,
+      "Mars": 153,
+      "Jupiter": 134,
+      "Saturn": 141,
+      "Uranus": 147,
+      "Neptune": 119,
+      "Pluto": 112
+    },
+    "histogram": [
+      38,
+      29,
+      20,
+      25,
+      31,
+      26,
+      14,
+      27,
+      26,
+      24,
+      28
+    ]
+  },
+  "uniqueInstants": 232,
+  "reference": {
+    "source": "verification/rows.jsonl",
+    "placements": 1344,
+    "matches": 1344,
+    "maxAbsoluteArcseconds": {
+      "sun": 0.968,
+      "moon": 2.747,
+      "ascendant": 13.343,
+      "midheaven": 10.353
+    },
+    "smallestReferenceMarginDegrees": {
+      "wholeSign": 0.0530764,
+      "equal": 0.0507287
+    }
+  },
+  "nearestRecordedBody": {
+    "id": "FPX-051-A",
+    "body": "Saturn",
+    "system": "equal",
+    "distance": 0.00148089
+  },
+  "syntheticCuspTests": 24192
+}

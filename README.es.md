@@ -81,3 +81,11 @@ Los capítulos ofrecen el original chino y notas redactadas por separado en ingl
 Los horarios de prueba son ficticios. Sirven para verificar el cálculo, sin atribuir capacidad predictiva a las interpretaciones. Los comandos funcionan sin conexión tras la instalación. Evita que tus datos de nacimiento queden en el historial de la terminal o en informes de errores públicos.
 
 Los colaboradores de FatePal diseñaron la comparación y los ejemplos. OpenFate aporta los motores y las reglas de interpretación originales. El código se distribuye bajo [MIT](LICENSE). Los [datos de Birth Time Windows](experiments/window/NOTICE.md), [Chart Pairs](data/attribution.txt), el catálogo de reglas y las lecturas adaptadas se publican bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Conserva los [créditos](NOTICE.md), cita la licencia e indica los cambios que hagas.
+
+## Tres cálculos para comprobar en el navegador
+
+- [Buscar horas a partir de los cuatro pilares](https://prcrecluse.github.io/fatepal/reverse-bazi/) A 120° de longitud este, con el reloj en UTC+08:00, todos los minutos entre las 09:00 y las 10:59 del 15 de junio de 1995 dan los mismos cuatro pilares. Las 09:37 son una de las posibilidades.
+- [Consultar un palacio de Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/palaces/) En la carta B de FPX-018, el palacio de la Carrera no tiene estrellas principales. Allí sigue Wen Chang con Hua Ke. Tian Ji y Tian Liang están en el palacio opuesto.
+- [Comparar dos sistemas de casas](https://prcrecluse.github.io/fatepal/houses/) En el ejemplo de Taipéi, Venus mantiene su longitud. Queda en la casa 3 con el sistema de signos enteros y en la casa 2 con casas iguales a partir del Ascendente.
+
+Los tres enlaces abren herramientas en inglés con datos simulados.

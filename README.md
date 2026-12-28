@@ -14,6 +14,14 @@
 
 [BaZi Ten Gods calculator](https://prcrecluse.github.io/fatepal/pillars/) · [35 Zi Wei Dou Shu examples](experiments/ziwei/README.md)
 
+## Which minute, palace or house should I check?
+
+- [Reverse BaZi search](https://prcrecluse.github.io/fatepal/reverse-bazi/) At 120° E and UTC+08:00, 乙亥 壬午 丁丑 乙巳 matches 120 civil minutes on 15 June 1995. Both 09:00 and 09:37 fit. The four pillars cannot identify a unique minute.
+- [Zi Wei Dou Shu palace lookup](https://prcrecluse.github.io/fatepal/palaces/) Why does an empty Career palace still show a transformation? In FPX-018 B it holds Wen Chang with Hua Ke. Tian Ji and Tian Liang belong to the opposite palace.
+- [Whole-sign and equal houses](https://prcrecluse.github.io/fatepal/houses/) In the Taipei example, Venus moves from house 3 to house 2 when the first cusp shifts from the start of the rising sign to the Ascendant. The planet stays at 4.42743609°.
+
+Run the [three reproducible checks](docs/chart-studies.md) from a source checkout. All examples use synthetic inputs.
+
 ## Can a BaZi or Zi Wei Dou Shu MCP server read a custom chart?
 
 [**FatePal Local MCP**](https://prcrecluse.github.io/fatepal/local-mcp/) has seven opt-in tools for BaZi, Ziwei and Western astrology. Use [the portable ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-mcp-v1.5.0/FatePal-Local-MCP-1.5.0.zip) with Node.js 20 or later. Unzip it, open a terminal in that folder and replay the 15 synthetic calls.

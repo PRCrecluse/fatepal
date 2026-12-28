@@ -1,5 +1,12 @@
 # Changelog
 
+## Chart studies 1.0.0 for Chart Lab 1.5.0 · 2026-12-28
+
+- Added [minute-level Four Pillars search](experiments/pillar-reverse/README.md), including named-zone folds, clock gaps, two day boundaries and forward checks.
+- Added a [Zi Wei palace inspector](docs/ziwei-palace.md) that distinguishes native stars, the opposite palace, two trines and the passage that cites them.
+- Added [whole-sign and equal-house comparisons](experiments/house-comparison/README.md) for ten bodies. The geocentric view omits houses when the location is missing.
+- Published complete browser examples and Markdown in English, Simplified Chinese and Traditional Chinese. [Reproduce the three examples](docs/chart-studies.md) using synthetic data. Existing Chart Lab releases and both MCP processes remain supported.
+
 ## Local MCP package for Chart Lab 1.5.0 · 2026-12-28
 
 - Added a [separate, opt-in stdio server](docs/local-mcp.md) and [15 synthetic examples](https://prcrecluse.github.io/fatepal/local-mcp/). It checks named zones, distinguishes both occurrences of a repeated minute, and can require the resolver’s time-zone database version.

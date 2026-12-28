@@ -1,0 +1,10 @@
+{
+  "pillars": "乙亥 壬午 丁丑 乙巳",
+  "from": "1995-01-01T00:00",
+  "to": "1995-12-31T23:59",
+  "longitude": 120,
+  "offset": 8,
+  "solar": false,
+  "midnight": false,
+  "probe": "1995-06-15T09:37"
+}

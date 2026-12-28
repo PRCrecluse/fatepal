@@ -68,3 +68,11 @@ Mỗi chương có nguyên văn tiếng Trung và phần chú giải viết riê
 Ví dụ dùng FatePal Chart Lab **1.5.0** và Birth Time Windows **1.0.0**. Giao diện có tiếng Anh, tiếng Trung giản thể và tiếng Trung phồn thể. Sau khi cài đặt, bạn có thể chạy đoạn mã trên ngoại tuyến. Hãy dùng dữ liệu giả lập khi chia sẻ kết quả. Ngày giờ sinh và tọa độ thật có thể còn trong lịch sử dòng lệnh. Các phép đối chiếu này dùng để kiểm tra cách lập lá số và không chứng minh khả năng dự đoán.
 
 FatePal contributors xây dựng công cụ đối chiếu. Các bộ tính và quy tắc luận giải gốc do OpenFate cung cấp. Mã nguồn dùng [giấy phép MIT](LICENSE). [Dữ liệu Birth Time Windows](experiments/window/NOTICE.md), [Chart Pairs](data/attribution.txt), danh mục quy tắc và phần luận giải đã biên soạn lại dùng [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Khi chia sẻ lại, hãy [ghi công tác giả và dẫn nguồn](NOTICE.md), kèm giấy phép và nêu rõ những thay đổi của bạn.
+
+## Ba cách kiểm tra kết quả lá số
+
+- [Tra ngược giờ từ tứ trụ](https://prcrecluse.github.io/fatepal/reverse-bazi/) Với kinh độ 120° Đông và múi giờ UTC+08:00, từ 09:00 đến 10:59 ngày 15/06/1995 đều cho cùng một tứ trụ. 09:37 chỉ là một trong các thời điểm phù hợp.
+- [Xem từng cung Tử Vi](https://prcrecluse.github.io/fatepal/palaces/) Ở lá số B của FPX-018, cung Quan Lộc vô chính diệu vẫn có Văn Xương hóa Khoa. Thiên Cơ và Thiên Lương nằm ở cung Phu Thê đối diện.
+- [So sánh hai hệ nhà](https://prcrecluse.github.io/fatepal/houses/) Trong ví dụ Đài Bắc, kinh độ của sao Kim không đổi. Sao Kim nằm ở nhà 3 theo hệ toàn cung và nhà 2 theo hệ chia đều bắt đầu từ điểm mọc.
+
+Cả ba công cụ đều có giao diện tiếng Anh và dùng dữ liệu giả lập.
