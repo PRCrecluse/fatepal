@@ -1,5 +1,12 @@
 # Changelog
 
+## MCP 1.4.0 · 2026-12-28
+
+- Add four read-only tools for repeated or skipped local minutes, full birth time ranges and chapter comparisons. Keep all eight prior tools and existing resource identifiers.
+- [Preview and download a request](https://prcrecluse.github.io/fatepal/mcp/), cite [versioned case data](https://prcrecluse.github.io/fatepal/birth-time/cases/index.json) and [replay the tools](examples/birth-windows.jsonl). Each case has its own SHA-256 and links in three languages.
+- The standalone Chart Lab release remains 1.2.0. The three data releases are 1.0.0. They do not contain individual user submissions.
+
+
 ## Birth Time Windows 1.0.0 on main · 2026-12-28
 
 - Compare [approximate birth times](experiments/window/README.md) in English, simplified Chinese or traditional Chinese. Retain skipped or repeated local times, both chart clocks, solar-term warnings and cycle availability.

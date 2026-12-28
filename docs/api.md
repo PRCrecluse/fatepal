@@ -1,5 +1,19 @@
 # FatePal JavaScript API and command line
 
+## Inspect an exact minute in a public birth time range
+
+These commands use only synthetic examples. Run `birth-windows` without a topic to see all 17.
+
+```sh
+node src/cli.mjs birth-windows fold
+node src/cli.mjs birth-window FPW-003
+node src/cli.mjs birth-minute FPW-003 01:30
+node src/cli.mjs window-chapter FPW-004 11 32 ziwei 1 zh
+```
+
+The two matching rows occur at 05:30 and 06:30 UTC. Use one-based `number` values for the two chapter arguments. The archived CSV and JSON `row` indices start at zero. See [MCP examples and scope](agents.md#compare-birth-time-windows) for the distinction between clock gaps, repeated minutes and times outside a window.
+
+
 Requires Node.js 20+ with standard ICU time-zone data and an npm installation using the checked-in lockfile. Run `npm ci --ignore-scripts` in the repository root. The examples import the local source directly.
 
 ## Reproduce a chart

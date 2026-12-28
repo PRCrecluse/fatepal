@@ -4,6 +4,12 @@ import { version, chart, compare, resolveCivilTime, project, source } from './in
 import { englishReport } from './english.mjs'
 import { appVersion } from './timing.mjs'
 import { verifyCase } from './library.mjs'
+import {
+  findBirthWindows,
+  compareBirthWindow,
+  inspectBirthMinute,
+  compareWindowChapter,
+} from './birth-windows.mjs'
 import { cases, example } from './cases.mjs'
 
 const help =
@@ -20,6 +26,11 @@ const help =
   node src/cli.mjs time LOCAL IANA_ZONE         Detect a gap, fold or unique time
   node src/cli.mjs rules                        List rule IDs by system
   node src/cli.mjs rule SYSTEM ID [input.json]  Explain one rule for an input
+  node src/cli.mjs birth-windows [TOPIC]        List published examples, including clock gaps
+  node src/cli.mjs birth-window ID              Check fields across a whole public window
+  node src/cli.mjs birth-minute ID HH:MM        Keep all occurrences of a published minute
+  node src/cli.mjs window-chapter ID FIRST SECOND SYSTEM CHAPTER LANG
+      Compare two one-based observation numbers. Use en or zh and a chapter from 1 to 13.
 Systems: bazi, ziwei, western. Use - to read JSON from stdin. See docs/api.md.`
 
 function load(name) {
@@ -35,6 +46,10 @@ function load(name) {
 function run([cmd, ...args]) {
   if (!cmd || cmd === '--help' || cmd === '-h') return help
   const limits = {
+    'birth-windows': [0, 1],
+    'birth-window': [1, 1],
+    'birth-minute': [2, 2],
+    'window-chapter': [6, 6],
     list: [0, 1],
     verify: [1, 1],
     timing: [0, 1],
@@ -49,6 +64,18 @@ function run([cmd, ...args]) {
   if (!Object.hasOwn(limits, cmd) || args.length < limits[cmd][0] || args.length > limits[cmd][1])
     throw Error(help)
   switch (cmd) {
+    case 'birth-windows':
+      return findBirthWindows(...args)
+    case 'birth-window':
+      return compareBirthWindow(...args)
+    case 'birth-minute':
+      return inspectBirthMinute(...args)
+    case 'window-chapter': {
+      const [id, first, second, system, chapter, lang] = args
+      if (![first, second, chapter].every((x) => /^[1-9]\d{0,3}$/.test(x)))
+        throw Error('Use positive decimal observation and chapter numbers.')
+      return compareWindowChapter(id, Number(first), Number(second), system, Number(chapter), lang)
+    }
     case 'case': {
       const pair = cases.find((c) => c.id === args[0])
       if (!pair) throw Error('Unknown case. Try node src/cli.mjs list')

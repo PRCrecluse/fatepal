@@ -19,4 +19,6 @@ For counts, call `summarize_changes` with a topic and a field from the summary (
 
 If your client exposes resources, read `fatepal://library/datasets` for the source versions and record ranges. Resolve the requested synthetic ID under `fatepal://pairs/` or `fatepal://checks/`. Use `citation.translations` to share a public row in the reader's language.
 
+For approximate birth times, use `find_birth_windows` and a published FPW ID. Check the full interval with `compare_birth_window`. For a chosen local minute, call `inspect_birth_minute` and retain every UTC instant, including the UTC date. Preserve an empty `gap`. Use the one-based `number` values for `compare_window_chapter`. Check its reading and evidence flags separately. Cite the JSON URL and zero-based pointers in `citation`. Distinguish the chart-clock month from the solar-term result at the instant and disclose any unavailable cycle onset. See [worked examples](../../docs/agents.md#compare-birth-time-windows).
+
 Avoid sending personal records to a tool or a public issue. For synthetic inputs outside these cases, see [the local API](../../docs/api.md).

@@ -110,5 +110,5 @@ test('MCP English chapter lookup returns citations and rejects extra fields, out
   assert.equal(rest.length, 5)
   assert(rest.slice(0, 4).every((o) => o.error.code === -32602))
   assert.equal(rest.at(-1).result.isError, true)
-  assert.equal(JSON.parse(readFileSync('extension/manifest.json', 'utf8')).tools.length, 8)
+  assert.equal(JSON.parse(readFileSync('extension/manifest.json', 'utf8')).tools.length, 12)
 })

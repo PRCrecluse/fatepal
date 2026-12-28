@@ -2,6 +2,7 @@
 // Resource URIs select in-memory records. They never become network or filesystem paths.
 import { readFileSync } from 'node:fs'
 import { version } from './index.mjs'
+import { compareBirthWindow, findBirthWindows } from './birth-windows.mjs'
 const load = (path) => readFileSync(new URL('../data/' + path, import.meta.url), 'utf8')
 const records = (name) =>
   new Map(
@@ -17,7 +18,7 @@ const pairs = records('pairs.jsonl')
 const checks = records('checks/cases.jsonl')
 const rules = JSON.parse(load('rules.json'))
 const schema = JSON.parse(load('schema.json'))
-export const serverVersion = '1.3.0'
+export const serverVersion = '1.4.0'
 const proof = (name) => readFileSync(new URL('../verification/' + name, import.meta.url), 'utf8')
 const auditRows = proof('rows.jsonl').trim().split('\n').map(JSON.parse)
 const auditResults = JSON.parse(proof('results.json'))
@@ -157,6 +158,7 @@ const matrix = topics.map((topic) => ({
   total: groups.get(topic).length,
   changed: Object.fromEntries(fields.map((key) => [key, summarize(topic, key).changedCount])),
 }))
+const windows = findBirthWindows()
 const entries = [
   ['datasets', 'Dataset versions, credits and downloads', { datasets: catalog }],
   [
@@ -175,6 +177,7 @@ const entries = [
     'Independent clock and position checks',
     { ...verification, results: auditResults },
   ],
+  ['birth-windows', 'Birth Time Windows · 17 synthetic clock examples', windows],
 ]
 export const resources = entries.map(([slug, name]) => ({
   uri: 'fatepal://library/' + slug,
@@ -189,10 +192,22 @@ export const resourceTemplates = schemes.map((uri, i) => ({
     : 'One synthetic pair from FPX-001 to FPX-168.',
   mimeType: 'application/json',
 }))
+resourceTemplates.push({
+  uriTemplate: 'fatepal://windows/{id}',
+  name: 'Birth Time Windows',
+  description:
+    'A window summary, clock gaps, chapter indices and citation for FPW-001 through FPW-017.',
+  mimeType: 'application/json',
+})
 const fixed = new Map(resources.map((o, k) => [o.uri, entries[k][2]]))
 export function resource(uri) {
   if (fixed.has(uri)) return fixed.get(uri)
   if (typeof uri !== 'string') return null
+  if (uri.startsWith('fatepal://windows/')) {
+    const id = uri.slice('fatepal://windows/'.length)
+    if (windows.windows.some((r) => r.id === id)) return compareBirthWindow(id)
+    return null
+  }
   if (uri.startsWith(schemes[0])) {
     const id = uri.slice(schemes[0].length)
     if (pairs.has(id)) return { citation: citation(id), fixture: pairs.get(id) }

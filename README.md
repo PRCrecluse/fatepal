@@ -131,9 +131,22 @@ The **168 synthetic pairs** span seven controlled comparisons. None are user rec
 
 ## How can an AI client check the calculation?
 
-[Download the local MCP extension](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [Client setup and examples](docs/agents.md) · [Agent skill](skills/fatepal/SKILL.md)
+[Download MCP 1.4.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/fatepal-chart-lab-1.4.0.mcpb) · [Verify the extension](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/SHA256SUMS) · [Try a minute in the browser](https://prcrecluse.github.io/fatepal/mcp/) · [Replay the requests](examples/birth-windows.jsonl)
 
-**FatePal Chart Lab MCP 1.3.0** includes eight read-only tools and 216 synthetic records. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
+### Can a reading stay the same when its evidence changes?
+
+Yes. In FPW-002 the fourth English BaZi chapter reads the same at 22:45 and 23:15. Its hour stem relationship changes from 比肩 to 伤官. `compare_window_chapter` reports `reading: false` and `evidence: true` under `changed`. The result lists both values at `/pillars/hour/stemTenGod`.
+
+```sh
+node src/cli.mjs window-chapter FPW-002 1 31 bazi 4 en
+node src/cli.mjs birth-minute FPW-003 01:30
+```
+
+In the second example, the clock went back in New York. [Rows 10 and 31](https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json) have the same hour pillar, 乙丑, but the Midheaven moves from Taurus to Gemini. Use the one-based numbers 11 and 32 for a chapter comparison. [See the data and method](docs/agents.md#compare-birth-time-windows).
+
+[Previous extension · MCP 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [Client setup and examples](docs/agents.md) · [Agent skill](skills/fatepal/SKILL.md)
+
+**FatePal Chart Lab MCP 1.4.0** provides twelve read-only tools for 168 chart pairs, 48 Four Pillars checks and 17 birth time ranges. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
 
 Use `english_chapter` to inspect the [English chapter and supporting fields](docs/agents.md#reading-a-chapter-in-english) for a published example. Use `chapter_evidence` for its Chinese counterpart.
 

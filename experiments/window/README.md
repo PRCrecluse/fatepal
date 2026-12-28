@@ -1,5 +1,7 @@
 # What if you only know an approximate birth time?
 
+[Download a local MCP request](https://prcrecluse.github.io/fatepal/mcp/) · [Case URLs and byte digests](https://prcrecluse.github.io/fatepal/birth-time/cases/index.json) · [Compare a chapter at two instants](../../docs/agents.md#compare-birth-time-windows)
+
 [Open the calculator](https://prcrecluse.github.io/fatepal/birth-time/) · [出生时间范围对照](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/) · [出生時段比對](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/)
 
 FatePal compares every whole local minute in a birth time range. It retains both occurrences of a repeated minute and leaves a skipped minute empty. You can compare BaZi (Four Pillars), Zi Wei Dou Shu and Western astrology for the same UTC instant. The [browser calculator](https://prcrecluse.github.io/fatepal/birth-time/) works in a single downloaded HTML file. Local calculations use a dedicated worker. Inputs stay out of the URL and the application does not save them.

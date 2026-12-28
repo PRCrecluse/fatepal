@@ -11,7 +11,7 @@ import { esc } from '../web/window/format.mjs'
 import { attribution, project } from '../src/index.mjs'
 
 const read = (p) => readFileSync(p, 'utf8')
-const edition = [
+export const edition = [
   ['en', '', 'English'],
   ['zh-CN', 'zh-cn/', '简体'],
   ['zh-TW', 'zh-tw/', '繁體'],
@@ -76,7 +76,7 @@ const sources = [
   [attribution.license, 'CC BY 4.0'],
   [project + '/blob/main/NOTICE.md', 'FatePal · NOTICE'],
 ]
-const badge = `<svg aria-hidden="true" class="mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="#113f37"/><circle cx="20" cy="20" r="13" stroke="#cddbd1"/><path d="M20 3v34M3 20h34M20 9l4 7 7 4-7 4-4 7-4-7-7-4 7-4Z" stroke="#ffedc9" stroke-width="1.2"/><circle cx="20" cy="20" r="3.7" fill="#ffedc9"/></svg>`
+export const badge = `<svg aria-hidden="true" class="mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="#113f37"/><circle cx="20" cy="20" r="13" stroke="#cddbd1"/><path d="M20 3v34M3 20h34M20 9l4 7 7 4-7 4-4 7-4-7-7-4 7-4Z" stroke="#ffedc9" stroke-width="1.2"/><circle cx="20" cy="20" r="3.7" fill="#ffedc9"/></svg>`
 
 export function buildWindow(out, root) {
   const dataset = root + 'birth-time/'
@@ -173,6 +173,8 @@ export function buildWindow(out, root) {
       { en: 'en/', 'zh-CN': '', 'zh-TW': 'zh-tw/' }[lang] +
       'learn/calendar/'
     const dataLinks = [
+      [root + prefix + 'mcp/', 'MCP · inspect_birth_minute'],
+      [dataset + 'cases/index.json', 'JSON · FPW-001–017 · SHA-256'],
       [lessons + 'zi-hour-rollover', z.dayLesson],
       [lessons + 'mean-apparent-solar-time', z.solarLesson],
       [project + '/blob/main/' + base + 'scan.mjs', z.source + ' · scan.mjs'],

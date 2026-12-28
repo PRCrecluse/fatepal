@@ -1,6 +1,7 @@
 // Optional static distribution. Run after npm run build.
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 import { buildWindow } from './window.mjs'
+import { buildMcpSite } from './mcp-site.mjs'
 import { buildPillars } from './pillars.mjs'
 import { buildSolar } from './solar.mjs'
 import { buildVerification } from './verification.mjs'
@@ -21,7 +22,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root)]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -111,6 +112,9 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="birth-time">Which chart fields change if my birth time is approximate?</h2>
 <p>Across 22:45 to 23:15 in the Shanghai example, six of twelve labels stay fixed with a 23:00 day boundary. Nine stay fixed if the day starts at midnight. Move a minute at a time to compare 39 reading chapters, or try a daylight saving gap and a repeated local hour.</p>
 <p><a href="birth-time/">Birth time range calculator</a> · <a href="zh-cn/birth-time/" lang="zh-CN">出生时间范围对照</a> · <a href="zh-tw/birth-time/" lang="zh-TW">出生時段比對</a> · <a href="birth-time/#FPW-016">One second across the day boundary</a></p>
+<h2 id="mcp-minute">Can an MCP server tell the two occurrences of 01:30 apart?</h2>
+<p>Yes. The New York example returns two UTC instants, two offsets and two JSON pointers for the same clock label. Preview the evidence and download the exact stdio request. The server accepts only public examples.</p>
+<p><a href="mcp/">BaZi and Zi Wei Dou Shu MCP examples</a> · <a href="zh-cn/mcp/" lang="zh-CN">八字与紫微斗数 MCP 工具</a> · <a href="zh-tw/mcp/" lang="zh-TW">八字與紫微斗數 MCP 工具</a> · <a href="birth-time/cases/index.json">Case files and SHA-256</a></p>
 <h2 id="pillar-experiment">Can a Ten God change while the hour pillar stays fixed?</h2>
 <p>Yes. In FPX-001, the hour pillar stays 甲子. With a midnight boundary the day stem is 癸 and the hour stem 甲 is Hurting Officer. With a 23:00 boundary the day stem is 甲 and the same hour stem reads Friend (Peer). Try <a href="pillars/#FPB-GUI-01">Gui with Jia Zi</a> and <a href="pillars/#FPB-JIA-01">Jia with Jia Zi</a>.</p>
 <p><a href="pillars/">BaZi Ten Gods and hidden stems</a> · <a href="zh-cn/pillars/" lang="zh-CN">十神、藏干与十二长生查询</a> · <a href="zh-tw/pillars/" lang="zh-TW">十神、藏干與十二長生查詢</a> · <a href="${project}/blob/main/experiments/ziwei/README.md">35 Zi Wei comparisons</a></p>
@@ -160,6 +164,11 @@ save(
 - [English reading guide with exact field paths](${project}/blob/main/docs/english.md)
 - [Read all 39 chapters for FPX-001 A as Markdown](${project}/releases/download/v${appVersion}/FatePal-FPX-001-A.md)
 - [Life palace and its opposite](${root}#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life)
+- [Check both occurrences of a local minute with MCP](${root}mcp/index.md)
+- [八字与紫微斗数 MCP 工具，含纽约回拨示例](${root}zh-cn/mcp/index.md)
+- [八字與紫微斗數 MCP 工具，含紐約時鐘回撥範例](${root}zh-tw/mcp/index.md)
+- [17 citable JSON cases, exact URLs and SHA-256](${root}birth-time/cases/index.json)
+- [New York 01:30, observations at /rows/10 and /rows/31](${root}birth-time/cases/FPW-003.json)
 - [Local MCP tools](${project}/blob/main/docs/agents.md)
 - [Worked examples in Chinese](${project}/blob/main/README.zh-CN.md)
 

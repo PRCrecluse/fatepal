@@ -43,6 +43,10 @@ assert(
 add('server/index.mjs', built)
 for (const f of [
   'LICENSE',
+  'experiments/window/summary.json',
+  'experiments/window/changes.jsonl',
+  'experiments/window/observations.csv',
+  'experiments/window/SHA256SUMS',
   'verification/results.json',
   'verification/rows.jsonl',
   'data/pairs.jsonl',
@@ -56,10 +60,22 @@ for (const f of [
 ])
   add(f, readFileSync(f))
 add(
+  'experiments/window/NOTICE.md',
+  read('experiments/window/NOTICE.md')
+    .replaceAll(
+      '](README.md)',
+      '](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/README.md)',
+    )
+    .replaceAll(
+      '](reference/README.md)',
+      '](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md)',
+    ),
+)
+add(
   'NOTICE.md',
   read('NOTICE.md').replace(
     /\]\((?!https?:)([^)]+)\)/g,
-    '](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/$1)',
+    '](https://github.com/PRCrecluse/fatepal/blob/mcp-v1.4.0/$1)',
   ),
 )
 add('manifest.json', read('extension/manifest.json'))

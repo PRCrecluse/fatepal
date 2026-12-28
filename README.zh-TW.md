@@ -101,9 +101,22 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 ## 在 AI 用戶端使用本機排盤工具
 
-[下載 MCP 擴充套件 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [檔案校驗值](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [設定與範例](docs/agents.md)
+[下載 MCP 1.4.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/fatepal-chart-lab-1.4.0.mcpb) · [校驗檔](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/SHA256SUMS) · [線上產生請求](https://prcrecluse.github.io/fatepal/zh-tw/mcp/) · [重算範例](examples/birth-windows.jsonl)
 
-若用戶端支援未簽署的 Node 擴充套件，可直接匯入 .mcpb 檔。安裝原始碼所需的套件後，也能以 `node src/mcp.mjs` 啟動。用 `english_chapter` 可以查詢同一範例的英文說明、欄位依據與章節連結。8 個唯讀工具只接受範例編號、選項和規則代碼，無須提供個人出生資料。
+### 解讀文字一樣，依據也會一樣嗎？
+
+不一定。[FPW-002](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-002) 中，22:45 與 23:15 的八字英文第 4 章內容相同，時干十神卻從比肩變成傷官。用 `compare_window_chapter` 比對，`changed.reading` 是 `false`，`changed.evidence` 是 `true`。兩筆資料都能從 `/pillars/hour/stemTenGod` 核對。
+
+```sh
+node src/cli.mjs window-chapter FPW-002 1 31 bazi 4 en
+node src/cli.mjs birth-minute FPW-003 01:30
+```
+
+第二個範例傳回紐約時鐘回撥時的兩個 01:30。時柱同為乙丑，天頂卻從金牛座換到雙子座。查閱[範例原始資料](https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json)時可看 `/rows/10` 與 `/rows/31`。比對章節時，紀錄編號從 1 起算，請填 11 與 32。
+
+[上一版 MCP 擴充套件 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [檔案校驗值](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [設定與範例](docs/agents.md)
+
+若用戶端支援未簽署的 Node 擴充套件，可直接匯入 .mcpb 檔。安裝原始碼所需的套件後，也能以 `node src/mcp.mjs` 啟動。用 `english_chapter` 可以查詢同一範例的英文說明、欄位依據與章節連結。新版 12 個唯讀工具只接受公開範例的編號、選項、分鐘和規則代碼，無須提供個人出生資料。
 
 可以問「校正真太陽時後，24 組中有幾組的時柱改變？請列出編號，並說明 FPX-025。」以 `summarize_changes` 查詢 `solar` 和 `hour`，會得到 14 組。再用 `compare_case` 可核對 01:04 如何校正為 00:31:26，時柱從癸丑變成壬子。[查看這組範例](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-025-note)
 

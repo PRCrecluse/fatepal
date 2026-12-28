@@ -1,12 +1,14 @@
 # Local MCP server for chart comparisons
 
-FatePal Chart Lab MCP 1.3.0 exposes eight read-only tools over stdio. They operate on the 168 synthetic pairs and 48 Four Pillars input checks in this repository. Both datasets remain at version 1.0.0. The server accepts case IDs, fixed options and rule IDs. Personal birth details, file paths, network destinations and free-form prompts are outside its input schema.
+FatePal Chart Lab MCP 1.4.0 exposes twelve read-only tools over stdio. They operate on 168 synthetic pairs, 48 Four Pillars checks and 17 birth time ranges. All three datasets are at version 1.0.0. The server accepts published IDs, fixed options, rule IDs, clock minutes within a sample and observation numbers. Personal birth details, file paths, network destinations and free-form prompts are outside its input schema.
 
 ## Use the desktop extension
 
-[Download FatePal Chart Lab MCP 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [Checksums](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [Manifest](../extension/manifest.json) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
+[Download FatePal Chart Lab MCP 1.4.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/fatepal-chart-lab-1.4.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/SHA256SUMS) · [Preview the requests](https://prcrecluse.github.io/fatepal/mcp/)
 
-Import the .mcpb file in a client that supports Node-based desktop extensions. It contains the server, dependencies, fixtures and notices. No separate npm install or API key is needed for this method. Review the eight tools before enabling them. The file is unsigned. A client may restrict unsigned extensions. Use the source configuration below in clients that support local stdio.
+[Previous release · MCP 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [Checksums](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [Manifest](../extension/manifest.json) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
+
+Import the .mcpb file in a client that supports Node-based desktop extensions. It contains the server, dependencies, fixtures and notices. No separate npm install or API key is needed for this method. Review the twelve tools before enabling them. The file is unsigned. A client may restrict unsigned extensions. Use the source configuration below in clients that support local stdio.
 
 Try this request in your client. *Use FatePal to compare FPX-099. Report both Ascendant degrees, how many quarter-hour pairs crossed a sign boundary and which five IDs they were. Link to the exact rows and distinguish the test set from a real-world rate.*
 
@@ -14,7 +16,7 @@ A correct answer gives **268.8755° and 272.3361°**. The sign changes in **5 of
 
 ## Connect from source
 
-Use the current main branch or the `v1.2.0` tag for these eight tools. Tag `v1.1.0` contains seven. Tag `mcp-v1.1.0` contains the earlier six. Tag `v1.0.0` contains the original four. Install dependencies in the repository using `npm ci --ignore-scripts`. Replace the example absolute path below with the path of your checkout. Restart the client after changing the configuration.
+Use the current main branch or tag `mcp-v1.4.0` for all twelve tools. Tag `v1.2.0` contains the previous eight tools. Tag `v1.1.0` contains seven. Tag `mcp-v1.1.0` contains the earlier six. Tag `v1.0.0` contains the original four. Install dependencies in the repository using `npm ci --ignore-scripts`. Replace the example absolute path below with the path of your checkout. Restart the client after changing the configuration.
 
 ```json
 {
@@ -40,9 +42,35 @@ If the client supports agent skills, the [FatePal skill](../skills/fatepal/SKILL
 | `verify_case` | `{"id":"FPX-049"}` | Reference positions and the two conventions for the month pillar |
 | `input_check_case` | `{"id":"FP-044"}` | The missing month fails. Skip `year_month` and still check `day_hour`. |
 
-The topic names are `rollover`, `solar`, `fold`, `hour`, `minutes`, `latitude` and `longitude`. Systems are `bazi`, `ziwei` and `western`. Select `a` or `b` and a chapter from 1 through 13. The [rule index](rules.md) lists the exact IDs.
+For `find_cases` and `summarize_changes` the topic names are `rollover`, `solar`, `fold`, `hour`, `minutes`, `latitude` and `longitude`. Systems are `bazi`, `ziwei` and `western`. Select `a` or `b` and a chapter from 1 through 13. The [rule index](rules.md) lists the exact IDs.
 
 In BaZi, `match` is affirmative. In Zi Wei and Western astrology, `matched` is affirmative. Keep `review` and `needs-input` distinct. For FPX-001 side B, BaZi `dominant-wood` is under review. Zi Wei `return-in-glory` needs additional information. Neither belongs in the matched lists.
+
+## Compare birth time windows
+
+[English](https://prcrecluse.github.io/fatepal/mcp/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/mcp/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/mcp/) · [Method and limits](../experiments/window/README.md) · [Data, hashes and attribution](https://prcrecluse.github.io/fatepal/birth-time/cases/index.json)
+
+Ask a client to find a repeated minute in New York. Keep all occurrences, state their UTC instants and cite the records. The [published JSONL](../examples/birth-windows.jsonl) runs the seven tool calls below and two resource reads from a clean checkout.
+
+```sh
+node src/mcp.mjs < examples/birth-windows.jsonl
+```
+
+| Tool | Arguments | What to check |
+| --- | --- | --- |
+| `find_birth_windows` | `{"topic":"fold"}` | Three windows, FPW-003, FPW-004 and FPW-007. The last one covers a 30-minute rollback. |
+| `compare_birth_window` | `{"id":"FPW-003"}` | 21 local minutes, 42 observations and 11 of the 12 fields constant across all observations. |
+| `inspect_birth_minute` | `{"id":"FPW-003","time":"01:30"}` | Two offsets and two UTC instants. Hour pillar 乙丑 in both. The Midheaven moves from Taurus to Gemini. |
+| `inspect_birth_minute` | `{"id":"FPW-005","time":"02:30"}` | The local minute never occurred. `gap` with empty rows is a successful lookup. `04:00` falls outside the range and yields an error. |
+| `compare_window_chapter` | `{"id":"FPW-002","first":1,"second":31,"system":"bazi","chapter":4,"language":"en"}` | The English wording stays the same. The value at `/pillars/hour/stemTenGod` changes from 比肩 to 伤官. |
+| `compare_window_chapter` | `{"id":"FPW-004","first":11,"second":32,"system":"ziwei","chapter":1,"language":"zh"}` | With apparent solar time, the Life palace moves from 亥 to 戌. Both the reading and its supporting fields change. |
+| `compare_window_chapter` | `{"id":"FPW-014","first":1,"second":1440,"system":"ziwei","chapter":1,"language":"zh"}` | Matching endpoints obscure the twelve Life palace branches visited during the day. Check the whole interval with `compare_birth_window`. |
+
+**Cite a row.** The [New York file](https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json) has both 01:30 observations at `/rows/10` and `/rows/31`. The source `row`, interval bounds and chapter `firstChange` indices start at zero. The `number` for a chapter comparison starts at one, so use 11 and 32. Minutes that cross midnight use the local date in each row. UTC dates can differ. Keep the case ID, version, URL and JSON pointers together. Verify `citation.sha256` against the original response bytes with its final newline. The server reads bundled records without fetching any URL.
+
+**Cite an interpretation.** The chapter tool reconstructs the two charts from the archived local times, offsets and settings. Its evidence pointers resolve inside each system’s chart, separately from the record pointers in `citation.pointers`. Compare text and evidence independently. Choose `zh` for the Chinese reading or `en` for separately authored English notes. No interpolation between minute marks is performed.
+
+**Choose a topic.** The window filters are `all`, `fold`, `gap`, `solar`, `day-boundary`, `solar-term`, `clock-difference`, `clock-split` and `full-day`. Filters overlap. `clock-difference` includes one-second offsets, while `clock-split` requires a day or two-hour boundary crossing. A time skipped in a gap has no chart. For FPW-003 and FPW-004, report the original 戊戌 and the instant-based 己亥 month together. Exact cycle onset is unavailable where those conventions disagree.
 
 ## Reading a chapter in English
 
@@ -81,6 +109,8 @@ Clients supporting MCP resources can call `resources/list`, `resources/templates
 | `fatepal://library/rules` | 147 rule identifiers, system and group names |
 | `fatepal://pairs/FPX-099` | One complete chart pair, including changed and stable fields |
 | `fatepal://checks/FP-044` | Raw input and ordered pass, fail and skip states |
+| `fatepal://library/birth-windows` | Window topics, summaries, downloads, limits and credits |
+| `fatepal://windows/FPW-003` | Clock intervals, first chapter changes and a verifiable file digest |
 
 The templates accept IDs FPX-001 through FPX-168 and FP-001 through FP-048 respectively. A result includes `citation.url` and links for `en`, `zh-CN` and `zh-TW`. Use the citation for the relevant record. Keep the original license and OpenFate credits on redistributed readings.
 
@@ -90,7 +120,7 @@ The templates accept IDs FPX-001 through FPX-168 and FP-001 through FP-048 respe
 node src/mcp.mjs < examples/mcp.jsonl
 ```
 
-The [seven JSON-RPC messages](../examples/mcp.jsonl) include one notification, so six responses should arrive. The original fixture exercises four of the eight tools. Compare the fourth response with `node src/cli.mjs case FPX-001`. Each successful tool returns structured content and a JSON text representation.
+The [seven JSON-RPC messages](../examples/mcp.jsonl) include one notification, so six responses should arrive. The original fixture exercises four tools. Compare the fourth response with `node src/cli.mjs case FPX-001`. Each successful tool returns structured content and a JSON text representation.
 
 The [second example](../examples/library.jsonl) requests resources, a group count and a column check. Expect seven responses. The calculator, extension and datasets have separate version numbers.
 
@@ -105,7 +135,7 @@ From a clean checkout with dependencies installed, generate `dist/extension`. Mo
 ```sh
 node scripts/extension.mjs
 npx --yes --package=@anthropic-ai/mcpb@2.1.2 mcpb validate dist/extension/manifest.json
-npx --yes --package=@anthropic-ai/mcpb@2.1.2 mcpb pack dist/extension dist/fatepal-chart-lab-1.3.0.mcpb
+npx --yes --package=@anthropic-ai/mcpb@2.1.2 mcpb pack dist/extension dist/fatepal-chart-lab-1.4.0.mcpb
 node dist/extension/server/index.mjs < examples/library.jsonl
 ```
 

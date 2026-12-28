@@ -6,6 +6,13 @@ import { englishReport } from './english.mjs'
 import { chapterURL } from './notes.mjs'
 import { cases, topics } from './cases.mjs'
 import {
+  findBirthWindows,
+  compareBirthWindow,
+  inspectBirthMinute,
+  compareWindowChapter,
+  windowTopics,
+} from './birth-windows.mjs'
+import {
   serverVersion,
   citation,
   fields,
@@ -192,6 +199,56 @@ register(
   'Read two archived independent checks for an FPX ID. Inspect clock offsets, month pillar conventions and signed angular differences. Does not run Python.',
   { id },
   (args) => verifyCase(args.id),
+)
+const windowId = {
+  type: 'string',
+  pattern: '^FPW-(?:00[1-9]|01[0-7])$',
+  description: 'A published window from FPW-001 to FPW-017. Do not supply a personal birth record.',
+}
+const number = {
+  type: 'integer',
+  minimum: 1,
+  maximum: 1440,
+  description: 'One-based observation number returned by inspect_birth_minute, ordered by UTC.',
+}
+register(
+  'find_birth_windows',
+  'Find synthetic birth time ranges by clock condition. Returns the valid local minutes, IDs and case counts, including gaps and folds. Use all for the complete list.',
+  { topic: pick(windowTopics) },
+  ({ topic }) => findBirthWindows(topic),
+)
+register(
+  'compare_birth_window',
+  'Which BaZi, Zi Wei Dou Shu and Western astrology fields stay unchanged over this whole interval? Read the published comparison, gaps, chapter change indices, clock and solar term warnings.',
+  { id: windowId },
+  ({ id }) => compareBirthWindow(id),
+)
+register(
+  'inspect_birth_minute',
+  'Read one published local minute. Keep every occurrence, UTC offset and clock convention. Returns zero rows for a skipped minute. The citation includes a JSON pointer for each row.',
+  {
+    id: windowId,
+    time: {
+      type: 'string',
+      pattern: '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$',
+      description: 'HH:MM inside the example, such as 01:30 in FPW-003.',
+    },
+  },
+  ({ id, time }) => inspectBirthMinute(id, time),
+)
+register(
+  'compare_window_chapter',
+  'Compare the text and underlying chart fields of one Chinese or English chapter at two published instants. Use the number field from inspect_birth_minute. Two endpoints cannot establish stability over an interval.',
+  {
+    id: windowId,
+    first: number,
+    second: number,
+    system,
+    chapter: { type: 'integer', minimum: 1, maximum: 13 },
+    language: pick(['en', 'zh']),
+  },
+  ({ id, first, second, system, chapter, language }) =>
+    compareWindowChapter(id, first, second, system, chapter, language),
 )
 function valid(spec, v) {
   if (spec.enum) return spec.enum.includes(v)

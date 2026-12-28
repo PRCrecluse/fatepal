@@ -1,8 +1,12 @@
 # FatePal Chart Lab for MCP
 
-This local server exposes eight read-only tools, five static JSON resources and two templates for synthetic records. Server 1.3.0 includes two version 1.0.0 datasets. It uses Node.js 20 or later. No API key, login or personal birth input is required.
+This local server exposes twelve read-only tools, six static JSON resources and three templates for synthetic records. Server 1.4.0 includes three version 1.0.0 datasets. It uses Node.js 20 or later. No API key, login or personal birth input is required.
 
 ## Try a question
+
+- **Can one clock minute give two charts?** Call `inspect_birth_minute` with `FPW-003` and `01:30`. Keep the 05:30 and 06:30 UTC instants. Both have hour pillar 乙丑, yet their Midheavens are in different signs. [Check both records](https://prcrecluse.github.io/fatepal/mcp/) and [compare a whole range](https://prcrecluse.github.io/fatepal/birth-time/).
+- **解读文字没变，依据也没变吗？** 对读 `FPW-002` 的第 1 和第 31 条记录，选 `bazi`、第 4 章、`en`。英文内容相同，时干十神从比肩变为伤官。请同时报告文字与依据的变化。
+- **哪些時間無法排盤？** 查詢 `FPW-005` 在 `02:30` 的結果。紐約當天跳過了這一分鐘，請保留空白。
 
 - **Why is the Life palace empty in FPX-001 A?** Use `english_chapter` with system `ziwei`, side `a` and chapter `1`. The star list is empty in Life. The opposite palace, Travel, contains Tian Ji and Tai Yin. The tool returns both locations plus the two trines. Use `chapter_evidence` for the Chinese text on this topic.
 
@@ -17,6 +21,8 @@ This local server exposes eight read-only tools, five static JSON resources and 
 Calculations and fixture lookup run locally. The server opens only its bundled data. The supplied URIs are fixed identifiers. It does not retrieve external pages, accept user file paths, modify files, or send analytics. The client you choose may send your prompt and tool responses to a model provider. Use only the published test IDs. The results describe software conventions and cultural readings. They cannot determine a real birth time or substantiate predictions.
 
 ## Credit
+
+Birth Time Windows adds 17 synthetic examples, 1,841 observations and exact JSON pointers. The [case index](https://prcrecluse.github.io/fatepal/birth-time/cases/index.json) contains SHA-256 digests. See the [study credits](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md) for the CC BY 4.0 data and adapted readings.
 
 [Source and manual setup](https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md) · [Chart Pairs](https://prcrecluse.github.io/fatepal/data/) · [Four Pillars Checks](https://prcrecluse.github.io/fatepal/data/four-pillars/)
 

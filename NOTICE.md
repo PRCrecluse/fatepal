@@ -31,6 +31,8 @@ The Zi Wei and Western JavaScript sources, notices and the bundled iztro distrib
 
 The [MCP extension](extension/README.md) has its own version. Version 1.1.0 adds offline dataset resources, grouped field counts, Four Pillars test results and links to each published example. The underlying chart algorithms, version 1.0.0 data and credit requirements remain unchanged.
 
+Server 1.4.0 adds a local reader for the [Birth Time Windows data](experiments/window/NOTICE.md), the [four read-only tools](docs/agents.md#compare-birth-time-windows) and their public preview. FatePal contributors wrote the comparison and citation code. The synthetic case data and adapted readings retain the source credits and CC BY 4.0 terms. The extension ships data and code, with no ephemeris kernel or user records.
+
 The [English notes](src/notes.mjs) in Chart Lab 1.2.0 follow the same topics and chart fields. FatePal contributors wrote new explanations, glossary labels and reflection questions. The original Chinese chapters remain available. Retain the OpenFate source acknowledgements above and the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) notice when redistributing reading text. MCP server 1.3.0 adds English chapter lookup. The 336 independent cross-checks still refer to the 1.1.0 calculation release.
 
 ## Integrity
