@@ -164,6 +164,8 @@ summary|示例汇总|範例摘要|Summary
 notes|参考与授权|參考與授權|Sources and licenses
 evidenceNote|按每章原文与引用值分别比较。简繁共用原始中文，显示时转换字形。英文导读单独比较其文字和引用字段。|分別比對各章原文與引用值。簡繁共用中文原稿，顯示時轉換字形。英文導讀另行比對文字與引用欄位。|Wording and evidence are compared independently. Chinese uses the original text before script conversion. English uses its own notes and the fields cited in those notes.
 limit|只比较选定范围内的整分钟，每个样本取该分钟第 0 秒。结果依赖时区库和排盘口径，不推断真实出生时间，也不表示事件概率。仅供传统文化学习，命理解读没有经过验证的预测效力。|只比對所選時段內每個整分鐘的第 0 秒。結果依時區資料庫與排盤方式而定，無法推知真正出生時間或事件機率。僅供傳統文化學習，命理解讀未經證實具有預測效力。|Each sample uses second zero of one local minute. Results depend on the time-zone database and chart settings. They cannot establish a birth time or an event probability. Interpretations are for cultural study and have no established predictive validity.
+dayLesson|为什么子时的日柱不同，时柱却相同？|為什麼子時的日柱不同，時柱卻相同？|Why can two charts share the Zi hour but differ on the day?
+solarLesson|怎样从钟表时间换算平太阳时与真太阳时？|如何將鐘錶時間換算成平太陽時與真太陽時？|How do I convert a recorded time to mean and apparent solar time?
 sourceCode|复算方法与限制|重算方式與限制|Method and limitations
 edition|数据版本|資料版本|Study version
 offline|离线保存此页|離線儲存此頁|Save offline copy

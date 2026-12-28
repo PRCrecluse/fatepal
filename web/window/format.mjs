@@ -252,7 +252,7 @@ export function markdown(r, z, convert, detail) {
     a.readings,
     ...a.sources,
     a.license,
-    'https://github.com/PRCrecluse/fatepal/tree/main/experiments/window',
+    'https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/README.md',
   )
   return lines.join('\n\n') + '\n'
 }

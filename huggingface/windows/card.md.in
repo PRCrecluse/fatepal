@@ -37,7 +37,7 @@ configs:
 
 [Field guide · 字段说明](FIELDS.md) · [Source and credits · 来源与署名](attribution.txt) · [Checksums · 校验值](SHA256SUMS) · [FatePal source project](https://github.com/PRCrecluse/fatepal)
 
-[Reproduce the New York rollback](https://prcrecluse.github.io/fatepal/birth-time/#FPW-003) · [重算纽约回拨](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-003) · [檢視子初的一秒差異](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-016) · [Independent clock check](https://github.com/PRCrecluse/fatepal/tree/main/experiments/window/reference)
+[Reproduce the New York rollback](https://prcrecluse.github.io/fatepal/birth-time/#FPW-003) · [重算纽约回拨](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-003) · [檢視子初的一秒差異](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-016) · [Independent clock check](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md)
 
 ## What can I test? · 可以核验什么？
 

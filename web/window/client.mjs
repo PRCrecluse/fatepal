@@ -68,9 +68,24 @@ function input() {
   else fields.offset = $('offset').valueAsNumber
   return fields
 }
-function selectExample(id) {
+// Only an ID from the public example list may appear in links. Edited inputs never leave this page.
+const knownCase = (id) => examples.some((o) => o.id === id)
+function linkExample(id, bookmark = false) {
+  const sample = knownCase(id) ? id : ''
+  for (const a of document.querySelectorAll('#editions a')) a.hash = sample
+  if (!bookmark || (!sample && !knownCase(location.hash.slice(1)))) return
+  const url = new URL(location.href)
+  url.hash = sample
+  try {
+    history.replaceState(null, '', url.href)
+  } catch {
+    // A locked-down offline viewer may disallow replacing the URL.
+  }
+}
+function selectExample(id, bookmark = false) {
   const selected = examples.find((o) => o.id === id)
   if (!selected) return
+  linkExample(id, bookmark)
   const x = selected.input
   for (const k of ['date', 'from', 'to', 'latitude', 'longitude', 'gender', 'zone'])
     $(k).value = x[k]
@@ -232,16 +247,18 @@ $('record').addEventListener('submit', (e) => {
 $('record').addEventListener('input', (e) => {
   if (e.target.id === 'example') return
   $('example').value = ''
+  linkExample('', true)
   basis()
   discard(z.pending)
 })
 $('example').onchange = () => {
   const id = $('example').value
   if (!id) {
+    linkExample('', true)
     discard(z.pending)
     return
   }
-  selectExample(id)
+  selectExample(id, true)
 }
 $('stop').onclick = () => discard(z.stopped)
 $('outcome').addEventListener('change', (e) => {
@@ -280,7 +297,7 @@ $('outcome').addEventListener('click', (e) => {
 })
 function selectFromHash() {
   const id = location.hash.slice(1)
-  if (examples.some((x) => x.id === id)) {
+  if (knownCase(id)) {
     selectExample(id)
     $('record').scrollIntoView({ block: 'start' })
     return true

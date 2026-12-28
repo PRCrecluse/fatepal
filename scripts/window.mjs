@@ -17,8 +17,8 @@ const edition = [
   ['zh-TW', 'zh-tw/', '繁體'],
 ]
 const base = 'experiments/window/'
-const code = project + '/tree/main/' + base.slice(0, -1)
-const checks = code + '/reference'
+const code = project + '/blob/main/' + base + 'README.md'
+const checks = project + '/blob/main/' + base + 'reference/README.md'
 const names = ['summary.json', 'observations.csv', 'changes.jsonl', 'SHA256SUMS']
 const parquet = ['observations.parquet', 'windows.parquet']
 const types = ['application/json', 'text/csv', 'application/x-ndjson', 'text/plain']
@@ -160,12 +160,22 @@ export function buildWindow(out, root) {
       ...files,
       ...parquet.map((n) => [dataset + 'parquet/' + n, 'Parquet · ' + n, ' download']),
       [dataset + 'parquet/SHA256SUMS', 'Parquet · SHA-256'],
-      [project + '/tree/main/huggingface/windows', 'Hugging Face Datasets · ' + z.sourceCode],
+      [
+        project + '/blob/main/huggingface/windows/README.md',
+        'Hugging Face Datasets · ' + z.sourceCode,
+      ],
       [url + 'index.md', 'Markdown'],
       [code, z.sourceCode],
       [checks, 'Skyfield · DE421'],
     ]
+    const lessons =
+      'https://fatepal.ai/' +
+      { en: 'en/', 'zh-CN': '', 'zh-TW': 'zh-tw/' }[lang] +
+      'learn/calendar/'
     const dataLinks = [
+      [lessons + 'zi-hour-rollover', z.dayLesson],
+      [lessons + 'mean-apparent-solar-time', z.solarLesson],
+      [project + '/blob/main/' + base + 'scan.mjs', z.source + ' · scan.mjs'],
       ...sources,
       [root + prefix + 'solar-time/', z.solar],
       [root + prefix + 'pillars/', z.bazi + ' · ' + z.hour],
@@ -254,7 +264,7 @@ ${alt}
 </head><body><div class="wrap">
 <header><a class="brand" href="${root}">${badge}FatePal</a>
 <nav class="links">${link(root, z.lab)}${link(code, z.source + ' ↗')}</nav>
-<nav aria-label="Language">${links.map((x) => link(...x)).join('')}</nav></header>
+<nav id="editions" aria-label="Language">${links.map((x) => link(...x)).join('')}</nav></header>
 <main><div class="hero"><div><span class="eyebrow">FatePal · ${z.clock}</span>
 <h1>${z.title}</h1><p>${z.description}</p></div><nav class="quick">${speed}</nav></div>
 <noscript><p>${z.nojs}</p></noscript>
