@@ -1,0 +1,67 @@
+{
+  "url": "https://prcrecluse.github.io/fatepal/pt-br/guides/",
+  "version": "1.5.0",
+  "source": "https://github.com/PRCrecluse/fatepal/blob/main/README.pt-BR.md",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md",
+  "language": "pt-BR",
+  "name": "Cuiabá",
+  "zone": "America/Cuiaba",
+  "date": "2019-02-16",
+  "rows": [
+    {
+      "label": "Primeira · UTC−03",
+      "local": "2019-02-16T23:30",
+      "status": "fold",
+      "offset": "-03:00",
+      "instant": "2019-02-17T02:30:00.000Z",
+      "baziClock": "2019-02-16T23:30:00",
+      "ziweiClock": "2019-02-16T23:30:00",
+      "day": "甲申",
+      "hour": "丙子",
+      "ziweiDate": "2019-02-16",
+      "lifeBranch": "寅",
+      "ascendant": 225.3764,
+      "ascendantSign": "Scorpio",
+      "midheaven": 125.8148,
+      "rule": "day-hour-half-combination",
+      "input": {
+        "date": "2019-02-16",
+        "gender": "female",
+        "time": "23:30",
+        "offset": -3,
+        "longitude": -56.1,
+        "latitude": -15.6,
+        "solar": false,
+        "midnight": true
+      }
+    },
+    {
+      "label": "Segunda · UTC−04",
+      "local": "2019-02-16T23:30",
+      "status": "fold",
+      "offset": "-04:00",
+      "instant": "2019-02-17T03:30:00.000Z",
+      "baziClock": "2019-02-16T23:30:00",
+      "ziweiClock": "2019-02-16T23:30:00",
+      "day": "甲申",
+      "hour": "丙子",
+      "ziweiDate": "2019-02-16",
+      "lifeBranch": "寅",
+      "ascendant": 241.3169,
+      "ascendantSign": "Sagittarius",
+      "midheaven": 140.8342,
+      "rule": "day-hour-half-combination",
+      "input": {
+        "date": "2019-02-16",
+        "gender": "female",
+        "time": "23:30",
+        "offset": -4,
+        "longitude": -56.1,
+        "latitude": -15.6,
+        "solar": false,
+        "midnight": true
+      }
+    }
+  ]
+}

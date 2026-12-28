@@ -1,0 +1,687 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Điểm Mọc và Thiên Đỉnh ở TP.HCM · FatePal Chart Lab</title><meta name="description" content="Trong ví dụ này, Điểm Mọc đổi cung ở mẫu 23:25. Đến mẫu 23:26, Thiên Đỉnh mới đổi cung.">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/vi/guides/"><link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/vi/guides/index.md">
+<meta property="og:title" content="Điểm Mọc và Thiên Đỉnh ở TP.HCM · FatePal Chart Lab"><meta property="og:description" content="Trong ví dụ này, Điểm Mọc đổi cung ở mẫu 23:25. Đến mẫu 23:26, Thiên Đỉnh mới đổi cung."><meta property="og:type" content="article"><meta property="og:url" content="https://prcrecluse.github.io/fatepal/vi/guides/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://prcrecluse.github.io/fatepal/vi/guides/#article","url":"https://prcrecluse.github.io/fatepal/vi/guides/","headline":"Ở TP.HCM, điểm Mọc và Thiên Đỉnh có chuyển cung cùng lúc không?","description":"Trong ví dụ này, Điểm Mọc đổi cung ở mẫu 23:25. Đến mẫu 23:26, Thiên Đỉnh mới đổi cung.","inLanguage":"vi","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"isBasedOn":"https://github.com/PRCrecluse/fatepal/blob/main/README.vi.md","mainEntityOfPage":"https://prcrecluse.github.io/fatepal/vi/guides/","about":{"@type":"SoftwareSourceCode","name":"FatePal Chart Lab","codeRepository":"https://github.com/PRCrecluse/fatepal","version":"1.5.0","programmingLanguage":"JavaScript"},"hasPart":{"@type":"DigitalDocument","encodingFormat":"application/json","url":"https://prcrecluse.github.io/fatepal/vi/guides/example.json"}}</script><style>* {
+  box-sizing: border-box;
+}
+:root {
+  --text: #172f31;
+  --muted: #4c6663;
+  --paper: #faf9f4;
+  --green: #125544;
+  --light: #eaf1ea;
+  --line: #d1ddd4;
+  --sun: #edbd77;
+  --red: #9a5222;
+  font:
+    17px/1.72 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans',
+    sans-serif;
+  color: var(--text);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+fieldset,
+figure,
+dd {
+  margin: 0;
+}
+a {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+  overflow-wrap: anywhere;
+}
+a:hover {
+  color: var(--red);
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b66329;
+  outline-offset: 4px;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.23;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+.brand,
+.dialText {
+  font-family: Georgia, 'Iowan Old Style', 'Songti SC', 'Yu Mincho', serif;
+}
+h1 {
+  font-size: clamp(2rem, 4.6vw, 3.35rem);
+  max-width: 24em;
+}
+h2 {
+  font-size: clamp(1.44rem, 2.65vw, 2rem);
+  margin-top: 2.2rem;
+}
+h3 {
+  font-size: 1.22rem;
+  margin-top: 2.1rem;
+}
+header,
+main,
+footer {
+  width: min(1080px, 91%);
+  margin: auto;
+}
+header,
+footer,
+.tools,
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.2rem;
+}
+header {
+  min-height: 86px;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  gap: 10px;
+  font-size: 1.36rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+.tools,
+footer {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.intro {
+  padding: clamp(28px, 5vw, 63px) 0 32px;
+}
+.eyebrow,
+legend {
+  color: var(--red);
+  font-weight: 650;
+  letter-spacing: 0.045em;
+  font-size: 0.83rem;
+}
+.eyebrow {
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.intro p {
+  font-size: 1.13rem;
+  max-width: 47em;
+  color: var(--muted);
+  margin-top: 18px;
+}
+.workbench {
+  padding: clamp(18px, 3.5vw, 40px);
+  border-radius: 24px;
+  background: linear-gradient(127deg, #0a3535, #16493b);
+  color: #faf7ec;
+}
+legend {
+  color: #ffce86;
+  padding: 0;
+  margin-bottom: 0.7rem;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.controls label {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  min-height: 43px;
+  border-radius: 7px;
+  padding: 0.45rem 0.89rem;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.89rem;
+  line-height: 1.36;
+  background: #1d554e;
+  border: 1px solid #6d9589;
+  overflow-wrap: anywhere;
+}
+.controls label:focus-within {
+  outline: 3px solid #f8d5a1;
+  outline-offset: 3px;
+}
+.controls label:hover {
+  background: #376459;
+}
+.controls label:has(:checked) {
+  color: #103a36;
+  background: var(--sun);
+  border-color: var(--sun);
+}
+.controls input {
+  margin: 0 8px 0 0;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #153c35;
+}
+.caseGrid {
+  display: grid;
+  grid-template-columns: minmax(185px, 1.08fr) 3fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: 22px 0 4px;
+}
+.dial {
+  display: block;
+  max-width: 245px;
+  width: 100%;
+  margin: auto;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  gap: 0 24px;
+}
+dl > div {
+  padding: 11px 0;
+  border-bottom: 1px solid #ffffff30;
+  min-width: 0;
+}
+dt {
+  font-size: 0.82rem;
+  color: #bcdbcf;
+  line-height: 1.38;
+}
+dd {
+  font-size: clamp(0.99rem, 1.7vw, 1.16rem);
+  line-height: 1.45;
+  font-weight: 500;
+  margin-top: 0.21rem;
+  overflow-wrap: anywhere;
+}
+dd strong {
+  color: #f7c27b;
+  font-size: 1.56rem;
+  font-weight: 600;
+}
+.rule {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  border-bottom: none;
+}
+.rule dd {
+  font:
+    0.9rem/1.4 ui-monospace,
+    monospace;
+  color: #f9d497;
+}
+.chip {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 2px 7px;
+  background: #fff0cf;
+  color: #723e1f;
+  font-size: 0.86rem;
+}
+.ledger {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 14px;
+  align-items: center;
+  font-size: 0.86rem;
+  color: #c0d6d0;
+  flex-wrap: wrap;
+}
+.ledger a {
+  color: #fff4cf;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 24%);
+  gap: clamp(26px, 5vw, 74px);
+  align-items: start;
+  margin: 40px 0;
+}
+article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+article p,
+article li,
+article ul,
+article ol {
+  margin: 0.92em 0;
+}
+article > :first-child {
+  margin-top: 0;
+}
+ol,
+ul {
+  padding-inline-start: 1.5rem;
+}
+code {
+  font:
+    0.9em/1.7 'SFMono-Regular',
+    Consolas,
+    'Liberation Mono',
+    monospace;
+  border-radius: 4px;
+  background: #e6eee8;
+  padding: 0.13em 0.27em;
+  overflow-wrap: anywhere;
+}
+pre {
+  font-size: 0.91rem;
+  line-height: 1.57;
+  background: #eef2eb;
+  border-radius: 0 0 11px 11px;
+  overflow: auto;
+  margin: 0 0 1.4rem;
+  padding: 16px 18px 20px;
+  tab-size: 2;
+}
+pre code {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+.codebar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  color: #435a54;
+  background: #e4ece3;
+  border-radius: 11px 11px 0 0;
+  padding: 0.36rem 0.8rem 0.36rem 1rem;
+  font-size: 0.85rem;
+  margin-top: 1.38rem;
+}
+.codebar button {
+  font-size: 0.86rem;
+  padding: 6px 12px;
+  border: 1px solid #acbfb4;
+  color: #163f38;
+  border-radius: 6px;
+  background: #f8fbf8;
+}
+.codebar button:hover {
+  background: #fdf2d8;
+}
+.scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 1.3rem 0;
+}
+table {
+  font-size: 0.89rem;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  line-height: 1.5;
+}
+th,
+td {
+  padding: 12px;
+  min-width: 84px;
+  vertical-align: top;
+}
+th {
+  background: var(--light);
+  text-align: left;
+}
+td {
+  background: #fffef9;
+  border-top: 1px solid var(--line);
+}
+td code,
+th code {
+  font-size: 0.89em;
+}
+aside {
+  padding: 1.2rem 0;
+  border-block: 1px solid var(--line);
+}
+aside h2 {
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+aside nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  text-decoration: none;
+  padding: 10px 0;
+}
+aside nav a:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+aside a span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+aside nav a:hover {
+  text-decoration: underline;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0 45px;
+}
+@media (max-width: 870px) {
+  .body {
+    display: block;
+  }
+  aside {
+    margin-top: 2.4rem;
+  }
+  aside nav {
+    display: grid;
+    gap: 0 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  aside nav a {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .caseGrid {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+}
+@media (max-width: 670px) {
+  :root {
+    font-size: 16px;
+  }
+  .intro {
+    padding-bottom: 22px;
+  }
+  .brand {
+    font-size: 1.2rem;
+  }
+  .tools {
+    gap: 4px 18px;
+  }
+  .caseGrid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding-top: 10px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls label {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.89rem;
+  }
+  .dial {
+    max-width: 164px;
+  }
+  dl {
+    gap: 0 14px;
+  }
+  dt {
+    font-size: 0.84rem;
+  }
+  dd {
+    font-size: 1rem;
+  }
+  .ledger {
+    gap: 6px 20px;
+  }
+  .body {
+    margin-top: 26px;
+  }
+  .scroll {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  table,
+  tbody,
+  tr {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    clip: rect(0, 0, 0, 0);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  tr {
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  td {
+    display: grid;
+    grid-template-columns: minmax(95px, 1fr) minmax(0, 1.27fr);
+    padding: 8px 10px;
+    gap: 12px;
+    align-items: baseline;
+  }
+  td:before {
+    content: attr(data-label);
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  td:first-child {
+    background: var(--light);
+    border-top: none;
+    font-weight: 650;
+  }
+  td > span {
+    min-width: 0;
+  }
+}
+@media (max-width: 410px) {
+  aside nav {
+    display: block;
+  }
+  .workbench {
+    border-radius: 15px;
+  }
+  dl {
+    gap: 0 10px;
+  }
+  .rule {
+    display: block;
+  }
+  header {
+    gap: 8px;
+  }
+}
+@media print {
+  :root {
+    font-size: 11pt;
+  }
+  body {
+    background: white;
+  }
+  header,
+  aside,
+  .codebar button,
+  .controls,
+  .ledger {
+    display: none;
+  }
+  .workbench,
+  dd,
+  dd strong,
+  dt,
+  legend,
+  .rule dd,
+  .ledger a {
+    background: white;
+    color: #132f2c;
+  }
+  .caseGrid {
+    break-inside: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .body {
+    display: block;
+  }
+  .dial {
+    display: none;
+  }
+  .caseGrid {
+    display: block;
+  }
+}
+</style></head>
+<body><header><a href="https://prcrecluse.github.io/fatepal/" class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#247462"/><circle cx="20" cy="20" r="12" stroke="#247462"/><path d="M20 5L23 17L35 20L23 23L20 35L17 23L5 20L17 17Z" fill="#b16a2b"/></svg> FatePal</a><nav class="tools"><a href="https://prcrecluse.github.io/fatepal/#lang=en">Mở công cụ so sánh (tiếng Anh)</a><a href="https://github.com/PRCrecluse/fatepal/blob/main/README.vi.md">GitHub</a><a href="https://prcrecluse.github.io/fatepal/vi/guides/index.md">Markdown</a></nav></header>
+<main><div class="intro"><div class="eyebrow">TP.HCM　/　2024-02-29　/　Asia/Ho_Chi_Minh</div><h1>Ở TP.HCM, điểm Mọc và Thiên Đỉnh có chuyển cung cùng lúc không?</h1><p>Trong ví dụ này, Điểm Mọc đổi cung ở mẫu 23:25. Đến mẫu 23:26, Thiên Đỉnh mới đổi cung.</p></div>
+<section class="workbench" aria-label="Chọn phút cần xem"><fieldset hidden id="choices"><legend>Chọn phút cần xem</legend><div class="controls"><label><input type="radio" name="option" value="1" checked>23:24</label><label><input type="radio" name="option" value="2">23:25</label><label><input type="radio" name="option" value="3">23:26</label></div></fieldset>
+<div id="panels" aria-live="polite"><div><noscript><p>23:24</p></noscript><div class="caseGrid"><svg aria-hidden="true" class="dial" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="113" stroke="#87a99e" opacity=".5"/><circle cx="120" cy="120" r="80" stroke="#87a99e" opacity=".25"/><path d="M120 17V27" transform="rotate(0 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(3.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(7.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(11.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(15 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(18.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(22.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(26.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(30 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(33.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(37.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(41.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(45 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(48.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(52.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(56.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(60 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(63.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(67.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(71.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(75 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(78.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(82.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(86.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(90 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(93.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(97.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(101.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(105 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(108.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(112.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(116.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(120 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(123.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(127.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(131.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(135 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(138.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(142.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(146.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(150 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(153.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(157.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(161.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(165 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(168.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(172.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(176.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(180 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(183.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(187.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(191.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(195 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(198.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(202.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(206.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(210 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(213.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(217.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(221.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(225 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(228.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(232.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(236.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(240 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(243.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(247.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(251.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(255 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(258.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(262.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(266.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(270 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(273.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(277.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(281.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(285 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(288.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(292.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(296.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(300 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(303.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(307.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(311.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(315 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(318.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(322.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(326.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(330 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(333.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(337.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(341.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(345 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(348.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(352.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(356.25 120 120)" stroke="#72988b" /><g transform="rotate(351 120 120)"><circle cx="120" cy="22" r="7" fill="#f3c47b"/><path d="M120 31V55" stroke="#f3c47b" stroke-width="2"/><path d="M116 48L120 55L124 48" fill="#f3c47b"/></g><g text-anchor="middle" fill="#dfede6"><text x="120" y="82" letter-spacing="2.5" font-size="13">BAZI</text><text x="120" y="131" class="dialText" font-family="Georgia,serif" font-size="41" fill="#ffe5b3">23:24</text><text x="120" y="159" font-size="14">2024-02-29</text></g></svg><dl><div><dt>Giờ ghi nhận</dt><dd>2024-02-29 23:24 +07:00</dd></div><div><dt>UTC</dt><dd>2024-02-29 16:24:00</dd></div><div><dt>Trụ ngày</dt><dd><strong>癸亥</strong></dd></div><div><dt>Trụ giờ</dt><dd><strong>甲子</strong></dd></div><div><dt>Giờ tính Bát tự</dt><dd>2024-02-29 23:24:00</dd></div><div><dt>Địa chi cung Mệnh</dt><dd>寅</dd></div><div><dt>Điểm Mọc</dt><dd>239.7851°</dd></div><div><dt>Thiên Đỉnh</dt><dd>149.4963°</dd></div><div class="rule"><dt>Quy tắc chi ngày và chi giờ</dt><dd>day-hour-no-link</dd></div></dl></div></div><div><noscript><p>23:25</p></noscript><div class="caseGrid"><svg aria-hidden="true" class="dial" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="113" stroke="#87a99e" opacity=".5"/><circle cx="120" cy="120" r="80" stroke="#87a99e" opacity=".25"/><path d="M120 17V27" transform="rotate(0 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(3.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(7.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(11.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(15 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(18.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(22.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(26.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(30 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(33.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(37.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(41.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(45 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(48.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(52.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(56.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(60 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(63.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(67.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(71.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(75 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(78.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(82.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(86.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(90 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(93.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(97.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(101.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(105 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(108.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(112.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(116.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(120 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(123.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(127.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(131.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(135 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(138.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(142.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(146.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(150 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(153.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(157.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(161.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(165 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(168.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(172.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(176.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(180 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(183.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(187.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(191.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(195 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(198.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(202.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(206.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(210 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(213.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(217.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(221.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(225 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(228.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(232.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(236.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(240 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(243.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(247.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(251.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(255 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(258.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(262.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(266.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(270 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(273.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(277.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(281.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(285 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(288.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(292.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(296.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(300 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(303.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(307.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(311.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(315 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(318.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(322.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(326.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(330 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(333.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(337.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(341.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(345 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(348.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(352.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(356.25 120 120)" stroke="#72988b" /><g transform="rotate(351.25 120 120)"><circle cx="120" cy="22" r="7" fill="#f3c47b"/><path d="M120 31V55" stroke="#f3c47b" stroke-width="2"/><path d="M116 48L120 55L124 48" fill="#f3c47b"/></g><g text-anchor="middle" fill="#dfede6"><text x="120" y="82" letter-spacing="2.5" font-size="13">BAZI</text><text x="120" y="131" class="dialText" font-family="Georgia,serif" font-size="41" fill="#ffe5b3">23:25</text><text x="120" y="159" font-size="14">2024-02-29</text></g></svg><dl><div><dt>Giờ ghi nhận</dt><dd>2024-02-29 23:25 +07:00</dd></div><div><dt>UTC</dt><dd>2024-02-29 16:25:00</dd></div><div><dt>Trụ ngày</dt><dd><strong>癸亥</strong></dd></div><div><dt>Trụ giờ</dt><dd><strong>甲子</strong></dd></div><div><dt>Giờ tính Bát tự</dt><dd>2024-02-29 23:25:00</dd></div><div><dt>Địa chi cung Mệnh</dt><dd>寅</dd></div><div><dt>Điểm Mọc</dt><dd>240.0157°</dd></div><div><dt>Thiên Đỉnh</dt><dd>149.7585°</dd></div><div class="rule"><dt>Quy tắc chi ngày và chi giờ</dt><dd>day-hour-no-link</dd></div></dl></div></div><div><noscript><p>23:26</p></noscript><div class="caseGrid"><svg aria-hidden="true" class="dial" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="113" stroke="#87a99e" opacity=".5"/><circle cx="120" cy="120" r="80" stroke="#87a99e" opacity=".25"/><path d="M120 17V27" transform="rotate(0 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(3.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(7.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(11.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(15 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(18.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(22.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(26.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(30 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(33.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(37.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(41.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(45 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(48.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(52.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(56.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(60 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(63.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(67.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(71.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(75 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(78.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(82.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(86.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(90 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(93.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(97.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(101.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(105 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(108.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(112.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(116.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(120 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(123.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(127.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(131.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(135 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(138.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(142.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(146.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(150 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(153.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(157.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(161.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(165 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(168.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(172.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(176.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(180 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(183.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(187.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(191.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(195 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(198.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(202.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(206.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(210 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(213.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(217.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(221.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(225 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(228.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(232.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(236.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(240 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(243.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(247.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(251.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(255 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(258.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(262.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(266.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(270 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(273.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(277.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(281.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(285 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(288.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(292.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(296.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(300 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(303.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(307.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(311.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(315 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(318.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(322.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(326.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(330 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(333.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(337.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(341.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(345 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(348.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(352.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(356.25 120 120)" stroke="#72988b" /><g transform="rotate(351.5 120 120)"><circle cx="120" cy="22" r="7" fill="#f3c47b"/><path d="M120 31V55" stroke="#f3c47b" stroke-width="2"/><path d="M116 48L120 55L124 48" fill="#f3c47b"/></g><g text-anchor="middle" fill="#dfede6"><text x="120" y="82" letter-spacing="2.5" font-size="13">BAZI</text><text x="120" y="131" class="dialText" font-family="Georgia,serif" font-size="41" fill="#ffe5b3">23:26</text><text x="120" y="159" font-size="14">2024-02-29</text></g></svg><dl><div><dt>Giờ ghi nhận</dt><dd>2024-02-29 23:26 +07:00</dd></div><div><dt>UTC</dt><dd>2024-02-29 16:26:00</dd></div><div><dt>Trụ ngày</dt><dd><strong>癸亥</strong></dd></div><div><dt>Trụ giờ</dt><dd><strong>甲子</strong></dd></div><div><dt>Giờ tính Bát tự</dt><dd>2024-02-29 23:26:00</dd></div><div><dt>Địa chi cung Mệnh</dt><dd>寅</dd></div><div><dt>Điểm Mọc</dt><dd>240.2463°</dd></div><div><dt>Thiên Đỉnh</dt><dd>150.0208°</dd></div><div class="rule"><dt>Quy tắc chi ngày và chi giờ</dt><dd>day-hour-no-link</dd></div></dl></div></div></div>
+<div class="ledger"><span>FatePal Chart Lab · 1.5.0</span><a href="https://prcrecluse.github.io/fatepal/vi/guides/example.json" download="FatePal-vi-2024-02-29.json">Kết quả ↓ JSON</a></div></section>
+<div class="body" data-copy="Sao chép mã" data-done="Đã sao chép" data-failed="Hãy chọn và sao chép thủ công"><article><p>Giả sử gia đình chỉ nhớ giờ sinh trong khoảng <strong>23:22 đến 23:37 ngày 29/02/2024</strong>. Nếu chỉ lập lá số ở <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/places/vi.md">hai đầu khoảng giờ</a>, bạn sẽ thấy cả điểm Mọc lẫn Thiên Đỉnh (MC) đều đã chuyển cung. Nhưng ở <strong>23:25</strong>, điểm Mọc đã sang Nhân Mã, còn Thiên Đỉnh vẫn ở Sư Tử.</p>
+<p>FatePal Chart Lab cho phép đối chiếu <strong>Bát tự, Tử Vi Đẩu Số và chiêm tinh học phương Tây</strong> theo từng phút. Trong ví dụ giả lập này, ta giữ nguyên tọa độ 10,8231° Bắc, 106,6297° Đông, dùng giờ dân dụng tại TP.HCM (<code>Asia/Ho_Chi_Minh</code>, UTC+07:00) và tính ngày mới từ 00:00 (<code>midnight: true</code>). Ta tắt hiệu chỉnh theo giờ Mặt Trời thực (<code>solar: false</code>).</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Giờ TP.HCM</th><th scope="col">Giờ UTC cùng ngày</th><th scope="col">Điểm Mọc</th><th scope="col">Thiên Đỉnh</th></tr></thead><tbody><tr><td data-label="Giờ TP.HCM"><span>23:24</span></td><td data-label="Giờ UTC cùng ngày"><span>16:24</span></td><td data-label="Điểm Mọc"><span>239,7851° · Bọ Cạp</span></td><td data-label="Thiên Đỉnh"><span>149,4963° · Sư Tử</span></td></tr><tr><td data-label="Giờ TP.HCM"><span>23:25</span></td><td data-label="Giờ UTC cùng ngày"><span>16:25</span></td><td data-label="Điểm Mọc"><span>240,0157° · Nhân Mã</span></td><td data-label="Thiên Đỉnh"><span>149,7585° · Sư Tử</span></td></tr><tr><td data-label="Giờ TP.HCM"><span>23:26</span></td><td data-label="Giờ UTC cùng ngày"><span>16:26</span></td><td data-label="Điểm Mọc"><span>240,2463° · Nhân Mã</span></td><td data-label="Thiên Đỉnh"><span>150,0208° · Xử Nữ</span></td></tr></tbody></table></div><p>Các số đo là kinh độ hoàng đạo, tính từ 0° Bạch Dương. Điểm Mọc vượt mốc 240° trước khi Thiên Đỉnh vượt mốc 150°. Lấy mẫu mỗi phút chỉ cho biết <strong>phút đầu tiên ghi nhận cung mới</strong>. Muốn biết chính xác thời điểm chuyển cung đến từng giây thì ba dòng trên chưa đủ.</p>
+<h2>Tìm hai lần chuyển cung trong kết quả</h2>
+<p>Dùng Node.js 20 trở lên có dữ liệu múi giờ ICU và npm. Sau khi <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run">cài các gói phụ thuộc</a>, mở Bash tại thư mục gốc của dự án và chạy cả khối sau. Giá trị <code>female</code> được giữ cố định cho quy tắc tính đại vận.</p>
+<pre tabindex="0"><code class="language-bash">node --input-type=module &lt;&lt;&#39;JS&#39;
+import { scan } from &#39;./experiments/window/scan.mjs&#39;
+
+const result = scan({
+  date: &#39;2024-02-29&#39;, from: &#39;23:22&#39;, to: &#39;23:37&#39;, zone: &#39;Asia/Ho_Chi_Minh&#39;,
+  latitude: 10.8231, longitude: 106.6297, gender: &#39;female&#39;,
+  solar: false, midnight: true
+})
+const { clock, fields, rows, stats } = result
+const changes = fields.filter(f =&gt; f.firstChange !== null)
+const samples = rows.map(({ local, utc, ascendant, ascendantSign, midheaven, mcSign }) =&gt;
+  ({ local, utc, ascendant, ascendantSign, midheaven, mcSign }))
+console.log(JSON.stringify({ minutes: clock.wallMinutes, stable: stats.stableFields,
+  changes, fields, samples }, null, 2))
+JS
+</code></pre>
+<p>Tính cả hai đầu mút, ta có <strong>16 mốc giờ</strong>, đánh số từ 0. Trong <code>changes</code>, trường <code>ascendantSign</code> có <code>firstChange</code> bằng 3. Hãy so sánh <code>samples[2]</code> với <code>samples[3]</code> để thấy <code>Scorpio</code> (Bọ Cạp) đổi thành <code>Sagittarius</code> (Nhân Mã). Với <code>mcSign</code>, chỉ số là 4. So sánh <code>samples[3]</code> với <code>samples[4]</code> sẽ thấy <code>Leo</code> (Sư Tử) đổi thành <code>Virgo</code> (Xử Nữ). Hai trường <code>ascendant</code> và <code>midheaven</code> cho số đo bằng độ, dùng dấu chấm thập phân trong JSON.</p>
+<h2>Trụ giờ và cung Mệnh có đổi theo không?</h2>
+<p>Trong <code>fields</code>, đọc <code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code> theo thứ tự năm, tháng, ngày, giờ. Cả 16 lần đều ra <strong>甲辰 丙寅 癸亥 甲子</strong>. Trụ ngày là Quý Hợi (癸亥), trụ giờ là Giáp Tý (甲子). Trong Tử Vi, cung Mệnh (<code>lifeBranch</code>) và Thân (<code>bodyBranch</code>) đều an tại Dần (寅).</p>
+<p>Trong 12 trường mà <a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/scan.mjs">chương trình</a> theo dõi, <strong>10 trường giữ nguyên giá trị</strong>. Bạn có thể kiểm tra con số này ở <code>stable</code>. Hai góc đo bằng độ vẫn dịch chuyển từ phút này sang phút khác.</p>
+<p><a href="https://prcrecluse.github.io/fatepal/birth-time/">Tự chọn khoảng giờ</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/api.md#how-do-i-compare-a-range-of-times">Cách dùng hàm <code>scan</code></a> · <a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/README.md">Cách xử lý giờ bị lặp hoặc bị bỏ qua</a></p>
+<h2>Phiên bản, quyền riêng tư và nguồn</h2>
+<p>Ví dụ dùng FatePal Chart Lab <strong>1.5.0</strong> và Birth Time Windows <strong>1.0.0</strong>. Giao diện có tiếng Anh, tiếng Trung giản thể và tiếng Trung phồn thể. Sau khi cài đặt, bạn có thể chạy đoạn mã trên ngoại tuyến. Hãy dùng dữ liệu giả lập khi chia sẻ kết quả. Ngày giờ sinh và tọa độ thật có thể còn trong lịch sử dòng lệnh. Các phép đối chiếu này dùng để kiểm tra cách lập lá số và không chứng minh khả năng dự đoán.</p>
+<p>FatePal contributors xây dựng công cụ đối chiếu. Các bộ tính và quy tắc luận giải gốc do OpenFate cung cấp. Mã nguồn dùng <a href="https://github.com/PRCrecluse/fatepal/blob/main/LICENSE">giấy phép MIT</a>. <a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md">Dữ liệu Birth Time Windows</a>, <a href="https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt">Chart Pairs</a>, danh mục quy tắc và phần luận giải đã biên soạn lại dùng <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Khi chia sẻ lại, hãy <a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">ghi công tác giả và dẫn nguồn</a>, kèm giấy phép và nêu rõ những thay đổi của bạn.</p>
+</article><aside><h2>Ví dụ ở các nơi khác</h2><nav><a lang="ja" href="https://prcrecluse.github.io/fatepal/ja/guides/">日本語 <span>札幌</span></a><a lang="ko" href="https://prcrecluse.github.io/fatepal/ko/guides/">한국어 <span>부산</span></a><a lang="id" href="https://prcrecluse.github.io/fatepal/id/guides/">Bahasa Indonesia <span>Jakarta</span></a><a lang="de" href="https://prcrecluse.github.io/fatepal/de/guides/">Deutsch <span>Berlin</span></a><a lang="pt-BR" href="https://prcrecluse.github.io/fatepal/pt-br/guides/">Português (Brasil) <span>Cuiabá</span></a><a lang="es" href="https://prcrecluse.github.io/fatepal/es/guides/">Español <span>Las Palmas</span></a><a lang="fr" href="https://prcrecluse.github.io/fatepal/fr/guides/">Français <span>Brest</span></a><a lang="it" href="https://prcrecluse.github.io/fatepal/it/guides/">Italiano <span>Napoli</span></a></nav></aside></div></main>
+<footer><div><a href="https://github.com/PRCrecluse/fatepal/blob/main/README.vi.md">Mã nguồn bài viết</a>　·　<a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">MIT / CC BY 4.0</a></div><a href="https://fatepal.ai/en/developers/examples" lang="en">FatePal.ai · Developer examples ↗</a></footer>
+<script id="records" type="application/json">{"url":"https://prcrecluse.github.io/fatepal/vi/guides/","version":"1.5.0","source":"https://github.com/PRCrecluse/fatepal/blob/main/README.vi.md","license":"https://creativecommons.org/licenses/by/4.0/","attribution":"https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md","language":"vi","name":"TP.HCM","zone":"Asia/Ho_Chi_Minh","date":"2024-02-29","rows":[{"label":"23:24","local":"2024-02-29T23:24","status":"unique","offset":"+07:00","instant":"2024-02-29T16:24:00.000Z","baziClock":"2024-02-29T23:24:00","ziweiClock":"2024-02-29T23:24:00","day":"癸亥","hour":"甲子","ziweiDate":"2024-02-29","lifeBranch":"寅","ascendant":239.7851,"ascendantSign":"Scorpio","midheaven":149.4963,"rule":"day-hour-no-link","input":{"date":"2024-02-29","gender":"female","time":"23:24","offset":7,"longitude":106.6297,"latitude":10.8231,"solar":false,"midnight":true}},{"label":"23:25","local":"2024-02-29T23:25","status":"unique","offset":"+07:00","instant":"2024-02-29T16:25:00.000Z","baziClock":"2024-02-29T23:25:00","ziweiClock":"2024-02-29T23:25:00","day":"癸亥","hour":"甲子","ziweiDate":"2024-02-29","lifeBranch":"寅","ascendant":240.0157,"ascendantSign":"Sagittarius","midheaven":149.7585,"rule":"day-hour-no-link","input":{"date":"2024-02-29","gender":"female","time":"23:25","offset":7,"longitude":106.6297,"latitude":10.8231,"solar":false,"midnight":true}},{"label":"23:26","local":"2024-02-29T23:26","status":"unique","offset":"+07:00","instant":"2024-02-29T16:26:00.000Z","baziClock":"2024-02-29T23:26:00","ziweiClock":"2024-02-29T23:26:00","day":"癸亥","hour":"甲子","ziweiDate":"2024-02-29","lifeBranch":"寅","ascendant":240.2463,"ascendantSign":"Sagittarius","midheaven":150.0208,"rule":"day-hour-no-link","input":{"date":"2024-02-29","gender":"female","time":"23:26","offset":7,"longitude":106.6297,"latitude":10.8231,"solar":false,"midnight":true}}]}</script><script type="module">// Progressive enhancement. No birth data is sent to a server or read from the address bar.
+const settings = document.getElementById('choices')
+const rows = Array.from(document.querySelectorAll('#panels > div'))
+const buttons = Array.from(settings.querySelectorAll('input'))
+function show(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= rows.length) index = 0
+  buttons[index].checked = true
+  rows.forEach((box, i) => {
+    box.hidden = i !== index
+  })
+}
+function fromUrl() {
+  const id = /^#step-([1-4])$/.exec(location.hash)
+  show(id ? Number(id[1]) - 1 : 0)
+}
+settings.addEventListener('change', (event) => {
+  const selected = buttons.indexOf(event.target)
+  if (selected === -1) return
+  show(selected)
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    history.replaceState(null, '', '#step-' + (selected + 1))
+  }
+})
+addEventListener('hashchange', fromUrl)
+fromUrl()
+settings.hidden = false
+const words = document.querySelector('.body').dataset
+for (const block of document.querySelectorAll('article pre')) {
+  const code = block.querySelector('code')
+  const toolbar = document.createElement('div')
+  toolbar.className = 'codebar'
+  const tag = document.createElement('span')
+  tag.textContent = code.className.replace('language-', '') || 'CLI'
+  const copy = document.createElement('button')
+  copy.type = 'button'
+  copy.textContent = words.copy
+  copy.setAttribute('aria-live', 'polite')
+  let timer
+  copy.addEventListener('click', async () => {
+    clearTimeout(timer)
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      copy.textContent = words.done
+    } catch {
+      const selection = window.getSelection()
+      const range = document.createRange()
+      range.selectNodeContents(code)
+      selection.removeAllRanges()
+      selection.addRange(range)
+      copy.textContent = words.failed
+    }
+    timer = setTimeout(() => {
+      copy.textContent = words.copy
+    }, 3500)
+  })
+  toolbar.append(tag, copy)
+  block.before(toolbar)
+}
+
+// Keep the public JSON link usable without JavaScript. Saved HTML files can
+// also export the complete calculation records with no network connection.
+const ledger = document.querySelector('.ledger a')
+ledger.addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  const records = JSON.parse(document.getElementById('records').textContent)
+  const blob = new Blob([JSON.stringify(records, null, 2) + '\n'], { type: 'application/json' })
+  const local = document.createElement('a')
+  local.href = URL.createObjectURL(blob)
+  local.download = ledger.download
+  event.preventDefault()
+  local.click()
+  setTimeout(() => URL.revokeObjectURL(local.href), 15000)
+})
+</script></body></html>

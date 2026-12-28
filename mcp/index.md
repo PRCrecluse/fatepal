@@ -2,7 +2,7 @@
 
 Use the local FatePal MCP server to check BaZi, Zi Wei Dou Shu and Western astrology. Try the same 01:30 twice, inspect both charts and run the request locally.
 
-FatePal Chart Lab MCP 1.4.0 · [Published example](https://prcrecluse.github.io/fatepal/mcp/)
+FatePal Chart Lab MCP 1.5.0 · [Published example](https://prcrecluse.github.io/fatepal/mcp/)
 
 [English](https://prcrecluse.github.io/fatepal/mcp/index.md) · [简体](https://prcrecluse.github.io/fatepal/zh-cn/mcp/index.md) · [繁體](https://prcrecluse.github.io/fatepal/zh-tw/mcp/index.md)
 
@@ -108,7 +108,7 @@ These synthetic examples test time conventions, calculations and reading evidenc
 - [Independent ephemeris check](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md)
 - [CSV · 1,841](https://prcrecluse.github.io/fatepal/birth-time/observations.csv)
 - [Compare the interval](https://prcrecluse.github.io/fatepal/birth-time/)
-- [Source · 1.4.0](https://github.com/PRCrecluse/fatepal/blob/main/src/birth-windows.mjs)
+- [Source · 1.5.0](https://github.com/PRCrecluse/fatepal/blob/main/src/birth-windows.mjs)
 - [Developer examples](https://fatepal.ai/en/developers/examples)
 - [FatePal · OpenFate](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md)
 - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

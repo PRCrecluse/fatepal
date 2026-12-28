@@ -1,0 +1,74 @@
+# À Brest, comment obtenir le pilier du 1er juillet avec une heure solaire du 30 juin ?
+
+FatePal Chart Lab 1.5.0 · Brest · Europe/Paris
+
+À Brest, dans cet exemple, le calcul solaire ramène l’horloge au 30 juin. Si le jour commence à 23 h, le pilier du jour est déjà celui du 1er juillet.
+
+[Résultats · JSON](https://prcrecluse.github.io/fatepal/fr/guides/example.json) · [Source du guide](https://github.com/PRCrecluse/fatepal/blob/main/README.fr.md)
+
+Il faut distinguer l’heure retenue pour dresser le thème et le moment où commence la journée. Prenons une naissance fictive à Brest, le **1er juillet 2024 à 2 h 05**, heure locale. Une fois la correction solaire appliquée, il est encore le 30 juin. Avec la convention qui fait commencer le jour à 23 h, le calcul utilise déjà le pilier du 1er juillet.
+
+FatePal Chart Lab compare le **BaZi (les Quatre Piliers du destin)**, le **Zi Wei Dou Shu** et l’**astrologie occidentale**. L’interface de comparaison est disponible en anglais, en chinois simplifié et en chinois traditionnel. Voici comment isoler les deux réglages sur votre ordinateur.
+
+### Partir de l’heure inscrite sur le document
+
+Après [installation des dépendances](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run), placez-vous à la racine du projet. Utilisez Node.js 20 ou une version ultérieure, avec les données de fuseaux horaires.
+
+```bash
+node src/cli.mjs time 2024-07-01T02:05 Europe/Paris
+```
+
+Pour cette date, le seul décalage proposé est `+02:00`. L’instant correspond au 1er juillet à **00 h 05 UTC**. Nous gardons cet instant et les mêmes coordonnées, 48,39° N et 4,49° O, tout au long du calcul.
+
+### Faire varier un seul réglage à la fois
+
+Dans le premier essai, on conserve l’heure civile. Dans le deuxième, `solar` active l’heure solaire vraie, qui tient compte de la longitude et de l’équation du temps. Dans le dernier, on conserve cette correction et on passe à `midnight: false` pour faire commencer le jour à 23 h. Le paramètre `female` reste fixe pour le calcul traditionnel des cycles.
+
+```bash
+node --input-type=module <<'JS'
+import { chart } from './src/index.mjs'
+
+const brest = {
+  date: '2024-07-01', time: '02:05', offset: 2,
+  latitude: 48.39, longitude: -4.49, gender: 'female'
+}
+for (const [solar, midnight] of [[false, true], [true, true], [true, false]]) {
+  const { summary } = chart({ ...brest, solar, midnight })
+  const { baziClock, ziweiClock, day, hour, ziweiDate, ascendant, instant } = summary
+  console.log(JSON.stringify({
+    solar, midnight, baziClock, ziweiClock, day, hour, ziweiDate, ascendant, instant
+  }))
+}
+JS
+```
+
+| Heure retenue et début du jour | Heure du BaZi · `baziClock` | Pilier du jour · `day` | Pilier de l’heure · `hour` | Date retenue en Zi Wei · `ziweiDate` |
+| --- | --- | --- | --- | --- |
+| Civile, minuit | 1er juillet à 02:05:00 | 丙寅 | 己丑 | 1er juillet |
+| Solaire, minuit | 30 juin à 23:43:08 | 乙丑 | 戊子 | 30 juin |
+| Solaire, 23 h | 30 juin à 23:43:08 | 丙寅 | 戊子 | 1er juillet |
+
+Lisez les deux dernières lignes ensemble. Le BaZi indique 23:43:08 et le Zi Wei Dou Shu (`ziweiClock`) indique 23:43:09 dans les deux cas. Cette seconde d’écart entre les moteurs ne franchit aucun seuil ici. Seule la convention de début de journée change entre les deux essais.
+
+La longitude de l’ascendant (`ascendant`) reste à **13,3096°** dans les trois calculs. Le [moteur d’astrologie occidentale](https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs) reçoit toujours les mêmes coordonnées et le même instant (`instant`).
+
+### Refaire l’essai avec un autre horaire
+
+Repartez de l’heure civile inscrite sur le document pour éviter une double correction. L’[exemple de Paris](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/fr.md) détaille la part de la longitude dans la correction. Dans [FPX-001](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en), vous pouvez [vérifier le changement de jour](https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-001) sans aucune correction solaire.
+
+Les données utilisées pour Brest sont fictives. Ces essais vérifient des conventions de calcul et ne permettent pas de valider des prédictions. Une fois les dépendances installées, tout se calcule en local. Évitez de publier des données de naissance, y compris dans une copie du terminal.
+
+Les contributeurs de FatePal ont conçu la comparaison. Les moteurs et les règles d’interprétation d’origine proviennent d’OpenFate. Le code est sous [licence MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). Les [données de Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), le catalogue des règles et les textes adaptés sont sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). En cas de réutilisation, conservez les [mentions d’origine](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), citez la licence et précisez vos modifications.
+
+[FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
+
+## Autres villes
+
+- [日本語 · 札幌](https://prcrecluse.github.io/fatepal/ja/guides/index.md)
+- [한국어 · 부산](https://prcrecluse.github.io/fatepal/ko/guides/index.md)
+- [Tiếng Việt · TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/index.md)
+- [Bahasa Indonesia · Jakarta](https://prcrecluse.github.io/fatepal/id/guides/index.md)
+- [Deutsch · Berlin](https://prcrecluse.github.io/fatepal/de/guides/index.md)
+- [Português (Brasil) · Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/index.md)
+- [Español · Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/index.md)
+- [Italiano · Napoli](https://prcrecluse.github.io/fatepal/it/guides/index.md)

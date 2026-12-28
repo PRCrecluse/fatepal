@@ -1,0 +1,67 @@
+{
+  "url": "https://prcrecluse.github.io/fatepal/ko/guides/",
+  "version": "1.5.0",
+  "source": "https://github.com/PRCrecluse/fatepal/blob/main/README.ko.md",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md",
+  "language": "ko",
+  "name": "부산",
+  "zone": "Asia/Seoul",
+  "date": "2024-03-01",
+  "rows": [
+    {
+      "label": "한국 표준시",
+      "local": "2024-03-01T00:12",
+      "status": "unique",
+      "offset": "+09:00",
+      "instant": "2024-02-29T15:12:00.000Z",
+      "baziClock": "2024-03-01T00:12:00",
+      "ziweiClock": "2024-03-01T00:12:00",
+      "day": "甲子",
+      "hour": "甲子",
+      "ziweiDate": "2024-03-01",
+      "lifeBranch": "寅",
+      "ascendant": 234.4269,
+      "ascendantSign": "Scorpio",
+      "midheaven": 154.1235,
+      "rule": "day-hour-no-link",
+      "input": {
+        "date": "2024-03-01",
+        "gender": "female",
+        "time": "00:12",
+        "offset": 9,
+        "longitude": 129.08,
+        "latitude": 35.18,
+        "solar": false,
+        "midnight": true
+      }
+    },
+    {
+      "label": "진태양시",
+      "local": "2024-03-01T00:12",
+      "status": "unique",
+      "offset": "+09:00",
+      "instant": "2024-02-29T15:12:00.000Z",
+      "baziClock": "2024-02-29T23:35:55",
+      "ziweiClock": "2024-02-29T23:35:56",
+      "day": "癸亥",
+      "hour": "甲子",
+      "ziweiDate": "2024-02-29",
+      "lifeBranch": "寅",
+      "ascendant": 234.4269,
+      "ascendantSign": "Scorpio",
+      "midheaven": 154.1235,
+      "rule": "day-hour-no-link",
+      "input": {
+        "date": "2024-03-01",
+        "gender": "female",
+        "time": "00:12",
+        "offset": 9,
+        "longitude": 129.08,
+        "latitude": 35.18,
+        "solar": true,
+        "midnight": true
+      }
+    }
+  ]
+}

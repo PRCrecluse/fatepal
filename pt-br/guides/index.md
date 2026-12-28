@@ -1,0 +1,67 @@
+# Uma certidão de Cuiabá marca 23h30. Qual horário usar no mapa?
+
+FatePal Chart Lab 1.5.0 · Cuiabá · America/Cuiaba
+
+O horário de 23h30 ocorreu duas vezes em Cuiabá em 16 de fevereiro de 2019. O ascendente passou de Escorpião a Sagitário sem mudar o pilar da hora.
+
+[Resultados · JSON](https://prcrecluse.github.io/fatepal/pt-br/guides/example.json) · [Fonte do guia](https://github.com/PRCrecluse/fatepal/blob/main/README.pt-BR.md)
+
+Imagine que a data seja **16 de fevereiro de 2019**. Em Cuiabá, o relógio marcou 23h30 duas vezes naquela noite. Se a certidão não informar a diferença em relação ao UTC, guarde as duas possibilidades. Neste exemplo, uma dá ascendente em Escorpião e a outra, em Sagitário.
+
+O FatePal Chart Lab permite conferir como o mesmo registro entra nos cálculos do **BaZi (Quatro Pilares do Destino)**, do **Zi Wei Dou Shu** e da **astrologia ocidental**. A [tela de comparação](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) tem versões em inglês e em chinês simplificado e tradicional. O link abre outro caso de horário repetido, em Nova York.
+
+### Confira primeiro o relógio
+
+Use Node.js 20 ou superior com dados de fuso horário e siga as [instruções de instalação](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run). Na pasta raiz do projeto, execute o comando abaixo.
+
+```bash
+node src/cli.mjs time 2019-02-16T23:30 America/Cuiaba
+```
+
+Quando `status` é `fold`, há mais de um instante possível. Em `candidates`, o campo `utc` mostra o instante e `offset` indica a diferença entre a hora local e o UTC. Aqui, as duas opções caem em **17 de fevereiro em UTC**. Mantenha o dia 16 na entrada do cálculo local.
+
+### Compare as duas possibilidades
+
+Escolhemos um ponto de teste em Cuiabá, a 15,6° S e 56,1° O. Usamos a hora civil (`solar: false`) e a virada do dia à meia-noite (`midnight: true`). O valor `female` fica fixo para o cálculo tradicional dos ciclos. Cole o bloco inteiro no Bash.
+
+```bash
+fatepal_cuiaba() {
+  printf '{"date":"2019-02-16","time":"23:30","offset":%s,
+    "latitude":-15.6,"longitude":-56.1,"gender":"female",
+    "solar":false,"midnight":true}\n' "$1"
+}
+node src/cli.mjs compare <(fatepal_cuiaba -3) <(fatepal_cuiaba -4)
+```
+
+| O que conferir | Primeira ocorrência · `left` | Segunda ocorrência · `right` |
+| --- | --- | --- |
+| Diferença em relação ao UTC | −03:00 | −04:00 |
+| Instante em UTC · `instant` | 02:30 | 03:30 |
+| Pilar do dia · `day` | 甲申 | 甲申 |
+| Pilar da hora · `hour` | 丙子 | 丙子 |
+| Data usada para posicionar as estrelas no Zi Wei · `ziweiDate` | 16/02/2019 | 16/02/2019 |
+| Longitude do ascendente · `ascendant` | 225,3764° | 241,3169° |
+| Signo · `ascendantSign` | Escorpião (`Scorpio`) | Sagitário (`Sagittarius`) |
+
+Confira se `changedInputs` contém apenas `offset`. O BaZi usa a mesma hora civil nos dois cálculos. Já o cálculo do ascendente usa o instante em UTC e as coordenadas. Em [São Paulo](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/pt-br.md), na mesma data e hora local, as duas posições do ascendente ficam em Escorpião. Por isso, compare os graus mesmo quando o nome do signo se repete.
+
+[Como o código trata cada relógio](https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs) · [Campos da comparação](https://github.com/PRCrecluse/fatepal/blob/main/src/index.mjs) · [Outros exemplos de horários repetidos](https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-049)
+
+## Dados e privacidade
+
+O registro de Cuiabá é fictício e não faz parte da [base pública de comparações](https://github.com/PRCrecluse/fatepal/blob/main/data/README.md). O teste mostra o efeito das escolhas de cálculo. Ele não identifica qual ocorrência foi registrada nem comprova previsões. Depois da instalação, os comandos funcionam sem internet. Evite deixar dados pessoais no histórico do terminal ou em relatórios públicos.
+
+Os colaboradores do FatePal criaram os testes e a comparação. Os motores de cálculo e as regras originais de interpretação vêm do OpenFate. O código usa a [licença MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). A base [Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), o catálogo de regras e as interpretações adaptadas estão sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ao reutilizar esse material, mantenha os [créditos e as fontes](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), indique a licença e descreva as alterações.
+
+[FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
+
+## Outros lugares
+
+- [日本語 · 札幌](https://prcrecluse.github.io/fatepal/ja/guides/index.md)
+- [한국어 · 부산](https://prcrecluse.github.io/fatepal/ko/guides/index.md)
+- [Tiếng Việt · TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/index.md)
+- [Bahasa Indonesia · Jakarta](https://prcrecluse.github.io/fatepal/id/guides/index.md)
+- [Deutsch · Berlin](https://prcrecluse.github.io/fatepal/de/guides/index.md)
+- [Español · Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/index.md)
+- [Français · Brest](https://prcrecluse.github.io/fatepal/fr/guides/index.md)
+- [Italiano · Napoli](https://prcrecluse.github.io/fatepal/it/guides/index.md)

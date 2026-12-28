@@ -1,0 +1,70 @@
+# Ở TP.HCM, điểm Mọc và Thiên Đỉnh có chuyển cung cùng lúc không?
+
+FatePal Chart Lab 1.5.0 · TP.HCM · Asia/Ho_Chi_Minh
+
+Trong ví dụ này, Điểm Mọc đổi cung ở mẫu 23:25. Đến mẫu 23:26, Thiên Đỉnh mới đổi cung.
+
+[Kết quả · JSON](https://prcrecluse.github.io/fatepal/vi/guides/example.json) · [Mã nguồn bài viết](https://github.com/PRCrecluse/fatepal/blob/main/README.vi.md)
+
+Giả sử gia đình chỉ nhớ giờ sinh trong khoảng **23:22 đến 23:37 ngày 29/02/2024**. Nếu chỉ lập lá số ở [hai đầu khoảng giờ](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/vi.md), bạn sẽ thấy cả điểm Mọc lẫn Thiên Đỉnh (MC) đều đã chuyển cung. Nhưng ở **23:25**, điểm Mọc đã sang Nhân Mã, còn Thiên Đỉnh vẫn ở Sư Tử.
+
+FatePal Chart Lab cho phép đối chiếu **Bát tự, Tử Vi Đẩu Số và chiêm tinh học phương Tây** theo từng phút. Trong ví dụ giả lập này, ta giữ nguyên tọa độ 10,8231° Bắc, 106,6297° Đông, dùng giờ dân dụng tại TP.HCM (`Asia/Ho_Chi_Minh`, UTC+07:00) và tính ngày mới từ 00:00 (`midnight: true`). Ta tắt hiệu chỉnh theo giờ Mặt Trời thực (`solar: false`).
+
+| Giờ TP.HCM | Giờ UTC cùng ngày | Điểm Mọc | Thiên Đỉnh |
+| --- | --- | --- | --- |
+| 23:24 | 16:24 | 239,7851° · Bọ Cạp | 149,4963° · Sư Tử |
+| 23:25 | 16:25 | 240,0157° · Nhân Mã | 149,7585° · Sư Tử |
+| 23:26 | 16:26 | 240,2463° · Nhân Mã | 150,0208° · Xử Nữ |
+
+Các số đo là kinh độ hoàng đạo, tính từ 0° Bạch Dương. Điểm Mọc vượt mốc 240° trước khi Thiên Đỉnh vượt mốc 150°. Lấy mẫu mỗi phút chỉ cho biết **phút đầu tiên ghi nhận cung mới**. Muốn biết chính xác thời điểm chuyển cung đến từng giây thì ba dòng trên chưa đủ.
+
+## Tìm hai lần chuyển cung trong kết quả
+
+Dùng Node.js 20 trở lên có dữ liệu múi giờ ICU và npm. Sau khi [cài các gói phụ thuộc](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run), mở Bash tại thư mục gốc của dự án và chạy cả khối sau. Giá trị `female` được giữ cố định cho quy tắc tính đại vận.
+
+```bash
+node --input-type=module <<'JS'
+import { scan } from './experiments/window/scan.mjs'
+
+const result = scan({
+  date: '2024-02-29', from: '23:22', to: '23:37', zone: 'Asia/Ho_Chi_Minh',
+  latitude: 10.8231, longitude: 106.6297, gender: 'female',
+  solar: false, midnight: true
+})
+const { clock, fields, rows, stats } = result
+const changes = fields.filter(f => f.firstChange !== null)
+const samples = rows.map(({ local, utc, ascendant, ascendantSign, midheaven, mcSign }) =>
+  ({ local, utc, ascendant, ascendantSign, midheaven, mcSign }))
+console.log(JSON.stringify({ minutes: clock.wallMinutes, stable: stats.stableFields,
+  changes, fields, samples }, null, 2))
+JS
+```
+
+Tính cả hai đầu mút, ta có **16 mốc giờ**, đánh số từ 0. Trong `changes`, trường `ascendantSign` có `firstChange` bằng 3. Hãy so sánh `samples[2]` với `samples[3]` để thấy `Scorpio` (Bọ Cạp) đổi thành `Sagittarius` (Nhân Mã). Với `mcSign`, chỉ số là 4. So sánh `samples[3]` với `samples[4]` sẽ thấy `Leo` (Sư Tử) đổi thành `Virgo` (Xử Nữ). Hai trường `ascendant` và `midheaven` cho số đo bằng độ, dùng dấu chấm thập phân trong JSON.
+
+## Trụ giờ và cung Mệnh có đổi theo không?
+
+Trong `fields`, đọc `year`, `month`, `day`, `hour` theo thứ tự năm, tháng, ngày, giờ. Cả 16 lần đều ra **甲辰 丙寅 癸亥 甲子**. Trụ ngày là Quý Hợi (癸亥), trụ giờ là Giáp Tý (甲子). Trong Tử Vi, cung Mệnh (`lifeBranch`) và Thân (`bodyBranch`) đều an tại Dần (寅).
+
+Trong 12 trường mà [chương trình](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/scan.mjs) theo dõi, **10 trường giữ nguyên giá trị**. Bạn có thể kiểm tra con số này ở `stable`. Hai góc đo bằng độ vẫn dịch chuyển từ phút này sang phút khác.
+
+[Tự chọn khoảng giờ](https://prcrecluse.github.io/fatepal/birth-time/) · [Cách dùng hàm `scan`](https://github.com/PRCrecluse/fatepal/blob/main/docs/api.md#how-do-i-compare-a-range-of-times) · [Cách xử lý giờ bị lặp hoặc bị bỏ qua](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/README.md)
+
+## Phiên bản, quyền riêng tư và nguồn
+
+Ví dụ dùng FatePal Chart Lab **1.5.0** và Birth Time Windows **1.0.0**. Giao diện có tiếng Anh, tiếng Trung giản thể và tiếng Trung phồn thể. Sau khi cài đặt, bạn có thể chạy đoạn mã trên ngoại tuyến. Hãy dùng dữ liệu giả lập khi chia sẻ kết quả. Ngày giờ sinh và tọa độ thật có thể còn trong lịch sử dòng lệnh. Các phép đối chiếu này dùng để kiểm tra cách lập lá số và không chứng minh khả năng dự đoán.
+
+FatePal contributors xây dựng công cụ đối chiếu. Các bộ tính và quy tắc luận giải gốc do OpenFate cung cấp. Mã nguồn dùng [giấy phép MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). [Dữ liệu Birth Time Windows](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md), [Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), danh mục quy tắc và phần luận giải đã biên soạn lại dùng [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Khi chia sẻ lại, hãy [ghi công tác giả và dẫn nguồn](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), kèm giấy phép và nêu rõ những thay đổi của bạn.
+
+[FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
+
+## Ví dụ ở các nơi khác
+
+- [日本語 · 札幌](https://prcrecluse.github.io/fatepal/ja/guides/index.md)
+- [한국어 · 부산](https://prcrecluse.github.io/fatepal/ko/guides/index.md)
+- [Bahasa Indonesia · Jakarta](https://prcrecluse.github.io/fatepal/id/guides/index.md)
+- [Deutsch · Berlin](https://prcrecluse.github.io/fatepal/de/guides/index.md)
+- [Português (Brasil) · Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/index.md)
+- [Español · Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/index.md)
+- [Français · Brest](https://prcrecluse.github.io/fatepal/fr/guides/index.md)
+- [Italiano · Napoli](https://prcrecluse.github.io/fatepal/it/guides/index.md)

@@ -1,0 +1,74 @@
+# Apakah pukul 12.50 WIB masih termasuk jam Kuda?
+
+FatePal Chart Lab 1.5.0 · Jakarta · Asia/Jakarta
+
+Pada pukul 12.50 WIB, pilar jam tetap 戊午 di titik A. Di titik B, koreksi waktu Matahari mengubahnya menjadi 己未.
+
+[Hasil · JSON](https://prcrecluse.github.io/fatepal/id/guides/example.json) · [Sumber artikel](https://github.com/PRCrecluse/fatepal/blob/main/README.id.md)
+
+Untuk contoh di Jakarta ini, **ya**. Di titik kedua yang lebih ke timur, jawabannya bergantung pada pilihan waktu. Jika memakai jam dinding, keduanya masih masuk jam Kuda (午). Setelah koreksi waktu Matahari sejati, jam di titik kedua sudah melewati pukul 13.00 dan masuk jam Kambing (未).
+
+FatePal Chart Lab membantu Anda membandingkan **BaZi (Empat Pilar), Zi Wei Dou Shu, dan astrologi Barat**. Kita memakai dua koordinat dari [contoh pergeseran bujur di Jakarta](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/id.md) dan menguji waktu yang lebih dekat ke batas pergantian pilar jam.
+
+### Tetapkan dulu waktunya
+
+Contoh ini memakai tanggal **29 Februari 2024**. Titik A berada di Jakarta, 6,2088° LS dan 106,8456° BT. Titik B merupakan titik rekaan di lintang yang sama, pada 111° BT. Kita sengaja memakai WIB (UTC+07:00) di kedua titik untuk menguji pengaruh bujur. Program tidak mencari zona waktu dari koordinat.
+
+| Titik | Waktu pada jam dinding | Waktu Matahari untuk BaZi | Pilar jam sebelum → sesudah | Cabang Istana Kehidupan sebelum → sesudah |
+| --- | --- | --- | --- | --- |
+| A · 106,8456° BT | 12.50.00 | 12.44.55 | 戊午 → 戊午 | 申 → 申 |
+| B · 111° BT | 12.50.00 | 13.01.32 | 戊午 → 己未 | 申 → 未 |
+
+Di A, waktu hasil koreksi mundur **5 menit 5 detik**. Di B, waktunya maju **11 menit 32 detik**. Jadi, periksalah jam hasil koreksi sebelum menyimpulkan bahwa pilar jam akan berganti. Tiga pilar pertama, yaitu tahun, bulan, dan hari, tetap **甲辰 丙寅 癸亥**.
+
+## Uji satu pengaturan pada setiap titik
+
+Gunakan Node.js 20 atau lebih baru dengan data zona waktu ICU dan npm. Ikuti [petunjuk pemasangan](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run), lalu jalankan seluruh blok ini di Bash dari direktori utama proyek. Lintang selatan ditulis dengan tanda minus. Gunakan titik desimal di dalam kode.
+
+```bash
+node --input-type=module <<'JS'
+import { resolveZone, compare } from './src/index.mjs'
+
+const waktu = { date: '2024-02-29', time: '12:50' }
+const zona = resolveZone(waktu, 'Asia/Jakarta')
+if (zona.status !== 'unique') throw new Error(zona.status)
+const offset = zona.candidates[0].chartOffset
+
+const hasil = [106.8456, 111].map(longitude => {
+  const awal = { ...waktu, offset, longitude, latitude: -6.2088,
+    gender: 'female', midnight: true, solar: false }
+  const { changedInputs, left, right } = compare(awal, { ...awal, solar: true })
+  return { longitude, changedInputs, left, right }
+})
+console.log(JSON.stringify({ zona, hasil }, null, 2))
+JS
+```
+
+1. Baca `zona.candidates[0]`. Nilai `utc` adalah `2024-02-29T05:50:00Z` dan `chartOffset` bernilai 7. Di kedua titik, hari berganti pada tengah malam (`midnight: true`). Nilai `female` dipertahankan untuk aturan perhitungan siklus keberuntungan.
+2. Buka `hasil[0]` untuk A atau `hasil[1]` untuk B. Di masing-masing titik, `changedInputs` hanya berisi `solar`. Bandingkan `left.baziClock` dengan `right.baziClock`, lalu lihat `hour`. Masukkan waktu asli sekali saja agar koreksinya tidak diterapkan dua kali.
+3. Untuk Zi Wei Dou Shu, periksa `ziweiClock` dan `lifeBranch`. Di B, cabang Istana Kehidupan berubah dari 申 ke 未. Cabang Istana Tubuh (`bodyBranch`) berpindah dari 申 ke 酉.
+
+## Mengapa posisi Midheaven tetap sama saat koreksi diaktifkan?
+
+[Perhitungan astrologi Barat](https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs) memakai waktu asli beserta selisihnya terhadap UTC dan koordinat. Di setiap titik, `instant` tetap sama saat `solar` diaktifkan. Nilai `midheaven` juga tetap, yaitu **352,2578° di A** dan **356,7789° di B**. Untuk melihat pengaruh bujur saja, bandingkan `hasil[0].left` dengan `hasil[1].left`. Dengan cara ini, koreksi waktu Matahari sama-sama dinonaktifkan.
+
+[Coba koreksi waktu pada contoh FPX-025](https://prcrecluse.github.io/fatepal/#case=FPX-025&lang=en) · [Perincian koreksi](https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-025) · [Format masukan](https://github.com/PRCrecluse/fatepal/blob/main/docs/api.md#reproduce-a-chart)
+
+## Versi, privasi, dan lisensi
+
+Perhitungan ini memakai FatePal Chart Lab **1.5.0**. Antarmuka tersedia dalam bahasa Inggris serta bahasa Mandarin dengan aksara sederhana atau tradisional. Setelah paket terpasang, kode di atas dapat dijalankan tanpa koneksi internet. Gunakan data rekaan saat meminta bantuan. Tanggal lahir dan koordinat pribadi bisa tersimpan di riwayat terminal atau ikut tersalin ke laporan. Contoh ini menguji cara kerja perangkat lunak dan tidak membuktikan ketepatan ramalan.
+
+Kontributor FatePal menyusun perbandingan ini dengan mesin hitung dan aturan penafsiran dari OpenFate. Kode menggunakan [lisensi MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). [Data Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), katalog aturan, dan teks penafsiran yang diadaptasi menggunakan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Saat membagikannya kembali, cantumkan [kredit dan sumber](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), lisensi, serta perubahan yang Anda buat.
+
+[FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
+
+## Contoh wilayah lain
+
+- [日本語 · 札幌](https://prcrecluse.github.io/fatepal/ja/guides/index.md)
+- [한국어 · 부산](https://prcrecluse.github.io/fatepal/ko/guides/index.md)
+- [Tiếng Việt · TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/index.md)
+- [Deutsch · Berlin](https://prcrecluse.github.io/fatepal/de/guides/index.md)
+- [Português (Brasil) · Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/index.md)
+- [Español · Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/index.md)
+- [Français · Brest](https://prcrecluse.github.io/fatepal/fr/guides/index.md)
+- [Italiano · Napoli](https://prcrecluse.github.io/fatepal/it/guides/index.md)

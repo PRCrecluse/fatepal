@@ -1,0 +1,83 @@
+# ¿Qué hago si un registro de Las Palmas indica la una y media de la madrugada?
+
+FatePal Chart Lab 1.5.0 · Las Palmas · Atlantic/Canary
+
+En Las Palmas no existió la 01:30 del 31 de marzo de 2024. De las 00:59 a las 02:00 transcurrió un solo minuto.
+
+[Resultados · JSON](https://prcrecluse.github.io/fatepal/es/guides/example.json) · [Fuente de la guía](https://github.com/PRCrecluse/fatepal/blob/main/README.es.md)
+
+Para el **31 de marzo de 2024** en Las Palmas de Gran Canaria, esa hora plantea un problema. El reloj pasó de las 00:59 a las 02:00. Si el documento dice 01:30, conviene revisar la fecha, el lugar y la anotación original antes de calcular la carta.
+
+FatePal Chart Lab permite comprobar la hora civil y comparar los resultados del **BaZi (Cuatro Pilares del Destino)**, el **Zi Wei Dou Shu** y la **astrología occidental**. La interfaz de comparación admite inglés, chino simplificado y chino tradicional. Puedes seguir el ejemplo desde la terminal.
+
+### ¿Cuánto tiempo pasó de las 00:59 a las 02:00?
+
+Con Node.js 20 o posterior y los datos de zonas horarias instalados, sigue la [guía de preparación](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run). Ejecuta estos comandos en el directorio raíz del proyecto.
+
+```bash
+node src/cli.mjs time 2024-03-31T00:59 Atlantic/Canary
+node src/cli.mjs time 2024-03-31T01:30 Atlantic/Canary
+node src/cli.mjs time 2024-03-31T02:00 Atlantic/Canary
+```
+
+| Hora local | `status` | Desfase respecto a UTC | Hora UTC |
+| --- | --- | --- | --- |
+| 00:59 | `unique` | +00:00 | 00:59 |
+| 01:30 | `gap` | Sin candidato | Sin candidato |
+| 02:00 | `unique` | +01:00 | 01:00 |
+
+**Transcurrió un minuto.** Al consultar las 01:30, la lista `candidates` aparece vacía. Asignarle el desfase anterior o el posterior daría un instante que no corresponde a la hora anotada en esa zona. Si no puedes aclarar el dato, deja la hora sin determinar.
+
+### Qué cambia a ambos lados del salto
+
+Tomemos las dos horas válidas de la tabla. Ninguna sustituye a la del documento. En el punto elegido en Las Palmas (28,12° N, 15,43° O), mantenemos la hora civil y el cambio de día a medianoche. Fijamos `female` para la regla tradicional de los ciclos.
+
+```bash
+node --input-type=module <<'JS'
+import { chart, resolveZone } from './src/index.mjs'
+
+for (const time of ['00:59', '02:00']) {
+  const local = { date: '2024-03-31', time }
+  const zone = resolveZone(local, 'Atlantic/Canary')
+  if (zone.status !== 'unique') throw Error(time)
+  const { summary } = chart({
+    ...local, offset: zone.candidates[0].chartOffset,
+    longitude: -15.43, latitude: 28.12, gender: 'female',
+    solar: false, midnight: true
+  })
+  const { instant, day, hour, lifeBranch } = summary
+  console.log(JSON.stringify({ time, instant, day, hour, lifeBranch }))
+}
+JS
+```
+
+El pilar del día (`day`) sigue siendo 甲午. El pilar de la hora (`hour`) pasa de 甲子 a 乙丑 y la rama del Palacio de la Vida (`lifeBranch`) pasa de 卯 a 寅. Aquí cambian a la vez la hora del reloj y el desfase. Puedes comprobar los instantes en `instant` y consultar [cómo se forma el resumen](https://github.com/PRCrecluse/fatepal/blob/main/src/index.mjs).
+
+### Una hora que falta y una hora que se repite
+
+En [Madrid](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/es.md) verás el caso inverso, con dos instantes para una sola hora local. Para comprobar otra hora inexistente, consulta el [ejemplo público FPW-005](https://prcrecluse.github.io/fatepal/birth-time/#FPW-005) de Nueva York.
+
+```bash
+node src/cli.mjs birth-minute FPW-005 02:30
+```
+
+El resultado también indica `gap`. En esta [consulta de datos publicados](https://github.com/PRCrecluse/fatepal/blob/main/src/birth-windows.mjs), la lista vacía se llama `rows`. Si solo conoces el día, la [lectura de BaZi sin hora](https://github.com/PRCrecluse/fatepal/blob/main/docs/relationship-reading.md) permite dejar el pilar de la hora sin calcular.
+
+## Uso y fuentes
+
+Los horarios de prueba son ficticios. Sirven para verificar el cálculo, sin atribuir capacidad predictiva a las interpretaciones. Los comandos funcionan sin conexión tras la instalación. Evita que tus datos de nacimiento queden en el historial de la terminal o en informes de errores públicos.
+
+Los colaboradores de FatePal diseñaron la comparación y los ejemplos. OpenFate aporta los motores y las reglas de interpretación originales. El código se distribuye bajo [MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). Los [datos de Birth Time Windows](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md), [Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), el catálogo de reglas y las lecturas adaptadas se publican bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Conserva los [créditos](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), cita la licencia e indica los cambios que hagas.
+
+[FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
+
+## Otros lugares
+
+- [日本語 · 札幌](https://prcrecluse.github.io/fatepal/ja/guides/index.md)
+- [한국어 · 부산](https://prcrecluse.github.io/fatepal/ko/guides/index.md)
+- [Tiếng Việt · TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/index.md)
+- [Bahasa Indonesia · Jakarta](https://prcrecluse.github.io/fatepal/id/guides/index.md)
+- [Deutsch · Berlin](https://prcrecluse.github.io/fatepal/de/guides/index.md)
+- [Português (Brasil) · Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/index.md)
+- [Français · Brest](https://prcrecluse.github.io/fatepal/fr/guides/index.md)
+- [Italiano · Napoli](https://prcrecluse.github.io/fatepal/it/guides/index.md)

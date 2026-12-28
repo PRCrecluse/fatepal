@@ -1,0 +1,679 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duas ocorrências das 23h30 em Cuiabá · FatePal Chart Lab</title><meta name="description" content="O horário de 23h30 ocorreu duas vezes em Cuiabá em 16 de fevereiro de 2019. O ascendente passou de Escorpião a Sagitário sem mudar o pilar da hora.">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/pt-br/guides/"><link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/pt-br/guides/index.md">
+<meta property="og:title" content="Duas ocorrências das 23h30 em Cuiabá · FatePal Chart Lab"><meta property="og:description" content="O horário de 23h30 ocorreu duas vezes em Cuiabá em 16 de fevereiro de 2019. O ascendente passou de Escorpião a Sagitário sem mudar o pilar da hora."><meta property="og:type" content="article"><meta property="og:url" content="https://prcrecluse.github.io/fatepal/pt-br/guides/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://prcrecluse.github.io/fatepal/pt-br/guides/#article","url":"https://prcrecluse.github.io/fatepal/pt-br/guides/","headline":"Uma certidão de Cuiabá marca 23h30. Qual horário usar no mapa?","description":"O horário de 23h30 ocorreu duas vezes em Cuiabá em 16 de fevereiro de 2019. O ascendente passou de Escorpião a Sagitário sem mudar o pilar da hora.","inLanguage":"pt-BR","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"isBasedOn":"https://github.com/PRCrecluse/fatepal/blob/main/README.pt-BR.md","mainEntityOfPage":"https://prcrecluse.github.io/fatepal/pt-br/guides/","about":{"@type":"SoftwareSourceCode","name":"FatePal Chart Lab","codeRepository":"https://github.com/PRCrecluse/fatepal","version":"1.5.0","programmingLanguage":"JavaScript"},"hasPart":{"@type":"DigitalDocument","encodingFormat":"application/json","url":"https://prcrecluse.github.io/fatepal/pt-br/guides/example.json"}}</script><style>* {
+  box-sizing: border-box;
+}
+:root {
+  --text: #172f31;
+  --muted: #4c6663;
+  --paper: #faf9f4;
+  --green: #125544;
+  --light: #eaf1ea;
+  --line: #d1ddd4;
+  --sun: #edbd77;
+  --red: #9a5222;
+  font:
+    17px/1.72 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans',
+    sans-serif;
+  color: var(--text);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+fieldset,
+figure,
+dd {
+  margin: 0;
+}
+a {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+  overflow-wrap: anywhere;
+}
+a:hover {
+  color: var(--red);
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b66329;
+  outline-offset: 4px;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.23;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+.brand,
+.dialText {
+  font-family: Georgia, 'Iowan Old Style', 'Songti SC', 'Yu Mincho', serif;
+}
+h1 {
+  font-size: clamp(2rem, 4.6vw, 3.35rem);
+  max-width: 24em;
+}
+h2 {
+  font-size: clamp(1.44rem, 2.65vw, 2rem);
+  margin-top: 2.2rem;
+}
+h3 {
+  font-size: 1.22rem;
+  margin-top: 2.1rem;
+}
+header,
+main,
+footer {
+  width: min(1080px, 91%);
+  margin: auto;
+}
+header,
+footer,
+.tools,
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.2rem;
+}
+header {
+  min-height: 86px;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  gap: 10px;
+  font-size: 1.36rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+.tools,
+footer {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.intro {
+  padding: clamp(28px, 5vw, 63px) 0 32px;
+}
+.eyebrow,
+legend {
+  color: var(--red);
+  font-weight: 650;
+  letter-spacing: 0.045em;
+  font-size: 0.83rem;
+}
+.eyebrow {
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.intro p {
+  font-size: 1.13rem;
+  max-width: 47em;
+  color: var(--muted);
+  margin-top: 18px;
+}
+.workbench {
+  padding: clamp(18px, 3.5vw, 40px);
+  border-radius: 24px;
+  background: linear-gradient(127deg, #0a3535, #16493b);
+  color: #faf7ec;
+}
+legend {
+  color: #ffce86;
+  padding: 0;
+  margin-bottom: 0.7rem;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.controls label {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  min-height: 43px;
+  border-radius: 7px;
+  padding: 0.45rem 0.89rem;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.89rem;
+  line-height: 1.36;
+  background: #1d554e;
+  border: 1px solid #6d9589;
+  overflow-wrap: anywhere;
+}
+.controls label:focus-within {
+  outline: 3px solid #f8d5a1;
+  outline-offset: 3px;
+}
+.controls label:hover {
+  background: #376459;
+}
+.controls label:has(:checked) {
+  color: #103a36;
+  background: var(--sun);
+  border-color: var(--sun);
+}
+.controls input {
+  margin: 0 8px 0 0;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #153c35;
+}
+.caseGrid {
+  display: grid;
+  grid-template-columns: minmax(185px, 1.08fr) 3fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: 22px 0 4px;
+}
+.dial {
+  display: block;
+  max-width: 245px;
+  width: 100%;
+  margin: auto;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  gap: 0 24px;
+}
+dl > div {
+  padding: 11px 0;
+  border-bottom: 1px solid #ffffff30;
+  min-width: 0;
+}
+dt {
+  font-size: 0.82rem;
+  color: #bcdbcf;
+  line-height: 1.38;
+}
+dd {
+  font-size: clamp(0.99rem, 1.7vw, 1.16rem);
+  line-height: 1.45;
+  font-weight: 500;
+  margin-top: 0.21rem;
+  overflow-wrap: anywhere;
+}
+dd strong {
+  color: #f7c27b;
+  font-size: 1.56rem;
+  font-weight: 600;
+}
+.rule {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  border-bottom: none;
+}
+.rule dd {
+  font:
+    0.9rem/1.4 ui-monospace,
+    monospace;
+  color: #f9d497;
+}
+.chip {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 2px 7px;
+  background: #fff0cf;
+  color: #723e1f;
+  font-size: 0.86rem;
+}
+.ledger {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 14px;
+  align-items: center;
+  font-size: 0.86rem;
+  color: #c0d6d0;
+  flex-wrap: wrap;
+}
+.ledger a {
+  color: #fff4cf;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 24%);
+  gap: clamp(26px, 5vw, 74px);
+  align-items: start;
+  margin: 40px 0;
+}
+article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+article p,
+article li,
+article ul,
+article ol {
+  margin: 0.92em 0;
+}
+article > :first-child {
+  margin-top: 0;
+}
+ol,
+ul {
+  padding-inline-start: 1.5rem;
+}
+code {
+  font:
+    0.9em/1.7 'SFMono-Regular',
+    Consolas,
+    'Liberation Mono',
+    monospace;
+  border-radius: 4px;
+  background: #e6eee8;
+  padding: 0.13em 0.27em;
+  overflow-wrap: anywhere;
+}
+pre {
+  font-size: 0.91rem;
+  line-height: 1.57;
+  background: #eef2eb;
+  border-radius: 0 0 11px 11px;
+  overflow: auto;
+  margin: 0 0 1.4rem;
+  padding: 16px 18px 20px;
+  tab-size: 2;
+}
+pre code {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+.codebar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  color: #435a54;
+  background: #e4ece3;
+  border-radius: 11px 11px 0 0;
+  padding: 0.36rem 0.8rem 0.36rem 1rem;
+  font-size: 0.85rem;
+  margin-top: 1.38rem;
+}
+.codebar button {
+  font-size: 0.86rem;
+  padding: 6px 12px;
+  border: 1px solid #acbfb4;
+  color: #163f38;
+  border-radius: 6px;
+  background: #f8fbf8;
+}
+.codebar button:hover {
+  background: #fdf2d8;
+}
+.scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 1.3rem 0;
+}
+table {
+  font-size: 0.89rem;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  line-height: 1.5;
+}
+th,
+td {
+  padding: 12px;
+  min-width: 84px;
+  vertical-align: top;
+}
+th {
+  background: var(--light);
+  text-align: left;
+}
+td {
+  background: #fffef9;
+  border-top: 1px solid var(--line);
+}
+td code,
+th code {
+  font-size: 0.89em;
+}
+aside {
+  padding: 1.2rem 0;
+  border-block: 1px solid var(--line);
+}
+aside h2 {
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+aside nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  text-decoration: none;
+  padding: 10px 0;
+}
+aside nav a:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+aside a span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+aside nav a:hover {
+  text-decoration: underline;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0 45px;
+}
+@media (max-width: 870px) {
+  .body {
+    display: block;
+  }
+  aside {
+    margin-top: 2.4rem;
+  }
+  aside nav {
+    display: grid;
+    gap: 0 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  aside nav a {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .caseGrid {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+}
+@media (max-width: 670px) {
+  :root {
+    font-size: 16px;
+  }
+  .intro {
+    padding-bottom: 22px;
+  }
+  .brand {
+    font-size: 1.2rem;
+  }
+  .tools {
+    gap: 4px 18px;
+  }
+  .caseGrid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding-top: 10px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls label {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.89rem;
+  }
+  .dial {
+    max-width: 164px;
+  }
+  dl {
+    gap: 0 14px;
+  }
+  dt {
+    font-size: 0.84rem;
+  }
+  dd {
+    font-size: 1rem;
+  }
+  .ledger {
+    gap: 6px 20px;
+  }
+  .body {
+    margin-top: 26px;
+  }
+  .scroll {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  table,
+  tbody,
+  tr {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    clip: rect(0, 0, 0, 0);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  tr {
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  td {
+    display: grid;
+    grid-template-columns: minmax(95px, 1fr) minmax(0, 1.27fr);
+    padding: 8px 10px;
+    gap: 12px;
+    align-items: baseline;
+  }
+  td:before {
+    content: attr(data-label);
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  td:first-child {
+    background: var(--light);
+    border-top: none;
+    font-weight: 650;
+  }
+  td > span {
+    min-width: 0;
+  }
+}
+@media (max-width: 410px) {
+  aside nav {
+    display: block;
+  }
+  .workbench {
+    border-radius: 15px;
+  }
+  dl {
+    gap: 0 10px;
+  }
+  .rule {
+    display: block;
+  }
+  header {
+    gap: 8px;
+  }
+}
+@media print {
+  :root {
+    font-size: 11pt;
+  }
+  body {
+    background: white;
+  }
+  header,
+  aside,
+  .codebar button,
+  .controls,
+  .ledger {
+    display: none;
+  }
+  .workbench,
+  dd,
+  dd strong,
+  dt,
+  legend,
+  .rule dd,
+  .ledger a {
+    background: white;
+    color: #132f2c;
+  }
+  .caseGrid {
+    break-inside: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .body {
+    display: block;
+  }
+  .dial {
+    display: none;
+  }
+  .caseGrid {
+    display: block;
+  }
+}
+</style></head>
+<body><header><a href="https://prcrecluse.github.io/fatepal/" class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#247462"/><circle cx="20" cy="20" r="12" stroke="#247462"/><path d="M20 5L23 17L35 20L23 23L20 35L17 23L5 20L17 17Z" fill="#b16a2b"/></svg> FatePal</a><nav class="tools"><a href="https://prcrecluse.github.io/fatepal/#lang=en">Abrir a comparação (em inglês)</a><a href="https://github.com/PRCrecluse/fatepal/blob/main/README.pt-BR.md">GitHub</a><a href="https://prcrecluse.github.io/fatepal/pt-br/guides/index.md">Markdown</a></nav></header>
+<main><div class="intro"><div class="eyebrow">Cuiabá　/　2019-02-16　/　America/Cuiaba</div><h1>Uma certidão de Cuiabá marca 23h30. Qual horário usar no mapa?</h1><p>O horário de 23h30 ocorreu duas vezes em Cuiabá em 16 de fevereiro de 2019. O ascendente passou de Escorpião a Sagitário sem mudar o pilar da hora.</p></div>
+<section class="workbench" aria-label="Escolha a ocorrência"><fieldset hidden id="choices"><legend>Escolha a ocorrência</legend><div class="controls"><label><input type="radio" name="option" value="1" checked>Primeira · UTC−03</label><label><input type="radio" name="option" value="2">Segunda · UTC−04</label></div></fieldset>
+<div id="panels" aria-live="polite"><div><noscript><p>Primeira · UTC−03</p></noscript><div class="caseGrid"><svg aria-hidden="true" class="dial" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="113" stroke="#87a99e" opacity=".5"/><circle cx="120" cy="120" r="80" stroke="#87a99e" opacity=".25"/><path d="M120 17V27" transform="rotate(0 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(3.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(7.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(11.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(15 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(18.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(22.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(26.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(30 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(33.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(37.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(41.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(45 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(48.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(52.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(56.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(60 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(63.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(67.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(71.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(75 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(78.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(82.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(86.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(90 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(93.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(97.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(101.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(105 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(108.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(112.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(116.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(120 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(123.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(127.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(131.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(135 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(138.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(142.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(146.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(150 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(153.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(157.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(161.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(165 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(168.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(172.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(176.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(180 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(183.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(187.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(191.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(195 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(198.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(202.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(206.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(210 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(213.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(217.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(221.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(225 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(228.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(232.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(236.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(240 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(243.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(247.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(251.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(255 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(258.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(262.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(266.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(270 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(273.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(277.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(281.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(285 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(288.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(292.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(296.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(300 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(303.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(307.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(311.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(315 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(318.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(322.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(326.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(330 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(333.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(337.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(341.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(345 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(348.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(352.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(356.25 120 120)" stroke="#72988b" /><g transform="rotate(352.5 120 120)"><circle cx="120" cy="22" r="7" fill="#f3c47b"/><path d="M120 31V55" stroke="#f3c47b" stroke-width="2"/><path d="M116 48L120 55L124 48" fill="#f3c47b"/></g><g text-anchor="middle" fill="#dfede6"><text x="120" y="82" letter-spacing="2.5" font-size="13">BAZI</text><text x="120" y="131" class="dialText" font-family="Georgia,serif" font-size="41" fill="#ffe5b3">23:30</text><text x="120" y="159" font-size="14">2019-02-16</text></g></svg><dl><div><dt>Hora registrada</dt><dd>2019-02-16 23:30 -03:00</dd></div><div><dt>UTC</dt><dd>2019-02-17 02:30:00</dd></div><div><dt>Pilar do dia</dt><dd><strong>甲申</strong></dd></div><div><dt>Pilar da hora</dt><dd><strong>丙子</strong></dd></div><div><dt>Hora do BaZi</dt><dd>2019-02-16 23:30:00</dd></div><div><dt>Ramo do palácio da vida</dt><dd>寅</dd></div><div><dt>Ascendente</dt><dd>225.3764°</dd></div><div><dt>Meio do Céu</dt><dd>125.8148°</dd></div><div class="rule"><dt>Regra dos ramos do dia e da hora</dt><dd>day-hour-half-combination</dd></div></dl></div></div><div><noscript><p>Segunda · UTC−04</p></noscript><div class="caseGrid"><svg aria-hidden="true" class="dial" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="113" stroke="#87a99e" opacity=".5"/><circle cx="120" cy="120" r="80" stroke="#87a99e" opacity=".25"/><path d="M120 17V27" transform="rotate(0 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(3.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(7.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(11.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(15 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(18.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(22.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(26.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(30 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(33.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(37.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(41.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(45 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(48.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(52.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(56.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(60 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(63.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(67.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(71.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(75 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(78.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(82.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(86.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(90 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(93.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(97.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(101.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(105 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(108.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(112.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(116.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(120 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(123.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(127.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(131.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(135 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(138.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(142.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(146.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(150 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(153.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(157.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(161.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(165 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(168.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(172.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(176.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(180 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(183.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(187.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(191.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(195 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(198.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(202.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(206.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(210 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(213.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(217.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(221.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(225 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(228.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(232.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(236.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(240 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(243.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(247.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(251.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(255 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(258.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(262.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(266.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(270 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(273.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(277.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(281.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(285 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(288.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(292.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(296.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(300 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(303.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(307.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(311.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(315 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(318.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(322.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(326.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(330 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(333.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(337.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(341.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(345 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(348.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(352.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(356.25 120 120)" stroke="#72988b" /><g transform="rotate(352.5 120 120)"><circle cx="120" cy="22" r="7" fill="#f3c47b"/><path d="M120 31V55" stroke="#f3c47b" stroke-width="2"/><path d="M116 48L120 55L124 48" fill="#f3c47b"/></g><g text-anchor="middle" fill="#dfede6"><text x="120" y="82" letter-spacing="2.5" font-size="13">BAZI</text><text x="120" y="131" class="dialText" font-family="Georgia,serif" font-size="41" fill="#ffe5b3">23:30</text><text x="120" y="159" font-size="14">2019-02-16</text></g></svg><dl><div><dt>Hora registrada</dt><dd>2019-02-16 23:30 -04:00</dd></div><div><dt>UTC</dt><dd>2019-02-17 03:30:00</dd></div><div><dt>Pilar do dia</dt><dd><strong>甲申</strong></dd></div><div><dt>Pilar da hora</dt><dd><strong>丙子</strong></dd></div><div><dt>Hora do BaZi</dt><dd>2019-02-16 23:30:00</dd></div><div><dt>Ramo do palácio da vida</dt><dd>寅</dd></div><div><dt>Ascendente</dt><dd>241.3169°</dd></div><div><dt>Meio do Céu</dt><dd>140.8342°</dd></div><div class="rule"><dt>Regra dos ramos do dia e da hora</dt><dd>day-hour-half-combination</dd></div></dl></div></div></div>
+<div class="ledger"><span>FatePal Chart Lab · 1.5.0</span><a href="https://prcrecluse.github.io/fatepal/pt-br/guides/example.json" download="FatePal-pt-BR-2019-02-16.json">Resultados ↓ JSON</a></div></section>
+<div class="body" data-copy="Copiar código" data-done="Copiado" data-failed="Selecione e copie manualmente"><article><p>Imagine que a data seja <strong>16 de fevereiro de 2019</strong>. Em Cuiabá, o relógio marcou 23h30 duas vezes naquela noite. Se a certidão não informar a diferença em relação ao UTC, guarde as duas possibilidades. Neste exemplo, uma dá ascendente em Escorpião e a outra, em Sagitário.</p>
+<p>O FatePal Chart Lab permite conferir como o mesmo registro entra nos cálculos do <strong>BaZi (Quatro Pilares do Destino)</strong>, do <strong>Zi Wei Dou Shu</strong> e da <strong>astrologia ocidental</strong>. A <a href="https://prcrecluse.github.io/fatepal/#case=FPX-049&amp;lang=en">tela de comparação</a> tem versões em inglês e em chinês simplificado e tradicional. O link abre outro caso de horário repetido, em Nova York.</p>
+<h3>Confira primeiro o relógio</h3>
+<p>Use Node.js 20 ou superior com dados de fuso horário e siga as <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run">instruções de instalação</a>. Na pasta raiz do projeto, execute o comando abaixo.</p>
+<pre tabindex="0"><code class="language-bash">node src/cli.mjs time 2019-02-16T23:30 America/Cuiaba
+</code></pre>
+<p>Quando <code>status</code> é <code>fold</code>, há mais de um instante possível. Em <code>candidates</code>, o campo <code>utc</code> mostra o instante e <code>offset</code> indica a diferença entre a hora local e o UTC. Aqui, as duas opções caem em <strong>17 de fevereiro em UTC</strong>. Mantenha o dia 16 na entrada do cálculo local.</p>
+<h3>Compare as duas possibilidades</h3>
+<p>Escolhemos um ponto de teste em Cuiabá, a 15,6° S e 56,1° O. Usamos a hora civil (<code>solar: false</code>) e a virada do dia à meia-noite (<code>midnight: true</code>). O valor <code>female</code> fica fixo para o cálculo tradicional dos ciclos. Cole o bloco inteiro no Bash.</p>
+<pre tabindex="0"><code class="language-bash">fatepal_cuiaba() {
+  printf &#39;{&quot;date&quot;:&quot;2019-02-16&quot;,&quot;time&quot;:&quot;23:30&quot;,&quot;offset&quot;:%s,
+    &quot;latitude&quot;:-15.6,&quot;longitude&quot;:-56.1,&quot;gender&quot;:&quot;female&quot;,
+    &quot;solar&quot;:false,&quot;midnight&quot;:true}\n&#39; &quot;$1&quot;
+}
+node src/cli.mjs compare &lt;(fatepal_cuiaba -3) &lt;(fatepal_cuiaba -4)
+</code></pre>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">O que conferir</th><th scope="col">Primeira ocorrência · <code>left</code></th><th scope="col">Segunda ocorrência · <code>right</code></th></tr></thead><tbody><tr><td data-label="O que conferir"><span>Diferença em relação ao UTC</span></td><td data-label="Primeira ocorrência · left"><span>−03:00</span></td><td data-label="Segunda ocorrência · right"><span>−04:00</span></td></tr><tr><td data-label="O que conferir"><span>Instante em UTC · <code>instant</code></span></td><td data-label="Primeira ocorrência · left"><span>02:30</span></td><td data-label="Segunda ocorrência · right"><span>03:30</span></td></tr><tr><td data-label="O que conferir"><span>Pilar do dia · <code>day</code></span></td><td data-label="Primeira ocorrência · left"><span>甲申</span></td><td data-label="Segunda ocorrência · right"><span>甲申</span></td></tr><tr><td data-label="O que conferir"><span>Pilar da hora · <code>hour</code></span></td><td data-label="Primeira ocorrência · left"><span>丙子</span></td><td data-label="Segunda ocorrência · right"><span>丙子</span></td></tr><tr><td data-label="O que conferir"><span>Data usada para posicionar as estrelas no Zi Wei · <code>ziweiDate</code></span></td><td data-label="Primeira ocorrência · left"><span>16/02/2019</span></td><td data-label="Segunda ocorrência · right"><span>16/02/2019</span></td></tr><tr><td data-label="O que conferir"><span>Longitude do ascendente · <code>ascendant</code></span></td><td data-label="Primeira ocorrência · left"><span>225,3764°</span></td><td data-label="Segunda ocorrência · right"><span>241,3169°</span></td></tr><tr><td data-label="O que conferir"><span>Signo · <code>ascendantSign</code></span></td><td data-label="Primeira ocorrência · left"><span>Escorpião (<code>Scorpio</code>)</span></td><td data-label="Segunda ocorrência · right"><span>Sagitário (<code>Sagittarius</code>)</span></td></tr></tbody></table></div><p>Confira se <code>changedInputs</code> contém apenas <code>offset</code>. O BaZi usa a mesma hora civil nos dois cálculos. Já o cálculo do ascendente usa o instante em UTC e as coordenadas. Em <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/places/pt-br.md">São Paulo</a>, na mesma data e hora local, as duas posições do ascendente ficam em Escorpião. Por isso, compare os graus mesmo quando o nome do signo se repete.</p>
+<p><a href="https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs">Como o código trata cada relógio</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/main/src/index.mjs">Campos da comparação</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-049">Outros exemplos de horários repetidos</a></p>
+<h2>Dados e privacidade</h2>
+<p>O registro de Cuiabá é fictício e não faz parte da <a href="https://github.com/PRCrecluse/fatepal/blob/main/data/README.md">base pública de comparações</a>. O teste mostra o efeito das escolhas de cálculo. Ele não identifica qual ocorrência foi registrada nem comprova previsões. Depois da instalação, os comandos funcionam sem internet. Evite deixar dados pessoais no histórico do terminal ou em relatórios públicos.</p>
+<p>Os colaboradores do FatePal criaram os testes e a comparação. Os motores de cálculo e as regras originais de interpretação vêm do OpenFate. O código usa a <a href="https://github.com/PRCrecluse/fatepal/blob/main/LICENSE">licença MIT</a>. A base <a href="https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt">Chart Pairs</a>, o catálogo de regras e as interpretações adaptadas estão sob a licença <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Ao reutilizar esse material, mantenha os <a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">créditos e as fontes</a>, indique a licença e descreva as alterações.</p>
+</article><aside><h2>Outros lugares</h2><nav><a lang="ja" href="https://prcrecluse.github.io/fatepal/ja/guides/">日本語 <span>札幌</span></a><a lang="ko" href="https://prcrecluse.github.io/fatepal/ko/guides/">한국어 <span>부산</span></a><a lang="vi" href="https://prcrecluse.github.io/fatepal/vi/guides/">Tiếng Việt <span>TP.HCM</span></a><a lang="id" href="https://prcrecluse.github.io/fatepal/id/guides/">Bahasa Indonesia <span>Jakarta</span></a><a lang="de" href="https://prcrecluse.github.io/fatepal/de/guides/">Deutsch <span>Berlin</span></a><a lang="es" href="https://prcrecluse.github.io/fatepal/es/guides/">Español <span>Las Palmas</span></a><a lang="fr" href="https://prcrecluse.github.io/fatepal/fr/guides/">Français <span>Brest</span></a><a lang="it" href="https://prcrecluse.github.io/fatepal/it/guides/">Italiano <span>Napoli</span></a></nav></aside></div></main>
+<footer><div><a href="https://github.com/PRCrecluse/fatepal/blob/main/README.pt-BR.md">Fonte do guia</a>　·　<a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">MIT / CC BY 4.0</a></div><a href="https://fatepal.ai/en/developers/examples" lang="en">FatePal.ai · Developer examples ↗</a></footer>
+<script id="records" type="application/json">{"url":"https://prcrecluse.github.io/fatepal/pt-br/guides/","version":"1.5.0","source":"https://github.com/PRCrecluse/fatepal/blob/main/README.pt-BR.md","license":"https://creativecommons.org/licenses/by/4.0/","attribution":"https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md","language":"pt-BR","name":"Cuiabá","zone":"America/Cuiaba","date":"2019-02-16","rows":[{"label":"Primeira · UTC−03","local":"2019-02-16T23:30","status":"fold","offset":"-03:00","instant":"2019-02-17T02:30:00.000Z","baziClock":"2019-02-16T23:30:00","ziweiClock":"2019-02-16T23:30:00","day":"甲申","hour":"丙子","ziweiDate":"2019-02-16","lifeBranch":"寅","ascendant":225.3764,"ascendantSign":"Scorpio","midheaven":125.8148,"rule":"day-hour-half-combination","input":{"date":"2019-02-16","gender":"female","time":"23:30","offset":-3,"longitude":-56.1,"latitude":-15.6,"solar":false,"midnight":true}},{"label":"Segunda · UTC−04","local":"2019-02-16T23:30","status":"fold","offset":"-04:00","instant":"2019-02-17T03:30:00.000Z","baziClock":"2019-02-16T23:30:00","ziweiClock":"2019-02-16T23:30:00","day":"甲申","hour":"丙子","ziweiDate":"2019-02-16","lifeBranch":"寅","ascendant":241.3169,"ascendantSign":"Sagittarius","midheaven":140.8342,"rule":"day-hour-half-combination","input":{"date":"2019-02-16","gender":"female","time":"23:30","offset":-4,"longitude":-56.1,"latitude":-15.6,"solar":false,"midnight":true}}]}</script><script type="module">// Progressive enhancement. No birth data is sent to a server or read from the address bar.
+const settings = document.getElementById('choices')
+const rows = Array.from(document.querySelectorAll('#panels > div'))
+const buttons = Array.from(settings.querySelectorAll('input'))
+function show(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= rows.length) index = 0
+  buttons[index].checked = true
+  rows.forEach((box, i) => {
+    box.hidden = i !== index
+  })
+}
+function fromUrl() {
+  const id = /^#step-([1-4])$/.exec(location.hash)
+  show(id ? Number(id[1]) - 1 : 0)
+}
+settings.addEventListener('change', (event) => {
+  const selected = buttons.indexOf(event.target)
+  if (selected === -1) return
+  show(selected)
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    history.replaceState(null, '', '#step-' + (selected + 1))
+  }
+})
+addEventListener('hashchange', fromUrl)
+fromUrl()
+settings.hidden = false
+const words = document.querySelector('.body').dataset
+for (const block of document.querySelectorAll('article pre')) {
+  const code = block.querySelector('code')
+  const toolbar = document.createElement('div')
+  toolbar.className = 'codebar'
+  const tag = document.createElement('span')
+  tag.textContent = code.className.replace('language-', '') || 'CLI'
+  const copy = document.createElement('button')
+  copy.type = 'button'
+  copy.textContent = words.copy
+  copy.setAttribute('aria-live', 'polite')
+  let timer
+  copy.addEventListener('click', async () => {
+    clearTimeout(timer)
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      copy.textContent = words.done
+    } catch {
+      const selection = window.getSelection()
+      const range = document.createRange()
+      range.selectNodeContents(code)
+      selection.removeAllRanges()
+      selection.addRange(range)
+      copy.textContent = words.failed
+    }
+    timer = setTimeout(() => {
+      copy.textContent = words.copy
+    }, 3500)
+  })
+  toolbar.append(tag, copy)
+  block.before(toolbar)
+}
+
+// Keep the public JSON link usable without JavaScript. Saved HTML files can
+// also export the complete calculation records with no network connection.
+const ledger = document.querySelector('.ledger a')
+ledger.addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  const records = JSON.parse(document.getElementById('records').textContent)
+  const blob = new Blob([JSON.stringify(records, null, 2) + '\n'], { type: 'application/json' })
+  const local = document.createElement('a')
+  local.href = URL.createObjectURL(blob)
+  local.download = ledger.download
+  event.preventDefault()
+  local.click()
+  setTimeout(() => URL.revokeObjectURL(local.href), 15000)
+})
+</script></body></html>

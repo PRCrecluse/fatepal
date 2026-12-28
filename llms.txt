@@ -8,7 +8,7 @@
 - [Full source, CLI and offline app](https://github.com/PRCrecluse/fatepal)
 - [FatePal developer guide](https://fatepal.ai/en/developers.md)
 - [English reading guide with exact field paths](https://github.com/PRCrecluse/fatepal/blob/main/docs/english.md)
-- [Read all 39 chapters for FPX-001 A as Markdown](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-FPX-001-A.md)
+- [Read all 39 chapters for FPX-001 A as Markdown](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-FPX-001-A.md)
 - [Life palace and its opposite](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life)
 - [Check both occurrences of a local minute with MCP](https://prcrecluse.github.io/fatepal/mcp/index.md)
 - [八字与紫微斗数 MCP 工具，含纽约回拨示例](https://prcrecluse.github.io/fatepal/zh-cn/mcp/index.md)
@@ -32,6 +32,33 @@
 - [Signed differences for all 336 sides](https://prcrecluse.github.io/fatepal/verification/rows.jsonl)
 - [Nine localized city examples](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md)
 - [Read both datasets with Hugging Face Datasets](https://github.com/PRCrecluse/fatepal/blob/main/docs/huggingface.md)
+
+## Compare two readings on your device
+
+- [Search 147 rules and compare individual checks](https://prcrecluse.github.io/fatepal/patterns/index.md)
+- [查询 147 条格局条件与判定依据](https://prcrecluse.github.io/fatepal/zh-cn/patterns/index.md)
+- [查詢 147 條格局條件與判定依據](https://prcrecluse.github.io/fatepal/zh-tw/patterns/index.md)
+- [Compare nine changes in FPX-001](https://prcrecluse.github.io/fatepal/patterns/#FPX-001)
+- [49,392 decisions as a compact matrix](https://prcrecluse.github.io/fatepal/patterns/outcomes.json)
+- [455 rule status changes as CSV](https://prcrecluse.github.io/fatepal/patterns/changes.csv)
+- [273 public rule requests and the MCP handshake](https://prcrecluse.github.io/fatepal/patterns/requests.jsonl)
+- [Machine-readable rule index](https://prcrecluse.github.io/fatepal/patterns/index.json)
+- [314 example outcomes, one complete command response per line](https://prcrecluse.github.io/fatepal/patterns/replays.jsonl)
+- [Compare 39 chapters and their evidence](https://prcrecluse.github.io/fatepal/compare/index.md)
+- [逐章核对两份报告的文字和依据](https://prcrecluse.github.io/fatepal/zh-cn/compare/index.md)
+- [逐章核對兩份報告的文字與依據](https://prcrecluse.github.io/fatepal/zh-tw/compare/index.md)
+
+## Local time examples with runnable code and JSON
+
+- [日本語 · 札幌](https://prcrecluse.github.io/fatepal/ja/guides/index.md)
+- [한국어 · 부산](https://prcrecluse.github.io/fatepal/ko/guides/index.md)
+- [Tiếng Việt · TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/index.md)
+- [Bahasa Indonesia · Jakarta](https://prcrecluse.github.io/fatepal/id/guides/index.md)
+- [Deutsch · Berlin](https://prcrecluse.github.io/fatepal/de/guides/index.md)
+- [Português (Brasil) · Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/index.md)
+- [Español · Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/index.md)
+- [Français · Brest](https://prcrecluse.github.io/fatepal/fr/guides/index.md)
+- [Italiano · Napoli](https://prcrecluse.github.io/fatepal/it/guides/index.md)
 
 ## Dataset
 

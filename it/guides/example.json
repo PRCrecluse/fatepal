@@ -1,0 +1,104 @@
+{
+  "url": "https://prcrecluse.github.io/fatepal/it/guides/",
+  "version": "1.5.0",
+  "source": "https://github.com/PRCrecluse/fatepal/blob/main/README.it.md",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md",
+  "language": "it",
+  "name": "Napoli",
+  "zone": "Europe/Rome",
+  "date": "2024-03-02",
+  "rows": [
+    {
+      "label": "Ora ignota",
+      "local": "2024-03-02",
+      "status": "unknown-hour",
+      "rule": "hour-unknown",
+      "input": {
+        "date": "2024-03-02",
+        "gender": "female"
+      }
+    },
+    {
+      "label": "00:00 · 0 h",
+      "local": "2024-03-02T00:00",
+      "status": "unique",
+      "offset": "+01:00",
+      "instant": "2024-03-01T23:00:00.000Z",
+      "baziClock": "2024-03-02T00:00:00",
+      "ziweiClock": "2024-03-02T00:00:00",
+      "day": "乙丑",
+      "hour": "丙子",
+      "ziweiDate": "2024-03-02",
+      "lifeBranch": "寅",
+      "ascendant": 234.62,
+      "ascendantSign": "Scorpio",
+      "midheaven": 157.8338,
+      "rule": "day-hour-combination",
+      "input": {
+        "date": "2024-03-02",
+        "gender": "female",
+        "time": "00:00",
+        "offset": 1,
+        "longitude": 14.27,
+        "latitude": 40.85,
+        "solar": false,
+        "midnight": true
+      }
+    },
+    {
+      "label": "23:50 · 0 h",
+      "local": "2024-03-02T23:50",
+      "status": "unique",
+      "offset": "+01:00",
+      "instant": "2024-03-02T22:50:00.000Z",
+      "baziClock": "2024-03-02T23:50:00",
+      "ziweiClock": "2024-03-02T23:50:00",
+      "day": "乙丑",
+      "hour": "戊子",
+      "ziweiDate": "2024-03-02",
+      "lifeBranch": "寅",
+      "ascendant": 233.4247,
+      "ascendantSign": "Scorpio",
+      "midheaven": 156.2158,
+      "rule": "day-hour-combination",
+      "input": {
+        "date": "2024-03-02",
+        "gender": "female",
+        "time": "23:50",
+        "offset": 1,
+        "longitude": 14.27,
+        "latitude": 40.85,
+        "solar": false,
+        "midnight": true
+      }
+    },
+    {
+      "label": "23:50 · 23 h",
+      "local": "2024-03-02T23:50",
+      "status": "unique",
+      "offset": "+01:00",
+      "instant": "2024-03-02T22:50:00.000Z",
+      "baziClock": "2024-03-02T23:50:00",
+      "ziweiClock": "2024-03-02T23:50:00",
+      "day": "丙寅",
+      "hour": "戊子",
+      "ziweiDate": "2024-03-03",
+      "lifeBranch": "寅",
+      "ascendant": 233.4247,
+      "ascendantSign": "Scorpio",
+      "midheaven": 156.2158,
+      "rule": "day-hour-no-link",
+      "input": {
+        "date": "2024-03-02",
+        "gender": "female",
+        "time": "23:50",
+        "offset": 1,
+        "longitude": 14.27,
+        "latitude": 40.85,
+        "solar": false,
+        "midnight": false
+      }
+    }
+  ]
+}

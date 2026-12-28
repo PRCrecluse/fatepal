@@ -2,7 +2,7 @@
 
 用 FatePal 本地 MCP 服务器核对八字、紫微斗数与西洋占星。查一查纽约的两个 01:30，比较两张盘，再下载请求到本机复算。
 
-FatePal Chart Lab MCP 1.4.0 · [公开案例](https://prcrecluse.github.io/fatepal/zh-cn/mcp/)
+FatePal Chart Lab MCP 1.5.0 · [公开案例](https://prcrecluse.github.io/fatepal/zh-cn/mcp/)
 
 [English](https://prcrecluse.github.io/fatepal/mcp/index.md) · [简体](https://prcrecluse.github.io/fatepal/zh-cn/mcp/index.md) · [繁體](https://prcrecluse.github.io/fatepal/zh-tw/mcp/index.md)
 
@@ -108,7 +108,7 @@ node src/cli.mjs window-chapter FPW-003 11 32 western 1 zh
 - [独立星历复核](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md)
 - [CSV · 1,841](https://prcrecluse.github.io/fatepal/birth-time/observations.csv)
 - [看整段变化](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/)
-- [查看源码 · 1.4.0](https://github.com/PRCrecluse/fatepal/blob/main/src/birth-windows.mjs)
+- [查看源码 · 1.5.0](https://github.com/PRCrecluse/fatepal/blob/main/src/birth-windows.mjs)
 - [开发者示例](https://fatepal.ai/developers/examples)
 - [FatePal · OpenFate](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md)
 - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

@@ -1,0 +1,87 @@
+# 부산에서 3월 1일 0시 12분을 입력하면 왜 전날 일주가 나올까요?
+
+FatePal Chart Lab 1.5.0 · 부산 · Asia/Seoul
+
+3월 1일 0시 12분을 부산의 진태양시로 보정하면 2월 29일로 넘어갑니다. 일주는 바뀌지만 두 시각 모두 자시입니다.
+
+[계산 결과 · JSON](https://prcrecluse.github.io/fatepal/ko/guides/example.json) · [안내서 원문](https://github.com/PRCrecluse/fatepal/blob/main/README.ko.md)
+
+[영어로 비교 화면 열기](https://prcrecluse.github.io/fatepal/#case=FPX-025&lang=en)
+
+FatePal Chart Lab은 시간 설정을 하나씩 바꿔 가며 **사주팔자(四柱八字), 자미두수(紫微斗數), 서양 점성술**의 계산 결과를 비교하는 도구입니다. 비교 화면은 영어와 중국어(간체·번체)를 지원합니다. 이 안내서에서는 결과를 읽는 방법을 한국어로 설명합니다.
+
+
+부산의 한 지점(동경 129.08도, 북위 35.18도)에서 2024년 3월 1일 0시 12분을 한국 표준시(KST, UTC+09:00)로 기록했다고 가정합니다. 날짜가 바뀌는 시각은 자정으로 고정합니다(`midnight: true`). 경도 차이와 균시차를 반영한 **진태양시**로 계산하면 사주와 자미두수 모두 전날 밤을 기준으로 삼습니다. 2024년은 윤년이므로 전날은 2월 29일입니다.
+
+| 확인할 항목 | 표준시 기준 | 진태양시 기준 |
+| --- | --- | --- |
+| 사주 계산 시각 `baziClock` | 3월 1일 00:12:00 | 2월 29일 23:35:55 |
+| 자미두수 계산 시각 `ziweiClock` | 3월 1일 00:12:00 | 2월 29일 23:35:56 |
+| 일주 `day` | 갑자(甲子) | 계해(癸亥) |
+| 시주 `hour` | 갑자(甲子) | 갑자(甲子) |
+| 자미두수에서 별을 배치하는 기준일 `ziweiDate` | 3월 1일 | 2월 29일 |
+
+자정을 사이에 두고 날짜는 달라져도 보정 전후가 모두 자시(子時)에 들어갑니다. 이 예에서는 시주가 그대로입니다. [서양 점성술 계산](https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs)에는 두 경우 모두 같은 좌표와 같은 시각(2월 29일 15:12 UTC)을 사용합니다. 그래서 상승점의 황경(`ascendant`)도 **234.4269°**로 같습니다.
+
+## 직접 계산하기
+
+시간대 데이터가 포함된 Node.js 20 이상과 npm을 준비하고 [설치 절차](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run)에 따라 `main` 브랜치에서 필요한 패키지를 설치하세요. 저장소 최상위 폴더에서 아래 블록을 **Bash**에 한 번에 붙여 넣으세요. `female`은 전통적인 대운 계산 규칙을 선택하기 위해 고정한 예시 값입니다.
+
+```bash
+node src/cli.mjs time 2024-03-01T00:12 Asia/Seoul
+
+fatepal_busan() {
+  printf '{"date":"2024-03-01","time":"00:12","offset":9,
+    "longitude":129.08,"latitude":35.18,"gender":"female",
+    "solar":%s,"midnight":true}\n' "$1"
+}
+node src/cli.mjs compare <(fatepal_busan false) <(fatepal_busan true)
+fatepal_busan true | node src/cli.mjs timing -
+```
+
+`time` 출력에서 `status`가 `unique`이고 `offset`이 `+09:00`인지 확인하세요. `compare`에서 `changedInputs`가 `["solar"]`이면 `left`는 표준시, `right`는 진태양시 기준입니다. 마지막 명령은 보정 옵션을 켠 입력을 `timing`에 전달합니다. `clockDeltaSeconds`는 자미두수 계산 시각에서 사주 계산 시각을 뺀 값입니다. 부산 예시에서는 **1초**입니다. [입력 형식](https://github.com/PRCrecluse/fatepal/blob/main/docs/api.md#reproduce-a-chart) · [시각 차이 계산 코드](https://github.com/PRCrecluse/fatepal/blob/main/src/timing.mjs)
+
+## 일주가 바뀌면 관계 해설도 달라질까요?
+
+위 함수를 정의한 Bash 창에서 부산 예시의 일지와 시지를 살펴보세요.
+
+```bash
+fatepal_busan false | node src/cli.mjs relationship -
+fatepal_busan true | node src/cli.mjs relationship -
+```
+
+보정 전에는 일지와 시지가 모두 자(子)이고, 보정 후에는 일지가 해(亥)로 바뀝니다. 그런데 두 결과의 `rule.ruleId`는 모두 `day-hour-no-link`입니다. 이 규칙에서 선택한 일지와 시지 사이의 관계가 없어 `selected`가 두 번 다 비어 있습니다. 어떤 글자를 비교했는지는 `basis.pillars.day.branch`와 `basis.pillars.hour.branch`에서 확인할 수 있습니다.
+
+출생 시각을 모를 때는 결과가 다릅니다. 날짜와 성별만 입력하면 `status`가 `unknown-hour`이고 `basis.pillars.hour`는 `null`입니다. 두 경우를 구별하려면 `selected`의 길이보다 `status`를 먼저 확인하세요. [시각을 모르는 경우와 자정을 입력한 경우의 차이(영문)](https://github.com/PRCrecluse/fatepal/blob/main/docs/relationship-reading.md)
+
+## 1초 차이가 언제 중요할까요?
+
+```bash
+node src/cli.mjs birth-minute FPW-016 23:00
+node src/cli.mjs case FPX-025
+```
+
+부산에서는 보정된 두 시각이 모두 같은 날 자시에 속합니다. [공개 예시 FPW-016](https://prcrecluse.github.io/fatepal/birth-time/#FPW-016)에서는 날짜가 바뀌는 기준을 23시로 정했습니다. `birth-minute` 명령으로 2024년 2월 29일 23시(UTC+08:00)의 기록을 조회해 보세요. 사주는 22:59:59, 자미두수는 23:00:00을 사용합니다. 1초 차이로 날짜와 시진이 모두 달라집니다. [분 단위 기록](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/observations.csv)에서 이 사례의 두 번째 행(`row = 1`)을 보면 `daySplit`과 `hourSplit`이 모두 `1`입니다.
+
+[FPX-025](https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-025)에서는 동경 115도, UTC+08:00을 기준으로 01:04가 00:31:26으로 보정되어 시주가 계축(癸丑)에서 임자(壬子)로 바뀝니다. [서울 예시](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/ko.md)에서 같은 날 01:04를 입력하면 00:19:20이 됩니다. 두 예시를 비교할 때는 입력 지점의 경도와 표준시의 기준 경도를 함께 확인하세요.
+
+부산 예시는 [공개 비교 자료 168쌍](https://github.com/PRCrecluse/fatepal/blob/main/data/README.md)과 별도로 만든 가상 입력입니다. 결과는 선택한 계산 규칙에 따라 달라지며 운세 예측의 정확성을 입증하지 않습니다.
+
+## 개인정보와 출처
+
+설치 후에는 [명령줄 도구](https://github.com/PRCrecluse/fatepal/blob/main/src/cli.mjs)를 오프라인으로 실행할 수 있습니다. 실제 생년월일과 좌표가 셸 기록에 남지 않도록 주의하고, 입력 정보가 담긴 보고서를 공개 이슈에 올리지 마세요.
+
+비교 기능과 검증 예시는 FatePal contributors가 만들었습니다. 세 계산 엔진과 중국어 해설의 바탕이 된 규칙은 OpenFate에서 가져왔습니다. 소프트웨어에는 [MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE), [Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt)와 [Birth Time Windows 예시 자료](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md), 규칙 목록과 각색한 해설에는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)이 적용됩니다. 재배포할 때는 [NOTICE.md](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md)에 따라 원출처와 라이선스, 변경 사항을 밝혀 주세요.
+
+[FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
+
+## 다른 지역의 예시
+
+- [日本語 · 札幌](https://prcrecluse.github.io/fatepal/ja/guides/index.md)
+- [Tiếng Việt · TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/index.md)
+- [Bahasa Indonesia · Jakarta](https://prcrecluse.github.io/fatepal/id/guides/index.md)
+- [Deutsch · Berlin](https://prcrecluse.github.io/fatepal/de/guides/index.md)
+- [Português (Brasil) · Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/index.md)
+- [Español · Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/index.md)
+- [Français · Brest](https://prcrecluse.github.io/fatepal/fr/guides/index.md)
+- [Italiano · Napoli](https://prcrecluse.github.io/fatepal/it/guides/index.md)

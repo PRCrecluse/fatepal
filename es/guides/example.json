@@ -1,0 +1,77 @@
+{
+  "url": "https://prcrecluse.github.io/fatepal/es/guides/",
+  "version": "1.5.0",
+  "source": "https://github.com/PRCrecluse/fatepal/blob/main/README.es.md",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md",
+  "language": "es",
+  "name": "Las Palmas",
+  "zone": "Atlantic/Canary",
+  "date": "2024-03-31",
+  "rows": [
+    {
+      "label": "00:59",
+      "local": "2024-03-31T00:59",
+      "status": "unique",
+      "offset": "+00:00",
+      "instant": "2024-03-31T00:59:00.000Z",
+      "baziClock": "2024-03-31T00:59:00",
+      "ziweiClock": "2024-03-31T00:59:00",
+      "day": "甲午",
+      "hour": "甲子",
+      "ziweiDate": "2024-03-31",
+      "lifeBranch": "卯",
+      "ascendant": 265.2988,
+      "ascendantSign": "Sagittarius",
+      "midheaven": 188.9477,
+      "rule": "day-hour-clash",
+      "input": {
+        "date": "2024-03-31",
+        "gender": "female",
+        "time": "00:59",
+        "offset": 0,
+        "longitude": -15.43,
+        "latitude": 28.12,
+        "solar": false,
+        "midnight": true
+      }
+    },
+    {
+      "label": "01:30 · Sin candidato",
+      "local": "2024-03-31T01:30",
+      "status": "gap",
+      "input": {
+        "date": "2024-03-31",
+        "time": "01:30",
+        "zone": "Atlantic/Canary"
+      }
+    },
+    {
+      "label": "02:00",
+      "local": "2024-03-31T02:00",
+      "status": "unique",
+      "offset": "+01:00",
+      "instant": "2024-03-31T01:00:00.000Z",
+      "baziClock": "2024-03-31T02:00:00",
+      "ziweiClock": "2024-03-31T02:00:00",
+      "day": "甲午",
+      "hour": "乙丑",
+      "ziweiDate": "2024-03-31",
+      "lifeBranch": "寅",
+      "ascendant": 265.5244,
+      "ascendantSign": "Sagittarius",
+      "midheaven": 189.2199,
+      "rule": "day-hour-harm",
+      "input": {
+        "date": "2024-03-31",
+        "gender": "female",
+        "time": "02:00",
+        "offset": 1,
+        "longitude": -15.43,
+        "latitude": 28.12,
+        "solar": false,
+        "midnight": true
+      }
+    }
+  ]
+}

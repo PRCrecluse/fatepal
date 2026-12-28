@@ -1,0 +1,693 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jam Matahari untuk BaZi di Jakarta · FatePal Chart Lab</title><meta name="description" content="Pada pukul 12.50 WIB, pilar jam tetap 戊午 di titik A. Di titik B, koreksi waktu Matahari mengubahnya menjadi 己未.">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/id/guides/"><link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/id/guides/index.md">
+<meta property="og:title" content="Jam Matahari untuk BaZi di Jakarta · FatePal Chart Lab"><meta property="og:description" content="Pada pukul 12.50 WIB, pilar jam tetap 戊午 di titik A. Di titik B, koreksi waktu Matahari mengubahnya menjadi 己未."><meta property="og:type" content="article"><meta property="og:url" content="https://prcrecluse.github.io/fatepal/id/guides/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://prcrecluse.github.io/fatepal/id/guides/#article","url":"https://prcrecluse.github.io/fatepal/id/guides/","headline":"Apakah pukul 12.50 WIB masih termasuk jam Kuda?","description":"Pada pukul 12.50 WIB, pilar jam tetap 戊午 di titik A. Di titik B, koreksi waktu Matahari mengubahnya menjadi 己未.","inLanguage":"id","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"isBasedOn":"https://github.com/PRCrecluse/fatepal/blob/main/README.id.md","mainEntityOfPage":"https://prcrecluse.github.io/fatepal/id/guides/","about":{"@type":"SoftwareSourceCode","name":"FatePal Chart Lab","codeRepository":"https://github.com/PRCrecluse/fatepal","version":"1.5.0","programmingLanguage":"JavaScript"},"hasPart":{"@type":"DigitalDocument","encodingFormat":"application/json","url":"https://prcrecluse.github.io/fatepal/id/guides/example.json"}}</script><style>* {
+  box-sizing: border-box;
+}
+:root {
+  --text: #172f31;
+  --muted: #4c6663;
+  --paper: #faf9f4;
+  --green: #125544;
+  --light: #eaf1ea;
+  --line: #d1ddd4;
+  --sun: #edbd77;
+  --red: #9a5222;
+  font:
+    17px/1.72 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans',
+    sans-serif;
+  color: var(--text);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+fieldset,
+figure,
+dd {
+  margin: 0;
+}
+a {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+  overflow-wrap: anywhere;
+}
+a:hover {
+  color: var(--red);
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b66329;
+  outline-offset: 4px;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.23;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+.brand,
+.dialText {
+  font-family: Georgia, 'Iowan Old Style', 'Songti SC', 'Yu Mincho', serif;
+}
+h1 {
+  font-size: clamp(2rem, 4.6vw, 3.35rem);
+  max-width: 24em;
+}
+h2 {
+  font-size: clamp(1.44rem, 2.65vw, 2rem);
+  margin-top: 2.2rem;
+}
+h3 {
+  font-size: 1.22rem;
+  margin-top: 2.1rem;
+}
+header,
+main,
+footer {
+  width: min(1080px, 91%);
+  margin: auto;
+}
+header,
+footer,
+.tools,
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.2rem;
+}
+header {
+  min-height: 86px;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  gap: 10px;
+  font-size: 1.36rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+.tools,
+footer {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.intro {
+  padding: clamp(28px, 5vw, 63px) 0 32px;
+}
+.eyebrow,
+legend {
+  color: var(--red);
+  font-weight: 650;
+  letter-spacing: 0.045em;
+  font-size: 0.83rem;
+}
+.eyebrow {
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+.intro p {
+  font-size: 1.13rem;
+  max-width: 47em;
+  color: var(--muted);
+  margin-top: 18px;
+}
+.workbench {
+  padding: clamp(18px, 3.5vw, 40px);
+  border-radius: 24px;
+  background: linear-gradient(127deg, #0a3535, #16493b);
+  color: #faf7ec;
+}
+legend {
+  color: #ffce86;
+  padding: 0;
+  margin-bottom: 0.7rem;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.controls label {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  min-height: 43px;
+  border-radius: 7px;
+  padding: 0.45rem 0.89rem;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.89rem;
+  line-height: 1.36;
+  background: #1d554e;
+  border: 1px solid #6d9589;
+  overflow-wrap: anywhere;
+}
+.controls label:focus-within {
+  outline: 3px solid #f8d5a1;
+  outline-offset: 3px;
+}
+.controls label:hover {
+  background: #376459;
+}
+.controls label:has(:checked) {
+  color: #103a36;
+  background: var(--sun);
+  border-color: var(--sun);
+}
+.controls input {
+  margin: 0 8px 0 0;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #153c35;
+}
+.caseGrid {
+  display: grid;
+  grid-template-columns: minmax(185px, 1.08fr) 3fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  padding: 22px 0 4px;
+}
+.dial {
+  display: block;
+  max-width: 245px;
+  width: 100%;
+  margin: auto;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  gap: 0 24px;
+}
+dl > div {
+  padding: 11px 0;
+  border-bottom: 1px solid #ffffff30;
+  min-width: 0;
+}
+dt {
+  font-size: 0.82rem;
+  color: #bcdbcf;
+  line-height: 1.38;
+}
+dd {
+  font-size: clamp(0.99rem, 1.7vw, 1.16rem);
+  line-height: 1.45;
+  font-weight: 500;
+  margin-top: 0.21rem;
+  overflow-wrap: anywhere;
+}
+dd strong {
+  color: #f7c27b;
+  font-size: 1.56rem;
+  font-weight: 600;
+}
+.rule {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  border-bottom: none;
+}
+.rule dd {
+  font:
+    0.9rem/1.4 ui-monospace,
+    monospace;
+  color: #f9d497;
+}
+.chip {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 2px 7px;
+  background: #fff0cf;
+  color: #723e1f;
+  font-size: 0.86rem;
+}
+.ledger {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 14px;
+  align-items: center;
+  font-size: 0.86rem;
+  color: #c0d6d0;
+  flex-wrap: wrap;
+}
+.ledger a {
+  color: #fff4cf;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 24%);
+  gap: clamp(26px, 5vw, 74px);
+  align-items: start;
+  margin: 40px 0;
+}
+article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+article p,
+article li,
+article ul,
+article ol {
+  margin: 0.92em 0;
+}
+article > :first-child {
+  margin-top: 0;
+}
+ol,
+ul {
+  padding-inline-start: 1.5rem;
+}
+code {
+  font:
+    0.9em/1.7 'SFMono-Regular',
+    Consolas,
+    'Liberation Mono',
+    monospace;
+  border-radius: 4px;
+  background: #e6eee8;
+  padding: 0.13em 0.27em;
+  overflow-wrap: anywhere;
+}
+pre {
+  font-size: 0.91rem;
+  line-height: 1.57;
+  background: #eef2eb;
+  border-radius: 0 0 11px 11px;
+  overflow: auto;
+  margin: 0 0 1.4rem;
+  padding: 16px 18px 20px;
+  tab-size: 2;
+}
+pre code {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+.codebar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  color: #435a54;
+  background: #e4ece3;
+  border-radius: 11px 11px 0 0;
+  padding: 0.36rem 0.8rem 0.36rem 1rem;
+  font-size: 0.85rem;
+  margin-top: 1.38rem;
+}
+.codebar button {
+  font-size: 0.86rem;
+  padding: 6px 12px;
+  border: 1px solid #acbfb4;
+  color: #163f38;
+  border-radius: 6px;
+  background: #f8fbf8;
+}
+.codebar button:hover {
+  background: #fdf2d8;
+}
+.scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 1.3rem 0;
+}
+table {
+  font-size: 0.89rem;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  line-height: 1.5;
+}
+th,
+td {
+  padding: 12px;
+  min-width: 84px;
+  vertical-align: top;
+}
+th {
+  background: var(--light);
+  text-align: left;
+}
+td {
+  background: #fffef9;
+  border-top: 1px solid var(--line);
+}
+td code,
+th code {
+  font-size: 0.89em;
+}
+aside {
+  padding: 1.2rem 0;
+  border-block: 1px solid var(--line);
+}
+aside h2 {
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+aside nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  text-decoration: none;
+  padding: 10px 0;
+}
+aside nav a:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+aside a span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+aside nav a:hover {
+  text-decoration: underline;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0 45px;
+}
+@media (max-width: 870px) {
+  .body {
+    display: block;
+  }
+  aside {
+    margin-top: 2.4rem;
+  }
+  aside nav {
+    display: grid;
+    gap: 0 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  aside nav a {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .caseGrid {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+}
+@media (max-width: 670px) {
+  :root {
+    font-size: 16px;
+  }
+  .intro {
+    padding-bottom: 22px;
+  }
+  .brand {
+    font-size: 1.2rem;
+  }
+  .tools {
+    gap: 4px 18px;
+  }
+  .caseGrid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding-top: 10px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls label {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.89rem;
+  }
+  .dial {
+    max-width: 164px;
+  }
+  dl {
+    gap: 0 14px;
+  }
+  dt {
+    font-size: 0.84rem;
+  }
+  dd {
+    font-size: 1rem;
+  }
+  .ledger {
+    gap: 6px 20px;
+  }
+  .body {
+    margin-top: 26px;
+  }
+  .scroll {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  table,
+  tbody,
+  tr {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    clip: rect(0, 0, 0, 0);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  tr {
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  td {
+    display: grid;
+    grid-template-columns: minmax(95px, 1fr) minmax(0, 1.27fr);
+    padding: 8px 10px;
+    gap: 12px;
+    align-items: baseline;
+  }
+  td:before {
+    content: attr(data-label);
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  td:first-child {
+    background: var(--light);
+    border-top: none;
+    font-weight: 650;
+  }
+  td > span {
+    min-width: 0;
+  }
+}
+@media (max-width: 410px) {
+  aside nav {
+    display: block;
+  }
+  .workbench {
+    border-radius: 15px;
+  }
+  dl {
+    gap: 0 10px;
+  }
+  .rule {
+    display: block;
+  }
+  header {
+    gap: 8px;
+  }
+}
+@media print {
+  :root {
+    font-size: 11pt;
+  }
+  body {
+    background: white;
+  }
+  header,
+  aside,
+  .codebar button,
+  .controls,
+  .ledger {
+    display: none;
+  }
+  .workbench,
+  dd,
+  dd strong,
+  dt,
+  legend,
+  .rule dd,
+  .ledger a {
+    background: white;
+    color: #132f2c;
+  }
+  .caseGrid {
+    break-inside: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .body {
+    display: block;
+  }
+  .dial {
+    display: none;
+  }
+  .caseGrid {
+    display: block;
+  }
+}
+</style></head>
+<body><header><a href="https://prcrecluse.github.io/fatepal/" class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#247462"/><circle cx="20" cy="20" r="12" stroke="#247462"/><path d="M20 5L23 17L35 20L23 23L20 35L17 23L5 20L17 17Z" fill="#b16a2b"/></svg> FatePal</a><nav class="tools"><a href="https://prcrecluse.github.io/fatepal/#lang=en">Buka alat perbandingan (bahasa Inggris)</a><a href="https://github.com/PRCrecluse/fatepal/blob/main/README.id.md">GitHub</a><a href="https://prcrecluse.github.io/fatepal/id/guides/index.md">Markdown</a></nav></header>
+<main><div class="intro"><div class="eyebrow">Jakarta　/　2024-02-29　/　Asia/Jakarta</div><h1>Apakah pukul 12.50 WIB masih termasuk jam Kuda?</h1><p>Pada pukul 12.50 WIB, pilar jam tetap 戊午 di titik A. Di titik B, koreksi waktu Matahari mengubahnya menjadi 己未.</p></div>
+<section class="workbench" aria-label="Pilih titik dan acuan waktu"><fieldset hidden id="choices"><legend>Pilih titik dan acuan waktu</legend><div class="controls"><label><input type="radio" name="option" value="1" checked>A · WIB</label><label><input type="radio" name="option" value="2">A · Matahari</label><label><input type="radio" name="option" value="3">B · WIB</label><label><input type="radio" name="option" value="4">B · Matahari</label></div></fieldset>
+<div id="panels" aria-live="polite"><div><noscript><p>A · WIB</p></noscript><div class="caseGrid"><svg aria-hidden="true" class="dial" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="113" stroke="#87a99e" opacity=".5"/><circle cx="120" cy="120" r="80" stroke="#87a99e" opacity=".25"/><path d="M120 17V27" transform="rotate(0 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(3.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(7.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(11.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(15 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(18.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(22.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(26.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(30 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(33.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(37.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(41.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(45 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(48.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(52.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(56.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(60 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(63.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(67.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(71.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(75 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(78.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(82.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(86.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(90 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(93.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(97.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(101.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(105 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(108.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(112.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(116.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(120 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(123.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(127.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(131.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(135 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(138.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(142.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(146.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(150 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(153.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(157.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(161.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(165 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(168.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(172.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(176.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(180 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(183.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(187.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(191.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(195 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(198.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(202.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(206.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(210 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(213.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(217.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(221.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(225 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(228.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(232.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(236.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(240 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(243.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(247.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(251.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(255 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(258.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(262.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(266.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(270 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(273.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(277.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(281.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(285 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(288.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(292.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(296.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(300 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(303.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(307.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(311.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(315 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(318.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(322.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(326.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(330 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(333.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(337.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(341.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(345 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(348.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(352.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(356.25 120 120)" stroke="#72988b" /><g transform="rotate(192.5 120 120)"><circle cx="120" cy="22" r="7" fill="#f3c47b"/><path d="M120 31V55" stroke="#f3c47b" stroke-width="2"/><path d="M116 48L120 55L124 48" fill="#f3c47b"/></g><g text-anchor="middle" fill="#dfede6"><text x="120" y="82" letter-spacing="2.5" font-size="13">BAZI</text><text x="120" y="131" class="dialText" font-family="Georgia,serif" font-size="41" fill="#ffe5b3">12:50</text><text x="120" y="159" font-size="14">2024-02-29</text></g></svg><dl><div><dt>Waktu tercatat</dt><dd>2024-02-29 12:50 +07:00</dd></div><div><dt>UTC</dt><dd>2024-02-29 05:50:00</dd></div><div><dt>Pilar hari</dt><dd><strong>癸亥</strong></dd></div><div><dt>Pilar jam</dt><dd><strong>戊午</strong></dd></div><div><dt>Waktu BaZi</dt><dd>2024-02-29 12:50:00</dd></div><div><dt>Cabang Istana Kehidupan</dt><dd>申</dd></div><div><dt>Asenden</dt><dd>81.0185°</dd></div><div><dt>Midheaven</dt><dd>352.2578°</dd></div><div class="rule"><dt>Aturan cabang hari dan jam</dt><dd>day-hour-no-link</dd></div></dl></div></div><div><noscript><p>A · Matahari</p></noscript><div class="caseGrid"><svg aria-hidden="true" class="dial" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="113" stroke="#87a99e" opacity=".5"/><circle cx="120" cy="120" r="80" stroke="#87a99e" opacity=".25"/><path d="M120 17V27" transform="rotate(0 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(3.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(7.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(11.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(15 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(18.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(22.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(26.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(30 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(33.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(37.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(41.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(45 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(48.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(52.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(56.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(60 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(63.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(67.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(71.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(75 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(78.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(82.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(86.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(90 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(93.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(97.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(101.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(105 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(108.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(112.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(116.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(120 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(123.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(127.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(131.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(135 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(138.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(142.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(146.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(150 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(153.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(157.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(161.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(165 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(168.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(172.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(176.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(180 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(183.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(187.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(191.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(195 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(198.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(202.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(206.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(210 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(213.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(217.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(221.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(225 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(228.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(232.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(236.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(240 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(243.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(247.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(251.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(255 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(258.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(262.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(266.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(270 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(273.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(277.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(281.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(285 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(288.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(292.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(296.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(300 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(303.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(307.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(311.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(315 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(318.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(322.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(326.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(330 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(333.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(337.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(341.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(345 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(348.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(352.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(356.25 120 120)" stroke="#72988b" /><g transform="rotate(191 120 120)"><circle cx="120" cy="22" r="7" fill="#f3c47b"/><path d="M120 31V55" stroke="#f3c47b" stroke-width="2"/><path d="M116 48L120 55L124 48" fill="#f3c47b"/></g><g text-anchor="middle" fill="#dfede6"><text x="120" y="82" letter-spacing="2.5" font-size="13">BAZI</text><text x="120" y="131" class="dialText" font-family="Georgia,serif" font-size="41" fill="#ffe5b3">12:44</text><text x="120" y="159" font-size="14">2024-02-29</text></g></svg><dl><div><dt>Waktu tercatat</dt><dd>2024-02-29 12:50 +07:00</dd></div><div><dt>UTC</dt><dd>2024-02-29 05:50:00</dd></div><div><dt>Pilar hari</dt><dd><strong>癸亥</strong></dd></div><div><dt>Pilar jam</dt><dd><strong>戊午</strong></dd></div><div><dt>Waktu BaZi</dt><dd>2024-02-29 12:44:55</dd></div><div><dt>Cabang Istana Kehidupan</dt><dd>申</dd></div><div><dt>Asenden</dt><dd>81.0185°</dd></div><div><dt>Midheaven</dt><dd>352.2578°</dd></div><div class="rule"><dt>Aturan cabang hari dan jam</dt><dd>day-hour-no-link</dd></div></dl></div></div><div><noscript><p>B · WIB</p></noscript><div class="caseGrid"><svg aria-hidden="true" class="dial" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="113" stroke="#87a99e" opacity=".5"/><circle cx="120" cy="120" r="80" stroke="#87a99e" opacity=".25"/><path d="M120 17V27" transform="rotate(0 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(3.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(7.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(11.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(15 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(18.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(22.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(26.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(30 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(33.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(37.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(41.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(45 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(48.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(52.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(56.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(60 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(63.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(67.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(71.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(75 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(78.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(82.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(86.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(90 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(93.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(97.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(101.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(105 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(108.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(112.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(116.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(120 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(123.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(127.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(131.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(135 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(138.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(142.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(146.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(150 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(153.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(157.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(161.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(165 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(168.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(172.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(176.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(180 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(183.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(187.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(191.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(195 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(198.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(202.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(206.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(210 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(213.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(217.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(221.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(225 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(228.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(232.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(236.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(240 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(243.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(247.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(251.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(255 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(258.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(262.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(266.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(270 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(273.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(277.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(281.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(285 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(288.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(292.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(296.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(300 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(303.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(307.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(311.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(315 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(318.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(322.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(326.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(330 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(333.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(337.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(341.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(345 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(348.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(352.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(356.25 120 120)" stroke="#72988b" /><g transform="rotate(192.5 120 120)"><circle cx="120" cy="22" r="7" fill="#f3c47b"/><path d="M120 31V55" stroke="#f3c47b" stroke-width="2"/><path d="M116 48L120 55L124 48" fill="#f3c47b"/></g><g text-anchor="middle" fill="#dfede6"><text x="120" y="82" letter-spacing="2.5" font-size="13">BAZI</text><text x="120" y="131" class="dialText" font-family="Georgia,serif" font-size="41" fill="#ffe5b3">12:50</text><text x="120" y="159" font-size="14">2024-02-29</text></g></svg><dl><div><dt>Waktu tercatat</dt><dd>2024-02-29 12:50 +07:00</dd></div><div><dt>UTC</dt><dd>2024-02-29 05:50:00</dd></div><div><dt>Pilar hari</dt><dd><strong>癸亥</strong></dd></div><div><dt>Pilar jam</dt><dd><strong>戊午</strong></dd></div><div><dt>Waktu BaZi</dt><dd>2024-02-29 12:50:00</dd></div><div><dt>Cabang Istana Kehidupan</dt><dd>申</dd></div><div><dt>Asenden</dt><dd>84.8172°</dd></div><div><dt>Midheaven</dt><dd>356.7789°</dd></div><div class="rule"><dt>Aturan cabang hari dan jam</dt><dd>day-hour-no-link</dd></div></dl></div></div><div><noscript><p>B · Matahari</p></noscript><div class="caseGrid"><svg aria-hidden="true" class="dial" viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="113" stroke="#87a99e" opacity=".5"/><circle cx="120" cy="120" r="80" stroke="#87a99e" opacity=".25"/><path d="M120 17V27" transform="rotate(0 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(3.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(7.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(11.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(15 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(18.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(22.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(26.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(30 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(33.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(37.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(41.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(45 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(48.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(52.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(56.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(60 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(63.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(67.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(71.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(75 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(78.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(82.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(86.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(90 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(93.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(97.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(101.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(105 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(108.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(112.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(116.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(120 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(123.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(127.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(131.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(135 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(138.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(142.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(146.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(150 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(153.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(157.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(161.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(165 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(168.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(172.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(176.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(180 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(183.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(187.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(191.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(195 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(198.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(202.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(206.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(210 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(213.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(217.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(221.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(225 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(228.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(232.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(236.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(240 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(243.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(247.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(251.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(255 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(258.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(262.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(266.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(270 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(273.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(277.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(281.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(285 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(288.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(292.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(296.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(300 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(303.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(307.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(311.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(315 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(318.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(322.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(326.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(330 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(333.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(337.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(341.25 120 120)" stroke="#72988b" /><path d="M120 17V27" transform="rotate(345 120 120)" stroke="#f3dda4" /><path d="M120 17V21" transform="rotate(348.75 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(352.5 120 120)" stroke="#72988b" /><path d="M120 17V21" transform="rotate(356.25 120 120)" stroke="#72988b" /><g transform="rotate(195.25 120 120)"><circle cx="120" cy="22" r="7" fill="#f3c47b"/><path d="M120 31V55" stroke="#f3c47b" stroke-width="2"/><path d="M116 48L120 55L124 48" fill="#f3c47b"/></g><g text-anchor="middle" fill="#dfede6"><text x="120" y="82" letter-spacing="2.5" font-size="13">BAZI</text><text x="120" y="131" class="dialText" font-family="Georgia,serif" font-size="41" fill="#ffe5b3">13:01</text><text x="120" y="159" font-size="14">2024-02-29</text></g></svg><dl><div><dt>Waktu tercatat</dt><dd>2024-02-29 12:50 +07:00</dd></div><div><dt>UTC</dt><dd>2024-02-29 05:50:00</dd></div><div><dt>Pilar hari</dt><dd><strong>癸亥</strong></dd></div><div><dt>Pilar jam</dt><dd><strong>己未</strong></dd></div><div><dt>Waktu BaZi</dt><dd>2024-02-29 13:01:32</dd></div><div><dt>Cabang Istana Kehidupan</dt><dd>未</dd></div><div><dt>Asenden</dt><dd>84.8172°</dd></div><div><dt>Midheaven</dt><dd>356.7789°</dd></div><div class="rule"><dt>Aturan cabang hari dan jam</dt><dd>day-hour-no-link</dd></div></dl></div></div></div>
+<div class="ledger"><span>FatePal Chart Lab · 1.5.0</span><a href="https://prcrecluse.github.io/fatepal/id/guides/example.json" download="FatePal-id-2024-02-29.json">Hasil ↓ JSON</a></div></section>
+<div class="body" data-copy="Salin kode" data-done="Tersalin" data-failed="Pilih dan salin secara manual"><article><p>Untuk contoh di Jakarta ini, <strong>ya</strong>. Di titik kedua yang lebih ke timur, jawabannya bergantung pada pilihan waktu. Jika memakai jam dinding, keduanya masih masuk jam Kuda (午). Setelah koreksi waktu Matahari sejati, jam di titik kedua sudah melewati pukul 13.00 dan masuk jam Kambing (未).</p>
+<p>FatePal Chart Lab membantu Anda membandingkan <strong>BaZi (Empat Pilar), Zi Wei Dou Shu, dan astrologi Barat</strong>. Kita memakai dua koordinat dari <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/places/id.md">contoh pergeseran bujur di Jakarta</a> dan menguji waktu yang lebih dekat ke batas pergantian pilar jam.</p>
+<h3>Tetapkan dulu waktunya</h3>
+<p>Contoh ini memakai tanggal <strong>29 Februari 2024</strong>. Titik A berada di Jakarta, 6,2088° LS dan 106,8456° BT. Titik B merupakan titik rekaan di lintang yang sama, pada 111° BT. Kita sengaja memakai WIB (UTC+07:00) di kedua titik untuk menguji pengaruh bujur. Program tidak mencari zona waktu dari koordinat.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Titik</th><th scope="col">Waktu pada jam dinding</th><th scope="col">Waktu Matahari untuk BaZi</th><th scope="col">Pilar jam sebelum → sesudah</th><th scope="col">Cabang Istana Kehidupan sebelum → sesudah</th></tr></thead><tbody><tr><td data-label="Titik"><span>A · 106,8456° BT</span></td><td data-label="Waktu pada jam dinding"><span>12.50.00</span></td><td data-label="Waktu Matahari untuk BaZi"><span>12.44.55</span></td><td data-label="Pilar jam sebelum → sesudah"><span>戊午 → 戊午</span></td><td data-label="Cabang Istana Kehidupan sebelum → sesudah"><span>申 → 申</span></td></tr><tr><td data-label="Titik"><span>B · 111° BT</span></td><td data-label="Waktu pada jam dinding"><span>12.50.00</span></td><td data-label="Waktu Matahari untuk BaZi"><span>13.01.32</span></td><td data-label="Pilar jam sebelum → sesudah"><span>戊午 → 己未</span></td><td data-label="Cabang Istana Kehidupan sebelum → sesudah"><span>申 → 未</span></td></tr></tbody></table></div><p>Di A, waktu hasil koreksi mundur <strong>5 menit 5 detik</strong>. Di B, waktunya maju <strong>11 menit 32 detik</strong>. Jadi, periksalah jam hasil koreksi sebelum menyimpulkan bahwa pilar jam akan berganti. Tiga pilar pertama, yaitu tahun, bulan, dan hari, tetap <strong>甲辰 丙寅 癸亥</strong>.</p>
+<h2>Uji satu pengaturan pada setiap titik</h2>
+<p>Gunakan Node.js 20 atau lebih baru dengan data zona waktu ICU dan npm. Ikuti <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run">petunjuk pemasangan</a>, lalu jalankan seluruh blok ini di Bash dari direktori utama proyek. Lintang selatan ditulis dengan tanda minus. Gunakan titik desimal di dalam kode.</p>
+<pre tabindex="0"><code class="language-bash">node --input-type=module &lt;&lt;&#39;JS&#39;
+import { resolveZone, compare } from &#39;./src/index.mjs&#39;
+
+const waktu = { date: &#39;2024-02-29&#39;, time: &#39;12:50&#39; }
+const zona = resolveZone(waktu, &#39;Asia/Jakarta&#39;)
+if (zona.status !== &#39;unique&#39;) throw new Error(zona.status)
+const offset = zona.candidates[0].chartOffset
+
+const hasil = [106.8456, 111].map(longitude =&gt; {
+  const awal = { ...waktu, offset, longitude, latitude: -6.2088,
+    gender: &#39;female&#39;, midnight: true, solar: false }
+  const { changedInputs, left, right } = compare(awal, { ...awal, solar: true })
+  return { longitude, changedInputs, left, right }
+})
+console.log(JSON.stringify({ zona, hasil }, null, 2))
+JS
+</code></pre>
+<ol>
+<li>Baca <code>zona.candidates[0]</code>. Nilai <code>utc</code> adalah <code>2024-02-29T05:50:00Z</code> dan <code>chartOffset</code> bernilai 7. Di kedua titik, hari berganti pada tengah malam (<code>midnight: true</code>). Nilai <code>female</code> dipertahankan untuk aturan perhitungan siklus keberuntungan.</li>
+<li>Buka <code>hasil[0]</code> untuk A atau <code>hasil[1]</code> untuk B. Di masing-masing titik, <code>changedInputs</code> hanya berisi <code>solar</code>. Bandingkan <code>left.baziClock</code> dengan <code>right.baziClock</code>, lalu lihat <code>hour</code>. Masukkan waktu asli sekali saja agar koreksinya tidak diterapkan dua kali.</li>
+<li>Untuk Zi Wei Dou Shu, periksa <code>ziweiClock</code> dan <code>lifeBranch</code>. Di B, cabang Istana Kehidupan berubah dari 申 ke 未. Cabang Istana Tubuh (<code>bodyBranch</code>) berpindah dari 申 ke 酉.</li>
+</ol>
+<h2>Mengapa posisi Midheaven tetap sama saat koreksi diaktifkan?</h2>
+<p><a href="https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs">Perhitungan astrologi Barat</a> memakai waktu asli beserta selisihnya terhadap UTC dan koordinat. Di setiap titik, <code>instant</code> tetap sama saat <code>solar</code> diaktifkan. Nilai <code>midheaven</code> juga tetap, yaitu <strong>352,2578° di A</strong> dan <strong>356,7789° di B</strong>. Untuk melihat pengaruh bujur saja, bandingkan <code>hasil[0].left</code> dengan <code>hasil[1].left</code>. Dengan cara ini, koreksi waktu Matahari sama-sama dinonaktifkan.</p>
+<p><a href="https://prcrecluse.github.io/fatepal/#case=FPX-025&amp;lang=en">Coba koreksi waktu pada contoh FPX-025</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-025">Perincian koreksi</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/api.md#reproduce-a-chart">Format masukan</a></p>
+<h2>Versi, privasi, dan lisensi</h2>
+<p>Perhitungan ini memakai FatePal Chart Lab <strong>1.5.0</strong>. Antarmuka tersedia dalam bahasa Inggris serta bahasa Mandarin dengan aksara sederhana atau tradisional. Setelah paket terpasang, kode di atas dapat dijalankan tanpa koneksi internet. Gunakan data rekaan saat meminta bantuan. Tanggal lahir dan koordinat pribadi bisa tersimpan di riwayat terminal atau ikut tersalin ke laporan. Contoh ini menguji cara kerja perangkat lunak dan tidak membuktikan ketepatan ramalan.</p>
+<p>Kontributor FatePal menyusun perbandingan ini dengan mesin hitung dan aturan penafsiran dari OpenFate. Kode menggunakan <a href="https://github.com/PRCrecluse/fatepal/blob/main/LICENSE">lisensi MIT</a>. <a href="https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt">Data Chart Pairs</a>, katalog aturan, dan teks penafsiran yang diadaptasi menggunakan <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Saat membagikannya kembali, cantumkan <a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">kredit dan sumber</a>, lisensi, serta perubahan yang Anda buat.</p>
+</article><aside><h2>Contoh wilayah lain</h2><nav><a lang="ja" href="https://prcrecluse.github.io/fatepal/ja/guides/">日本語 <span>札幌</span></a><a lang="ko" href="https://prcrecluse.github.io/fatepal/ko/guides/">한국어 <span>부산</span></a><a lang="vi" href="https://prcrecluse.github.io/fatepal/vi/guides/">Tiếng Việt <span>TP.HCM</span></a><a lang="de" href="https://prcrecluse.github.io/fatepal/de/guides/">Deutsch <span>Berlin</span></a><a lang="pt-BR" href="https://prcrecluse.github.io/fatepal/pt-br/guides/">Português (Brasil) <span>Cuiabá</span></a><a lang="es" href="https://prcrecluse.github.io/fatepal/es/guides/">Español <span>Las Palmas</span></a><a lang="fr" href="https://prcrecluse.github.io/fatepal/fr/guides/">Français <span>Brest</span></a><a lang="it" href="https://prcrecluse.github.io/fatepal/it/guides/">Italiano <span>Napoli</span></a></nav></aside></div></main>
+<footer><div><a href="https://github.com/PRCrecluse/fatepal/blob/main/README.id.md">Sumber artikel</a>　·　<a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">MIT / CC BY 4.0</a></div><a href="https://fatepal.ai/en/developers/examples" lang="en">FatePal.ai · Developer examples ↗</a></footer>
+<script id="records" type="application/json">{"url":"https://prcrecluse.github.io/fatepal/id/guides/","version":"1.5.0","source":"https://github.com/PRCrecluse/fatepal/blob/main/README.id.md","license":"https://creativecommons.org/licenses/by/4.0/","attribution":"https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md","language":"id","name":"Jakarta","zone":"Asia/Jakarta","date":"2024-02-29","rows":[{"label":"A · WIB","local":"2024-02-29T12:50","status":"unique","offset":"+07:00","instant":"2024-02-29T05:50:00.000Z","baziClock":"2024-02-29T12:50:00","ziweiClock":"2024-02-29T12:50:00","day":"癸亥","hour":"戊午","ziweiDate":"2024-02-29","lifeBranch":"申","ascendant":81.0185,"ascendantSign":"Gemini","midheaven":352.2578,"rule":"day-hour-no-link","input":{"date":"2024-02-29","gender":"female","time":"12:50","offset":7,"longitude":106.8456,"latitude":-6.2088,"solar":false,"midnight":true}},{"label":"A · Matahari","local":"2024-02-29T12:50","status":"unique","offset":"+07:00","instant":"2024-02-29T05:50:00.000Z","baziClock":"2024-02-29T12:44:55","ziweiClock":"2024-02-29T12:44:55","day":"癸亥","hour":"戊午","ziweiDate":"2024-02-29","lifeBranch":"申","ascendant":81.0185,"ascendantSign":"Gemini","midheaven":352.2578,"rule":"day-hour-no-link","input":{"date":"2024-02-29","gender":"female","time":"12:50","offset":7,"longitude":106.8456,"latitude":-6.2088,"solar":true,"midnight":true}},{"label":"B · WIB","local":"2024-02-29T12:50","status":"unique","offset":"+07:00","instant":"2024-02-29T05:50:00.000Z","baziClock":"2024-02-29T12:50:00","ziweiClock":"2024-02-29T12:50:00","day":"癸亥","hour":"戊午","ziweiDate":"2024-02-29","lifeBranch":"申","ascendant":84.8172,"ascendantSign":"Gemini","midheaven":356.7789,"rule":"day-hour-no-link","input":{"date":"2024-02-29","gender":"female","time":"12:50","offset":7,"longitude":111,"latitude":-6.2088,"solar":false,"midnight":true}},{"label":"B · Matahari","local":"2024-02-29T12:50","status":"unique","offset":"+07:00","instant":"2024-02-29T05:50:00.000Z","baziClock":"2024-02-29T13:01:32","ziweiClock":"2024-02-29T13:01:32","day":"癸亥","hour":"己未","ziweiDate":"2024-02-29","lifeBranch":"未","ascendant":84.8172,"ascendantSign":"Gemini","midheaven":356.7789,"rule":"day-hour-no-link","input":{"date":"2024-02-29","gender":"female","time":"12:50","offset":7,"longitude":111,"latitude":-6.2088,"solar":true,"midnight":true}}]}</script><script type="module">// Progressive enhancement. No birth data is sent to a server or read from the address bar.
+const settings = document.getElementById('choices')
+const rows = Array.from(document.querySelectorAll('#panels > div'))
+const buttons = Array.from(settings.querySelectorAll('input'))
+function show(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= rows.length) index = 0
+  buttons[index].checked = true
+  rows.forEach((box, i) => {
+    box.hidden = i !== index
+  })
+}
+function fromUrl() {
+  const id = /^#step-([1-4])$/.exec(location.hash)
+  show(id ? Number(id[1]) - 1 : 0)
+}
+settings.addEventListener('change', (event) => {
+  const selected = buttons.indexOf(event.target)
+  if (selected === -1) return
+  show(selected)
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    history.replaceState(null, '', '#step-' + (selected + 1))
+  }
+})
+addEventListener('hashchange', fromUrl)
+fromUrl()
+settings.hidden = false
+const words = document.querySelector('.body').dataset
+for (const block of document.querySelectorAll('article pre')) {
+  const code = block.querySelector('code')
+  const toolbar = document.createElement('div')
+  toolbar.className = 'codebar'
+  const tag = document.createElement('span')
+  tag.textContent = code.className.replace('language-', '') || 'CLI'
+  const copy = document.createElement('button')
+  copy.type = 'button'
+  copy.textContent = words.copy
+  copy.setAttribute('aria-live', 'polite')
+  let timer
+  copy.addEventListener('click', async () => {
+    clearTimeout(timer)
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      copy.textContent = words.done
+    } catch {
+      const selection = window.getSelection()
+      const range = document.createRange()
+      range.selectNodeContents(code)
+      selection.removeAllRanges()
+      selection.addRange(range)
+      copy.textContent = words.failed
+    }
+    timer = setTimeout(() => {
+      copy.textContent = words.copy
+    }, 3500)
+  })
+  toolbar.append(tag, copy)
+  block.before(toolbar)
+}
+
+// Keep the public JSON link usable without JavaScript. Saved HTML files can
+// also export the complete calculation records with no network connection.
+const ledger = document.querySelector('.ledger a')
+ledger.addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  const records = JSON.parse(document.getElementById('records').textContent)
+  const blob = new Blob([JSON.stringify(records, null, 2) + '\n'], { type: 'application/json' })
+  const local = document.createElement('a')
+  local.href = URL.createObjectURL(blob)
+  local.download = ledger.download
+  event.preventDefault()
+  local.click()
+  setTimeout(() => URL.revokeObjectURL(local.href), 15000)
+})
+</script></body></html>
