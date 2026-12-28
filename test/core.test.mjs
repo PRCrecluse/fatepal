@@ -83,7 +83,10 @@ test('the natal chart and reference palace table agree for every palace', () => 
   for (const p of palaces) {
     const ref = directions(p.name)
     assert.equal(short(ref.opposite), short(palaces[p.opposite].name))
-    assert.deepEqual(ref.trines.map(short).sort(), p.trines.map((i) => short(palaces[i].name)).sort())
+    assert.deepEqual(
+      ref.trines.map(short).sort(),
+      p.trines.map((i) => short(palaces[i].name)).sort(),
+    )
   }
 })
 test('all 336 chart inputs resolve every chapter pointer and every rule', () => {
@@ -118,7 +121,7 @@ test('CLI reads stdin and reports invalid operations', () => {
   assert.equal(run(['src/cli.mjs', 'chart', '-'], '{}').status, 1)
   assert.equal(run(['src/cli.mjs', 'rule', 'bazi', 'hurting']).status, 0)
 })
-test('MCP handles listing, all four tools, errors and notifications', () => {
+test('MCP handles listing, the original four tools, errors and notifications', () => {
   const text = readFileSync('examples/mcp.jsonl', 'utf8')
   const extra = [
     { id: 7, method: 'tools/call', params: { name: 'find_cases', arguments: { topic: 'none' } } },
@@ -130,7 +133,7 @@ test('MCP handles listing, all four tools, errors and notifications', () => {
   assert.equal(out.status, 0)
   const r = out.stdout.trim().split('\n').map(JSON.parse)
   assert.equal(r.length, 8)
-  assert.equal(r[1].result.tools.length, 4)
+  assert.equal(r[1].result.tools.length, 6)
   assert.equal(r[2].result.structuredContent.cases.length, 24)
   assert.equal(r[3].result.structuredContent.left.day, '癸亥')
   assert.equal(r[4].result.structuredContent.result.id, 'hurting')

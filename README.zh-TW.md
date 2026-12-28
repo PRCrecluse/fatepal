@@ -41,6 +41,14 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 `npm test` 檢查盤面、章節依據與 MCP。`npm run verify` 重新計算並比對結果。`npm run build` 會產生可單獨開啟的 `dist/index.html`。
 
+## 在 AI 用戶端使用本機排盤工具
+
+[下載 MCP 擴充套件 1.1.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/fatepal-chart-lab-1.1.0.mcpb) · [檔案校驗值](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/SHA256SUMS) · [設定與範例](docs/agents.md)
+
+若用戶端支援未簽署的 Node 擴充套件，可直接匯入 .mcpb 檔。安裝原始碼所需的套件後，也能以 `node src/mcp.mjs` 啟動。6 個唯讀工具只接受範例編號、選項和規則代碼，無須提供個人出生資料。
+
+可以問「校正真太陽時後，24 組中有幾組的時柱改變？請列出編號，並說明 FPX-025。」以 `summarize_changes` 查詢 `solar` 和 `hour`，會得到 14 組。再用 `compare_case` 可核對 01:04 如何校正為 00:31:26，時柱從癸丑變成壬子。[查看這組範例](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-025-note)
+
 ## 資料與授權
 
 範例全為合成資料，僅用來檢查演算法。命理解讀供文化研究與自我觀察。請勿在公開討論區貼出真實出生資料。

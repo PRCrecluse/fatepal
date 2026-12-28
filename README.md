@@ -61,6 +61,14 @@ The **168 synthetic pairs** span seven controlled comparisons. None are user rec
 - `npm run verify` recomputes all pairs and compares them to the published data and indexes.
 - [How to contribute](CONTRIBUTING.md) explains how to report a difference without sharing a real birth record.
 
+## How can an AI client check the calculation?
+
+[Download the local MCP extension](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/fatepal-chart-lab-1.1.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.1.0/SHA256SUMS) · [Client setup and examples](docs/agents.md) · [Agent skill](skills/fatepal/SKILL.md)
+
+**FatePal Chart Lab MCP 1.1.0** includes six read-only tools and 216 synthetic records. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
+
+Ask which quarter-hour shifts change the rising sign. `summarize_changes` gives the five IDs. `compare_case` explains [why FPX-099 crosses 270°](https://prcrecluse.github.io/fatepal/data/#FPX-099-note). For a different kind of problem, `input_check_case` shows [why an empty month can coexist with a day–hour error](https://prcrecluse.github.io/fatepal/data/four-pillars/#FP-044-note). The result links to the case in three languages.
+
 ## Related FatePal tools
 
 Use the [developer kit](https://github.com/PRCrecluse/fatepal-devkit) for 48 transcription fixtures. [Check a Four Pillars string](https://github.com/PRCrecluse/fatepal-bazi-check), [resolve a local time](https://github.com/PRCrecluse/fatepal-civil-time) or [trace the four related Zi Wei palaces](https://github.com/PRCrecluse/fatepal-ziwei-palaces). The [input-checking MCP server](https://github.com/PRCrecluse/fatepal-mcp) also supports [BodyGraph connectivity](https://github.com/PRCrecluse/fatepal-bodygraph).

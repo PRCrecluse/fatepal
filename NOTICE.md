@@ -6,7 +6,7 @@ FatePal contributors, 2026. The comparison design, paired inputs, field diff, of
 
 The 48 [Four Pillars Checks](data/checks/README.md) come from [FatePal DevKit 1.0.0](https://github.com/PRCrecluse/fatepal-devkit/blob/v1.0.0/dataset/README.md). The original JSON Lines and Python verifier, and the added Parquet export, use the included [MIT license](data/checks/LICENSE).
 
-When reusing the published data, credit “FatePal contributors, [FatePal Chart Pairs 1.0.0](https://github.com/PRCrecluse/fatepal/tree/v1.0.0/data), generated using OpenFate engines, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)” and state any changes. Include the source of the underlying readings when redistributing them.
+When reusing the published data, credit “FatePal contributors, [FatePal Chart Pairs 1.0.0](https://prcrecluse.github.io/fatepal/data/), generated using OpenFate engines, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)” and state any changes. Include the source of the underlying readings when redistributing them.
 
 ## Calculation engines and readings
 
@@ -24,6 +24,8 @@ The Zi Wei and Western JavaScript sources, notices and the bundled iztro distrib
 
 - [Civil time resolver](https://github.com/PRCrecluse/fatepal-civil-time/tree/7ff507ba32012f0e1435f2e2278cf1589c5df5ad) and [palace directions](https://github.com/PRCrecluse/fatepal-ziwei-palaces/tree/52bf699547de714d26e63a994bed6f42f8cc0c74) are vendored verbatim under [MIT](vendor/fatepal/LICENSE). The browser build supplies a null time-zone database version when Node's process object is unavailable.
 - [FatePal MCP](https://github.com/PRCrecluse/fatepal-mcp/tree/3b5c49b9f506cf33d857c3ef22fdafae32c9d592) supplies the original stdio message handling. This edition replaces the tools and adds per-field validation for the synthetic case explorer.
+
+The [MCP extension](extension/README.md) has its own version. Version 1.1.0 adds offline dataset resources, grouped field counts, Four Pillars test results and links to each published example. The underlying chart algorithms, version 1.0.0 data and credit requirements remain unchanged.
 
 ## Integrity
 

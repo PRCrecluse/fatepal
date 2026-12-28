@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "fatepal-chart-lab",
+  "display_name": "FatePal Chart Lab",
+  "version": "1.1.0",
+  "description": "Compare BaZi, Zi Wei Dou Shu and Western astrology fixtures and inspect Four Pillars transcription checks locally.",
+  "long_description": "Six read-only tools compare 168 synthetic pairs, trace Chinese reading evidence, summarize field changes and explain 48 input checks. Each record links to English, simplified Chinese and traditional Chinese sources. No API key or personal birth record is required.",
+  "author": { "name": "FatePal contributors", "url": "https://fatepal.ai/" },
+  "repository": { "type": "git", "url": "https://github.com/PRCrecluse/fatepal.git" },
+  "homepage": "https://prcrecluse.github.io/fatepal/",
+  "documentation": "https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.mjs"]
+    }
+  },
+  "tools": [
+    {
+      "name": "find_cases",
+      "description": "List synthetic pairs for a clock or location experiment."
+    },
+    { "name": "compare_case", "description": "Recompute the pair with the selected ID." },
+    { "name": "explain_pattern", "description": "Inspect the checks behind one rule." },
+    {
+      "name": "chapter_evidence",
+      "description": "Trace a Chinese chapter back to its chart fields."
+    },
+    { "name": "summarize_changes", "description": "Which IDs change a selected field in a group?" },
+    {
+      "name": "input_check_case",
+      "description": "Inspect a Four Pillars input, expected checks and skipped fields."
+    }
+  ],
+  "keywords": [
+    "BaZi",
+    "Four Pillars",
+    "Zi Wei Dou Shu",
+    "Western astrology",
+    "time zones",
+    "synthetic data"
+  ],
+  "compatibility": { "runtimes": { "node": ">=20" } },
+  "license": "MIT AND CC-BY-4.0"
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## MCP extension 1.1.0 · 2026-12-28
+
+- Added a self-contained [MCP bundle](extension/README.md), two more local tools and four JSON resources.
+- Added record templates and public links for 168 chart pairs and 48 input checks. A field count covers one group of 24 pairs.
+- Published English, simplified Chinese and traditional Chinese [data guides](docs/data-pages.md) with matching Parquet exports.
+- The browser, chart engines and underlying data retain their 1.0.0 release. The original stdio examples still work.
+
 ## 1.0.0 · 2026-12-28
 
 First public release of the FatePal chart comparison project. The existing [FatePal developer kit](https://github.com/PRCrecluse/fatepal-devkit) and its transcription test cases retain independent versions.

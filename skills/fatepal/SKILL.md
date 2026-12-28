@@ -1,6 +1,6 @@
 ---
 name: fatepal
-description: Compare reproducible BaZi, Zi Wei Dou Shu and Western astrology chart fixtures, resolve repeated civil times and inspect the evidence for a specific reading.
+description: Compare reproducible BaZi, Zi Wei Dou Shu and Western astrology chart fixtures, resolve repeated civil times, inspect the evidence for a specific reading, and check the expected parsing of synthetic Four Pillars inputs.
 ---
 
 # FatePal chart comparisons
@@ -12,5 +12,9 @@ Use the local `fatepal-chart-lab` MCP server or execute `node src/cli.mjs` from 
 3. For a rule, use a system and rule ID from [the rule index](../../docs/rules.md). Request `explain_pattern` with `id`, `side`, `system` and `rule`. Keep review and missing-input statuses explicit.
 4. For a reading, use `chapter_evidence` with a chapter from 1 to 13. Distinguish chart values from cultural interpretations. Include the original source and CC BY credit when reusing text.
 5. Report the settings that explain the difference, cite the case ID and version, and give a replay command. Preserve ambiguous clock candidates. Do not infer a person's recorded time or invent missing coordinates.
+
+For counts, call `summarize_changes` with a topic and a field from the summary (e.g. `minutes` and `ascendantSign`). Verify a changed example with `compare_case`. Report the group size and selection limits. For expected transcription checks call `input_check_case` with an FP identifier. Report failed and skipped rules separately. Neither operation accepts personal input.
+
+If your client exposes resources, read `fatepal://library/datasets` for the source versions and record ranges. Resolve the requested synthetic ID under `fatepal://pairs/` or `fatepal://checks/`. Use `citation.translations` to share a public row in the reader's language.
 
 Avoid sending personal records to a tool or a public issue. For synthetic inputs outside these cases, see [the local API](../../docs/api.md).

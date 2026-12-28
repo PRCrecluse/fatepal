@@ -3,6 +3,16 @@
 import { createInterface } from 'node:readline'
 import { chart, compare, evidence, version, project } from './index.mjs'
 import { cases, topics } from './cases.mjs'
+import {
+  serverVersion,
+  citation,
+  fields,
+  summarize,
+  inputCheck,
+  resources,
+  resourceTemplates,
+  resource,
+} from './library.mjs'
 const versions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const tools = []
 const handlers = new Map()
@@ -44,6 +54,7 @@ const cite = (c) => ({
   repo: project + '/tree/v' + version,
   replay: 'node src/cli.mjs case ' + c.id,
   guide: c.guide,
+  citation: citation(c.id),
 })
 register(
   'find_cases',
@@ -57,6 +68,7 @@ register(
       version,
       topic,
       guide: subset[0].guide,
+      data: 'https://prcrecluse.github.io/fatepal/data/#records',
       cases: subset.map(({ id, a, zone }) => ({ id, local: a.date + 'T' + a.time, zone })),
     }
   },
@@ -84,7 +96,13 @@ register(
       report = chart(c[args.side])
     const result = report.systems[args.system].patterns.find((x) => x.id === args.rule)
     if (!result) throw Error('Unknown rule. See docs/rules.md or run node src/cli.mjs rules.')
-    return { ...cite(c), side: args.side, system: args.system, result, attribution: report.attribution }
+    return {
+      ...cite(c),
+      side: args.side,
+      system: args.system,
+      result,
+      attribution: report.attribution,
+    }
   },
 )
 register(
@@ -110,6 +128,24 @@ register(
       attribution: report.attribution,
     }
   },
+)
+register(
+  'summarize_changes',
+  'Count which pairs change one chart field in a 24-pair group. Returns the changed and unchanged IDs, a sample link and limits on interpretation.',
+  { topic: pick(topics.map((t) => t[0])), field: pick(fields) },
+  ({ topic, field }) => summarize(topic, field),
+)
+register(
+  'input_check_case',
+  'Inspect an expected Four Pillars transcription test. Preserves empty columns, distinguishes failed and skipped rules and cites the public example.',
+  {
+    id: {
+      type: 'string',
+      pattern: '^FP-[0-9]{3}$',
+      description: 'One public fixture ID from FP-001 to FP-048.',
+    },
+  },
+  ({ id }) => inputCheck(id),
 )
 function valid(spec, v) {
   if (spec.enum) return spec.enum.includes(v)
@@ -138,7 +174,8 @@ function handle(line) {
     return problem(null, -32600, 'Invalid Request')
   const { method, id, params = {} } = req
   if (id === undefined) return
-  if (typeof id !== 'string' && !Number.isSafeInteger(id)) return problem(null, -32600, 'Invalid id')
+  if (typeof id !== 'string' && !Number.isSafeInteger(id))
+    return problem(null, -32600, 'Invalid id')
   const respond = (result) => emit({ jsonrpc: '2.0', id, result })
   if (!object(params)) return problem(id, -32602, 'Invalid params')
   if (method === 'ping') return respond({})
@@ -147,12 +184,27 @@ function handle(line) {
       return problem(id, -32602, 'protocolVersion required')
     started = true
     return respond({
-      protocolVersion: versions.includes(params.protocolVersion) ? params.protocolVersion : versions[0],
-      serverInfo: { name: 'fatepal-chart-lab', version: '1.0.0' },
-      capabilities: { tools: { listChanged: false } },
+      protocolVersion: versions.includes(params.protocolVersion)
+        ? params.protocolVersion
+        : versions[0],
+      serverInfo: { name: 'fatepal-chart-lab', version: serverVersion },
+      capabilities: {
+        tools: { listChanged: false },
+        resources: { subscribe: false, listChanged: false },
+      },
     })
   }
   if (!started) return problem(id, -32002, 'Initialize first')
+  if (method === 'resources/list') return respond({ resources })
+  if (method === 'resources/templates/list') return respond({ resourceTemplates })
+  if (method === 'resources/read') {
+    if (typeof params.uri !== 'string') return problem(id, -32602, 'Expected a resource URI')
+    const data = resource(params.uri)
+    if (!data) return problem(id, -32002, 'Resource not found')
+    return respond({
+      contents: [{ uri: params.uri, mimeType: 'application/json', text: JSON.stringify(data) }],
+    })
+  }
   if (method === 'tools/list') return respond({ tools })
   if (method !== 'tools/call') return problem(id, -32601, 'Method not found')
   const { name, arguments: args } = params
@@ -173,4 +225,5 @@ function handle(line) {
     respond({ isError: true, content: [{ type: 'text', text: e.message }] })
   }
 }
-for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) handle(line)
+for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity }))
+  handle(line)
