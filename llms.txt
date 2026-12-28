@@ -7,6 +7,9 @@
 - [Seven worked pairs](https://prcrecluse.github.io/fatepal/#examples)
 - [Full source, CLI and offline app](https://github.com/PRCrecluse/fatepal)
 - [FatePal developer guide](https://fatepal.ai/en/developers.md)
+- [English reading guide with exact field paths](https://github.com/PRCrecluse/fatepal/blob/main/docs/english.md)
+- [Read all 39 chapters for FPX-001 A as Markdown](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-FPX-001-A.md)
+- [Life palace and its opposite](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life)
 - [Local MCP tools](https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md)
 - [Worked examples in Chinese](https://github.com/PRCrecluse/fatepal/blob/main/README.zh-CN.md)
 
