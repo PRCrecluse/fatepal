@@ -1,0 +1,1216 @@
+{
+  "version": "1.0.0",
+  "total": {
+    "examples": 17,
+    "labels": 3320,
+    "skipped": 1551,
+    "repeated": 72,
+    "observations": 1841,
+    "unsupported": 0,
+    "segments": 71,
+    "clockWarnings": 73,
+    "boundaryWarnings": 5,
+    "termWarnings": 84
+  },
+  "examples": [
+    {
+      "id": "FPW-001",
+      "input": {
+        "date": "2024-02-29",
+        "from": "22:45",
+        "to": "23:15",
+        "zone": "Asia/Shanghai",
+        "longitude": 120,
+        "latitude": 30.25,
+        "gender": "female",
+        "solar": false,
+        "midnight": false
+      },
+      "quality": "compared",
+      "wallMinutes": 31,
+      "observations": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "stableFields": 6,
+      "stableChapters": {
+        "reading": 10,
+        "english": 0,
+        "evidence": 10,
+        "englishEvidence": 0
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 2,
+      "values": {
+        "year": [
+          "甲辰"
+        ],
+        "month": [
+          "丙寅"
+        ],
+        "day": [
+          "癸亥",
+          "甲子"
+        ],
+        "hour": [
+          "癸亥",
+          "甲子"
+        ],
+        "ziweiDate": [
+          "2024-02-29",
+          "2024-03-01"
+        ],
+        "lifeBranch": [
+          "卯",
+          "寅"
+        ],
+        "lifeStars": [
+          "—",
+          "紫微 · 天府"
+        ],
+        "bodyBranch": [
+          "丑",
+          "寅"
+        ],
+        "ascendantSign": [
+          "Scorpio"
+        ],
+        "mcSign": [
+          "Leo"
+        ],
+        "sunSign": [
+          "Pisces"
+        ],
+        "moonSign": [
+          "Scorpio"
+        ]
+      }
+    },
+    {
+      "id": "FPW-002",
+      "input": {
+        "date": "2024-02-29",
+        "from": "22:45",
+        "to": "23:15",
+        "zone": "Asia/Shanghai",
+        "longitude": 120,
+        "latitude": 30.25,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 31,
+      "observations": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "stableFields": 9,
+      "stableChapters": {
+        "reading": 10,
+        "english": 2,
+        "evidence": 10,
+        "englishEvidence": 0
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 2,
+      "values": {
+        "year": [
+          "甲辰"
+        ],
+        "month": [
+          "丙寅"
+        ],
+        "day": [
+          "癸亥"
+        ],
+        "hour": [
+          "癸亥",
+          "甲子"
+        ],
+        "ziweiDate": [
+          "2024-02-29"
+        ],
+        "lifeBranch": [
+          "卯",
+          "寅"
+        ],
+        "lifeStars": [
+          "—"
+        ],
+        "bodyBranch": [
+          "丑",
+          "寅"
+        ],
+        "ascendantSign": [
+          "Scorpio"
+        ],
+        "mcSign": [
+          "Leo"
+        ],
+        "sunSign": [
+          "Pisces"
+        ],
+        "moonSign": [
+          "Scorpio"
+        ]
+      }
+    },
+    {
+      "id": "FPW-003",
+      "input": {
+        "date": "2021-11-07",
+        "from": "01:20",
+        "to": "01:40",
+        "zone": "America/New_York",
+        "longitude": -74.006,
+        "latitude": 40.7128,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 21,
+      "observations": 42,
+      "skipped": 0,
+      "repeated": 21,
+      "stableFields": 11,
+      "stableChapters": {
+        "reading": 36,
+        "english": 26,
+        "evidence": 36,
+        "englishEvidence": 26
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 42,
+      "segments": 2,
+      "values": {
+        "year": [
+          "辛丑"
+        ],
+        "month": [
+          "戊戌"
+        ],
+        "day": [
+          "己未"
+        ],
+        "hour": [
+          "乙丑"
+        ],
+        "ziweiDate": [
+          "2021-11-07"
+        ],
+        "lifeBranch": [
+          "戌"
+        ],
+        "lifeStars": [
+          "武曲"
+        ],
+        "bodyBranch": [
+          "子"
+        ],
+        "ascendantSign": [
+          "Virgo"
+        ],
+        "mcSign": [
+          "Taurus",
+          "Gemini"
+        ],
+        "sunSign": [
+          "Scorpio"
+        ],
+        "moonSign": [
+          "Sagittarius"
+        ]
+      }
+    },
+    {
+      "id": "FPW-004",
+      "input": {
+        "date": "2021-11-07",
+        "from": "01:20",
+        "to": "01:40",
+        "zone": "America/New_York",
+        "longitude": -74.006,
+        "latitude": 40.7128,
+        "gender": "female",
+        "solar": true,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 21,
+      "observations": 42,
+      "skipped": 0,
+      "repeated": 21,
+      "stableFields": 7,
+      "stableChapters": {
+        "reading": 10,
+        "english": 2,
+        "evidence": 10,
+        "englishEvidence": 0
+      },
+      "clockWarnings": 42,
+      "boundaryWarnings": 0,
+      "termWarnings": 42,
+      "segments": 3,
+      "values": {
+        "year": [
+          "辛丑"
+        ],
+        "month": [
+          "戊戌"
+        ],
+        "day": [
+          "己未"
+        ],
+        "hour": [
+          "甲子",
+          "乙丑"
+        ],
+        "ziweiDate": [
+          "2021-11-07"
+        ],
+        "lifeBranch": [
+          "亥",
+          "戌"
+        ],
+        "lifeStars": [
+          "太陽",
+          "武曲"
+        ],
+        "bodyBranch": [
+          "亥",
+          "子"
+        ],
+        "ascendantSign": [
+          "Virgo"
+        ],
+        "mcSign": [
+          "Taurus",
+          "Gemini"
+        ],
+        "sunSign": [
+          "Scorpio"
+        ],
+        "moonSign": [
+          "Sagittarius"
+        ]
+      }
+    },
+    {
+      "id": "FPW-005",
+      "input": {
+        "date": "2021-03-14",
+        "from": "01:55",
+        "to": "03:05",
+        "zone": "America/New_York",
+        "longitude": -74.006,
+        "latitude": 40.7128,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 71,
+      "observations": 11,
+      "skipped": 60,
+      "repeated": 0,
+      "stableFields": 8,
+      "stableChapters": {
+        "reading": 1,
+        "english": 3,
+        "evidence": 0,
+        "englishEvidence": 0
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 3,
+      "values": {
+        "year": [
+          "辛丑"
+        ],
+        "month": [
+          "辛卯"
+        ],
+        "day": [
+          "辛酉"
+        ],
+        "hour": [
+          "己丑",
+          "庚寅"
+        ],
+        "ziweiDate": [
+          "2021-03-14"
+        ],
+        "lifeBranch": [
+          "寅",
+          "丑"
+        ],
+        "lifeStars": [
+          "—"
+        ],
+        "bodyBranch": [
+          "辰",
+          "巳"
+        ],
+        "ascendantSign": [
+          "Sagittarius",
+          "Capricorn"
+        ],
+        "mcSign": [
+          "Libra"
+        ],
+        "sunSign": [
+          "Pisces"
+        ],
+        "moonSign": [
+          "Aries"
+        ]
+      }
+    },
+    {
+      "id": "FPW-006",
+      "input": {
+        "date": "2021-03-14",
+        "from": "02:15",
+        "to": "02:20",
+        "zone": "America/New_York",
+        "longitude": -74.006,
+        "latitude": 40.7128,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "gap",
+      "wallMinutes": 6,
+      "observations": 0,
+      "skipped": 6,
+      "repeated": 0,
+      "stableFields": null,
+      "stableChapters": null,
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 0,
+      "values": {
+        "year": [],
+        "month": [],
+        "day": [],
+        "hour": [],
+        "ziweiDate": [],
+        "lifeBranch": [],
+        "lifeStars": [],
+        "bodyBranch": [],
+        "ascendantSign": [],
+        "mcSign": [],
+        "sunSign": [],
+        "moonSign": []
+      }
+    },
+    {
+      "id": "FPW-007",
+      "input": {
+        "date": "2024-04-07",
+        "from": "01:15",
+        "to": "02:15",
+        "zone": "Australia/Lord_Howe",
+        "longitude": 159.08,
+        "latitude": -31.55,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 61,
+      "observations": 91,
+      "skipped": 0,
+      "repeated": 30,
+      "stableFields": 12,
+      "stableChapters": {
+        "reading": 36,
+        "english": 26,
+        "evidence": 36,
+        "englishEvidence": 26
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 4,
+      "values": {
+        "year": [
+          "甲辰"
+        ],
+        "month": [
+          "戊辰"
+        ],
+        "day": [
+          "辛丑"
+        ],
+        "hour": [
+          "己丑"
+        ],
+        "ziweiDate": [
+          "2024-04-07"
+        ],
+        "lifeBranch": [
+          "寅"
+        ],
+        "lifeStars": [
+          "太陽 · 巨門"
+        ],
+        "bodyBranch": [
+          "辰"
+        ],
+        "ascendantSign": [
+          "Aquarius"
+        ],
+        "mcSign": [
+          "Scorpio"
+        ],
+        "sunSign": [
+          "Aries"
+        ],
+        "moonSign": [
+          "Pisces"
+        ]
+      }
+    },
+    {
+      "id": "FPW-008",
+      "input": {
+        "date": "2024-10-06",
+        "from": "01:45",
+        "to": "02:45",
+        "zone": "Australia/Lord_Howe",
+        "longitude": 159.08,
+        "latitude": -31.55,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 61,
+      "observations": 31,
+      "skipped": 30,
+      "repeated": 0,
+      "stableFields": 11,
+      "stableChapters": {
+        "reading": 26,
+        "english": 26,
+        "evidence": 26,
+        "englishEvidence": 26
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 3,
+      "values": {
+        "year": [
+          "甲辰"
+        ],
+        "month": [
+          "癸酉"
+        ],
+        "day": [
+          "癸卯"
+        ],
+        "hour": [
+          "癸丑"
+        ],
+        "ziweiDate": [
+          "2024-10-06"
+        ],
+        "lifeBranch": [
+          "酉"
+        ],
+        "lifeStars": [
+          "天同"
+        ],
+        "bodyBranch": [
+          "亥"
+        ],
+        "ascendantSign": [
+          "Cancer",
+          "Leo"
+        ],
+        "mcSign": [
+          "Taurus"
+        ],
+        "sunSign": [
+          "Libra"
+        ],
+        "moonSign": [
+          "Scorpio"
+        ]
+      }
+    },
+    {
+      "id": "FPW-009",
+      "input": {
+        "date": "2024-01-12",
+        "from": "06:45",
+        "to": "07:15",
+        "zone": "Asia/Kathmandu",
+        "longitude": 85.324,
+        "latitude": 27.7172,
+        "gender": "female",
+        "solar": true,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 31,
+      "observations": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "stableFields": 8,
+      "stableChapters": {
+        "reading": 10,
+        "english": 2,
+        "evidence": 10,
+        "englishEvidence": 0
+      },
+      "clockWarnings": 22,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 2,
+      "values": {
+        "year": [
+          "癸卯"
+        ],
+        "month": [
+          "乙丑"
+        ],
+        "day": [
+          "乙亥"
+        ],
+        "hour": [
+          "己卯",
+          "庚辰"
+        ],
+        "ziweiDate": [
+          "2024-01-12"
+        ],
+        "lifeBranch": [
+          "戌",
+          "酉"
+        ],
+        "lifeStars": [
+          "武曲",
+          "武曲 · 七殺"
+        ],
+        "bodyBranch": [
+          "辰",
+          "巳"
+        ],
+        "ascendantSign": [
+          "Capricorn"
+        ],
+        "mcSign": [
+          "Scorpio"
+        ],
+        "sunSign": [
+          "Capricorn"
+        ],
+        "moonSign": [
+          "Capricorn"
+        ]
+      }
+    },
+    {
+      "id": "FPW-010",
+      "input": {
+        "date": "2024-02-04",
+        "from": "16:10",
+        "to": "16:45",
+        "zone": "Asia/Shanghai",
+        "longitude": 120,
+        "latitude": 30.25,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 36,
+      "observations": 36,
+      "skipped": 0,
+      "repeated": 0,
+      "stableFields": 9,
+      "stableChapters": {
+        "reading": 13,
+        "english": 14,
+        "evidence": 13,
+        "englishEvidence": 13
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 3,
+      "values": {
+        "year": [
+          "癸卯",
+          "甲辰"
+        ],
+        "month": [
+          "乙丑",
+          "丙寅"
+        ],
+        "day": [
+          "戊戌"
+        ],
+        "hour": [
+          "庚申"
+        ],
+        "ziweiDate": [
+          "2024-02-04"
+        ],
+        "lifeBranch": [
+          "巳"
+        ],
+        "lifeStars": [
+          "天機"
+        ],
+        "bodyBranch": [
+          "酉"
+        ],
+        "ascendantSign": [
+          "Cancer",
+          "Leo"
+        ],
+        "mcSign": [
+          "Aries"
+        ],
+        "sunSign": [
+          "Aquarius"
+        ],
+        "moonSign": [
+          "Sagittarius"
+        ]
+      }
+    },
+    {
+      "id": "FPW-011",
+      "input": {
+        "date": "2024-02-29",
+        "from": "23:45",
+        "to": "00:15",
+        "zone": "Asia/Taipei",
+        "longitude": 121.5654,
+        "latitude": 25.033,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 31,
+      "observations": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "stableFields": 8,
+      "stableChapters": {
+        "reading": 1,
+        "english": 0,
+        "evidence": 1,
+        "englishEvidence": 0
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 3,
+      "values": {
+        "year": [
+          "甲辰"
+        ],
+        "month": [
+          "丙寅"
+        ],
+        "day": [
+          "癸亥",
+          "甲子"
+        ],
+        "hour": [
+          "甲子"
+        ],
+        "ziweiDate": [
+          "2024-02-29",
+          "2024-03-01"
+        ],
+        "lifeBranch": [
+          "寅"
+        ],
+        "lifeStars": [
+          "—",
+          "紫微 · 天府"
+        ],
+        "bodyBranch": [
+          "寅"
+        ],
+        "ascendantSign": [
+          "Scorpio",
+          "Sagittarius"
+        ],
+        "mcSign": [
+          "Virgo"
+        ],
+        "sunSign": [
+          "Pisces"
+        ],
+        "moonSign": [
+          "Scorpio"
+        ]
+      }
+    },
+    {
+      "id": "FPW-012",
+      "input": {
+        "date": "2011-12-30",
+        "from": "00:00",
+        "to": "23:59",
+        "zone": "Pacific/Apia",
+        "longitude": -171.75,
+        "latitude": -13.833,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "gap",
+      "wallMinutes": 1440,
+      "observations": 0,
+      "skipped": 1440,
+      "repeated": 0,
+      "stableFields": null,
+      "stableChapters": null,
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 0,
+      "values": {
+        "year": [],
+        "month": [],
+        "day": [],
+        "hour": [],
+        "ziweiDate": [],
+        "lifeBranch": [],
+        "lifeStars": [],
+        "bodyBranch": [],
+        "ascendantSign": [],
+        "mcSign": [],
+        "sunSign": [],
+        "moonSign": []
+      }
+    },
+    {
+      "id": "FPW-013",
+      "input": {
+        "date": "1986-01-01",
+        "from": "00:00",
+        "to": "00:29",
+        "zone": "Asia/Kathmandu",
+        "longitude": 85.324,
+        "latitude": 27.7172,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 30,
+      "observations": 15,
+      "skipped": 15,
+      "repeated": 0,
+      "stableFields": 12,
+      "stableChapters": {
+        "reading": 36,
+        "english": 26,
+        "evidence": 36,
+        "englishEvidence": 26
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 1,
+      "values": {
+        "year": [
+          "乙丑"
+        ],
+        "month": [
+          "戊子"
+        ],
+        "day": [
+          "乙巳"
+        ],
+        "hour": [
+          "丙子"
+        ],
+        "ziweiDate": [
+          "1986-01-01"
+        ],
+        "lifeBranch": [
+          "子"
+        ],
+        "lifeStars": [
+          "破軍"
+        ],
+        "bodyBranch": [
+          "子"
+        ],
+        "ascendantSign": [
+          "Libra"
+        ],
+        "mcSign": [
+          "Cancer"
+        ],
+        "sunSign": [
+          "Capricorn"
+        ],
+        "moonSign": [
+          "Virgo"
+        ]
+      }
+    },
+    {
+      "id": "FPW-014",
+      "input": {
+        "date": "2024-02-29",
+        "from": "00:00",
+        "to": "23:59",
+        "zone": "Asia/Shanghai",
+        "longitude": 120,
+        "latitude": 30.25,
+        "gender": "female",
+        "solar": false,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 1440,
+      "observations": 1440,
+      "skipped": 0,
+      "repeated": 0,
+      "stableFields": 5,
+      "stableChapters": {
+        "reading": 0,
+        "english": 0,
+        "evidence": 0,
+        "englishEvidence": 0
+      },
+      "clockWarnings": 0,
+      "boundaryWarnings": 0,
+      "termWarnings": 0,
+      "segments": 36,
+      "values": {
+        "year": [
+          "甲辰"
+        ],
+        "month": [
+          "丙寅"
+        ],
+        "day": [
+          "癸亥"
+        ],
+        "hour": [
+          "壬子",
+          "癸丑",
+          "甲寅",
+          "乙卯",
+          "丙辰",
+          "丁巳",
+          "戊午",
+          "己未",
+          "庚申",
+          "辛酉",
+          "壬戌",
+          "癸亥",
+          "甲子"
+        ],
+        "ziweiDate": [
+          "2024-02-29"
+        ],
+        "lifeBranch": [
+          "寅",
+          "丑",
+          "子",
+          "亥",
+          "戌",
+          "酉",
+          "申",
+          "未",
+          "午",
+          "巳",
+          "辰",
+          "卯"
+        ],
+        "lifeStars": [
+          "—",
+          "天相",
+          "巨門",
+          "破軍",
+          "太陽"
+        ],
+        "bodyBranch": [
+          "寅",
+          "卯",
+          "辰",
+          "巳",
+          "午",
+          "未",
+          "申",
+          "酉",
+          "戌",
+          "亥",
+          "子",
+          "丑"
+        ],
+        "ascendantSign": [
+          "Scorpio",
+          "Sagittarius",
+          "Capricorn",
+          "Aquarius",
+          "Pisces",
+          "Aries",
+          "Taurus",
+          "Gemini",
+          "Cancer",
+          "Leo",
+          "Virgo",
+          "Libra"
+        ],
+        "mcSign": [
+          "Virgo",
+          "Libra",
+          "Scorpio",
+          "Sagittarius",
+          "Capricorn",
+          "Aquarius",
+          "Pisces",
+          "Aries",
+          "Taurus",
+          "Gemini",
+          "Cancer",
+          "Leo"
+        ],
+        "sunSign": [
+          "Pisces"
+        ],
+        "moonSign": [
+          "Libra",
+          "Scorpio"
+        ]
+      }
+    },
+    {
+      "id": "FPW-015",
+      "input": {
+        "date": "2011-12-31",
+        "from": "11:59",
+        "to": "12:01",
+        "zone": "Pacific/Apia",
+        "longitude": -171.75,
+        "latitude": -13.833,
+        "gender": "female",
+        "solar": true,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 3,
+      "observations": 3,
+      "skipped": 0,
+      "repeated": 0,
+      "stableFields": 12,
+      "stableChapters": {
+        "reading": 37,
+        "english": 28,
+        "evidence": 36,
+        "englishEvidence": 26
+      },
+      "clockWarnings": 3,
+      "boundaryWarnings": 3,
+      "termWarnings": 0,
+      "segments": 1,
+      "values": {
+        "year": [
+          "辛卯"
+        ],
+        "month": [
+          "庚子"
+        ],
+        "day": [
+          "庚申"
+        ],
+        "hour": [
+          "辛巳"
+        ],
+        "ziweiDate": [
+          "2011-12-30"
+        ],
+        "lifeBranch": [
+          "申"
+        ],
+        "lifeStars": [
+          "七殺"
+        ],
+        "bodyBranch": [
+          "午"
+        ],
+        "ascendantSign": [
+          "Pisces"
+        ],
+        "mcSign": [
+          "Sagittarius"
+        ],
+        "sunSign": [
+          "Capricorn"
+        ],
+        "moonSign": [
+          "Pisces"
+        ]
+      }
+    },
+    {
+      "id": "FPW-016",
+      "input": {
+        "date": "2024-02-29",
+        "from": "22:59",
+        "to": "23:01",
+        "zone": "Asia/Shanghai",
+        "longitude": 123.097,
+        "latitude": 30.25,
+        "gender": "female",
+        "solar": true,
+        "midnight": false
+      },
+      "quality": "compared",
+      "wallMinutes": 3,
+      "observations": 3,
+      "skipped": 0,
+      "repeated": 0,
+      "stableFields": 6,
+      "stableChapters": {
+        "reading": 11,
+        "english": 1,
+        "evidence": 10,
+        "englishEvidence": 0
+      },
+      "clockWarnings": 3,
+      "boundaryWarnings": 1,
+      "termWarnings": 0,
+      "segments": 3,
+      "values": {
+        "year": [
+          "甲辰"
+        ],
+        "month": [
+          "丙寅"
+        ],
+        "day": [
+          "癸亥",
+          "甲子"
+        ],
+        "hour": [
+          "癸亥",
+          "甲子"
+        ],
+        "ziweiDate": [
+          "2024-02-29",
+          "2024-03-01"
+        ],
+        "lifeBranch": [
+          "卯",
+          "寅"
+        ],
+        "lifeStars": [
+          "—",
+          "紫微 · 天府"
+        ],
+        "bodyBranch": [
+          "丑",
+          "寅"
+        ],
+        "ascendantSign": [
+          "Scorpio"
+        ],
+        "mcSign": [
+          "Leo"
+        ],
+        "sunSign": [
+          "Pisces"
+        ],
+        "moonSign": [
+          "Scorpio"
+        ]
+      }
+    },
+    {
+      "id": "FPW-017",
+      "input": {
+        "date": "2024-02-29",
+        "from": "23:59",
+        "to": "00:01",
+        "zone": "Asia/Shanghai",
+        "longitude": 123.095,
+        "latitude": 30.25,
+        "gender": "female",
+        "solar": true,
+        "midnight": true
+      },
+      "quality": "compared",
+      "wallMinutes": 3,
+      "observations": 3,
+      "skipped": 0,
+      "repeated": 0,
+      "stableFields": 9,
+      "stableChapters": {
+        "reading": 12,
+        "english": 2,
+        "evidence": 11,
+        "englishEvidence": 0
+      },
+      "clockWarnings": 3,
+      "boundaryWarnings": 1,
+      "termWarnings": 0,
+      "segments": 3,
+      "values": {
+        "year": [
+          "甲辰"
+        ],
+        "month": [
+          "丙寅"
+        ],
+        "day": [
+          "癸亥",
+          "甲子"
+        ],
+        "hour": [
+          "甲子"
+        ],
+        "ziweiDate": [
+          "2024-02-29",
+          "2024-03-01"
+        ],
+        "lifeBranch": [
+          "寅"
+        ],
+        "lifeStars": [
+          "—",
+          "紫微 · 天府"
+        ],
+        "bodyBranch": [
+          "寅"
+        ],
+        "ascendantSign": [
+          "Sagittarius"
+        ],
+        "mcSign": [
+          "Virgo"
+        ],
+        "sunSign": [
+          "Pisces"
+        ],
+        "moonSign": [
+          "Scorpio"
+        ]
+      }
+    }
+  ]
+}

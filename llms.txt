@@ -50,6 +50,16 @@
 - [Visible and hidden hour roles for 168 pairs, CSV](https://prcrecluse.github.io/fatepal/pillars/hours.csv)
 - [35 Zi Wei Dou Shu placement and transformation comparisons](https://github.com/PRCrecluse/fatepal/blob/main/experiments/ziwei/README.md)
 
+## Approximate birth time
+
+- [Compare a range of local times, with 17 examples](https://prcrecluse.github.io/fatepal/birth-time/index.md)
+- [出生时间范围对照及计算口径](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/index.md)
+- [出生時段比對與計算方式](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/index.md)
+- [1,841 synthetic observations at 1,716 distinct UTC instants](https://prcrecluse.github.io/fatepal/birth-time/observations.csv)
+- [Clock gaps, folds, intervals and first chapter changes](https://prcrecluse.github.io/fatepal/birth-time/changes.jsonl)
+- [17 time ranges including gaps and folds, Parquet](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet)
+- [1,841 observations with clock and cycle checks, Parquet](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet)
+
 ## Four Pillars input checks
 
 - [48 synthetic transcription cases](https://prcrecluse.github.io/fatepal/data/four-pillars/)
