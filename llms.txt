@@ -2,6 +2,28 @@
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
 
+## Timing and branch roles
+
+- [Compare two birth times on one date](https://prcrecluse.github.io/fatepal/date-study/index.md)
+- [BaZi luck cycles and first onset](https://prcrecluse.github.io/fatepal/luck-cycle/index.md)
+- [One birth minute, 60 seconds](https://prcrecluse.github.io/fatepal/birth-seconds/index.md)
+- [Zi Wei time layers](https://prcrecluse.github.io/fatepal/ziwei-timing/index.md)
+- [Western transit aspects](https://prcrecluse.github.io/fatepal/transit-aspects/index.md)
+- [同日查两张盘](https://prcrecluse.github.io/fatepal/zh-cn/date-study/index.md)
+- [八字起运与大运](https://prcrecluse.github.io/fatepal/zh-cn/luck-cycle/index.md)
+- [出生秒核查](https://prcrecluse.github.io/fatepal/zh-cn/birth-seconds/index.md)
+- [紫微流月与四化](https://prcrecluse.github.io/fatepal/zh-cn/ziwei-timing/index.md)
+- [西占行运相位](https://prcrecluse.github.io/fatepal/zh-cn/transit-aspects/index.md)
+- [同日比對兩張命盤](https://prcrecluse.github.io/fatepal/zh-tw/date-study/index.md)
+- [八字起運與大運](https://prcrecluse.github.io/fatepal/zh-tw/luck-cycle/index.md)
+- [出生秒數核對](https://prcrecluse.github.io/fatepal/zh-tw/birth-seconds/index.md)
+- [紫微流月與四化](https://prcrecluse.github.io/fatepal/zh-tw/ziwei-timing/index.md)
+- [西占行運相位](https://prcrecluse.github.io/fatepal/zh-tw/transit-aspects/index.md)
+- [Tool inputs and date conventions](https://github.com/PRCrecluse/fatepal/blob/main/docs/local-timing.md)
+- [Recorded calls to FatePal and OpenFate MCP](https://github.com/PRCrecluse/fatepal/blob/main/experiments/timing-comparison/observations.json)
+- [Reproduce the role lookup and ablations](https://github.com/PRCrecluse/fatepal/blob/main/experiments/branch-roles/README.md)
+- [Run the chart studies notebook with Hugging Face Datasets](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/chart-studies/README.md)
+
 ## Personal reports and clock settings
 
 - [Personal chart report](https://prcrecluse.github.io/fatepal/personal-report/index.md)
