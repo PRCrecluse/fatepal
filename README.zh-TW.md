@@ -4,6 +4,8 @@
 
 FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。想知道兩份命盤為什麼不同，先固定其他條件，只改動一項設定。你可以逐欄查看差異，或開啟其中一張命盤，查閱各章引用的星曜、宮位與干支。
 
+[逐欄篩選三盤對照資料](https://prcrecluse.github.io/fatepal/zh-tw/data/) · [48 筆四柱輸入檢查](https://prcrecluse.github.io/fatepal/zh-tw/data/four-pillars/) · [重現步驟](docs/data-pages.md)
+
 ## 晚上十一點以後出生，日柱要算哪一天？
 
 以 **FPX-001** 為例。當地時間是 2024 年 2 月 29 日 23:55，UTC+8，東經 120°、北緯 30.25°，未校正真太陽時。採午夜換日，日柱是癸亥。改成子初換日，日柱是甲子。這套算法在兩種設定下都排出甲子時。
@@ -43,4 +45,4 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 範例全為合成資料，僅用來檢查演算法。命理解讀供文化研究與自我觀察。請勿在公開討論區貼出真實出生資料。
 
-FatePal 製作對照實驗、時區檢查、瀏覽器介面及開發工具。排盤和中文解讀規則來自 [OpenFate](https://github.com/openfate-ai)。軟體採用 [MIT 授權](LICENSE)，資料與改編解讀依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 標示出處。請保留[版本及改編說明](NOTICE.md)，引用時附上[軟體版本](CITATION.cff)和範例編號。
+FatePal 製作對照實驗、時區檢查、瀏覽器介面及開發工具。排盤和中文解讀規則來自 [OpenFate](https://github.com/openfate-ai)。[軟體](LICENSE)與[四柱輸入檢查範例](data/checks/LICENSE)均採用 MIT 授權。三盤對照資料與改編解讀依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 標示出處。請保留[版本及改編說明](NOTICE.md)，引用時附上[軟體版本](CITATION.cff)和範例編號。

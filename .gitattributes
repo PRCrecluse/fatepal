@@ -5,3 +5,6 @@ data/pairs.jsonl linguist-generated
 data/rules.json linguist-generated
 docs/cases.md linguist-generated
 docs/rules.md linguist-generated
+
+*.parquet binary
+data/checks/cases.jsonl linguist-generated

@@ -4,6 +4,8 @@
 
 FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对照工具。固定出生时间、时差和坐标，每次只改一个条件，就能看到哪些字段变化。比较结果可以下载成 JSON，三套中文解读各有 13 章，每章都能展开核对依据。
 
+[逐项筛选三盘对照数据](https://prcrecluse.github.io/fatepal/zh-cn/data/) · [48 条四柱录入校验](https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/) · [复算步骤](docs/data-pages.md)
+
 ## 同一个生日，为什么两张盘的日柱不同？
 
 样例 **FPX-001** 固定在 2024 年 2 月 29 日 23:55，东八区，东经 120°、北纬 30.25°，关闭真太阳时。把换日设定从午夜改成子初，日柱从癸亥变为甲子，两边时柱都是甲子。紫微的安星日期从 2 月 29 日移到 3 月 1 日，西占上升点仍是 237.9188°。
@@ -45,4 +47,4 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 样例为合成数据，每组只改变一项输入。数据用于核对实现，不能据此推算现实中的发生比例。解读仅供文化研究和自我观察。请勿在公开问题中提交真实出生资料。
 
-FatePal 制作对照实验、时区检查、浏览器界面与开发工具。计算及中文解读规则来自 [OpenFate](https://github.com/openfate-ai)。软件采用 [MIT](LICENSE)，数据与改编解读按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。请保留[版本与改编说明](NOTICE.md)，引用时标明[软件版本](CITATION.cff)和样例编号。
+FatePal 制作对照实验、时区检查、浏览器界面与开发工具。计算及中文解读规则来自 [OpenFate](https://github.com/openfate-ai)。[软件](LICENSE)和[四柱录入校验样例](data/checks/LICENSE)均采用 MIT 许可。三盘对照数据与改编解读按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。请保留[版本与改编说明](NOTICE.md)，引用时标明[软件版本](CITATION.cff)和样例编号。

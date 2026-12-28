@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this version and the FP identifiers you used."
+title: "FatePal Four Pillars Checks"
+authors:
+  - name: "FatePal contributors"
+    website: "https://fatepal.ai"
+version: "1.0.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/PRCrecluse/fatepal-devkit"
+url: "https://prcrecluse.github.io/fatepal/data/four-pillars/"
+license: MIT

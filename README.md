@@ -8,6 +8,8 @@
 
 [Open FPX-001 in the browser](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en) · [Compare the New York clock rollback](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) · [Watch a rising sign change](https://prcrecluse.github.io/fatepal/#case=FPX-099&lang=en)
 
+[Filter by changed field and download Parquet](https://prcrecluse.github.io/fatepal/data/) · [Check 48 Four Pillars inputs](https://prcrecluse.github.io/fatepal/data/four-pillars/)
+
 ## Why can two charts disagree after 23:00?
 
 In [FPX-001](docs/guide.md#fpx-001), the clock reads **23:55 on 29 February 2024**, UTC+08:00. Only the day boundary changes. Both charts use civil time at 120° E, 30.25° N.
@@ -63,10 +65,14 @@ The **168 synthetic pairs** span seven controlled comparisons. None are user rec
 
 Use the [developer kit](https://github.com/PRCrecluse/fatepal-devkit) for 48 transcription fixtures. [Check a Four Pillars string](https://github.com/PRCrecluse/fatepal-bazi-check), [resolve a local time](https://github.com/PRCrecluse/fatepal-civil-time) or [trace the four related Zi Wei palaces](https://github.com/PRCrecluse/fatepal-ziwei-palaces). The [input-checking MCP server](https://github.com/PRCrecluse/fatepal-mcp) also supports [BodyGraph connectivity](https://github.com/PRCrecluse/fatepal-bodygraph).
 
+## Data pages
+
+[Chart Pairs](data/README.md) tests one change per synthetic pair. [Four Pillars Checks](data/checks/README.md) tests column parsing and relationships between pillars. Both have HTML, Markdown, JSON Lines and Parquet versions. Run `npm run build` followed by `node scripts/site.mjs` to build the static site under `dist/site/`. The [reproduction guide](docs/data-pages.md) lists the checks and source versions.
+
 ## Scope, credit and citation
 
 FatePal provides the comparison design, browser interface, time-zone checks, synthetic cases, CLI and MCP tools. The three calculation engines and underlying Chinese reading rules come from [OpenFate](https://github.com/openfate-ai). Exact versions, changes and third-party credits are in [NOTICE.md](NOTICE.md).
 
-The [software is MIT licensed](LICENSE). The data, adapted readings and rule catalog carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. Cite the [software release](CITATION.cff) and the case IDs you used.
+The [software is MIT licensed](LICENSE). Chart Pairs, adapted readings and the rule catalog carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. The [Four Pillars Checks license](data/checks/LICENSE) is MIT. Cite the [software release](CITATION.cff) and the case IDs you used.
 
 Chart output describes a particular set of conventions. Cultural interpretations have no established predictive validity. After installation, the calculator runs locally. Keep personal dates and exported reports out of public issues.

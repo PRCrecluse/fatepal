@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 import { project, version } from '../src/index.mjs'
 import { topics } from '../src/cases.mjs'
+import { buildReferences } from './reference.mjs'
 
 const root = 'https://prcrecluse.github.io/fatepal/'
 const out = 'dist/site/'
@@ -15,7 +16,8 @@ const title = 'FatePal Chart Lab · Compare BaZi, Zi Wei Dou Shu and Western ast
 const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
-const online = project + '/tree/v' + version
+const dataRoot = root + 'data/'
+const paths = [root, ...buildReferences(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -27,7 +29,7 @@ const ld = {
       description,
       inLanguage: ['en', 'zh-Hans', 'zh-Hant'],
       mainEntity: { '@id': root + '#app' },
-      about: { '@id': root + '#pairs' },
+      about: { '@id': dataRoot + '#dataset' },
     },
     {
       '@type': 'WebApplication',
@@ -56,9 +58,9 @@ const ld = {
     },
     {
       '@type': 'Dataset',
-      '@id': root + '#pairs',
+      '@id': dataRoot + '#dataset',
       name: 'FatePal Chart Pairs',
-      url: online + '/data',
+      url: dataRoot,
       creator: author,
       version,
       datePublished: '2026-12-28',
@@ -91,7 +93,9 @@ const extra = `<section class="reference" id="examples" lang="en">
 <p><a href="${project}/blob/main/README.zh-CN.md" lang="zh-CN">八字、紫微与西占排盘说明</a> · <a href="${project}/blob/main/README.zh-TW.md" lang="zh-TW">繁體中文使用說明</a> · <a href="https://fatepal.ai/en/developers">FatePal developer tools</a></p>
 <h2 id="dataset">FatePal Chart Pairs</h2>
 <p>Version ${version}, released 28 December 2026. All 168 pairs are synthetic. Each includes two inputs, two 18-field summaries and their differences. The fixtures test software conventions. They do not establish the validity or frequency of astrological predictions.</p>
-<p><a href="pairs.jsonl" download>Download JSONL</a> · <a href="schema.json">JSON Schema</a> · <a href="${online}/data">Dataset card</a> · <a href="${project}/blob/main/docs/rules.md">147 rule identifiers</a> · <a href="${project}/blob/main/docs/agents.md">MCP setup</a></p>
+<p><a href="data/">Explore the results and filter by field</a> · <a href="zh-cn/data/" lang="zh-CN">逐项筛选三盘数据</a> · <a href="zh-tw/data/" lang="zh-TW">逐欄篩選三盤資料</a></p>
+<p><a href="data/four-pillars/">48 Four Pillars input checks</a> · <a href="zh-cn/data/four-pillars/" lang="zh-CN">四柱录入校验</a> · <a href="zh-tw/data/four-pillars/" lang="zh-TW">四柱輸入檢查</a></p>
+<p><a href="pairs.jsonl" download>Download JSONL</a> · <a href="schema.json">JSON Schema</a> · <a href="pairs.parquet" download>Parquet</a> · <a href="${dataRoot}index.md">Dataset card</a> · <a href="${project}/blob/main/docs/rules.md">147 rule identifiers</a> · <a href="${project}/blob/main/docs/agents.md">MCP setup</a></p>
 <p>FatePal contributors adapted the output of <a href="https://github.com/openfate-ai">OpenFate</a> engines for comparison. <a href="${project}/blob/v${version}/NOTICE.md">Source versions and credits</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 data and readings</a> · <a href="${project}/blob/v${version}/LICENSE">MIT software</a></p></section>`
 const top = `<title>${title}</title>
 <meta name="description" content="${description}">
@@ -115,9 +119,9 @@ save('index.html', html)
 save('.nojekyll', '')
 save(
   'sitemap.xml',
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
-    root +
-    '</loc></url></urlset>\n',
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    paths.map((u) => '<url><loc>' + u + '</loc></url>').join('\n') +
+    '\n</urlset>\n',
 )
 save(
   'llms.txt',
@@ -135,11 +139,26 @@ save(
 
 ## Dataset
 
-- [FatePal Chart Pairs ${version}](${online}/data)
+- [FatePal Chart Pairs ${version}](${dataRoot})
+- [Seven control groups and case explanations](${dataRoot}index.md)
+- [简体中文对照说明](${root}zh-cn/data/index.md)
+- [繁體中文對照說明](${root}zh-tw/data/index.md)
+- [168 synthetic pairs, Parquet](${root}pairs.parquet)
 - [168 synthetic pairs, JSON Lines](${root}pairs.jsonl)
 - [Field definitions](${root}schema.json)
-- [License, OpenFate sources and attribution](${project}/blob/v${version}/NOTICE.md)
+- [Rule identifiers](${root}rules.json)
+- [License, OpenFate sources and attribution](${root}attribution.txt)
+
+## Four Pillars input checks
+
+- [48 synthetic transcription cases](${root}data/four-pillars/)
+- [Expected results and parser examples](${root}data/four-pillars/index.md)
+- [简体中文录入测试](${root}zh-cn/data/four-pillars/index.md)
+- [繁體中文輸入檢查](${root}zh-tw/data/four-pillars/index.md)
+- [48 parser cases, JSON Lines](${root}checks/cases.jsonl)
+- [48 parser cases, Parquet](${root}checks/cases.parquet)
+- [MIT license for the parser cases](${root}checks/LICENSE)
+- [All data file hashes](${root}SHA256SUMS)
 `,
 )
-for (const f of ['pairs.jsonl', 'schema.json', 'attribution.txt']) copyFileSync('data/' + f, out + f)
 copyFileSync('docs/assets/comparison.png', out + 'comparison.png')

@@ -1,6 +1,6 @@
 # FatePal Chart Pairs
 
-[JSON Lines](pairs.jsonl) · [JSON Schema](schema.json) · [Table of all 168 pairs](../docs/cases.md) · [Worked examples](../docs/guide.md) · [Source and credits](../NOTICE.md)
+[Search the test cases](https://prcrecluse.github.io/fatepal/data/) · [JSON Lines](pairs.jsonl) · [Parquet](pairs.parquet) · [JSON Schema](schema.json) · [Table of all 168 pairs](../docs/cases.md) · [Worked examples](../docs/guide.md) · [Source and credits](../NOTICE.md)
 
 **Version 1.0.0, 28 December 2026.** FatePal Chart Pairs contains 168 synthetic pairs, each with exactly one input changed. Use it to test software that handles clock conventions, UTC offsets or coordinate changes across BaZi, Zi Wei Dou Shu and Western astrology.
 
@@ -16,6 +16,8 @@ pairs = [json.loads(s) for s in Path("data/pairs.jsonl").read_text(encoding="utf
 minutes = [p for p in pairs if p["topic"] == "minutes"]
 print(len(minutes), sum("ascendantSign" in p["changed"] for p in minutes))  # 24 5
 ```
+
+The Parquet file preserves ISO timestamps as strings, nested input objects and the original rule lists. Check it against JSONL with `python3 scripts/parquet.py` from the project root using PyArrow 27.0.0. Add `--write` to regenerate it. The separate [Four Pillars fixtures](checks/README.md) check text input and column dependencies.
 
 ## Construction and limits
 

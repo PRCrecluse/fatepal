@@ -4,6 +4,8 @@
 
 FatePal contributors, 2026. The comparison design, paired inputs, field diff, offline interface, original documentation, MCP tools and CLI are maintained here. Software is released under the [MIT license](LICENSE). The paired dataset and rule catalog are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other works retain their licenses.
 
+The 48 [Four Pillars Checks](data/checks/README.md) come from [FatePal DevKit 1.0.0](https://github.com/PRCrecluse/fatepal-devkit/blob/v1.0.0/dataset/README.md). The original JSON Lines and Python verifier, and the added Parquet export, use the included [MIT license](data/checks/LICENSE).
+
 When reusing the published data, credit “FatePal contributors, [FatePal Chart Pairs 1.0.0](https://github.com/PRCrecluse/fatepal/tree/v1.0.0/data), generated using OpenFate engines, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)” and state any changes. Include the source of the underlying readings when redistributing them.
 
 ## Calculation engines and readings
