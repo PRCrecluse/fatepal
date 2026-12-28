@@ -10,6 +10,14 @@
 
 Pick a question about work, an agreement or the pace of a day. A report compares the three charts, offers an alternative explanation and shows the fields each reading uses. Keep one birth time or compare two settings on your device. [Connect a local MCP client](docs/local-personal-report.md) to read the result as Markdown and structured data.
 
+**Which of two charts has reached its first BaZi luck cycle?**
+
+On 1 December 2002, one chart is still before onset and the other is in 癸未. Both have a Sun–Jupiter conjunction. It is applying in A and separating in B. [Recreate the two charts](docs/date-study.md)
+
+[Compare two birth times on one date](https://prcrecluse.github.io/fatepal/date-study/) · [BaZi luck cycles and first onset](https://prcrecluse.github.io/fatepal/luck-cycle/) · [One birth minute, 60 seconds](https://prcrecluse.github.io/fatepal/birth-seconds/) · [Zi Wei time layers](https://prcrecluse.github.io/fatepal/ziwei-timing/) · [Western transit aspects](https://prcrecluse.github.io/fatepal/transit-aspects/)
+
+[Six timing tools for a local MCP client](docs/local-timing.md) · [Download the offline MCP kit](https://github.com/PRCrecluse/fatepal/releases/download/timing-v1.0.0/FatePal-Timing-MCP-1.0.0.zip) · [Open the chart studies notebook](notebooks/chart-studies/FatePal-Chart-Studies.ipynb) · [Run with Hugging Face Datasets](notebooks/chart-studies/README.md)
+
 [Explore 168 paired cases](docs/cases.md) · [Look up 147 rules](docs/rules.md) · [Use the JavaScript API](docs/api.md) · [Connect an MCP client](docs/agents.md)
 
 [Open FPX-001 in the browser](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en) · [Compare the New York clock rollback](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) · [Watch a rising sign change](https://prcrecluse.github.io/fatepal/#case=FPX-099&lang=en)
@@ -32,7 +40,7 @@ Yes. On 4 February 2024 at UTC+08:00, with civil time, 120° E and a 23:00 day b
 
 The [Chart Studies dataset](huggingface/studies/README.md) lets you check 73 reverse queries, 1,500 Zi Wei palace records and 2,880 planet placements separately with Hugging Face Datasets.
 
-For a [BaZi or Zi Wei MCP client](docs/local-chart-studies.md), run the three studies directly from source. With both optional groups enabled you get 11 tools. The downloadable local package keeps its seven tools and the public server keeps its 12 example tools.
+For a [BaZi or Zi Wei MCP client](docs/local-chart-studies.md), run the three studies directly from source. Personal reports and chart studies together give you 11 tools. [Timing and branch checks](docs/local-timing.md) bring that to 17. The original local download keeps its seven tools and the public server keeps its 12 example tools.
 
 ```sh
 node src/local-mcp.mjs --allow-local-inputs --allow-chart-studies < examples/local-chart-studies.jsonl

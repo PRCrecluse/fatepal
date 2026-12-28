@@ -1,0 +1,29 @@
+{
+  "upstream": "openfate-ai/astrology-engine",
+  "commit": "665ff8193a59697414b33fb12a11a54989b194b6",
+  "toleranceDeg": 0.01,
+  "horizons": {
+    "epochs": [
+      "2000-01-01T12:00:00Z",
+      "2024-04-08T18:00:00Z"
+    ],
+    "longitude": {
+      "n": 20,
+      "maxAbsErrorDeg": 0.003159342
+    },
+    "latitude": {
+      "n": 20,
+      "maxAbsErrorDeg": 0.002611361
+    }
+  },
+  "angleFixture": {
+    "ascendant": {
+      "n": 4,
+      "maxAbsErrorDeg": 0.000035061
+    },
+    "midheaven": {
+      "n": 4,
+      "maxAbsErrorDeg": 0.000025945
+    }
+  }
+}

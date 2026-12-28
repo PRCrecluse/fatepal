@@ -1,0 +1,11 @@
+{
+  "windows": 17,
+  "observations": 1841,
+  "calculated": 1757,
+  "unavailable": 84,
+  "gapLabels": 1551,
+  "foldLabels": 72,
+  "zeroIntervalAfterRounding": 1,
+  "interiorJie": 1,
+  "boundaryChecks": 3514
+}

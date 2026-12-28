@@ -2,6 +2,8 @@
 
 For reverse searches, native and borrowed Zi Wei stars or two house systems, [build Chart Studies](../huggingface/studies/README.md). Its three test splits have different units. Use the [field guide](../huggingface/studies/FIELDS.md) to select and join rows.
 
+[Open the executed Chart Studies notebook](../notebooks/chart-studies/FatePal-Chart-Studies.ipynb) to compare reverse pillar matches, Zi Wei reading sources and house systems on one synthetic evidence set. [Verify the saved outputs](../notebooks/chart-studies/README.md) offline using the source release.
+
 ## Which rules change within a pair?
 
 Open the [executed bilingual lesson](../notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb). It groups 49,392 outcomes into 24,696 comparisons, finds 455 status changes and checks a Western aspect using raw longitudes. Download the [Rule Evidence ZIP](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Rule-Evidence.zip) beside the notebook, then follow the [local verification steps](../notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.md). The [builder](../huggingface/rule-evidence/README.md) provides three Parquet configurations and a verifier for use with Hugging Face Datasets.

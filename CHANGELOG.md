@@ -1,5 +1,12 @@
 # Changelog
 
+## Timing 1.0.0 for Chart Lab 1.5.0 · 2026-12-28
+
+- [Compare two birth times on the same date](docs/date-study.md). The worked example separates a BaZi year label from the onset date, locates Zi Wei monthly transformations and distinguishes applying from separating transit aspects. Each result includes its calculation settings.
+- Inspect [all 60 birth seconds](docs/bazi-second.md), [ten-year cycles and annual pillars](docs/luck-cycle.md), [Zi Wei time layers](docs/ziwei-timing.md) and [transit angles before rounding](docs/transit-aspects.md). The five tools have English, Simplified Chinese and Traditional Chinese HTML and Markdown editions.
+- The [optional Timing MCP kit](docs/local-timing.md) adds six local tools. The original seven-tool bundle and the public synthetic example server are unchanged. [Replay the comparison](experiments/timing-comparison/README.md) against the pinned OpenFate MCP build or [audit branch roles](experiments/branch-roles/README.md) independently.
+- [Reproduce three chart studies in Python](notebooks/chart-studies/README.md) from local JSONL files. Optionally compare every Parquet field with Hugging Face Datasets.
+
 ## Personal reports 1.0.0 for Chart Lab 1.5.0 · 2026-12-28
 
 - [Explore one question in three charts](docs/personal-report.md). Read a synthetic example without JavaScript or create a report locally, compare settings and inspect the selected chapters. English, Simplified Chinese and Traditional Chinese are available.

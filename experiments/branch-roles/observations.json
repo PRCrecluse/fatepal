@@ -1,0 +1,36 @@
+{
+  "assignments": 3796416,
+  "bySize": {
+    "3": 1728,
+    "4": 62208,
+    "5": 746496,
+    "6": 2985984
+  },
+  "roleRemovals": 7008768,
+  "typedRelations": {
+    "COMBINATION_2": 4386096,
+    "PUNISHMENT": 2661348,
+    "COMBINATION_HALF": 5848128,
+    "CLASH": 4386096,
+    "HARM": 4386096,
+    "DESTRUCTION": 4386096,
+    "DIRECTIONAL": 936600,
+    "TRINE": 936600
+  },
+  "maxRelations": 24,
+  "noMatches": 16712,
+  "largest": {
+    "yearBranch": "寅",
+    "monthBranch": "寅",
+    "dayBranch": "巳",
+    "hourBranch": "巳",
+    "dayunBranch": "申",
+    "annualBranch": "申"
+  },
+  "byScope": {
+    "natal": 11143860,
+    "dayun": 7385040,
+    "annual": 7385040,
+    "joint": 2013120
+  }
+}

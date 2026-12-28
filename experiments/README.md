@@ -2,6 +2,8 @@
 
 Which field moved? Start with the observable value, then identify the calculation or label that changed. These examples use synthetic inputs and published conventions.
 
+[Two birth times and one target date](timing-comparison/README.md) · [Repeated Earthly Branch roles](branch-roles/README.md) · [Luck-cycle onset](luck-cycle/README.md) · [Birth seconds](../docs/bazi-second.md) · [Zi Wei time layers](ziwei-timing/README.md) · [Transit aspects](transit-aspects/README.md)
+
 | Question | Change | What to inspect | Reproduce |
 | --- | --- | --- | --- |
 | [Can an hourly search miss an entire match?](clock-resolution/README.md) | Search each whole minute around the start of spring | Inspect both sides of 16:28 on 4 February 2024 | `node experiments/clock-resolution/verify.mjs` |

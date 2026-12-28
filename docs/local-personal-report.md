@@ -6,7 +6,7 @@
 
 A project handover, an agreement or a break gives you a specific event to think about. `local_personal_report` offers a question, a reading, another explanation and the chart fields behind each interpretation. No account, model or network request is needed by the server. These traditional readings have no established predictive validity. They cannot establish another person’s intentions, resolve an uncertain birth time or justify a decision.
 
-The tool is available only in a **source checkout** with Node.js 20+ and the locked dependencies installed. From the repository root, run the synthetic transcript or the tests.
+Use a **source checkout** with Node.js 20+ and the locked dependencies installed, or use the [portable Timing MCP kit](local-timing.md). From the repository root, run the synthetic transcript or the tests.
 
 The separate [chart studies option](local-chart-studies.md) adds three more tools. Enabling both groups exposes 11 local tools in the source entry. These options do not change the downloadable seven-tool package.
 
@@ -67,7 +67,7 @@ The following `arguments` object uses synthetic FPX-049 A. Send it to `tools/cal
 
 ## 本机使用
 
-仅当使用者愿意把完整排盘资料交给可信客户端时，才按上面的顺序传入两个开关。公开示例服务仍有十二项工具。只启用 `--allow-local-inputs` 的本机源码服务和原单文件包仍有七项。单文件包不接受第二个开关。
+仅当使用者愿意把完整排盘资料交给可信客户端时，才按上面的顺序传入两个开关。公开示例服务仍有十二项工具。只启用 `--allow-local-inputs` 的本机源码服务和原单文件包仍有七项。原七工具包不接受第二个开关。新的[时间对照包](local-timing.md)支持以上选项。
 
 `topic` 选 `work`、`connection` 或 `rhythm`。`language` 填 `zh-CN`、`zh-TW`、`en` 或 `zh`，其中 `zh` 使用简体。`left` 必填。若要核对同一人的两个候选时刻或两种排盘设置，再给完整的 `right`。请勿填入姓名、经历或第三方资料。时分未知时保留疑问，不要猜一个时间。
 

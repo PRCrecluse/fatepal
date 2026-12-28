@@ -1,5 +1,7 @@
 # Local MCP server for chart comparisons
 
+[Use six timing tools and trace branch roles](local-timing.md) with `--allow-local-inputs --allow-timing` in the separate local entry. The [portable timing kit](https://github.com/PRCrecluse/fatepal/releases/download/timing-v1.0.0/FatePal-Timing-MCP-1.0.0.zip) also works with all three optional groups. The sample-only server below stays independent.
+
 To ask a question about one known birth minute or two alternative settings, use the [optional personal report tool](local-personal-report.md). It requires a separate opt-in from a source checkout. The example server below accepts synthetic inputs only.
 
 To reverse four pillars, inspect all twelve Zi Wei palaces or compare house systems from a local client, [enable the three chart studies](local-chart-studies.md). Read the privacy note before sharing exact times with a client.

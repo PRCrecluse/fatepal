@@ -1,0 +1,696 @@
+{
+  "source": {
+    "openfateCommit": "610e1ede20f245992b64cdfe11660e7d6a124d74",
+    "options": [
+      "--allow-local-inputs",
+      "--allow-personal-reports",
+      "--allow-chart-studies",
+      "--allow-timing"
+    ]
+  },
+  "tools": {
+    "openfate": {
+      "server": {
+        "name": "openfate-bazi-mcp",
+        "version": "0.8.0"
+      },
+      "fields": {
+        "calculate_bazi_chart": "year month day hour? minute? second? gender longitude? timezone? timezoneId? dstOffset? calendarType? isLeapMonth? enableTrueSolarTime? dayBoundaryMode?",
+        "read_bazi_relationship": "year month day hour? minute? second? gender longitude? timezone? timezoneId? dstOffset? calendarType? isLeapMonth? enableTrueSolarTime? dayBoundaryMode?",
+        "read_bazi_corpus_chapter": "sampleId topic",
+        "detect_bazi_interactions": "yearBranch monthBranch dayBranch hourBranch? annualBranch? dayunBranch?",
+        "calculate_true_solar_time": "year month day hour minute? longitude timezone? timezoneId? dstOffset?",
+        "reverse_bazi_to_solar_times": "bazi startYear? endYear? dayBoundaryMode? limit?",
+        "get_openfate_bazi_policy": "",
+        "get_openfate_bazi_resources": "",
+        "detect_ziwei_patterns": "datetime? gender? clock? longitude? dayBoundary? leapMonth? mode? patternId? youthSetback? yearOutcomes?",
+        "detect_western_patterns": "datetime? longitude? latitude? houseSystem? orb? mode? patternId? minorOrb?",
+        "read_ziwei_chapter": "sampleId topic",
+        "read_western_chapter": "sampleId topic",
+        "calculate_ziwei_chart": "datetime gender clock? longitude? dayBoundary? leapMonth?",
+        "inspect_ziwei_palace": "datetime gender clock? longitude? dayBoundary? leapMonth? palaceIndex?",
+        "calculate_western_natal_chart": "datetime longitude? latitude? houseSystem? orb?",
+        "compare_western_houses": "datetime latitude longitude"
+      },
+      "asked": [
+        "calculate_bazi_chart",
+        "calculate_western_natal_chart",
+        "calculate_ziwei_chart",
+        "detect_bazi_interactions"
+      ]
+    },
+    "fatepal": {
+      "server": {
+        "name": "fatepal-local",
+        "version": "1.5.0"
+      },
+      "fields": {
+        "local_resolve_time": "local timeZone",
+        "local_catalog": "system",
+        "local_chart": "input includeClocks? includeCycle?",
+        "local_chapter": "input system chapter language",
+        "local_rule": "input system rule observations?",
+        "local_relationship": "input",
+        "local_compare_chapter": "left right system chapter language",
+        "local_personal_report": "topic language left right? includeClocks?",
+        "local_reverse_pillars": "input includeClocks? language?",
+        "local_ziwei_palaces": "input language?",
+        "local_compare_houses": "input body? language?",
+        "local_luck_cycle": "input query includeTable? language? includeClocks?",
+        "local_ziwei_timing": "input date language? includeClocks?",
+        "local_transit_aspects": "input target start? size? language? includeClocks?",
+        "local_timing_report": "left right? target language? includeClocks?",
+        "local_branch_interactions": "branches language?",
+        "local_bazi_seconds": "birth language? includeClocks?"
+      },
+      "asked": [
+        "local_bazi_seconds",
+        "local_branch_interactions",
+        "local_chart",
+        "local_compare_houses",
+        "local_luck_cycle",
+        "local_timing_report",
+        "local_transit_aspects",
+        "local_ziwei_timing"
+      ]
+    }
+  },
+  "fixture": {
+    "left": {
+      "date": "1995-06-15",
+      "time": "09:37",
+      "offset": 8,
+      "gender": "female",
+      "longitude": 120,
+      "latitude": 30,
+      "solar": false,
+      "midnight": false
+    },
+    "right": {
+      "date": "1995-06-15",
+      "time": "13:37",
+      "offset": 8,
+      "gender": "female",
+      "longitude": 120,
+      "latitude": 30,
+      "solar": false,
+      "midnight": false
+    },
+    "target": {
+      "date": "2002-12-01",
+      "time": "13:00:00",
+      "offset": 8,
+      "transit": "Sun",
+      "natal": "Jupiter",
+      "aspect": "conjunction",
+      "orb": 6
+    }
+  },
+  "sameAtSix": {
+    "pillars": false,
+    "firstCycle": true,
+    "singlePhase": false,
+    "monthlyIndex": false,
+    "monthlyCarriers": true,
+    "aspect": true,
+    "inOrb": true,
+    "inOrbPhase": false
+  },
+  "languages": [
+    "en",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "sun": {
+    "utc": "2002-12-01T05:00:00.000Z",
+    "longitude": 248.816279101,
+    "speedDegPerDay": 1.013755543,
+    "oneMinuteLater": 248.816983098,
+    "matchingGeocentricPositions": 10
+  },
+  "lunar": {
+    "target": {
+      "year": 2002,
+      "month": 10,
+      "day": 27,
+      "isLeap": false
+    },
+    "pairIndex": 9,
+    "carriers": {
+      "乙": [
+        [
+          "祿",
+          "天機"
+        ],
+        [
+          "權",
+          "天梁"
+        ],
+        [
+          "科",
+          "紫微"
+        ],
+        [
+          "忌",
+          "太陰"
+        ]
+      ],
+      "丁": [
+        [
+          "祿",
+          "太陰"
+        ],
+        [
+          "權",
+          "天同"
+        ],
+        [
+          "科",
+          "天機"
+        ],
+        [
+          "忌",
+          "巨門"
+        ]
+      ],
+      "己": [
+        [
+          "祿",
+          "武曲"
+        ],
+        [
+          "權",
+          "貪狼"
+        ],
+        [
+          "科",
+          "天梁"
+        ],
+        [
+          "忌",
+          "文曲"
+        ]
+      ],
+      "辛": [
+        [
+          "祿",
+          "巨門"
+        ],
+        [
+          "權",
+          "太陽"
+        ],
+        [
+          "科",
+          "文曲"
+        ],
+        [
+          "忌",
+          "文昌"
+        ]
+      ],
+      "壬": [
+        [
+          "祿",
+          "天梁"
+        ],
+        [
+          "權",
+          "紫微"
+        ],
+        [
+          "科",
+          "左輔"
+        ],
+        [
+          "忌",
+          "武曲"
+        ]
+      ]
+    }
+  },
+  "liChun": {
+    "date": "2002-02-04",
+    "offset": 8,
+    "boundary": [
+      [
+        "08:24:04",
+        "辛巳"
+      ],
+      [
+        "08:24:05",
+        "壬午"
+      ]
+    ]
+  },
+  "left": {
+    "bazi": {
+      "pillars": "乙亥 壬午 丁丑 乙巳",
+      "firstCycle": "癸未",
+      "yearRange": [
+        2002,
+        2011
+      ],
+      "onset": "2002-12-17 09:37:00",
+      "phase": "BEFORE_ONSET",
+      "yearLabelMatches": false,
+      "receipt": {
+        "policy": "DAYUN_SECOND_V2",
+        "birthUtc": "1995-06-15T01:37:00Z",
+        "jie": "小暑",
+        "jieUtc": "1995-07-07T14:01:00Z",
+        "intervalSeconds": 1945440,
+        "offset": {
+          "years": 7,
+          "months": 6,
+          "days": 2,
+          "hours": 0
+        },
+        "rows": 9
+      },
+      "onsetDayBoundarySecond": 34620
+    },
+    "branchCheck": {
+      "input": {
+        "yearBranch": "亥",
+        "monthBranch": "午",
+        "dayBranch": "丑",
+        "hourBranch": "巳",
+        "annualBranch": "午"
+      },
+      "ids": [
+        "CLASH:year:亥|hour:巳",
+        "PUNISHMENT:month:午|annual:午",
+        "HARM:month:午|day:丑",
+        "HARM:day:丑|annual:午"
+      ],
+      "indices": {
+        "natal": [
+          0,
+          2
+        ],
+        "dayun": [],
+        "annual": [
+          1,
+          3
+        ],
+        "joint": []
+      },
+      "without": {
+        "annual": {
+          "retained": 2,
+          "removed": 2
+        }
+      },
+      "activeSegmentIncludesRelations": false
+    },
+    "ziwei": {
+      "nominalAge": 8,
+      "birthHourIndex": 5,
+      "layers": {
+        "natal": [
+          11,
+          "乙亥"
+        ],
+        "decadal": [
+          11,
+          "己丑"
+        ],
+        "age": [
+          4,
+          "壬午"
+        ],
+        "yearly": [
+          4,
+          "壬午"
+        ],
+        "monthly": [
+          2,
+          "辛亥"
+        ]
+      },
+      "monthlySeat": {
+        "name": "田宅",
+        "branch": "辰"
+      },
+      "monthly": [
+        {
+          "type": "祿",
+          "star": "巨門",
+          "index": 1,
+          "natal": "福德",
+          "monthly": "兄弟",
+          "ref": "/palaces/1/majorStars/1/name"
+        },
+        {
+          "type": "權",
+          "star": "太陽",
+          "index": 11,
+          "natal": "命宮",
+          "monthly": "子女",
+          "ref": "/palaces/11/majorStars/0/name"
+        },
+        {
+          "type": "科",
+          "star": "文曲",
+          "index": 7,
+          "natal": "財帛",
+          "monthly": "僕役",
+          "ref": "/palaces/7/minorStars/0/name"
+        },
+        {
+          "type": "忌",
+          "star": "文昌",
+          "index": 3,
+          "natal": "官祿",
+          "monthly": "父母",
+          "ref": "/palaces/3/minorStars/0/name"
+        }
+      ],
+      "marks": 20
+    },
+    "western": {
+      "natalJupiter": 248.821090642,
+      "signedDegrees": -0.004811542,
+      "phase": "applying",
+      "separationOneMinuteLater": 0.004107545,
+      "orb001": true,
+      "checkedPairs": 120,
+      "withinSix": 28
+    }
+  },
+  "right": {
+    "bazi": {
+      "pillars": "乙亥 壬午 丁丑 丁未",
+      "firstCycle": "癸未",
+      "yearRange": [
+        2002,
+        2011
+      ],
+      "onset": "2002-11-27 13:37:00",
+      "phase": "ACTIVE",
+      "yearLabelMatches": true,
+      "receipt": {
+        "policy": "DAYUN_SECOND_V2",
+        "birthUtc": "1995-06-15T05:37:00Z",
+        "jie": "小暑",
+        "jieUtc": "1995-07-07T14:01:00Z",
+        "intervalSeconds": 1931040,
+        "offset": {
+          "years": 7,
+          "months": 5,
+          "days": 12,
+          "hours": 0
+        },
+        "rows": 9
+      },
+      "onsetDayBoundarySecond": 49020
+    },
+    "branchCheck": {
+      "input": {
+        "yearBranch": "亥",
+        "monthBranch": "午",
+        "dayBranch": "丑",
+        "hourBranch": "未",
+        "annualBranch": "午",
+        "dayunBranch": "未"
+      },
+      "ids": [
+        "CLASH:day:丑|hour:未",
+        "CLASH:day:丑|dayun:未",
+        "COMBINATION_2:month:午|hour:未",
+        "COMBINATION_2:month:午|dayun:未",
+        "COMBINATION_2:hour:未|annual:午",
+        "COMBINATION_2:dayun:未|annual:午",
+        "PUNISHMENT:month:午|annual:午",
+        "HARM:month:午|day:丑",
+        "HARM:day:丑|annual:午"
+      ],
+      "indices": {
+        "natal": [
+          0,
+          2,
+          7
+        ],
+        "dayun": [
+          1,
+          3
+        ],
+        "annual": [
+          4,
+          6,
+          8
+        ],
+        "joint": [
+          5
+        ]
+      },
+      "without": {
+        "dayun": {
+          "retained": 6,
+          "removed": 3
+        },
+        "annual": {
+          "retained": 5,
+          "removed": 4
+        }
+      },
+      "activeSegmentIncludesRelations": true
+    },
+    "ziwei": {
+      "nominalAge": 8,
+      "birthHourIndex": 7,
+      "layers": {
+        "natal": [
+          9,
+          "乙亥"
+        ],
+        "decadal": [
+          9,
+          "丁亥"
+        ],
+        "age": [
+          4,
+          "壬午"
+        ],
+        "yearly": [
+          4,
+          "壬午"
+        ],
+        "monthly": [
+          4,
+          "辛亥"
+        ]
+      },
+      "monthlySeat": {
+        "name": "疾厄",
+        "branch": "午"
+      },
+      "monthly": [
+        {
+          "type": "祿",
+          "star": "巨門",
+          "index": 10,
+          "natal": "父母",
+          "monthly": "遷移",
+          "ref": "/palaces/10/majorStars/0/name"
+        },
+        {
+          "type": "權",
+          "star": "太陽",
+          "index": 2,
+          "natal": "僕役",
+          "monthly": "夫妻",
+          "ref": "/palaces/2/majorStars/0/name"
+        },
+        {
+          "type": "科",
+          "star": "文曲",
+          "index": 9,
+          "natal": "命宮",
+          "monthly": "僕役",
+          "ref": "/palaces/9/minorStars/0/name"
+        },
+        {
+          "type": "忌",
+          "star": "文昌",
+          "index": 1,
+          "natal": "官祿",
+          "monthly": "子女",
+          "ref": "/palaces/1/minorStars/0/name"
+        }
+      ],
+      "marks": 20
+    },
+    "western": {
+      "natalJupiter": 248.801180694,
+      "signedDegrees": 0.015098406,
+      "phase": "separating",
+      "separationOneMinuteLater": 0.015802403,
+      "orb001": false,
+      "checkedPairs": 120,
+      "withinSix": 23
+    }
+  },
+  "omittedHour": [
+    "HARM:month:午|day:丑"
+  ],
+  "birthSecond": {
+    "time": "09:37:01",
+    "openfate": {
+      "intervalSeconds": 1945439,
+      "remainder": 29,
+      "onset": "2002-12-17 08:37:01"
+    },
+    "localLuckCycleError": -32602,
+    "localTimingReportError": -32602,
+    "formBirthUnit": "minute",
+    "localBaziSeconds": {
+      "engineDaYunMatches": true,
+      "onset": "2002-12-17 08:37:01"
+    }
+  },
+  "birthMinutes": {
+    "ordinary": {
+      "date": "1995-06-15",
+      "time": "09:37",
+      "counts": {
+        "seconds": 60,
+        "instants": 60,
+        "calculated": 60,
+        "unavailable": 0,
+        "distinctPillars": 1,
+        "distinctOnsets": 60
+      },
+      "runs": [
+        {
+          "fromSecond": 0,
+          "throughSecond": 0,
+          "changed": [],
+          "pillars": "乙亥 壬午 丁丑 乙巳",
+          "isForward": true,
+          "firstCycle": "癸未",
+          "offset": {
+            "years": 7,
+            "months": 6,
+            "days": 2,
+            "hours": 0
+          },
+          "firstOnset": "2002-12-17 09:37:00",
+          "lastOnset": "2002-12-17 09:37:00"
+        },
+        {
+          "fromSecond": 1,
+          "throughSecond": 30,
+          "changed": [
+            "days",
+            "hours"
+          ],
+          "pillars": "乙亥 壬午 丁丑 乙巳",
+          "isForward": true,
+          "firstCycle": "癸未",
+          "offset": {
+            "years": 7,
+            "months": 6,
+            "days": 1,
+            "hours": 23
+          },
+          "firstOnset": "2002-12-17 08:37:01",
+          "lastOnset": "2002-12-17 08:37:30"
+        },
+        {
+          "fromSecond": 31,
+          "throughSecond": 59,
+          "changed": [
+            "hours"
+          ],
+          "pillars": "乙亥 壬午 丁丑 乙巳",
+          "isForward": true,
+          "firstCycle": "癸未",
+          "offset": {
+            "years": 7,
+            "months": 6,
+            "days": 1,
+            "hours": 22
+          },
+          "firstOnset": "2002-12-17 07:37:31",
+          "lastOnset": "2002-12-17 07:37:59"
+        }
+      ]
+    },
+    "atTerm": {
+      "date": "2002-02-04",
+      "time": "08:24",
+      "counts": {
+        "seconds": 60,
+        "instants": 60,
+        "calculated": 60,
+        "unavailable": 0,
+        "distinctPillars": 2,
+        "distinctOnsets": 60
+      },
+      "runs": [
+        {
+          "fromSecond": 0,
+          "throughSecond": 4,
+          "changed": [],
+          "pillars": "辛巳 辛丑 癸卯 丙辰",
+          "isForward": true,
+          "firstCycle": "壬寅",
+          "offset": {
+            "years": 0,
+            "months": 0,
+            "days": 0,
+            "hours": 0
+          },
+          "firstOnset": "2002-02-04 08:24:00",
+          "lastOnset": "2002-02-04 08:24:04"
+        },
+        {
+          "fromSecond": 5,
+          "throughSecond": 34,
+          "changed": [
+            "year",
+            "month",
+            "isForward",
+            "firstCycle"
+          ],
+          "pillars": "壬午 壬寅 癸卯 丙辰",
+          "isForward": false,
+          "firstCycle": "辛丑",
+          "offset": {
+            "years": 0,
+            "months": 0,
+            "days": 0,
+            "hours": 0
+          },
+          "firstOnset": "2002-02-04 08:24:05",
+          "lastOnset": "2002-02-04 08:24:34"
+        },
+        {
+          "fromSecond": 35,
+          "throughSecond": 59,
+          "changed": [
+            "hours"
+          ],
+          "pillars": "壬午 壬寅 癸卯 丙辰",
+          "isForward": false,
+          "firstCycle": "辛丑",
+          "offset": {
+            "years": 0,
+            "months": 0,
+            "days": 0,
+            "hours": 1
+          },
+          "firstOnset": "2002-02-04 09:24:35",
+          "lastOnset": "2002-02-04 09:24:59"
+        }
+      ]
+    }
+  },
+  "undeclaredTargetDate": {
+    "bazi": "same response",
+    "ziwei": "isError",
+    "western": "isError"
+  }
+}

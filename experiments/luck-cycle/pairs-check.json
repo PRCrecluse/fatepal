@@ -1,0 +1,88 @@
+{
+  "pairs": 168,
+  "sides": 336,
+  "calculated": 332,
+  "unavailable": [
+    "FPX-049 A",
+    "FPX-049 B",
+    "FPX-053 A",
+    "FPX-053 B"
+  ],
+  "forward": 296,
+  "reverse": 36,
+  "cycles": 2988,
+  "ageVsSymbolicYears": 177,
+  "ageVsAnniversaries": 177,
+  "comparablePairs": 166,
+  "differentOnset": 70,
+  "differentAge": [
+    "FPX-070"
+  ],
+  "differentDirection": 0,
+  "differentSequence": 0,
+  "differentTenGods": 24,
+  "differentFirstStemTenGod": 24,
+  "segmentChecks": 731,
+  "rawInteractions": 5068,
+  "differentPillarsSameOnset": 38,
+  "samePillarsDifferentOnset": 46,
+  "bothDifferent": 24,
+  "bothSame": 58,
+  "byTopic": {
+    "rollover": {
+      "pairs": 24,
+      "both": 24,
+      "onsetChanges": 0,
+      "pillarsOnly": 24,
+      "onsetOnly": 0
+    },
+    "solar": {
+      "pairs": 24,
+      "both": 24,
+      "onsetChanges": 0,
+      "pillarsOnly": 14,
+      "onsetOnly": 0
+    },
+    "fold": {
+      "pairs": 24,
+      "both": 22,
+      "onsetChanges": 22,
+      "pillarsOnly": 0,
+      "onsetOnly": 22
+    },
+    "hour": {
+      "pairs": 24,
+      "both": 24,
+      "onsetChanges": 24,
+      "pillarsOnly": 0,
+      "onsetOnly": 0
+    },
+    "minutes": {
+      "pairs": 24,
+      "both": 24,
+      "onsetChanges": 24,
+      "pillarsOnly": 0,
+      "onsetOnly": 24
+    },
+    "latitude": {
+      "pairs": 24,
+      "both": 24,
+      "onsetChanges": 0,
+      "pillarsOnly": 0,
+      "onsetOnly": 0
+    },
+    "longitude": {
+      "pairs": 24,
+      "both": 24,
+      "onsetChanges": 0,
+      "pillarsOnly": 0,
+      "onsetOnly": 0
+    }
+  },
+  "mcp": {
+    "package": "@openfate/bazi-mcp",
+    "version": "0.8.0",
+    "charts": 336,
+    "interactions": 731
+  }
+}

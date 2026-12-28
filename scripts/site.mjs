@@ -4,6 +4,11 @@ import { resolve } from 'node:path'
 import { buildReverseLab } from './reverse-lab.mjs'
 import { buildPalaceLab } from './palace-lab.mjs'
 import { buildReportSite } from './report-site.mjs'
+import { buildLuckSite } from './luck-site.mjs'
+import { buildSecondSite } from './second-site.mjs'
+import { buildZiweiTimingSite } from './ziwei-timing-site.mjs'
+import { buildTransitSite } from './transit-site.mjs'
+import { buildDateStudySite } from './date-study-site.mjs'
 import { buildHouseLab } from './house-lab.mjs'
 import { buildLocalSite } from './local-site.mjs'
 import { buildZiweiConstraints } from './ziwei-constraints.mjs'
@@ -32,7 +37,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root), ...await buildReportSite(out, root)]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root), ...await buildReportSite(out, root), ...await buildLuckSite(out, root), ...await buildSecondSite(out, root), ...await buildZiweiTimingSite(out, root), ...await buildTransitSite(out, root), ...await buildDateStudySite(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -101,6 +106,14 @@ const tr = ids
   })
   .join('')
 const extra = `<section class="reference" id="examples" lang="en">
+<h2 id="timing">When does a BaZi cycle actually start?</h2>
+<p>Both year tables begin in 2002. At 13:00 on 1 December the first chart is waiting for 17 December. The second crossed its boundary on 27 November. Compare the two monthly Zi Wei palaces, then follow the Sun past each natal Jupiter.</p>
+<nav class="timing-nav" aria-label="Chart timing tools">
+<div lang="en"><strong>English</strong> · <a href="date-study/">Compare two birth times on one date</a> · <a href="luck-cycle/">BaZi luck cycles and first onset</a> · <a href="birth-seconds/">One birth minute, 60 seconds</a> · <a href="ziwei-timing/">Zi Wei time layers</a> · <a href="transit-aspects/">Western transit aspects</a></div>
+<div lang="zh-CN"><strong>简体中文</strong> · <a href="zh-cn/date-study/">同日查两张盘</a> · <a href="zh-cn/luck-cycle/">八字起运与大运</a> · <a href="zh-cn/birth-seconds/">出生秒核查</a> · <a href="zh-cn/ziwei-timing/">紫微流月与四化</a> · <a href="zh-cn/transit-aspects/">西占行运相位</a></div>
+<div lang="zh-TW"><strong>繁體中文</strong> · <a href="zh-tw/date-study/">同日比對兩張命盤</a> · <a href="zh-tw/luck-cycle/">八字起運與大運</a> · <a href="zh-tw/birth-seconds/">出生秒數核對</a> · <a href="zh-tw/ziwei-timing/">紫微流月與四化</a> · <a href="zh-tw/transit-aspects/">西占行運相位</a></div>
+</nav>
+<p><a href="${project}/blob/main/experiments/timing-comparison/README.md">Compare two open-source programs</a> · <a href="${project}/blob/main/docs/local-timing.md">Local timing tools for MCP</a> · <a href="${project}/blob/main/notebooks/chart-studies/FatePal-Chart-Studies.ipynb">Chart Studies in Python</a></p>
 <h2 id="personal-report">Can I compare two chart readings for the same question?</h2>
 <p>Choose a handover, a promise or a break in the day. In FPX-018 the switch from midnight to 23:00 changes the stars used for the Career reading. Wen Chang still carries Hua Ke in both charts. Inspect the evidence and save the report as Markdown or JSON.</p>
 <p><a href="personal-report/">Create a personal report</a> · <a lang="zh-CN" href="zh-cn/personal-report/">生成个人命盘报告</a> · <a lang="zh-TW" href="zh-tw/personal-report/">產生個人命盤報告</a> · <a href="${project}/blob/main/docs/local-personal-report.md">Try the optional local MCP tool</a></p>
@@ -187,13 +200,20 @@ const top = `<title>${title}</title>
 .reports-entry a{color:#175748;display:none;text-decoration:underline;text-underline-offset:4px}
 html[lang="en"] .reports-entry a[lang="en"],html[lang="zh-CN"] .reports-entry a[lang="zh-CN"],html[lang="zh-TW"] .reports-entry a[lang="zh-TW"]{display:inline-block}
 @media print{.reports-entry{display:none}}
+.timing-nav{display:grid;gap:11px;text-wrap:pretty}
+.timing-nav>div{min-width:0;overflow-wrap:anywhere}
+.timing-nav a{display:inline-block;padding:3px 0}
+.timing-entry{display:inline-flex;line-height:1.65;font-size:14px}
+.timing-entry a{display:none;color:#175748;text-underline-offset:4px}
+html[lang="en"] .timing-entry a[lang="en"],html[lang="zh-CN"] .timing-entry a[lang="zh-CN"],html[lang="zh-TW"] .timing-entry a[lang="zh-TW"]{display:inline-block}
+@media print{.timing-entry{display:none}}
 .reference{margin:24px auto 36px;width:min(1140px,92%);font-size:15px;line-height:1.75;color:#354f45}.reference h2{margin-top:26px;font-weight:500}.reference p{margin:10px 0;max-width:920px}.reference table{margin:7px 0;background:#fffefb}.reference table th,.reference table td{border-bottom:1px solid #e2e4da;padding:10px 16px;color:#19463b}.reference thead{background:#e9eee5}.reference .table{border-radius:12px}@media print{.reference{display:none}}</style>`
 const html = read('dist/index.html')
   .replace('<html lang="zh-CN">', '<html lang="en">')
   .replace(/<title>.*?<\/title>\s*<meta name="description".*?>/, () => top)
   .replace('<footer>', () => extra + '<footer>')
   .replace(/<p id="lede">[^<]*<\/p>/, (lead) => lead +
-    '<div class="reports-entry"><a lang="en" href="personal-report/">Create a personal chart report →</a><a lang="zh-CN" href="zh-cn/personal-report/">生成个人命盘报告 →</a><a lang="zh-TW" href="zh-tw/personal-report/">產生個人命盤報告 →</a></div>')
+    '<div class="reports-entry"><a lang="en" href="personal-report/">Create a personal chart report →</a><a lang="zh-CN" href="zh-cn/personal-report/">生成个人命盘报告 →</a><a lang="zh-TW" href="zh-tw/personal-report/">產生個人命盤報告 →</a></div><div class="timing-entry"><a lang="en" href="date-study/">Compare two times on one date →</a><a lang="zh-CN" href="zh-cn/date-study/">同一天查两张命盘 →</a><a lang="zh-TW" href="zh-tw/date-study/">同日比對兩張命盤 →</a></div>')
   .replace(
     '<body>',
     '<body><noscript><style>header,#lab,#reader{display:none}</style><h1 style="width:92%;max-width:1140px;margin:30px auto">FatePal Chart Lab</h1></noscript>',
@@ -211,6 +231,28 @@ save(
   `# FatePal Chart Lab
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
+
+## Timing and branch roles
+
+- [Compare two birth times on one date](${root}date-study/index.md)
+- [BaZi luck cycles and first onset](${root}luck-cycle/index.md)
+- [One birth minute, 60 seconds](${root}birth-seconds/index.md)
+- [Zi Wei time layers](${root}ziwei-timing/index.md)
+- [Western transit aspects](${root}transit-aspects/index.md)
+- [同日查两张盘](${root}zh-cn/date-study/index.md)
+- [八字起运与大运](${root}zh-cn/luck-cycle/index.md)
+- [出生秒核查](${root}zh-cn/birth-seconds/index.md)
+- [紫微流月与四化](${root}zh-cn/ziwei-timing/index.md)
+- [西占行运相位](${root}zh-cn/transit-aspects/index.md)
+- [同日比對兩張命盤](${root}zh-tw/date-study/index.md)
+- [八字起運與大運](${root}zh-tw/luck-cycle/index.md)
+- [出生秒數核對](${root}zh-tw/birth-seconds/index.md)
+- [紫微流月與四化](${root}zh-tw/ziwei-timing/index.md)
+- [西占行運相位](${root}zh-tw/transit-aspects/index.md)
+- [Tool inputs and date conventions](${project}/blob/main/docs/local-timing.md)
+- [Recorded calls to FatePal and OpenFate MCP](${project}/blob/main/experiments/timing-comparison/observations.json)
+- [Reproduce the role lookup and ablations](${project}/blob/main/experiments/branch-roles/README.md)
+- [Run the chart studies notebook with Hugging Face Datasets](${project}/blob/main/notebooks/chart-studies/README.md)
 
 ## Personal reports and clock settings
 

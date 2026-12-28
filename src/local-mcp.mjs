@@ -94,24 +94,30 @@ function session(appVersion, tools, runTool) {
   }
 }
 
-// Both optional groups are excluded from the seven-tool release.
+// All optional groups are excluded from the seven-tool release.
 function extrasRequested() {
   const options = process.argv.slice(3)
   return (
     process.argv[2] === '--allow-local-inputs' &&
-    options.length > 0 && options.length <= 2 &&
+    options.length > 0 && options.length <= 3 &&
     new Set(options).size === options.length &&
-    options.every((v) => v === '--allow-personal-reports' || v === '--allow-chart-studies')
+    options.every((v) => v === '--allow-personal-reports' || v === '--allow-chart-studies' || v === '--allow-timing')
   )
 }
 const optionalTools = typeof FATEPAL_SEVEN_TOOL_KIT === 'undefined' && (async () => {
   const options = process.argv.slice(3)
-  const base = options.includes('--allow-personal-reports')
+  let base = options.includes('--allow-personal-reports')
     ? await import('./local-personal-report.mjs')
     : await import('./local-tools.mjs')
-  if (!options.includes('--allow-chart-studies')) return base
-  const { withChartStudies } = await import('./local-chart-studies.mjs')
-  return withChartStudies(base)
+  if (options.includes('--allow-chart-studies')) {
+    const { withChartStudies } = await import('./local-chart-studies.mjs')
+    base = withChartStudies(base)
+  }
+  if (options.includes('--allow-timing')) {
+    const { withTiming } = await import('./local-date-study.mjs')
+    base = withTiming(base)
+  }
+  return base
 })
 async function main() {
   if (

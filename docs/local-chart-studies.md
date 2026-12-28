@@ -2,6 +2,8 @@
 
 [简体中文](#本机核对) · [繁體中文](#本機核對) · [Nine synthetic calls](../examples/local-chart-studies.jsonl) · [Tests](../test/local-chart-studies.test.mjs) · [Local settings](local-mcp.md) · [Personal report](local-personal-report.md)
 
+The [portable Timing MCP kit](local-timing.md) accepts these switches too. Its six date and branch tools are independent of the two groups below.
+
 One local call can check a four-pillar interval, show where a Zi Wei reading borrows its main stars or compare two house systems at a single instant. Each answer includes readable Markdown and separately addressable fields. These studies test calculations under stated conventions. They cannot establish an identity, recover a unique birth time, predict an event or justify a decision.
 
 ## Enable only in a trusted client

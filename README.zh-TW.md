@@ -10,6 +10,14 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 回想一次工作交接、一個約定或一天裡的空檔。報告會從三張命盤分別提問，提出另一種可能，並列出引用的欄位。可填入一個時間，也可保留兩組設定做比較。資料在裝置上計算，亦可[用本機 MCP 讀取報告](docs/local-personal-report.md)。
 
+**年表都寫 2002 年，哪張命盤已經起運？**
+
+12 月 1 日比對同一時刻，A 尚未起運，B 已進入癸未運。兩盤的流月四化星相同，流月命宮不同。行運太陽與兩盤本命木星合相，一張正在接近，另一張已經遠離。 [完整重算步驟](docs/date-study.zh-TW.md)
+
+[同日比對兩張命盤](https://prcrecluse.github.io/fatepal/zh-tw/date-study/) · [八字起運與大運](https://prcrecluse.github.io/fatepal/zh-tw/luck-cycle/) · [出生秒數核對](https://prcrecluse.github.io/fatepal/zh-tw/birth-seconds/) · [紫微流月與四化](https://prcrecluse.github.io/fatepal/zh-tw/ziwei-timing/) · [西占行運相位](https://prcrecluse.github.io/fatepal/zh-tw/transit-aspects/)
+
+[本機 MCP 的六項時間與地支查詢](docs/local-timing.md) · [下載離線 MCP 套件](https://github.com/PRCrecluse/fatepal/releases/download/timing-v1.0.0/FatePal-Timing-MCP-1.0.0.zip) · [開啟三表計算筆記本](notebooks/chart-studies/FatePal-Chart-Studies.ipynb) · [使用 Hugging Face Datasets 重算](notebooks/chart-studies/README.md)
+
 [逐欄篩選三盤對照資料](https://prcrecluse.github.io/fatepal/zh-tw/data/) · [48 筆四柱輸入檢查](https://prcrecluse.github.io/fatepal/zh-tw/data/four-pillars/) · [重現步驟](docs/data-pages.md)
 
 [查詢十神、藏干與納音](https://prcrecluse.github.io/fatepal/zh-tw/pillars/) · [35 個紫微斗數範例](experiments/ziwei/README.md)

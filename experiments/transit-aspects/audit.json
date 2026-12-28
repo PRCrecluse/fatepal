@@ -1,0 +1,246 @@
+{
+  "inputPairs": 168,
+  "natalChecks": {
+    "sides": 336,
+    "points": 4032,
+    "sameInstantAspects": 4406,
+    "identicalBodyConjunctions": 3360
+  },
+  "target": {
+    "date": "2024-12-31",
+    "time": "13:00",
+    "offset": 8
+  },
+  "cross": {
+    "checked": 40320,
+    "inOrb": 11049,
+    "outside": 29271,
+    "byType": {
+      "sextile": 3121,
+      "conjunction": 1591,
+      "trine": 2474,
+      "opposition": 1075,
+      "square": 2788
+    },
+    "byPhase": {
+      "separating": 5681,
+      "applying": 5368
+    },
+    "byMotion": {
+      "direct": 7784,
+      "retrograde": 3265
+    },
+    "nearCut": 0,
+    "rateChecks": 40320
+  },
+  "fold": {
+    "targetPairs": 24,
+    "pairsWithHitChange": 13,
+    "pairsWithPhaseChange": 1,
+    "hitChanges": 15,
+    "phaseChanges": 1,
+    "affected": [
+      {
+        "id": "FPX-049",
+        "leftOnly": [],
+        "rightOnly": [
+          "Moon:square:Saturn"
+        ],
+        "phase": []
+      },
+      {
+        "id": "FPX-050",
+        "leftOnly": [],
+        "rightOnly": [
+          "Moon:sextile:Sun"
+        ],
+        "phase": []
+      },
+      {
+        "id": "FPX-051",
+        "leftOnly": [
+          "Moon:sextile:Venus"
+        ],
+        "rightOnly": [],
+        "phase": []
+      },
+      {
+        "id": "FPX-052",
+        "leftOnly": [
+          "Moon:trine:Saturn"
+        ],
+        "rightOnly": [],
+        "phase": []
+      },
+      {
+        "id": "FPX-054",
+        "leftOnly": [],
+        "rightOnly": [
+          "Moon:square:Neptune"
+        ],
+        "phase": []
+      },
+      {
+        "id": "FPX-055",
+        "leftOnly": [],
+        "rightOnly": [
+          "Mercury:conjunction:Pluto"
+        ],
+        "phase": []
+      },
+      {
+        "id": "FPX-057",
+        "leftOnly": [],
+        "rightOnly": [
+          "Moon:conjunction:Mars",
+          "Moon:square:Mercury"
+        ],
+        "phase": []
+      },
+      {
+        "id": "FPX-060",
+        "leftOnly": [
+          "Moon:square:Pluto"
+        ],
+        "rightOnly": [],
+        "phase": []
+      },
+      {
+        "id": "FPX-061",
+        "leftOnly": [],
+        "rightOnly": [
+          "Moon:conjunction:Mars",
+          "Moon:square:Mercury"
+        ],
+        "phase": []
+      },
+      {
+        "id": "FPX-064",
+        "leftOnly": [
+          "Moon:square:Pluto"
+        ],
+        "rightOnly": [],
+        "phase": []
+      },
+      {
+        "id": "FPX-065",
+        "leftOnly": [],
+        "rightOnly": [
+          "Moon:trine:Mars"
+        ],
+        "phase": []
+      },
+      {
+        "id": "FPX-066",
+        "leftOnly": [
+          "Moon:trine:Ascendant"
+        ],
+        "rightOnly": [],
+        "phase": []
+      },
+      {
+        "id": "FPX-071",
+        "leftOnly": [],
+        "rightOnly": [],
+        "phase": [
+          {
+            "id": "Moon:square:Midheaven",
+            "left": "applying",
+            "right": "separating"
+          }
+        ]
+      },
+      {
+        "id": "FPX-072",
+        "leftOnly": [
+          "Mars:square:Venus"
+        ],
+        "rightOnly": [],
+        "phase": []
+      }
+    ]
+  },
+  "sameTarget": {
+    "date": "2002-12-01",
+    "time": "13:00",
+    "offset": 8,
+    "left": 28,
+    "right": 23,
+    "shared": 20,
+    "phaseChanges": [
+      {
+        "id": "Sun:conjunction:Jupiter",
+        "left": "applying",
+        "right": "separating"
+      }
+    ]
+  },
+  "utcBrackets": {
+    "sunJupiter": [
+      [
+        "2002-12-01T05:06:50Z",
+        "2002-12-01T05:06:51Z",
+        "direct",
+        "applying",
+        "separating"
+      ],
+      [
+        "2002-12-01T04:38:33Z",
+        "2002-12-01T04:38:34Z",
+        "direct",
+        "applying",
+        "separating"
+      ]
+    ],
+    "sunSaturnOrb": [
+      [
+        "2024-03-20T12:08:50Z",
+        "2024-03-20T12:08:51Z",
+        "direct",
+        "separating",
+        null
+      ]
+    ],
+    "plutoUranus": [
+      [
+        "2023-03-15T00:41:47Z",
+        "2023-03-15T00:41:48Z",
+        "direct",
+        "applying",
+        "separating"
+      ],
+      [
+        "2023-06-20T14:53:26Z",
+        "2023-06-20T14:53:27Z",
+        "retrograde",
+        "applying",
+        "separating"
+      ],
+      [
+        "2024-01-15T20:28:06Z",
+        "2024-01-15T20:28:07Z",
+        "direct",
+        "applying",
+        "separating"
+      ],
+      [
+        "2024-09-13T08:26:25Z",
+        "2024-09-13T08:26:26Z",
+        "retrograde",
+        "applying",
+        "separating"
+      ],
+      [
+        "2024-11-09T03:43:55Z",
+        "2024-11-09T03:43:56Z",
+        "direct",
+        "applying",
+        "separating"
+      ]
+    ],
+    "gridHoursChecked": [
+      24,
+      6
+    ]
+  }
+}

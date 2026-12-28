@@ -2,6 +2,8 @@
 
 The [personal report API](personal-report.md) combines three charts, exposes the selected fields and can compare two complete inputs. To reproduce a difference near 23:00, [set both clock options explicitly](../experiments/clock-settings/README.md).
 
+[Compare one calendar interval, a Zi Wei date and a transit instant](date-study.md) · [Check an exact BaZi second](bazi-second.md) · [Inspect all 60 candidates](../src/bazi-second.mjs) · [Local timing queries](local-timing.md)
+
 [Compare 39 chapters](reading-comparison.md) · [Use exact local inputs for 147 rules](local-rule-evidence.md) · [Resolve a published rule's fields](pattern-evidence.md) · [Find a match or a counterexample](rule-index.md)
 
 Use Node.js 20 or later from a source checkout after `npm ci --ignore-scripts`. To compare two readings and then reproduce the Zi Wei rule whose name mentions Mao, run the following commands.
