@@ -24,22 +24,20 @@ The standalone verifier isolates its caches in a temporary directory, disables H
 
 The two tables are also available from [the calculator's source data](https://prcrecluse.github.io/fatepal/birth-time/#examples). Each Parquet file is byte-identical to its counterpart in the generated dataset. Pick the `windows` table for time ranges, including the two without any chart instants. Pick `observations` for a row per calculable minute and offset. The two tables join on `windows.id` and `observations.case`.
 
+[Run the Python reader](../../docs/python-birth-windows.md) after installing the [pinned data packages](../requirements.txt). From the project root, try `python3 examples/load_birth_windows.py --public FPW-003 01:30`. Omit `--public` to work offline from the checkout.
+
 ```python
-from datasets import load_dataset
+from examples.load_birth_windows import load_birth_windows
 
-root = "https://prcrecluse.github.io/fatepal/birth-time/parquet/"
-def read_case_table(name):
-    return load_dataset("parquet", data_files={"test": root + name + ".parquet"}, split="test")
-
-ranges = read_case_table("windows")
-rows = read_case_table("observations")
+study = load_birth_windows()
+ranges, rows = study.windows, study.observations
 assert len(ranges) == 17 and len(rows) == 1841
 repeated = [row for row in rows if row["case"] == "FPW-003" and row["local"].endswith("T01:30")]
 assert [row["offset"] for row in repeated] == ["-04:00", "-05:00"]
 assert [row["mcSign"] for row in repeated] == ["Taurus", "Gemini"]
 ```
 
-Keep the [Parquet checksums](../../experiments/window/parquet/SHA256SUMS) with a local download. Offline readers can use `root = "experiments/window/parquet/"` from the repository root. These public links point to GitHub Pages. They do not require a Hub account.
+Use `load_birth_windows(public=True)` to retrieve [the public window definitions](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet) and [the observation rows](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet). To use a downloaded local copy, pass its directory, for example `load_birth_windows("experiments/window/parquet")`. Both paths check file sizes and [SHA-256 digests](../../experiments/window/parquet/SHA256SUMS) before Datasets loads the tables. They work without extra HTTP adapters or a Hub account.
 
 ## Generated files
 

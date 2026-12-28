@@ -1,5 +1,7 @@
 # Build FatePal for Hugging Face
 
+For a minute-by-minute lookup, [run the Python reader](../docs/python-birth-windows.md). The New York examples return two rows for the repeated 01:30 in autumn and no rows for a skipped 02:30 in spring.
+
 For **birth time ranges**, see the [separate dataset builder and loader](../huggingface/windows/README.md). It produces two named configurations from the [17-window study](../experiments/window/README.md). The [windows table](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet) includes two ranges with no valid UTC instant. The [observations table](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet) preserves all 1,841 calculable rows. The original three-project archive below is unchanged.
 
 Build a static chart reader and two test datasets using only the files in this repository. The builder writes **20 files** to three separate directories and puts a copy in **one ZIP archive**. It works offline after installing the build dependencies. It does not read credentials, create repositories or upload files.
@@ -75,3 +77,7 @@ The linked cards expect two dataset repositories and one static Space with the d
 The [independent clock checks](../verification/README.md) document four month-pillar differences in 336 inputs. Read the stated conventions before interpreting those cases. The software tests make no claim about predictive validity.
 
 FatePal contributors wrote the comparison tool and English commentary. Chart computation and reading topics are adapted from [OpenFate Engineering](https://github.com/openfate-ai). Keep the [source notices](../NOTICE.md) and dataset attribution with redistributed files.
+
+## Running a preview card without network adapters
+
+For a local preview, run the Python block inside the corresponding dataset directory. It reads the bundled `test.parquet` and checks its SHA-256 before loading it. To fetch a fresh copy from Pages, use [the public verification example](../docs/huggingface.md). The example retrieves bytes with the Python standard library. The dataset cards generated with `--namespace` use the versioned Hub identifier instead.

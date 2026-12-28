@@ -1,6 +1,6 @@
 # FatePal 排盤實驗室
 
-[**線上試算**](https://prcrecluse.github.io/fatepal/#lang=zh-TW) · [English](README.md) · [简体中文](README.zh-CN.md) · [開發者指南](https://fatepal.ai/zh-tw/developers) · [下載離線版](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
+[**線上試算**](https://prcrecluse.github.io/fatepal/#lang=zh-TW) · [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [開發者指南](https://fatepal.ai/zh-tw/developers) · [下載離線版](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
 
 FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。想知道兩份命盤為什麼不同，先固定其他條件，只改動一項設定。你可以逐欄查看差異，或開啟其中一張命盤，查閱各章引用的星曜、宮位與干支。
 
@@ -125,6 +125,16 @@ node src/cli.mjs birth-minute FPW-003 01:30
 [東京](docs/places/ja.md)示範換日設定，[首爾](docs/places/ko.md)和[巴黎](docs/places/fr.md)校正真太陽時，[胡志明市](docs/places/vi.md)與[羅馬](docs/places/it.md)調整紀錄時間。[聖保羅](docs/places/pt-br.md)和[馬德里](docs/places/es.md)示範時鐘往回撥的情況，[柏林](docs/places/de.md)和[雅加達](docs/places/id.md)則分別調整緯度與經度。
 
 [九種語言的範例索引](docs/places/README.md)列出重現步驟。這些範例未計入 168 組對照資料，操作介面仍提供英文、簡中和繁中。可透過 [Hugging Face Datasets 範例](docs/huggingface.md)直接讀取本機或公開檔案。
+
+## 相同的地支出現兩次，解讀採用哪一個？
+
+以乙亥、辛巳、丙寅、己亥為例，年支和時支都是亥。日、時兩支的寅亥六合，取日支寅和時支亥。月、時兩支的巳亥相沖，取月支巳和時支亥。若只搜尋第一個「亥」，就會誤用年支。[查看排盤條件與欄位](docs/relationship-reading.md) · [在本機試算](examples/relationship-reading.mjs)。只有日期時，程式會保留時辰未知的狀態。
+
+執行 `node src/cli.mjs relationship -`，透過標準輸入讀取[本機排盤設定](docs/api.md#reproduce-a-chart)。每筆結果都附有 `basis`，可依照路徑核對判讀依據。 公開範例中有 [20 組](docs/relationship-reading.md#does-this-happen-in-the-public-examples)的英文短評相同，日支與時支的關係判讀卻有變化。
+
+## 用 Python 核對兩個 01:30
+
+在專案根目錄依照 [Hugging Face Datasets 說明](docs/python-birth-windows.md)安裝套件，再執行 `python3 examples/load_birth_windows.py FPW-003 01:30`。紐約的這兩個時刻分別是 05:30 和 06:30 UTC。程式預設讀取本機檔案，加上 `--public` 才會讀取公開副本。結果可與[繁中分鐘查詢](https://prcrecluse.github.io/fatepal/zh-tw/mcp/#FPW-003@0130)逐筆比對。
 
 ## 資料與授權
 

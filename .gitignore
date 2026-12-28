@@ -4,3 +4,7 @@ dist/
 *.log
 .env*
 *.local
+__pycache__/
+*.py[cod]
+.venv/
+window-cache/

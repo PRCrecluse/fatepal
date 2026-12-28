@@ -79,9 +79,28 @@ def card(name, owner=None):
             raw = HUB + "datasets/" + marker + "/resolve/" + TAG + "/" + Path(source).name
             text = text.replace(raw + ".jsonl", LAB + source + ".jsonl")
             lookup = f'load_dataset("{marker}", split="test", revision="{TAG}")'
-            public = LAB + source + ".parquet"
-            text = text.replace(lookup, 'load_dataset("parquet", data_files={"test":"' +
-                                public + '"}, split="test")')
+            if lookup in text:
+                # A preview is a local package. Do not assume fsspec HTTP extras
+                # are installed or that the user wants a network connection.
+                sha = digest((ROOT / FILES[name]["test.parquet"]).read_bytes())
+                text = text.replace(
+                    '```python\nfrom datasets import load_dataset',
+                    'Run this block from the dataset directory beside `test.parquet`. '
+                    'For a fresh download, [verify the public copies](' + REPO +
+                    '/blob/main/docs/huggingface.md).\n\n'
+                    '```python\nfrom hashlib import sha256\nfrom pathlib import Path\n'
+                    'from datasets import load_dataset\n\n'
+                    'local = Path("test.parquet")\n'
+                    f'if sha256(local.read_bytes()).hexdigest() != "{sha}":\n'
+                    '    raise ValueError("Unexpected test.parquet contents")',
+                )
+                text = text.replace(
+                    lookup,
+                    'load_dataset("parquet", data_files={"test": str(local.resolve())}, '
+                    'split="test", token=False)',
+                )
+                if 'local = Path("test.parquet")' not in text:
+                    raise ValueError("The preview example needs its local integrity check.")
     for key, value in refs.items():
         text = text.replace("@@" + key + "@@", value)
     if "@@" in text or not text.startswith("---\n") or "\n---\n" not in text:

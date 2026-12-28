@@ -148,3 +148,7 @@ node src/cli.mjs verify FPX-049
 The first command accepts a local chart JSON file or standard input. The second reads two stored [reference calculations](../verification/README.md) for a synthetic ID. For FPX-049 they use a separate ephemeris, which rounds the crossing to 04:58:46 UTC. The in-browser calendar table gives 04:58:47 UTC. Both place the two New York instants after the term.
 
 The `appVersion` export follows the current software. The `version` export and the original `compare` payload retain data version 1.0.0 so scripts can reproduce the frozen fixtures. To inspect an existing side, pass `pair.left` or `pair.right` to `timingAudit` from `src/index.mjs`. For the underlying engine's onset status use a full `chart` call.
+
+## Which pillar occurrence does this BaZi reading cite?
+
+Use the [local relationship example](relationship-reading.md) after `npm ci` to inspect the exact positions, secondary relations and a date-only response. Run `node src/cli.mjs relationship -` for JSON on standard input. The [implementation](../src/relationship.mjs) accepts one local chart object or just a date and gender. The [four examples](../examples/relationship-reading.mjs) include an unknown hour. Its return value is separate from the stable chart API.

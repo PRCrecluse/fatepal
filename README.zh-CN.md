@@ -1,6 +1,6 @@
 # FatePal 排盘实验室
 
-[**在线试算**](https://prcrecluse.github.io/fatepal/#lang=zh-CN) · [English](README.md) · [繁體中文](README.zh-TW.md) · [开发者指南](https://fatepal.ai/developers) · [下载离线版](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
+[**在线试算**](https://prcrecluse.github.io/fatepal/#lang=zh-CN) · [English](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [开发者指南](https://fatepal.ai/developers) · [下载离线版](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
 
 FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对照工具。固定出生时间、时差和坐标，每次只改一个条件，就能看到哪些字段变化。比较结果可以下载成 JSON，三套中文解读各有 13 章，每章都能展开核对依据。
 
@@ -127,6 +127,16 @@ node src/cli.mjs birth-minute FPW-003 01:30
 [东京](docs/places/ja.md)改换日时间，[首尔](docs/places/ko.md)和[巴黎](docs/places/fr.md)校正真太阳时，[胡志明市](docs/places/vi.md)与[罗马](docs/places/it.md)调整记录分钟，[圣保罗](docs/places/pt-br.md)和[马德里](docs/places/es.md)对照回拨时刻，[柏林](docs/places/de.md)和[雅加达](docs/places/id.md)分别改变纬度和经度。
 
 [九语案例索引](docs/places/README.md)列出复算命令。案例不计入 168 组配对，界面仍提供英语、简中和繁中。[Hugging Face Datasets 示例](docs/huggingface.md)可从本地或公开地址读取两套数据。
+
+## 同一地支出现两次，解读取哪一个？
+
+示例四柱为乙亥、辛巳、丙寅、己亥。年支和时支都是亥。日时六合取的是日支寅和时支亥，月时相冲取的是月支巳和时支亥。只搜第一个「亥」会误用年支。[查看完整条件与证据位置](docs/relationship-reading.md) · [在本地运行关系解读](examples/relationship-reading.mjs)。只有日期时，程序保留时辰未知的状态。
+
+用 `node src/cli.mjs relationship -` 从标准输入读取[本地排盘参数](docs/api.md#reproduce-a-chart)。结果自带 `basis`，可按路径回查每条依据。 公开样例中有 [20 组](docs/relationship-reading.md#does-this-happen-in-the-public-examples)英文短评相同，日时关系的判断却变了。
+
+## 用 Python 核对两个 01:30
+
+在项目根目录按 [Hugging Face Datasets 说明](docs/python-birth-windows.md)安装依赖，运行 `python3 examples/load_birth_windows.py FPW-003 01:30`。纽约的这两个时刻分别是 05:30 和 06:30 UTC。程序默认读取本地文件，附加 `--public` 才会读取公开副本。结果可与[中文分钟查询](https://prcrecluse.github.io/fatepal/zh-cn/mcp/#FPW-003@0130)逐行比对。
 
 ## 数据与许可
 

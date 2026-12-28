@@ -25,6 +25,10 @@ Run the cells in order. From the repository root or `examples/` the notebook rea
 
 The notebook compares two results without trusting the precomputed change labels. It checks 168 pairs × 18 fields, recreates the seven-group chart, lists the five rising-sign crossings and checks four differences in the month pillar. It also tests the empty month in FP-044. Run the [separate ephemeris program](../verification/README.md) to generate the reference values from the inputs.
 
+## Which UTC instants correspond to 01:30?
+
+[Look up a birth time in Python](python-birth-windows.md) to explore a repeated minute, a missing minute or a date that crosses midnight. The [Python reader](../examples/load_birth_windows.py) verifies the same two Parquet files as [the birth time dataset](../huggingface/windows/README.md) and can recreate each case JSON and its SHA-256. Use `--public` only when you want to retrieve public data.
+
 ## First query
 
 From the current main branch in a Python environment with `datasets` installed, run the following. We tested with Python 3.12 and `datasets==5.2.0`. No Node.js setup is needed for this example.

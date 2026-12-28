@@ -1,6 +1,6 @@
 # FatePal Chart Lab
 
-[**Try the live comparison**](https://prcrecluse.github.io/fatepal/) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
+[**Try the live comparison**](https://prcrecluse.github.io/fatepal/) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
 
 **FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu (Ziwei) and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
 
@@ -160,7 +160,23 @@ Follow [nine worked examples](docs/places/README.md) with local clock readings, 
 
 The guides use synthetic inputs separate from the test splits. The comparison interface supports English and both Chinese scripts. The reader includes original English notes and Chinese readings. Detailed rule conditions retain the source Chinese.
 
+## When the same branch appears twice, which pillar does the reading use?
+
+On June 4, 1995 at 21:37, UTC+08:00, our example gives 乙亥 辛巳 丙寅 己亥. Both the year and hour carry 亥. The selected combination uses the **day and hour**. The clash uses the **month and hour**. [Inspect the exact positions](docs/relationship-reading.md) and see what the [local JavaScript example](examples/relationship-reading.mjs) leaves blank when the hour is unknown.
+
+Run `node src/cli.mjs relationship -` with [local JSON](docs/api.md#reproduce-a-chart) on standard input. Each result carries its own referenced fields in `basis`. [20 of the 168 example pairs](docs/relationship-reading.md#does-this-happen-in-the-public-examples) keep the same short English text while this rule changes.
+
 ## Load with Hugging Face Datasets
+
+[Query the two birth time tables in Python](docs/python-birth-windows.md). The reader verifies both local Parquet files and reconstructs the same records as the MCP tools. From this checkout with Python 3.12, try these commands.
+
+```sh
+python3 -m pip install -r huggingface/requirements.txt
+python3 examples/load_birth_windows.py FPW-003 01:30
+python3 examples/load_birth_windows.py FPW-005 02:30
+```
+
+The first query returns two UTC times and the second returns a clock gap. Add `--public` to use the verified [public copies](https://prcrecluse.github.io/fatepal/birth-time/#examples). Both paths work without a Hub account.
 
 [Build the two datasets and static Space locally](huggingface/README.md) from the current main branch. After building the app, run `python3 huggingface/build.py`. The package contains 20 files. The [offline verifier](huggingface/verify.py) checks every field of both test splits against JSONL.
 

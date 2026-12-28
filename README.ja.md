@@ -1,0 +1,67 @@
+# FatePal Chart Lab 日本語ガイド
+
+[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [比較画面を開く（英語）](https://prcrecluse.github.io/fatepal/#case=FPX-025&lang=en)
+
+FatePal Chart Lab では、時刻の設定を一つずつ変えて、**四柱推命（八字）・紫微斗数・西洋占星術**の計算結果を比べられます。比較画面で選べる言語は英語と中国語（簡体字・繁体字）です。ここでは日本語で出力の読み方を説明します。
+
+## 札幌で同じ補正をしても、変わる柱が違うのはなぜ？
+
+2024年11月3日の札幌を想定し、東経141.35度、北緯43.06度で試します。日付は午前0時に切り替えます（`midnight: true`）。日本標準時（JST、UTC+09:00）から、経度差と均時差を反映した真太陽時に切り替えると、この日はどちらの例でも時刻が **41分53秒** 進みます。
+
+| 記録した時刻 | 真太陽時 | 日柱（補正前 → 補正後） | 時柱（補正前 → 補正後） |
+| --- | --- | --- | --- |
+| 11月3日 22:35 | 11月3日 23:16:53 | 辛未 → 辛未 | 己亥 → 庚子 |
+| 11月3日 23:35 | 11月4日 00:16:53 | 辛未 → 壬申 | 庚子 → 庚子 |
+
+22:35 の例では、補正後の時刻が23時を過ぎ、亥の刻から子の刻に移ります。紫微斗数でも命宮の地支（`lifeBranch`）が子から亥に変わります。23:35 の例では、補正の前後とも子の刻です。午前0時をまたぐので、日柱と紫微斗数で星を配置する基準日（`ziweiDate`）が翌日のものになります。
+
+西洋占星術のアセンダント（上昇点）も確認しましょう。黄経を表す `ascendant` の値は、最初の例で **132.5744°**、次の例で **144.0899°** です。それぞれの例で補正前後の値は一致します。[計算コード](src/engines.mjs)をたどると、西洋占星術には補正前の日時と時差、同じ座標が渡されることが分かります。
+
+## 手元で確かめる
+
+タイムゾーン情報を含む Node.js 20 以上と npm を用意し、[初回の準備](docs/places/README.md#run)に従って `main` ブランチの依存パッケージをインストールします。リポジトリのルートで、次のブロックを **Bash** にまとめて貼り付けてください。`female` は、大運の計算規則を選ぶために固定した仮の値です。
+
+```bash
+node src/cli.mjs time 2024-11-03T22:35 Asia/Tokyo
+node src/cli.mjs time 2024-11-03T23:35 Asia/Tokyo
+
+fatepal_sapporo() {
+  printf '{"date":"2024-11-03","time":"%s","offset":9,
+    "longitude":141.35,"latitude":43.06,"gender":"female",
+    "solar":%s,"midnight":true}\n' "$1" "$2"
+}
+node src/cli.mjs compare <(fatepal_sapporo 22:35 false) <(fatepal_sapporo 22:35 true)
+node src/cli.mjs compare <(fatepal_sapporo 23:35 false) <(fatepal_sapporo 23:35 true)
+```
+
+`time` の出力で、どちらも `status` が `unique`、`offset` が `+09:00` であることを確認します。`compare` の `changedInputs` が `["solar"]` なら、`left` が標準時、`right` が真太陽時です。`baziClock` を確かめてから `day` と `hour` を比べてください。補正済みの時刻を再入力すると、補正が二重にかかります。[入力仕様](docs/api.md#reproduce-a-chart) · [比較する項目](src/index.mjs)
+
+## 同じ参照先なら、解釈も同じですか？
+
+23:35 の例で、日支と時支の関係を調べます。上の関数を定義した同じ Bash で実行してください。
+
+```bash
+fatepal_sapporo 23:35 false | node src/cli.mjs relationship -
+fatepal_sapporo 23:35 true | node src/cli.mjs relationship -
+```
+
+両方とも `selected[0].pointer` は `/interactions/3/id` です。これは各命式の `basis` の中で、どこを読めばよいかを示します。補正前は日支の未と時支の子による「害」です。補正後は年支の辰、日支の申、時支の子による「三合」に変わり、`other` には日支の申と時支の子の「半合」も残ります。
+
+別の命式を比べるときは、参照先の番号に加えて `id` と `roles` を確認してください。こうした分類だけで人間関係の良し悪しは判断できません。[同じ地支が二度出る例（英語）](docs/relationship-reading.md)
+
+## 公開例でもう一度比べる
+
+```bash
+node src/cli.mjs case FPX-025
+node src/cli.mjs case FPX-001
+```
+
+[FPX-025](docs/guide.md#fpx-025) では、東経115度、UTC+08:00 で 01:04 が 00:31:26 に補正され、時柱が癸丑から壬子に変わります。[FPX-001](docs/guide.md#fpx-001) では、同じ UTC+08:00 で時刻を 23:55 に固定し、日付を切り替える時刻だけを午前0時から23時に変えます。[東京の例](docs/places/ja.md)でもこの設定を試せます。
+
+札幌の2例は[公開データ168組](data/README.md)とは別の架空の入力です。結果は採用した流派や計算規則に依存します。これらの比較から占いの予測精度は判断できません。
+
+## プライバシーと出典
+
+依存パッケージの導入後は、[コマンドライン版](src/cli.mjs)をオフラインで使えます。実際の生年月日や座標をシェルの履歴に残さないようにし、入力を含むレポートは公開しないでください。
+
+比較機能と検証例は FatePal contributors が作成しました。3種類の計算エンジンと中国語の解説の基になった規則は OpenFate によるものです。ソフトウェアは [MIT](LICENSE)、[Chart Pairs](data/attribution.txt)・規則集・翻案した解説は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。再配布の際は [NOTICE.md](NOTICE.md) に従い、出典、ライセンス、変更点を明記してください。

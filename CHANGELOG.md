@@ -1,5 +1,11 @@
 # Changelog
 
+## Reading examples and Python data access on main · 2026-12-28
+
+- Add [Japanese](README.ja.md) and [Korean](README.ko.md) walkthroughs for Sapporo and Busan, including day and hour changes. The app's interface languages are unchanged.
+- [Query repeated and skipped clock minutes](docs/python-birth-windows.md) locally with Hugging Face Datasets. Verify both Parquet files before loading them and reconstruct the public JSON references. Preview cards now load the included test splits locally.
+- [Check which pillars a relationship reading cites](docs/relationship-reading.md), including a repeated branch and the case where the hour is unknown. The public MCP tools keep their fixed example inputs.
+
 ## MCP 1.4.0 · 2026-12-28
 
 - Add four read-only tools for repeated or skipped local minutes, full birth time ranges and chapter comparisons. Keep all eight prior tools and existing resource identifiers.
