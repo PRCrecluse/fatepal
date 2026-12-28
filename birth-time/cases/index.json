@@ -1,0 +1,647 @@
+{
+  "topic": "all",
+  "windows": [
+    {
+      "id": "FPW-001",
+      "date": "2024-02-29",
+      "zone": "Asia/Shanghai",
+      "from": "22:45",
+      "to": "23:15",
+      "solar": false,
+      "midnight": false,
+      "topics": [
+        "day-boundary"
+      ],
+      "wallMinutes": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "observations": 31,
+      "stableFields": 6
+    },
+    {
+      "id": "FPW-002",
+      "date": "2024-02-29",
+      "zone": "Asia/Shanghai",
+      "from": "22:45",
+      "to": "23:15",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "day-boundary"
+      ],
+      "wallMinutes": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "observations": 31,
+      "stableFields": 9
+    },
+    {
+      "id": "FPW-003",
+      "date": "2021-11-07",
+      "zone": "America/New_York",
+      "from": "01:20",
+      "to": "01:40",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "fold",
+        "solar-term"
+      ],
+      "wallMinutes": 21,
+      "skipped": 0,
+      "repeated": 21,
+      "observations": 42,
+      "stableFields": 11
+    },
+    {
+      "id": "FPW-004",
+      "date": "2021-11-07",
+      "zone": "America/New_York",
+      "from": "01:20",
+      "to": "01:40",
+      "solar": true,
+      "midnight": true,
+      "topics": [
+        "fold",
+        "solar",
+        "solar-term",
+        "clock-difference"
+      ],
+      "wallMinutes": 21,
+      "skipped": 0,
+      "repeated": 21,
+      "observations": 42,
+      "stableFields": 7
+    },
+    {
+      "id": "FPW-005",
+      "date": "2021-03-14",
+      "zone": "America/New_York",
+      "from": "01:55",
+      "to": "03:05",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "gap"
+      ],
+      "wallMinutes": 71,
+      "skipped": 60,
+      "repeated": 0,
+      "observations": 11,
+      "stableFields": 8
+    },
+    {
+      "id": "FPW-006",
+      "date": "2021-03-14",
+      "zone": "America/New_York",
+      "from": "02:15",
+      "to": "02:20",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "gap"
+      ],
+      "wallMinutes": 6,
+      "skipped": 6,
+      "repeated": 0,
+      "observations": 0,
+      "stableFields": null
+    },
+    {
+      "id": "FPW-007",
+      "date": "2024-04-07",
+      "zone": "Australia/Lord_Howe",
+      "from": "01:15",
+      "to": "02:15",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "fold"
+      ],
+      "wallMinutes": 61,
+      "skipped": 0,
+      "repeated": 30,
+      "observations": 91,
+      "stableFields": 12
+    },
+    {
+      "id": "FPW-008",
+      "date": "2024-10-06",
+      "zone": "Australia/Lord_Howe",
+      "from": "01:45",
+      "to": "02:45",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "gap"
+      ],
+      "wallMinutes": 61,
+      "skipped": 30,
+      "repeated": 0,
+      "observations": 31,
+      "stableFields": 11
+    },
+    {
+      "id": "FPW-009",
+      "date": "2024-01-12",
+      "zone": "Asia/Kathmandu",
+      "from": "06:45",
+      "to": "07:15",
+      "solar": true,
+      "midnight": true,
+      "topics": [
+        "solar",
+        "clock-difference"
+      ],
+      "wallMinutes": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "observations": 31,
+      "stableFields": 8
+    },
+    {
+      "id": "FPW-010",
+      "date": "2024-02-04",
+      "zone": "Asia/Shanghai",
+      "from": "16:10",
+      "to": "16:45",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "solar-term"
+      ],
+      "wallMinutes": 36,
+      "skipped": 0,
+      "repeated": 0,
+      "observations": 36,
+      "stableFields": 9
+    },
+    {
+      "id": "FPW-011",
+      "date": "2024-02-29",
+      "zone": "Asia/Taipei",
+      "from": "23:45",
+      "to": "00:15",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "day-boundary"
+      ],
+      "wallMinutes": 31,
+      "skipped": 0,
+      "repeated": 0,
+      "observations": 31,
+      "stableFields": 8
+    },
+    {
+      "id": "FPW-012",
+      "date": "2011-12-30",
+      "zone": "Pacific/Apia",
+      "from": "00:00",
+      "to": "23:59",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "gap",
+        "day-boundary",
+        "full-day"
+      ],
+      "wallMinutes": 1440,
+      "skipped": 1440,
+      "repeated": 0,
+      "observations": 0,
+      "stableFields": null
+    },
+    {
+      "id": "FPW-013",
+      "date": "1986-01-01",
+      "zone": "Asia/Kathmandu",
+      "from": "00:00",
+      "to": "00:29",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "gap"
+      ],
+      "wallMinutes": 30,
+      "skipped": 15,
+      "repeated": 0,
+      "observations": 15,
+      "stableFields": 12
+    },
+    {
+      "id": "FPW-014",
+      "date": "2024-02-29",
+      "zone": "Asia/Shanghai",
+      "from": "00:00",
+      "to": "23:59",
+      "solar": false,
+      "midnight": true,
+      "topics": [
+        "day-boundary",
+        "full-day"
+      ],
+      "wallMinutes": 1440,
+      "skipped": 0,
+      "repeated": 0,
+      "observations": 1440,
+      "stableFields": 5
+    },
+    {
+      "id": "FPW-015",
+      "date": "2011-12-31",
+      "zone": "Pacific/Apia",
+      "from": "11:59",
+      "to": "12:01",
+      "solar": true,
+      "midnight": true,
+      "topics": [
+        "solar",
+        "clock-difference",
+        "clock-split"
+      ],
+      "wallMinutes": 3,
+      "skipped": 0,
+      "repeated": 0,
+      "observations": 3,
+      "stableFields": 12
+    },
+    {
+      "id": "FPW-016",
+      "date": "2024-02-29",
+      "zone": "Asia/Shanghai",
+      "from": "22:59",
+      "to": "23:01",
+      "solar": true,
+      "midnight": false,
+      "topics": [
+        "solar",
+        "day-boundary",
+        "clock-difference",
+        "clock-split"
+      ],
+      "wallMinutes": 3,
+      "skipped": 0,
+      "repeated": 0,
+      "observations": 3,
+      "stableFields": 6
+    },
+    {
+      "id": "FPW-017",
+      "date": "2024-02-29",
+      "zone": "Asia/Shanghai",
+      "from": "23:59",
+      "to": "00:01",
+      "solar": true,
+      "midnight": true,
+      "topics": [
+        "solar",
+        "day-boundary",
+        "clock-difference",
+        "clock-split"
+      ],
+      "wallMinutes": 3,
+      "skipped": 0,
+      "repeated": 0,
+      "observations": 3,
+      "stableFields": 9
+    }
+  ],
+  "topics": [
+    "all",
+    "fold",
+    "gap",
+    "solar",
+    "day-boundary",
+    "solar-term",
+    "clock-difference",
+    "clock-split",
+    "full-day"
+  ],
+  "dataset": {
+    "title": "FatePal Birth Time Windows",
+    "version": "1.0.0",
+    "synthetic": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate.",
+    "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+    "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+    "observations": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+    "changes": "https://prcrecluse.github.io/fatepal/birth-time/changes.jsonl",
+    "sources": "https://prcrecluse.github.io/fatepal/birth-time/SHA256SUMS",
+    "index": "https://prcrecluse.github.io/fatepal/birth-time/cases/index.json",
+    "scope": "These examples deliberately exercise time boundaries. Counts describe only this sample. Traditional readings do not establish predictive accuracy."
+  },
+  "coverage": {
+    "examples": 17,
+    "labels": 3320,
+    "skipped": 1551,
+    "repeated": 72,
+    "observations": 1841,
+    "unsupported": 0,
+    "segments": 71,
+    "clockWarnings": 73,
+    "boundaryWarnings": 5,
+    "termWarnings": 84
+  },
+  "definitions": {
+    "clock-difference": "The two displayed clocks differ by one or more seconds.",
+    "clock-split": "The two clocks disagree on the day or two-hour branch.",
+    "solar-term": "The year or month changes within this range or differs by clock convention.",
+    "day-boundary": "The clock interval reaches 23:00 or crosses midnight, even if the local date is skipped."
+  },
+  "scope": "Coverage totals describe all 17 windows. Topic filters may overlap. Use compare_birth_window with one ID for exact fields and chapter changes.",
+  "numbering": "Use number (1-based in UTC order) for chapter comparisons. The published CSV row, segment bounds and firstChange indices are zero-based within each case. A null firstChange means unchanged across all available rows of a comparable case.",
+  "fieldGuide": "month uses the engine clock, instantMonth compares the actual instant to the solar term. If termDifferences is nonempty, report both results. UNAVAILABLE leaves the cycle onset blank. Compare baziClock and ziweiClock separately.",
+  "files": [
+    {
+      "id": "FPW-001",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-001",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-001",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-001",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-001"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-001.json",
+      "sha256": "fbf8a49a2bdfe3b3f88f54f00abdabbb2b4a6f8676dca3e4719e8e75004abc0f",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-002",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-002",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-002",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-002",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-002"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-002.json",
+      "sha256": "347f3b5795c7d999a8dd5c17312cdd81c1ecfed2d833a98792a08006d1c73f59",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-003",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-003",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-003",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-003",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-003"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json",
+      "sha256": "c068ce2eac111cd98a3225ad97036a93cb58cead839d663f9bc38f096ea2085c",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-004",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-004",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-004",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-004",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-004"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-004.json",
+      "sha256": "9a2bccce42efa23302272c58ba17d69c5c2fe4356a80406b658b5d44349ab99c",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-005",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-005",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-005",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-005",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-005"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-005.json",
+      "sha256": "868f68a4425f18792c9f979eb2a3301a9ca5fadd958126b6f3975670fd8d21e3",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-006",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-006",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-006",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-006",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-006"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-006.json",
+      "sha256": "fcace3b798deac5ce564869710a02b5b3f5b24a1b40b36a653a3a856e1bacf79",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-007",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-007",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-007",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-007",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-007"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-007.json",
+      "sha256": "7ba2eec065bfc1ee8d72e7ba1bf3ca57d801692be9120c271873f34ad9696318",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-008",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-008",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-008",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-008",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-008"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-008.json",
+      "sha256": "141e5562fa15af5007c06041b54e77a85390544cb3a0990cb6d829f2acaf3444",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-009",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-009",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-009",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-009",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-009"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-009.json",
+      "sha256": "7e99cc2d5507a7c41fc90c89a642837b13c206d9cca093b788e136296a556807",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-010",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-010",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-010",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-010",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-010"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-010.json",
+      "sha256": "592a5ad86acbd715685fe83aa4fcab6a06b390867dfe98c0c75684a922c32453",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-011",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-011",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-011",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-011",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-011"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-011.json",
+      "sha256": "5642240336d322c21d8e865cdf1b0e5fa1c10bee84297f9459cbd28003b8b431",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-012",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-012",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-012",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-012",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-012"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-012.json",
+      "sha256": "01acb51a65466d92bd12bdf574272013c407d748f01683590613cf52b9fdcfd4",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-013",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-013",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-013",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-013",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-013"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-013.json",
+      "sha256": "b4a2821038d4450942218f0a2b1002069d357bcf06bb71e1a7036481c6a4214b",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-014",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-014",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-014",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-014",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-014"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-014.json",
+      "sha256": "dd9670f22d69156dd6180f47f19cdf17d74b8673d1745f763a2d2f99c75e782c",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-015",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-015",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-015",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-015",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-015"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-015.json",
+      "sha256": "86354dadce28a161a89869b062426cfa4c22f51c7c676c0439349fd9cbe684ab",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-016",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-016",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-016",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-016",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-016"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-016.json",
+      "sha256": "dfe2974f1bcaa6b4d1747945637673e2d78ed5d2cfbed1c80cdcc276ef21d712",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    },
+    {
+      "id": "FPW-017",
+      "version": "1.0.0",
+      "calculator": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-017",
+      "translations": {
+        "en": "https://prcrecluse.github.io/fatepal/birth-time/#FPW-017",
+        "zh-CN": "https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-017",
+        "zh-TW": "https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-017"
+      },
+      "json": "https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-017.json",
+      "sha256": "e69cf2ddbd9506eb7df743d5cb77dcc33afdcb1ea2fe7df5badfac80fa327218",
+      "source": "https://prcrecluse.github.io/fatepal/birth-time/observations.csv",
+      "method": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md",
+      "attribution": "https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "FatePal contributors. Chart calculations and adapted readings use OpenFate."
+    }
+  ]
+}

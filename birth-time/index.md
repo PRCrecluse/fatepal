@@ -105,6 +105,8 @@ Each sample uses second zero of one local minute. Results depend on the time-zon
 
 FatePal selected the examples and built the calculator and verification scripts. Chart readings and rules adapt OpenFate sources. Code is MIT. Example rows and adapted readings are CC BY 4.0. Third-party components retain their licenses.
 
+- [MCP · inspect_birth_minute](https://prcrecluse.github.io/fatepal/mcp/)
+- [JSON · FPW-001–017 · SHA-256](https://prcrecluse.github.io/fatepal/birth-time/cases/index.json)
 - [Why can two charts share the Zi hour but differ on the day?](https://fatepal.ai/en/learn/calendar/zi-hour-rollover)
 - [How do I convert a recorded time to mean and apparent solar time?](https://fatepal.ai/en/learn/calendar/mean-apparent-solar-time)
 - [Source · scan.mjs](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/scan.mjs)

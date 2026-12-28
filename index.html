@@ -323,6 +323,9 @@ header a{text-decoration:none;color:#36554b}
 <h2 id="birth-time">Which chart fields change if my birth time is approximate?</h2>
 <p>Across 22:45 to 23:15 in the Shanghai example, six of twelve labels stay fixed with a 23:00 day boundary. Nine stay fixed if the day starts at midnight. Move a minute at a time to compare 39 reading chapters, or try a daylight saving gap and a repeated local hour.</p>
 <p><a href="birth-time/">Birth time range calculator</a> · <a href="zh-cn/birth-time/" lang="zh-CN">出生时间范围对照</a> · <a href="zh-tw/birth-time/" lang="zh-TW">出生時段比對</a> · <a href="birth-time/#FPW-016">One second across the day boundary</a></p>
+<h2 id="mcp-minute">Can an MCP server tell the two occurrences of 01:30 apart?</h2>
+<p>Yes. The New York example returns two UTC instants, two offsets and two JSON pointers for the same clock label. Preview the evidence and download the exact stdio request. The server accepts only public examples.</p>
+<p><a href="mcp/">BaZi and Zi Wei Dou Shu MCP examples</a> · <a href="zh-cn/mcp/" lang="zh-CN">八字与紫微斗数 MCP 工具</a> · <a href="zh-tw/mcp/" lang="zh-TW">八字與紫微斗數 MCP 工具</a> · <a href="birth-time/cases/index.json">Case files and SHA-256</a></p>
 <h2 id="pillar-experiment">Can a Ten God change while the hour pillar stays fixed?</h2>
 <p>Yes. In FPX-001, the hour pillar stays 甲子. With a midnight boundary the day stem is 癸 and the hour stem 甲 is Hurting Officer. With a 23:00 boundary the day stem is 甲 and the same hour stem reads Friend (Peer). Try <a href="pillars/#FPB-GUI-01">Gui with Jia Zi</a> and <a href="pillars/#FPB-JIA-01">Jia with Jia Zi</a>.</p>
 <p><a href="pillars/">BaZi Ten Gods and hidden stems</a> · <a href="zh-cn/pillars/" lang="zh-CN">十神、藏干与十二长生查询</a> · <a href="zh-tw/pillars/" lang="zh-TW">十神、藏干與十二長生查詢</a> · <a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/ziwei/README.md">35 Zi Wei comparisons</a></p>

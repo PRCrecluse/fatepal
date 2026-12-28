@@ -105,6 +105,8 @@ FPW-016 的当地时间是 23:00，八字和紫微校正后分别是 22:59:59 �
 
 FatePal 编写示例、计算界面和核验脚本。排盘解读与规则改编自 OpenFate。代码采用 MIT 许可，样本数据和改编解读采用 CC BY 4.0 许可。第三方组件沿用各自许可。
 
+- [MCP · inspect_birth_minute](https://prcrecluse.github.io/fatepal/zh-cn/mcp/)
+- [JSON · FPW-001–017 · SHA-256](https://prcrecluse.github.io/fatepal/birth-time/cases/index.json)
 - [为什么子时的日柱不同，时柱却相同？](https://fatepal.ai/learn/calendar/zi-hour-rollover)
 - [怎样从钟表时间换算平太阳时与真太阳时？](https://fatepal.ai/learn/calendar/mean-apparent-solar-time)
 - [查看源码 · scan.mjs](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/scan.mjs)

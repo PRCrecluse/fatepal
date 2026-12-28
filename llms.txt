@@ -10,6 +10,11 @@
 - [English reading guide with exact field paths](https://github.com/PRCrecluse/fatepal/blob/main/docs/english.md)
 - [Read all 39 chapters for FPX-001 A as Markdown](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-FPX-001-A.md)
 - [Life palace and its opposite](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life)
+- [Check both occurrences of a local minute with MCP](https://prcrecluse.github.io/fatepal/mcp/index.md)
+- [八字与紫微斗数 MCP 工具，含纽约回拨示例](https://prcrecluse.github.io/fatepal/zh-cn/mcp/index.md)
+- [八字與紫微斗數 MCP 工具，含紐約時鐘回撥範例](https://prcrecluse.github.io/fatepal/zh-tw/mcp/index.md)
+- [17 citable JSON cases, exact URLs and SHA-256](https://prcrecluse.github.io/fatepal/birth-time/cases/index.json)
+- [New York 01:30, observations at /rows/10 and /rows/31](https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json)
 - [Local MCP tools](https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md)
 - [Worked examples in Chinese](https://github.com/PRCrecluse/fatepal/blob/main/README.zh-CN.md)
 

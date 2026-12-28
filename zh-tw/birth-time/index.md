@@ -105,6 +105,8 @@ FPW-016 當地時間為 23:00，八字與紫微校正後分別是 22:59:59 和 2
 
 FatePal 撰寫範例、計算介面與核對程式。命盤解讀與規則改編自 OpenFate。程式碼採用 MIT 授權，範例資料與改寫的解讀採用 CC BY 4.0 授權。第三方元件沿用各自的授權。
 
+- [MCP · inspect_birth_minute](https://prcrecluse.github.io/fatepal/zh-tw/mcp/)
+- [JSON · FPW-001–017 · SHA-256](https://prcrecluse.github.io/fatepal/birth-time/cases/index.json)
 - [為什麼子時的日柱不同，時柱卻相同？](https://fatepal.ai/zh-tw/learn/calendar/zi-hour-rollover)
 - [如何將鐘錶時間換算成平太陽時與真太陽時？](https://fatepal.ai/zh-tw/learn/calendar/mean-apparent-solar-time)
 - [檢視原始碼 · scan.mjs](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/scan.mjs)
