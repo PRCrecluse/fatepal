@@ -25,6 +25,24 @@ The day pillar changes while the hour pillar stays fixed under these rules. The 
 
 ![FatePal compares both day boundaries at the same time and keeps the underlying inputs visible](docs/assets/comparison.png)
 
+## Do the day boundary and true solar time affect the same pillars in BaZi?
+
+They changed different pillars in these tests. Of **24 day boundary comparisons**, all 24 changed the day and none changed the hour. Of **24 true solar time comparisons**, 14 changed the hour and none changed the day. The other systems respond differently to the same setting.
+
+| Change one input | BaZi · Four Pillars | Zi Wei Dou Shu | Western astrology |
+| --- | --- | --- | --- |
+| [Change the day at 23:00](https://prcrecluse.github.io/fatepal/data/#FPX-001-note) | 24 day pillars changed | 24 placement dates changed | 0 rising signs changed |
+| [Use apparent solar time](https://prcrecluse.github.io/fatepal/data/#FPX-025-note) | 14 hour pillars changed | 14 Life palace branches changed | 0 rising signs changed |
+| [Select the other UTC offset](https://prcrecluse.github.io/fatepal/data/#FPX-049-note) | 0 hour pillars changed | 0 placement dates changed | 7 rising signs changed |
+
+[Run the notebook](examples/chart_comparisons.ipynb) to recalculate all 18 fields from the original values. Every row above represents a different group of 24 synthetic pairs. These counts describe the selected cases only.
+
+### 八字、紫微斗数和西洋占星排盘为什么对不上？
+
+先核对出生地当时的时差，再分开检查真太阳时和换日规则。[FPX-025](https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-025-note) 保持东八区和东经 115° 不变，01:04 校正为 00:31:26，时柱从癸丑变成壬子。西占使用的出生瞬间没变，上升星座也没变。
+
+**繁體中文**　[FPX-001](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-001-note) 的出生時間是 23:55。改用子初換日後，日柱由癸亥變成甲子，紫微安星日期也往後移一天。這一組的時柱仍是甲子。[核對回撥時刻與交節時間](https://prcrecluse.github.io/fatepal/zh-tw/verification/)。
+
 ## Can a clock rollback change the month pillar?
 
 For the two New York readings of **01:30 on 7 November 2021**, the answer is no under either convention. The choice of clock scale matters. The report gives **戊戌** for both readings. Comparing the UTC instants to the Winter Commences solar term gives **己亥** for both. The reading keeps its original pillars and flags the fallback estimate for luck-cycle timing.
@@ -88,6 +106,10 @@ Follow [nine worked examples](docs/places/README.md) with local clock readings, 
 The guides use synthetic inputs separate from the test splits. The comparison interface supports English and both Chinese scripts. The full readings are in Chinese.
 
 ## Load with Hugging Face Datasets
+
+![Changes per group of 24 comparisons. The day changes in all 24 rollover cases and the hour changes in 14 apparent solar time cases.](docs/assets/field-changes.png)
+
+The [executed Jupyter notebook](examples/chart_comparisons.ipynb) uses the two typed Parquet files and the 336 independent reference rows. It checks all 18 fields, recreates this chart and demonstrates why FP-044 keeps an empty month column. Use the original files offline or fetch the verified public copies.
 
 [Use the Python example](docs/huggingface.md) to compare the Parquet and JSONL fields in all 216 records. It works from a local checkout or with anonymous downloads from the project site. [Get the script](examples/load_datasets.py).
 

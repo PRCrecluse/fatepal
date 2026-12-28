@@ -14,6 +14,18 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 ![同一时刻的两种排盘结果](docs/assets/comparison-zh.png)
 
+## 真太阳时和换日规则分别改变哪一柱？
+
+每组实验只改一项设置。在 24 组换日对照中，24 组日柱都变了，时柱都没变。另 24 组切换真太阳时的实验中，14 组时柱改变，日柱都没变。这些样例特意选在时间边界附近，比例只适用于这套测试。
+
+| 改动 | 八字 | 紫微斗数 | 西洋占星 |
+| --- | --- | --- | --- |
+| [午夜改为 23 点换日](https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-001-note) | 24 组日柱改变 | 24 组安星日期改变 | 上升星座均不变 |
+| [启用真太阳时](https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-025-note) | 14 组时柱改变 | 14 组命宫地支改变 | 上升星座均不变 |
+| [回拨时改用另一个时差](https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-049-note) | 时柱均不变 | 安星日期均不变 | 7 组上升星座改变 |
+
+[打开可运行的 Notebook](examples/chart_comparisons.ipynb) · [查看七组实验的统计图](docs/assets/field-changes.png) · [用 Python 核对 216 条数据](docs/huggingface.md)
+
 ## 纽约时钟回拨，月柱会变吗？
 
 2021 年 11 月 7 日，纽约有两个 01:30，分别对应 05:30 和 06:30 UTC。两次都在立冬之后。原报告直接用排盘时间查节气表，两次都是戊戌月。换算到同一时区再比较，两次都是己亥月。差异来自时间基准的选择。报告保留原月柱，并提示秒级起运时间不可用。

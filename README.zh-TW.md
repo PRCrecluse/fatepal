@@ -14,6 +14,18 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 ![兩種換日設定的逐欄比較](docs/assets/comparison-tw.png)
 
+## 真太陽時和換日方式分別影響哪一柱？
+
+每組只調整一個設定。24 組換日範例的日柱都改變了，時柱則完全相同。另外 24 組比較當地時間與真太陽時，其中 14 組的時柱改變，日柱皆相同。這些範例特別選在交界附近，比例僅適用於這批測試。
+
+| 調整項目 | 八字 | 紫微斗數 | 西洋占星 |
+| --- | --- | --- | --- |
+| [從午夜改為子初換日](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-001-note) | 24 組日柱改變 | 24 組安星日期改變 | 上升星座皆相同 |
+| [套用真太陽時](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-025-note) | 14 組時柱改變 | 14 組命宮地支改變 | 上升星座皆相同 |
+| [重複鐘點改用另一個時差](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-049-note) | 時柱皆相同 | 安星日期皆相同 | 7 組上升星座改變 |
+
+[開啟可執行的 Notebook](examples/chart_comparisons.ipynb) · [查看七組實驗的統計圖](docs/assets/field-changes.png) · [以 Python 核對 216 筆資料](docs/huggingface.md)
+
 ## 紐約時鐘撥慢一小時，月柱會改變嗎？
 
 2021 年 11 月 7 日，紐約出現兩次 01:30，分別對應 05:30 和 06:30 UTC。兩個時刻都已過立冬。原報告直接拿排盤時間查表，兩筆的月柱都是戊戌。把出生時間和交節時間換算到同一時區後，兩筆都是己亥。差異來自採用的時間基準。報告保留原有月柱，並提醒起運時間無法精確到秒。

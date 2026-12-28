@@ -7,6 +7,20 @@ Use Hugging Face’s [Parquet loader](https://huggingface.co/docs/datasets/loadi
 | Which clock or coordinate change moved the chart? | [168 Chart Pairs](https://prcrecluse.github.io/fatepal/data/) | [Parquet](https://prcrecluse.github.io/fatepal/pairs.parquet) · [JSONL](https://prcrecluse.github.io/fatepal/pairs.jsonl) |
 | Did a parser preserve missing columns and skip the right checks? | [48 Four Pillars Checks](https://prcrecluse.github.io/fatepal/data/four-pillars/) | [Parquet](https://prcrecluse.github.io/fatepal/checks/cases.parquet) · [JSONL](https://prcrecluse.github.io/fatepal/checks/cases.jsonl) |
 
+## Run a notebook without a Hub account
+
+[Open the executed comparison notebook](../examples/chart_comparisons.ipynb) · [View the chart](assets/field-changes.png)
+
+In a clean Python 3.12 environment, install the tested data and plotting libraries and a Jupyter kernel. Use the resulting interpreter in your preferred notebook client. All tables and chart outputs are included for readers who want to inspect the results before running the code.
+
+```sh
+python3 -m pip install datasets==5.2.0 pyarrow==27.0.0 matplotlib==3.11.2 ipykernel==7.4.0 ipywidgets==8.1.9
+```
+
+Run the cells in order. From the repository root or `examples/` the notebook reads the two Parquet files and `verification/rows.jsonl` locally. A standalone copy in a clean directory downloads those three files from the project site. It checks their SHA-256 hashes before reading them.
+
+The notebook compares two results without trusting the precomputed change labels. It checks 168 pairs × 18 fields, recreates the seven-group chart, lists the five rising-sign crossings and checks four differences in the month pillar. It also tests the empty month in FP-044. Run the [separate ephemeris program](../verification/README.md) to generate the reference values from the inputs.
+
 ## First query
 
 From the current main branch in a Python environment with `datasets` installed, run the following. We tested with Python 3.12 and `datasets==5.2.0`. No Node.js setup is needed for this example.

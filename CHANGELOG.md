@@ -1,5 +1,10 @@
 # Changelog
 
+## Notebook on main · 2026-12-28
+
+- Add an [executed Hugging Face Datasets notebook](examples/chart_comparisons.ipynb) with a seven-group comparison chart, independent reference rows and a transcription check.
+- Include the day, solar correction and repeated-hour examples in English and both Chinese README files. The released application and fixture values remain unchanged.
+
 ## Chart Lab 1.1.0 and MCP 1.2.0 · 2026-12-28
 
 - Show solar-term boundary differences and timing fallback estimates in chart comparisons, the BaZi reader and exported readings. Call out one-second differences between apparent solar clocks.
