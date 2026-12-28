@@ -1,5 +1,7 @@
 # Read FatePal test cases with Hugging Face Datasets
 
+For **birth time ranges**, see the [separate dataset builder and loader](../huggingface/windows/README.md). It produces two named configurations from the [17-window study](../experiments/window/README.md). The [windows table](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet) includes two ranges with no valid UTC instant. The [observations table](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet) preserves all 1,841 calculable rows. The original three-project archive below is unchanged.
+
 [Build the two cards and a static Space](../huggingface/README.md) to inspect all 20 Hub files locally. Use the current main branch for these scripts. The data and the chart reader retain their separate release versions.
 
 Use Hugging Face’s [Parquet loader](https://huggingface.co/docs/datasets/loading#parquet) to inspect the two version 1.0.0 test splits. The files are available from the GitHub checkout and the project site. Both workflows work without an account.

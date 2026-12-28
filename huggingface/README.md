@@ -1,5 +1,7 @@
 # Build FatePal for Hugging Face
 
+For **birth time ranges**, see the [separate dataset builder and loader](../huggingface/windows/README.md). It produces two named configurations from the [17-window study](../experiments/window/README.md). The [windows table](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet) includes two ranges with no valid UTC instant. The [observations table](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet) preserves all 1,841 calculable rows. The original three-project archive below is unchanged.
+
 Build a static chart reader and two test datasets using only the files in this repository. The builder writes **20 files** to three separate directories and puts a copy in **one ZIP archive**. It works offline after installing the build dependencies. It does not read credentials, create repositories or upload files.
 
 If you only need the data, [load the public Parquet files with Hugging Face Datasets](../docs/huggingface.md). For a quick comparison, [open the Life palace example](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life).

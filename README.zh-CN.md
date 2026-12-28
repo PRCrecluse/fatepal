@@ -8,6 +8,14 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 [查十神、藏干与纳音](https://prcrecluse.github.io/fatepal/zh-cn/pillars/) · [35 个紫微斗数实例](experiments/ziwei/README.md)
 
+## 出生时间只记得大概，哪些结果还可以参考？
+
+[逐分钟比较出生时间](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/)。输入一个时段，查看八字、紫微斗数和西洋占星哪些字段发生变化，逐章对照原文与依据。也可以核对身宫所在大限、起运时间和日时关系。下载 HTML 后可离线使用。
+
+以 2024 年 2 月 29 日 22:45 至 23:15 为例，[子初换日](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-001)有 6 个字段全程相同，[午夜换日](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-002)有 9 个。另有[只差一秒就跨过子初的例子](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-016)。这些结果适合核对排盘口径，不能据此反推真实出生时间。
+
+[17 组复算方法](experiments/window/README.md) · [1,841 条观测](experiments/window/observations.csv) · [独立星历核验](experiments/window/reference/README.md) · [紫微规则原盘字段](src/ziwei-evidence.mjs) · [用 Hugging Face Datasets 读取两张表](huggingface/windows/README.md)
+
 ## 同一个生日，为什么两张盘的日柱不同？
 
 样例 **FPX-001** 固定在 2024 年 2 月 29 日 23:55，东八区，东经 120°、北纬 30.25°，关闭真太阳时。把换日设定从午夜改成子初，日柱从癸亥变为甲子，两边时柱都是甲子。紫微的安星日期从 2 月 29 日移到 3 月 1 日，西占上升点仍是 237.9188°。

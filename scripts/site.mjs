@@ -1,5 +1,6 @@
 // Optional static distribution. Run after npm run build.
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
+import { buildWindow } from './window.mjs'
 import { buildPillars } from './pillars.mjs'
 import { buildSolar } from './solar.mjs'
 import { buildVerification } from './verification.mjs'
@@ -20,7 +21,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root)]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -107,6 +108,9 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="solar-experiments">Can true solar time change the hour pillar?</h2>
 <p>For the 24 pairs of repeated local times, the hour pillars agree in all 24 using civil time. Recalculate both sides with apparent solar time and the hour pillars differ in 12 pairs. The Life palace branch in Zi Wei Dou Shu differs in the same 12 pairs.</p>
 <p><a href="solar-time/">Explore 144 comparisons</a> · <a href="zh-cn/solar-time/" lang="zh-CN">真太阳时与时柱对照</a> · <a href="zh-tw/solar-time/" lang="zh-TW">真太陽時與時柱對照</a></p>
+<h2 id="birth-time">Which chart fields change if my birth time is approximate?</h2>
+<p>Across 22:45 to 23:15 in the Shanghai example, six of twelve labels stay fixed with a 23:00 day boundary. Nine stay fixed if the day starts at midnight. Move a minute at a time to compare 39 reading chapters, or try a daylight saving gap and a repeated local hour.</p>
+<p><a href="birth-time/">Birth time range calculator</a> · <a href="zh-cn/birth-time/" lang="zh-CN">出生时间范围对照</a> · <a href="zh-tw/birth-time/" lang="zh-TW">出生時段比對</a> · <a href="birth-time/#FPW-016">One second across the day boundary</a></p>
 <h2 id="pillar-experiment">Can a Ten God change while the hour pillar stays fixed?</h2>
 <p>Yes. In FPX-001, the hour pillar stays 甲子. With a midnight boundary the day stem is 癸 and the hour stem 甲 is Hurting Officer. With a 23:00 boundary the day stem is 甲 and the same hour stem reads Friend (Peer). Try <a href="pillars/#FPB-GUI-01">Gui with Jia Zi</a> and <a href="pillars/#FPB-JIA-01">Jia with Jia Zi</a>.</p>
 <p><a href="pillars/">BaZi Ten Gods and hidden stems</a> · <a href="zh-cn/pillars/" lang="zh-CN">十神、藏干与十二长生查询</a> · <a href="zh-tw/pillars/" lang="zh-TW">十神、藏干與十二長生查詢</a> · <a href="${project}/blob/main/experiments/ziwei/README.md">35 Zi Wei comparisons</a></p>
@@ -195,6 +199,16 @@ save(
 - [Day stem by year pillar, 600 dated examples in JSONL](${root}pillars/lookups.jsonl)
 - [Visible and hidden hour roles for 168 pairs, CSV](${root}pillars/hours.csv)
 - [35 Zi Wei Dou Shu placement and transformation comparisons](${project}/blob/main/experiments/ziwei/README.md)
+
+## Approximate birth time
+
+- [Compare a range of local times, with 17 examples](${root}birth-time/index.md)
+- [出生时间范围对照及计算口径](${root}zh-cn/birth-time/index.md)
+- [出生時段比對與計算方式](${root}zh-tw/birth-time/index.md)
+- [1,841 synthetic observations at 1,716 distinct UTC instants](${root}birth-time/observations.csv)
+- [Clock gaps, folds, intervals and first chapter changes](${root}birth-time/changes.jsonl)
+- [17 time ranges including gaps and folds, Parquet](${root}birth-time/parquet/windows.parquet)
+- [1,841 observations with clock and cycle checks, Parquet](${root}birth-time/parquet/observations.parquet)
 
 ## Four Pillars input checks
 

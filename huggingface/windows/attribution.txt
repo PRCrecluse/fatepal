@@ -1,0 +1,24 @@
+FatePal Birth Time Windows
+FatePal contributors
+https://github.com/PRCrecluse/fatepal
+Data and comparison tables under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+The included checking programs use the MIT license in LICENSE-MIT.
+
+FatePal designed the synthetic windows, enumerated each valid minute and offset,
+compared BaZi, Zi Wei Dou Shu and Western chart outputs, and recorded changes.
+This distribution groups the original experiment data into two Parquet tables.
+Each windows row adds the ordered category values from the source summary.
+The original JSON, JSONL, CSV and three-file manifest are in raw/.
+See provenance.json for source-file hashes and the experiment version.
+
+The chart fields and rule identifiers use OpenFate Engineering's BaZi 2.2.0,
+Zi Wei 0.3.0 and Western 0.3.0. Credit OpenFate Engineering and OpenFate
+for their original rules, names, readings, annotations and references.
+https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0
+https://github.com/openfate-ai/ziwei-engine/releases/tag/corpus-v1.0.0
+https://github.com/openfate-ai/astrology-engine/releases/tag/corpus-v1.0.0
+https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md
+
+Retain this credit, link the license and describe modifications when sharing.
+合成时间窗与比较表由 FatePal contributors 整理。转载数据请保留署名、许可链接以及改动说明。

@@ -1,0 +1,113 @@
+---
+pretty_name: FatePal Birth Time Windows
+language:
+- en
+- zh
+license: cc-by-4.0
+size_categories:
+- 1K<n<10K
+tags:
+- synthetic
+- time-zones
+- daylight-saving-time
+- calendar
+- bazi
+- four-pillars
+- zi-wei-dou-shu
+- western-astrology
+- regression-testing
+- parquet
+configs:
+- config_name: windows
+  default: true
+  data_files:
+  - split: test
+    path: windows.parquet
+- config_name: observations
+  data_files:
+  - split: test
+    path: observations.parquet
+---
+
+# FatePal Birth Time Windows
+
+**Can 01:30 happen twice?** In New York on 7 November 2021 it did. In `FPW-003`, the two occurrences resolve to 05:30 and 06:30 UTC. Both have the BaZi hour pillar 乙丑. The Midheaven moves from Taurus to Gemini. Keep both offsets when a local record cannot tell them apart.
+
+**同一天的 01:30 可以出现两次吗？** 纽约在 2021 年 11 月 7 日回拨时钟。`FPW-003` 的两次 01:30 分别对应 UTC 05:30 和 06:30，时柱同为乙丑，天顶从金牛座移到双子座。仅凭当地钟面读数无法区分两次出现。
+
+[Field guide · 字段说明](FIELDS.md) · [Source and credits · 来源与署名](attribution.txt) · [Checksums · 校验值](SHA256SUMS) · [FatePal source project](https://github.com/PRCrecluse/fatepal)
+
+[Reproduce the New York rollback](https://prcrecluse.github.io/fatepal/birth-time/#FPW-003) · [重算纽约回拨](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/#FPW-003) · [檢視子初的一秒差異](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-016) · [Independent clock check](https://github.com/PRCrecluse/fatepal/tree/main/experiments/window/reference)
+
+## What can I test? · 可以核验什么？
+
+Experiment @@VERSION@@ contains **17 synthetic windows, 1,841 observations and 1,716 distinct UTC instants**. Compare civil time, apparent solar time, the 23:00 and midnight boundaries, and the effect of choosing a valid offset. All inputs are illustrative. No person's birth record was used.
+
+| Configuration | Rows in `test` | Keys and contents |
+| --- | ---: | --- |
+| `windows` | 17 | `id` identifies the input, gaps, folds, rule and chapter changes, 12 category value lists and the boundaries of 71 segments. |
+| `observations` | 1,841 | `case` joins to `windows.id`. The pair `(case, row)` uniquely identifies one observed minute and offset. There are 36 columns. |
+
+两个配置都只有 `test`。窗口保留起止分钟、时区、经纬度、换日选项、跳时与回拨区间、按行编号记录的 71 个分段，以及规则和章节变化。逐分钟表按窗口、UTC 顺序排列。用 `case` 关联 `id`，用 `(case, row)` 唯一定位一行。17 个输入全部合成，未使用真实出生记录。
+
+## Why can a window have no rows? · 为什么有的窗口没有观测？
+
+The endpoints count. Across the 17 windows, **3,320 local minute labels − 1,551 skipped labels + 72 extra occurrences = 1,841 observations**. New York's spring gap covers all six labels in `FPW-006`. Apia skipped the entire civil date in `FPW-012`. Both inputs remain in `windows`, with empty segments and null stability counts. Lord Howe's half-hour rollback in `FPW-007` gives 91 observations from 61 labels.
+
+含首尾共 3,320 个当地分钟标签，跳过 1,551 个，再计入 72 次重复出现，得到 1,841 行。纽约春季跳时的 `FPW-006` 与阿皮亚整日跳过的 `FPW-012` 保留输入，分段为空，稳定数为 null。豪勋爵岛回拨半小时，`FPW-007` 的 61 个标签得到 91 行。
+
+## When can one second matter? · 差一秒会跨界吗？
+
+In `FPW-016` row 1, the BaZi clock shows 22:59:59 and the Zi Wei clock shows 23:00:00. With a 23:00 boundary, both the effective day and the two-hour branch differ. In `FPW-017` row 1, midnight separates the days while both clocks remain in the 子 period. Across the sample, Zi Wei is one second ahead on 70 rows. Apia's three `FPW-015` readings are one day behind because only the BaZi calculation wraps the longitude difference. Five rows cross a day boundary, including one that also crosses an hour branch.
+
+`FPW-016` 第 1 行按 23 点换日，八字钟 22:59:59、紫微钟 23:00:00，跨日界也跨时辰。`FPW-017` 第 1 行在午夜换日，两钟仍同属子时。全样本有 70 行紫微钟快一秒。阿皮亚 `FPW-015` 的三行因经度差归一化口径不同，紫微钟早一天。共 5 行跨日界，其中 1 行也跨时辰。行号从 0 开始。
+
+## Why are some cycle fields blank? · 起运列为何留空？
+
+In `FPW-003` and `FPW-004`, both readings of every repeated minute occur after 立冬 in UTC. The chart clock compared with the UTC+08 calendar table gives 戊戌. Comparing at the actual instant gives 己亥. The 84 observations span 42 distinct UTC instants. These rows report `UNAVAILABLE` and `PILLAR_TERM_BOUNDARY_MISMATCH` and preserve empty strings for the cycle start, direction and first pillar. The other 1,757 rows report `CALCULATED`. In Shanghai's `FPW-010` the first sampled minute after 立春 is 16:28.
+
+纽约两组共 84 行，覆盖相同的 42 个 UTC 时刻。按排盘钟读 UTC+08 节气表为戊戌月，按实际时刻已经过立冬，为己亥月。原盘照录，起运状态标为不可用，起运时间、顺逆和首步大运均保留空字符串。另有 1,757 行已计算。上海 `FPW-010` 在立春后的首个整分采样点为 16:28。
+
+## Do both languages use the same evidence? · 两种语言的证据变化一致吗？
+
+In `FPW-003`, 36 of 39 original chapter evidence lists remain unchanged. The English notes keep 26 unchanged. For the Western Sun chapter, `firstChange.evidence` is null and `firstChange.englishEvidence` is 1. Compare each edition with its own first observation. The dataset records change indexes without reproducing the readings.
+
+`FPW-003` 的 39 章中，原文有 36 章证据全程不变，英文有 26 章。以西占太阳章为例，原文证据未变，英文证据首次在第 1 行变化。两个版本各自与第 0 行比较。表中只记录变化位置，未收录整篇解读。
+
+## How do I load the local files? · 如何离线读取？
+
+From the downloaded dataset directory, use an environment with `datasets==5.2.0`, `huggingface-hub==2.8.0` and `pyarrow==27.0.0`. 从数据集目录运行，两个配置均由本地 Parquet 提供。
+
+```python
+import os
+from pathlib import Path
+
+os.environ.update(HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1",
+                  HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1")
+from datasets import load_dataset
+
+root = str(Path.cwd().resolve())
+windows = load_dataset(root, name="windows", split="test", token=False)
+minutes = load_dataset(root, name="observations", split="test", token=False)
+assert (len(windows), len(minutes)) == (17, 1841)
+assert [w["id"] for w in windows if not w["stats"]["observations"]] == ["FPW-006", "FPW-012"]
+print([(r["offset"], r["utc"]) for r in minutes
+       if r["case"] == "FPW-003" and r["local"] == "2021-11-07T01:30"])
+```
+
+Run these checks with Python 3.12 and local IANA time-zone data. The first compares every loaded field against the raw files. The second independently checks local and UTC candidates, gaps, folds and segments. 第一条核对全部字段，第二条用本地时区库独立回算时刻和分段。
+
+```sh
+python3 -B verify.py
+python3 -B raw/check.py
+```
+
+To recompute the charts in a matching FatePal checkout with dependencies already installed, see [the offline instructions](FIELDS.md#reproduce). 完整排盘复算需要版本相符的项目源码和已装依赖。
+
+## Can I split rows at random? · 可以随机拆分训练集和测试集吗？
+
+**Keep these as linked regression cases.** Ninety UTC instants occur in multiple windows. Neighboring minutes are strongly related, and `FPW-014` alone contributes 1,440 observations. Random row splits can leak the same instant or nearly identical inputs into both sets. Group related windows and shared instants together for any separate evaluation. The selected boundary cases cannot estimate population rates or predictive accuracy.
+
+这些样本适合回归核验。90 个 UTC 时刻在不同窗口重复，相邻分钟也高度相关，单个 `FPW-014` 就有 1,440 行。随机拆分会把同一时刻或近似输入分到两边。若另做评测，应把相互关联的窗口和共用时刻放在同一组。边界样本无法推断总体比例或预测效力。
+
+**Credit · 署名**  FatePal contributors designed the synthetic windows and compared chart outputs. Adapted calculations and rule identifiers credit OpenFate Engineering and OpenFate. The data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The bundled checking scripts use the [MIT license](LICENSE-MIT). 转载数据请保留 [完整署名](attribution.txt) 并说明改动。

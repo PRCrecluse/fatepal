@@ -19,3 +19,7 @@ experiments/pillars/lookups.jsonl linguist-generated
 experiments/pillars/summary.json linguist-generated
 experiments/ziwei/cases.jsonl linguist-generated
 experiments/ziwei/summary.json linguist-generated
+
+experiments/window/summary.json linguist-generated
+experiments/window/changes.jsonl linguist-generated
+experiments/window/observations.csv linguist-generated

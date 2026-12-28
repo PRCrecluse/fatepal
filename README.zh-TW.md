@@ -8,6 +8,14 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [查詢十神、藏干與納音](https://prcrecluse.github.io/fatepal/zh-tw/pillars/) · [35 個紫微斗數範例](experiments/ziwei/README.md)
 
+## 只記得大概的出生時段，哪些結果仍可參考？
+
+[逐分鐘比對出生時段](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/)。輸入起訖時間，查看八字、紫微斗數與西洋占星哪些欄位有變，並逐章核對解讀和引用依據。還能查看身宮所在的大限、起運時間及日時關係。下載 HTML 檔即可離線使用。
+
+以 2024 年 2 月 29 日 22:45 至 23:15 為例，[子初換日](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-001)有 6 個欄位全程相同，[午夜換日](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-002)則有 9 個。另有[只差一秒就跨過子初的範例](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/#FPW-016)。這些結果可以協助核對排盤方式，無法藉此推斷真正的出生時間。
+
+[17 組重算步驟](experiments/window/README.md) · [1,841 筆觀測](experiments/window/observations.csv) · [獨立星曆核對](experiments/window/reference/README.md) · [紫微規則的原盤欄位](src/ziwei-evidence.mjs) · [用 Hugging Face Datasets 讀取兩份資料表](huggingface/windows/README.md)
+
 ## 晚上十一點以後出生，日柱要算哪一天？
 
 以 **FPX-001** 為例。當地時間是 2024 年 2 月 29 日 23:55，UTC+8，東經 120°、北緯 30.25°，未校正真太陽時。採午夜換日，日柱是癸亥。改成子初換日，日柱是甲子。這套算法在兩種設定下都排出甲子時。

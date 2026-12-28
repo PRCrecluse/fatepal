@@ -1,5 +1,12 @@
 # Changelog
 
+## Birth Time Windows 1.0.0 on main · 2026-12-28
+
+- Compare [approximate birth times](experiments/window/README.md) in English, simplified Chinese or traditional Chinese. Retain skipped or repeated local times, both chart clocks, solar-term warnings and cycle availability.
+- Add a 17-window fixture set with 1,841 rows, independent time-zone checks and a [DE421 reference](experiments/window/reference/README.md). Compare all 39 chapters and the fields each language actually cites.
+- Publish the two public Parquet mirrors and a reproducible [Hugging Face dataset builder](huggingface/windows/README.md). The original three-project archive is preserved.
+- Resolve [Zi Wei natal check pointers](src/ziwei-evidence.mjs) and [cycle and branch differences](examples/comparison-details.mjs) without changing the existing compact summary or published versioned files.
+
 ## Ten Gods and Zi Wei comparisons 1.0.0 on main · 2026-12-28
 
 - [Check 600 BaZi lookups](experiments/pillars/README.md) with dated examples and compare visible and hidden roles in all 168 original pairs. The [browser calculator](https://prcrecluse.github.io/fatepal/pillars/) works locally in English, Simplified Chinese and Traditional Chinese.

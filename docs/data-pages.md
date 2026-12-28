@@ -1,5 +1,11 @@
 # Reproduce the FatePal data pages
 
+## Birth time ranges
+
+[English](https://prcrecluse.github.io/fatepal/birth-time/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/) · [Markdown](https://prcrecluse.github.io/fatepal/birth-time/index.md)
+
+[17 windows](../experiments/window/README.md) include missing and repeated clock labels. The static guide, Markdown and download links remain accessible with JavaScript disabled. The calculator compares the 39 chapters and 147 rule statuses, then resolves the fields behind a selected Zi Wei rule. Personal inputs stay in the local page. Only the example IDs are used in public fragment links.
+
 | Dataset | Languages | Test split | License |
 | --- | --- | ---: | --- |
 | Chart Pairs | [English](https://prcrecluse.github.io/fatepal/data/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/data/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/data/) | 168 pairs | [CC BY 4.0](../data/attribution.txt) |

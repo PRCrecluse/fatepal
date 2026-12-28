@@ -57,6 +57,43 @@ This is [FPX-001 A, Life palace](https://prcrecluse.github.io/fatepal/#case=FPX-
 
 The English output uses Chart Lab `appVersion` 1.2.0. The `version` field identifies the 1.0.0 calculation fixtures. [Reading guide](english.md) · [Rebuild the Markdown example](../examples/english-report.mjs)
 
+## How do I compare a range of times?
+
+In a checkout of `main`, use the [range study](../experiments/window/README.md) for an inclusive minute sweep. The core `chart` API still accepts one resolved offset at a time.
+
+```js
+import { scan, inputAt, chapterAt } from './experiments/window/scan.mjs'
+import { examples } from './experiments/window/examples.mjs'
+import { chart } from './src/index.mjs'
+import { comparisonDetails } from './src/comparison-details.mjs'
+import { createZiweiRuleReader } from './src/ziwei-evidence.mjs'
+
+const r = scan(examples[0].input)
+const i = r.fields.find(f => f.key === 'day').firstChange
+console.log(r.stats.stableFields, i, r.rows[i].local) // 6, 15, 2024-02-29T23:00
+const a = inputAt(r.input, r.rows[0])
+const b = inputAt(r.input, r.rows[i])
+const detail = comparisonDetails(a, b)
+console.log(detail.changed)
+console.log(detail.right.bazi.daYun)
+console.log(chapterAt(r, i, 'bazi', 'love', 'en').evidence)
+const rule = createZiweiRuleReader(chart(b))
+console.log(rule('wealth-shade-seal').fields)
+console.log(rule('water-stars').rule.status)
+```
+
+This example has a known change. For arbitrary ranges check `r.stats.quality` and `r.stats.canCompare` before interpreting counts. A `null` first change is common. When a chart exists, `chapterAt` recalculates a single topic at a zero-based index. `firstChange.englishEvidence` refers to the English note and `firstChange.evidence` to the Chinese chapter. The set of cited values can differ between editions.
+
+### What can a compact comparison miss?
+
+Run `node examples/comparison-details.mjs`. In the [A and D example](../examples/comparison-details.mjs) only the cycle convention changes. The compact comparisons agree. The Body palace remains at 亥 in the Spouse palace, but its nominal age range changes from 106–115 to 26–35 and the first BaZi cycle changes from 癸未 to 辛巳. The two synthetic cases with 1991-10-18 show a day–hour clash changing to a combination with a concurrent month–hour clash. Inspect `left` and `right`, then `changed` and `changedText`. The raw relationship rule and its supporting interactions are under `bazi.relationship`. The prompts invite reflection. They do not establish personal history.
+
+`comparisonDetails(a, b)` expects two complete `chart` inputs. References start at the corresponding system's reading chart. Unavailable cycle timing leaves `startDate`, `direction` and `firstCycle` null. The status and reason remain available.
+
+### Which chart supports a Zi Wei rule?
+
+A chapter cites the compact reading chart. A pattern check can cite fields found only in the full natal chart. The [rule reader](../src/ziwei-evidence.mjs) rebuilds that chart and checks its timing and reading facts against the supplied report before resolving pointers. Call `createZiweiRuleReader(report)` once per chart or use `ziweiRuleEvidence(report, id)` for a single rule. Both return the raw rule with checks, source and referenced values. The optional observations for `return-in-glory` and `water-stars` are documented in the [tests](../test/ziwei-evidence.test.mjs). Leave them out when unknown.
+
 ## CLI
 
 ```sh

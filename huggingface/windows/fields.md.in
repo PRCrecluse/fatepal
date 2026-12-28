@@ -1,0 +1,62 @@
+# Fields and source files · 字段与来源
+
+Both configurations expose a single `test` split. The byte-for-byte source files are [summary.json](raw/summary.json), [changes.jsonl](raw/changes.jsonl), [observations.csv](raw/observations.csv) and their [original checksums](raw/SHA256SUMS). The [provenance record](provenance.json) lists SHA-256 digests for the corresponding experiment, adapter and verification files. The experiment version @@VERSION@@ identifies the window fixtures independently of the application release.
+
+两个配置只读取指定 Parquet。原始摘要、逐窗口变化记录、逐分钟表及原始校验值按字节保留。实验版本号与应用版本号独立。
+
+## Windows · 窗口
+
+One nested record retains one full JSONL object plus its ordered `values` from the corresponding summary. Each coordinate is a double. Counts and indexes are signed 64-bit integers. The two Boolean clock options remain Boolean. All times and identifiers are strings. Each list retains source order.
+
+每个窗口保留原 JSONL 对象及摘要中的 `values`。坐标为双精度数，计数与索引为 64 位整数，时钟选项为布尔值。时间、标识符均为字符串。列表保留原有顺序。
+
+| Path | Meaning · 含义 |
+| --- | --- |
+| `id`, `version` | Window key and experiment version. 窗口键及实验版本。 |
+| `input.date`, `from`, `to`, `zone` | Gregorian start date, inclusive local endpoints and IANA zone. An earlier end time continues into the next date. 公历起始日、含首尾的当地时分和 IANA 时区。终点时分较早时跨到次日。 |
+| `input.longitude`, `latitude`, `gender` | Degrees east and north are positive. The traditional direction setting is female throughout this fixture. 东经、北纬为正。全组采用 female 作为传统顺逆计算选项。 |
+| `input.solar`, `midnight` | True selects apparent solar time and the 00:00 day boundary respectively. False selects civil time and 23:00 respectively. 两项分别控制真太阳时或民用时、午夜或 23 点换日。 |
+| `clock.wallMinutes`, `skipped`, `repeated`, `extra` | Local labels before resolution, labels without a valid instant, labels with multiple candidates, additional occurrences beyond the first. 原始分钟数、跳过数、重复标签数及额外出现次数。 |
+| `clock.gaps[]`, `overlaps[]` | Inclusive `first` and `last` local labels, `minutes` and `reason` (`gap` or `fold`). 跳时、回拨的首尾、分钟数及原因。 |
+| `clock.unsupported[]` | Candidates the engine cannot use. Empty throughout this version. 本版没有无法计算的候选时刻。 |
+| `stats.quality`, `canCompare`, `observations` | `gap` has no valid instants. `compared` has at least two. 可否比较及观测行数。 |
+| `stats.clockWarnings`, `boundaryWarnings`, `termWarnings`, `onsetWarnings` | Counts of clock differences, rows split by day or hour, term-label differences, and onset states other than `CALCULATED`. A single row may trigger several. 两钟差、跨日或跨时辰、节令差、起运未计算行数，彼此可能重合。 |
+| `stats.stableFields`, `values` | Number of unchanged categories and each category's distinct strings in first-seen order. 12 项中不变的项数及各项按首次出现排列的去重取值。 |
+| `stats.changedRules`, `matchedThroughout` | System and rule IDs whose status changes, or which match every observation. 规则状态曾变化或全程命中的标识符。 |
+| `stats.stableChapters` | Counts of unchanged chapters for each mode. Empty windows carry null for both stability fields. 各口径下未变的章节数。空窗口的两项稳定数为 null。 |
+| `chapters[].system`, `id`, `firstChange` | A chapter key and first row whose content or evidence differs from row 0, or null if none. Each comparable window has 39 chapters. 每个可比较窗口含 39 章，逐项记录与第 0 行首次不同的行号，未变为 null。 |
+| `segments[].first`, `last`, `changes` | Inclusive row indexes and the categories that changed from the preceding row at the segment start. 分段起止行号及起点相对上一行变化的类别。 |
+
+Chapter comparisons preserve @@MODES@@. The original reading, English notes, original references with values, and English references with values are compared separately. A change in English evidence need not be inferred from the original reading. 中文原文、英文说明及各自的证据路径与取值分别比较。英文证据由其自身引用决定。
+
+A new segment starts at the first row, when a category changes, or when successive rows differ in offset, occurrence, candidate count or UTC continuity. The last condition means the difference is not exactly one minute. The `changes` list can be empty even at a new segment. Continuous angles, onset details, chapter text and rule statuses do not define segment boundaries.
+
+首行、12 项类别中的变化、偏移或重复序号或候选数变化、UTC 间隔不等于一分钟都会开始新段。分段起点的 `changes` 可以为空。连续角度、起运详情、章节和规则状态不参与分段。
+
+## Observations · 逐分钟记录
+
+All 36 columns retain their CSV names. Strings preserve signs, date labels, Chinese characters, separators and empty cells. The six integer columns are `row`, `occurrence`, `candidates`, `clockDeltaSeconds`, `daySplit` and `hourSplit`. Four angular columns use double precision. 剩余 26 列均为字符串，空字符串照录。
+
+| Fields | Meaning · 含义 |
+| --- | --- |
+| `case`, `row` | Window ID and zero-based index in increasing UTC order. 窗口键与该窗口内从 0 起算的 UTC 顺序行号。 |
+| `local`, `offset`, `utc` | Local date and minute without an offset, signed offset such as +05:45, and exact sampled instant ending in Z. 当地日期与分钟、含正负号的偏移、UTC 时刻。 |
+| `occurrence`, `candidates` | One-based occurrence and total candidate count for that local label. 同一钟面读数从 1 开始的出现序号与候选数。 |
+| `year`, `month`, `day`, `hour` | Four BaZi pillars under the stored chart-clock convention. 原排盘钟口径的年、月、日、时四柱。 |
+| `ziweiDate`, `lifeBranch`, `lifeStars`, `bodyBranch` | Gregorian placement date, life palace branch, principal stars joined by “ · ” or “—” if empty, and body palace branch. 紫微安星公历日、命宫地支、主星和身宫地支。“—”表示该宫无主星。 |
+| `ascendantSign`, `mcSign`, `sunSign`, `moonSign` | Ascendant, Midheaven, Sun and Moon sign names. 上升、天顶、太阳与月亮所在星座。 |
+| `ascendant`, `midheaven`, `sun`, `moon` | Ecliptic longitudes in degrees on [0, 360), with up to four decimal places. 四项黄经以度为单位，保留至多四位小数。 |
+| `baziClock`, `ziweiClock` | Displayed chart clocks without UTC offset, down to the second. The local date may differ between the two. 两个排盘钟读数，精确到秒，不附偏移，日期可能不同。 |
+| `clockDeltaSeconds` | Signed difference of the displayed labels, Zi Wei minus BaZi, including the date. 紫微减八字，跨日也计入秒差。 |
+| `daySplit`, `hourSplit` | 1 if the two clocks land on different effective dates under the requested boundary or different two-hour branches, respectively. Otherwise 0. 按所选换日口径及十二时辰分别比较，异为 1，同为 0。 |
+| `termDifferences`, `instantYear`, `instantMonth` | Changed pillar names joined with +, or an empty string. The comparison uses the physical UTC instant expressed on the calendar's UTC+08 scale. 差异字段用 + 连接，无差异留空。另两柱按实际时刻转至 UTC+08 历表对照。 |
+| `onsetStatus`, `onsetReason` | BaZi luck-cycle onset status and reason code. A calculated row has an empty reason. 起运状态与原因码，已计算时原因留空。 |
+| `cycleStart`, `cycleDirection`, `firstCycle` | Local civil onset label in YYYY-MM-DD HH:mm:ss, direction (`forward` or `reverse`), and first cycle pillar. All three are empty on unavailable rows. 起运民用时间、顺逆与首步大运干支，不可用时三列全空。 |
+
+## Reproduce
+
+1. From the unpacked dataset directory run `python3 -B verify.py` and `python3 -B raw/check.py`. Use the pinned dataset packages listed on the card and local IANA zone data. Leave Python assertions enabled.
+2. For chart regeneration, use a separate [FatePal checkout](https://github.com/PRCrecluse/fatepal) with the listed hashes in [provenance.json](provenance.json), its locked Node dependencies and full ICU. From the repository root, `node experiments/window/run.mjs` compares every generated source table against that checkout. The default invocation does not write.
+3. With the additional local packages in `verification/requirements.txt`, run `python3 -B experiments/window/reference/check.py` in the same checkout. The reference uses the installed JPL DE421 file and Skyfield for angles and a common solar-clock comparison. The table and equation-of-time reproductions share calendar and solar libraries with the chart engines. No ephemeris is distributed here. This check does not independently calculate the luck-cycle onset or chapter text.
+
+数据集目录可单独核对加载结果与时区枚举。完整复算需另备匹配哈希的 FatePal 源码与依赖。第二步按原规则重算，第三步以 DE421 做天文对照。显示钟和节气表复现共用部分排盘依赖，天文对照未独立重算起运或章节文案。

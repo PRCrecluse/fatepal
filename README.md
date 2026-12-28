@@ -12,6 +12,14 @@
 
 [BaZi Ten Gods calculator](https://prcrecluse.github.io/fatepal/pillars/) · [35 Zi Wei Dou Shu examples](experiments/ziwei/README.md)
 
+## What if I only know my approximate birth time?
+
+[Compare a range of birth times](https://prcrecluse.github.io/fatepal/birth-time/) in a browser. Follow the minute-by-minute changes in BaZi, Zi Wei Dou Shu and Western astrology. Select a time to compare its reading and cited fields with the first chart. The page runs offline after download.
+
+In the Shanghai example from 22:45 to 23:15, **6 of 12 labels** stay fixed with the [day starting at 23:00](https://prcrecluse.github.io/fatepal/birth-time/#FPW-001). **9 of 12** stay fixed with a [midnight boundary](https://prcrecluse.github.io/fatepal/birth-time/#FPW-002). A [one-second difference between two solar clocks](https://prcrecluse.github.io/fatepal/birth-time/#FPW-016) can even put the readings on opposite sides of the selected day boundary.
+
+[Reproduce all 17 ranges](experiments/window/README.md) · [Check the 1,841 observations](experiments/window/observations.csv) · [Inspect the astronomy](experiments/window/reference/README.md) · [Trace natal fields and cycle timing](docs/api.md#how-do-i-compare-a-range-of-times) · [Load both tables with Hugging Face Datasets](huggingface/windows/README.md)
+
 ## Why can two charts disagree after 23:00?
 
 In [FPX-001](docs/guide.md#fpx-001), the clock reads **23:55 on 29 February 2024**, UTC+08:00. Only the day boundary changes. Both charts use civil time at 120° E, 30.25° N.

@@ -4,6 +4,8 @@ Which field moved? Start with the observable value, then identify the calculatio
 
 | Question | Change | What to inspect | Reproduce |
 | --- | --- | --- | --- |
+| [Which labels change within a birth time range?](window/README.md) | Every whole minute and both sides of a repeated time | 17 windows, 1,841 observations, 71 intervals. Inspect both clocks and the first changed chapter | `node experiments/window/run.mjs` |
+| [Can a second cross a day or hour boundary?](window/reference/README.md) | A common astronomical clock and two engine conventions | In FPW-016 the two clocks read 22:59:59 and 23:00:00 | `python3 -B experiments/window/reference/check.py` |
 | [Can the same 甲子 hour have a different Ten God?](pillars/README.md) | The day starts at midnight or 23:00 | FPX-001 keeps 甲子. With a different day stem, 甲 becomes a different role. | `node experiments/pillars/run.mjs 癸 甲子` |
 | [Which hidden stem is the main one in 巳?](pillars/README.md#does-changing-the-order-of-hidden-stems-change-their-roles) | Compare display order in two libraries | Both start with 丙. Match 戊 and 庚 by stem when joining the rows. | `node experiments/pillars/run.mjs 甲 己巳` |
 | [Can an hour change a palace name without moving a star to a different branch?](ziwei/README.md) | 09:30 to 11:30 on 15 June 1995 | Follow Tian Ji at 卯 as the palace name changes. | `node experiments/ziwei/run.mjs star-tianji` |
