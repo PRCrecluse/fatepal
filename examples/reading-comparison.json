@@ -1,0 +1,22 @@
+{
+  "a": {
+    "date": "2000-02-29",
+    "time": "03:02",
+    "gender": "female",
+    "offset": 8,
+    "longitude": 121.52,
+    "latitude": 31.18,
+    "solar": false,
+    "midnight": true
+  },
+  "b": {
+    "date": "2000-02-29",
+    "time": "03:02",
+    "gender": "female",
+    "offset": 8,
+    "longitude": 121.52,
+    "latitude": 31.18,
+    "solar": true,
+    "midnight": true
+  }
+}

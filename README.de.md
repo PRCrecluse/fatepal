@@ -1,0 +1,74 @@
+# FatePal Chart Lab auf Deutsch
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
+
+## Zweimal 02:55 Uhr in Berlin. Welcher Zeitpunkt ist gemeint?
+
+Am **26. Oktober 2025** gab es in Berlin zweimal 02:55 Uhr. Beim ersten Mal galt noch die Sommerzeit (UTC+02:00), beim zweiten Mal die Normalzeit (UTC+01:00). Liegt nur eine handschriftliche Zeitangabe vor, lohnt sich ein Blick auf Zusätze wie „MESZ“ oder „MEZ“. Fehlt dieser Hinweis, bleiben beide Zeitpunkte möglich.
+
+Mit FatePal Chart Lab lassen sich **BaZi (Vier Säulen), Zi Wei Dou Shu und westliche Astrologie** für beide Zeitpunkte berechnen. Im Berliner Beispiel ändert sich der Grad des Aszendenten in jedem Fall. Ob sich auch die Stundensäule ändert, hängt davon ab, welche Uhrzeit der Berechnung zugrunde liegt.
+
+## Zuerst die Ortszeit prüfen
+
+Für die Beispiele brauchen Sie Node.js ab Version 20 mit ICU-Zeitzonendaten und npm. Folgen Sie der [Anleitung zur Einrichtung](docs/places/README.md#run) und führen Sie die Befehle im Stammverzeichnis des Projekts aus.
+
+```bash
+node src/cli.mjs time 2025-03-30T02:55 Europe/Berlin
+node src/cli.mjs time 2025-10-26T02:55 Europe/Berlin
+```
+
+| Eintrag in Berliner Ortszeit | `status` | Mögliche Zeitpunkte in UTC |
+| --- | --- | --- |
+| 30.03.2025, 02:55 Uhr | `gap` | keine |
+| 26.10.2025, 02:55 Uhr | `fold` | 26.10.2025, 00:55 Uhr und 01:55 Uhr |
+
+Am 30. März übersprang die Uhr diese Minute. Die Liste `candidates` ist leer. Prüfen Sie in diesem Fall Datum, Ort und Originalbeleg, bevor Sie eine Uhrzeit übernehmen. Für den 26. Oktober liefert die Liste zwei Einträge. Das Feld `offset` zeigt jeweils den Abstand zu UTC an.
+
+## Wann ändert sich die Stundensäule?
+
+Wir rechnen für 52,52° N und 13,405° O. Der Tag beginnt um Mitternacht. Zunächst verwenden wir die abgelesene Uhrzeit (`solar: false`), dann die wahre Sonnenzeit am Ort (`solar: true`). In jeder Zeile der folgenden Tabelle gehört die erste Uhrzeit zu UTC+02:00, die zweite zu UTC+01:00.
+
+| Zeitbasis | BaZi-Uhrzeit | Stundensäule | Erdzweig des Lebenspalasts im Zi Wei Dou Shu |
+| --- | --- | --- | --- |
+| Bürgerliche Zeit | 02:55:00 und 02:55:00 | 癸丑 und 癸丑 | 酉 und 酉 |
+| Wahre Sonnenzeit | 02:04:40 und 03:04:40 | 癸丑 und 甲寅 | 酉 und 申 |
+
+Mit der Korrektur liegt die erste Uhrzeit vor **03:00 Uhr**, die zweite danach. Beim späteren Zeitpunkt wechselt der Stundenzweig durch die Korrektur von 丑 (Büffel) zu 寅 (Tiger). Die Tagessäule bleibt in allen vier Berechnungen 戊辰.
+
+### Beide Möglichkeiten nachrechnen
+
+Führen Sie den gesamten Block in Bash aus. Die Funktion `resolveZone` liefert den Zeitversatz in Stunden als `chartOffset`. So lassen sich die beiden Werte direkt für den [Vergleich](docs/api.md#reproduce-a-chart) übernehmen.
+
+```bash
+node --input-type=module <<'JS'
+import { resolveZone, compare } from './src/index.mjs'
+
+const ortszeit = { date: '2025-10-26', time: '02:55' }
+const zone = resolveZone(ortszeit, 'Europe/Berlin')
+if (zone.status !== 'fold') throw new Error(zone.status)
+const [frueh, spaet] = zone.candidates
+
+const paare = [false, true].map(solar => {
+  const basis = { ...ortszeit, longitude: 13.405, latitude: 52.52,
+    gender: 'female', midnight: true, solar }
+  const a = { ...basis, offset: frueh.chartOffset }
+  const b = { ...basis, offset: spaet.chartOffset }
+  const { changedInputs, left, right } = compare(a, b)
+  return { solar, changedInputs, left, right }
+})
+console.log(JSON.stringify(paare, null, 2))
+JS
+```
+
+`left` gehört zum früheren, `right` zum späteren Zeitpunkt. In beiden Paaren steht nur `offset` unter `changedInputs`. Für die Berechnung der Glückszyklen haben wir `female` als festen Beispielwert gewählt.
+
+- **BaZi und Zi Wei Dou Shu.** Vergleichen Sie `baziClock` und `ziweiClock` im zweiten Paar. Zi Wei verwendet 02:04:41 und 03:04:41, jeweils eine Sekunde später als BaZi. Beide Programme liegen damit im ersten Fall vor 03:00 Uhr und im zweiten danach. Die Stundensäule finden Sie unter `hour`, den Erdzweig des Lebenspalasts unter `lifeBranch`.
+- **Westliche Astrologie.** Prüfen Sie `instant` und `ascendant`. Der Aszendent liegt beim früheren Zeitpunkt auf **160,4144°**, beim späteren auf **170,8531°**. Beide Werte liegen im Zeichen Jungfrau (`ascendantSign` ist `Virgo`). Die [Berechnung](src/engines.mjs) verwendet in beiden Durchläufen die ursprüngliche Zeit mit ihrem UTC-Versatz.
+
+Wie sich bei einem festen Zeitpunkt allein der Breitengrad auswirkt, zeigt der [zweite Berliner Versuch](docs/places/de.md). Einen weiteren Fall mit doppelter Uhrzeit können Sie [für New York im Browser öffnen](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) oder in der [Beschreibung zu FPX-049](docs/guide.md#fpx-049) nachlesen.
+
+## Version, Datenschutz und Quellen
+
+Die Beispiele verwenden FatePal Chart Lab **1.5.0**. Die Bedienoberfläche gibt es auf Englisch sowie in vereinfachtem und traditionellem Chinesisch. Nach der Einrichtung laufen die Befehle offline. Verwenden Sie für öffentliche Fehlerberichte erfundene Daten und achten Sie darauf, welche Angaben im Befehlsverlauf gespeichert werden. Die Beispielrechnungen prüfen Rechenregeln. Sie erlauben keine Aussage über die Vorhersagekraft astrologischer Deutungen.
+
+Die Mitwirkenden von FatePal haben die Vergleiche entwickelt. Die Rechenprogramme und die ursprünglichen Deutungsregeln stammen von OpenFate. Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Für die [Chart Pairs](data/attribution.txt), den Regelkatalog und die bearbeiteten Deutungstexte gilt [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geben Sie bei der Weitergabe [Urheber und Quellen](NOTICE.md), die Lizenz und eigene Änderungen an.

@@ -1,5 +1,11 @@
 # Sources, changes and attribution
 
+## FatePal Chart Lab 1.5.0
+
+FatePal contributors added paired reading comparisons, rule evidence readers, localized conditions, city guides, the supplemental clock examples and the Rule Evidence notebook. Implementation and build scripts are MIT. The [rule index](data/rule-index.json), [status matrix](data/rule-outcomes.json), supplemental chart data, example results, source readings and adaptations are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain credit to FatePal contributors, OpenFate Engineering and OpenFate when using this material.
+
+The displayed English and Chinese conditions reorganize and clarify checks in the pinned upstream engines listed below. Source rule IDs, raw decision objects and field references are preserved. The samples are synthetic. Public examples with no supplied observations retain the engine's missing-input status. Independent clock and astronomical checks do not validate any interpretive claim.
+
 ## FatePal Chart Lab 1.1.0
 
 FatePal contributors added the clock comparison, independent [verification program and study](verification/README.md), interface notices and MCP 1.2.0. The checker code is MIT. The reference rows and comparison tables include adapted Chart Pairs fields, credit the original OpenFate sources below and carry CC BY 4.0. The optional Python environment installs Skyfield, skyfield-data and tzdata separately. No ephemeris binaries are packaged in the application or extension.

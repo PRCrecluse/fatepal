@@ -1,5 +1,13 @@
 # Changelog
 
+## Chart Lab and MCP 1.5.0 · 2026-12-28
+
+- [Compare two readings](docs/reading-comparison.md) chapter by chapter. Track text changes separately from changes in cited values or their assignment to paragraphs. The browser also checks 147 rules for exact local inputs.
+- [Replay each public rule](docs/pattern-evidence.md) with the original check tree, the source document and any cited fields. Keep the twelve MCP tool names, parameters and fixed public inputs. The [local reader](docs/local-rule-evidence.md) accepts custom inputs.
+- Add the [pattern finder](https://prcrecluse.github.io/fatepal/patterns/), [81 supplemental times](experiments/pattern-coverage/README.md), 314 representative outcomes and [a full 168-pair comparison](docs/rule-outcomes.md).
+- Clarify four English rule titles, retain the old names for search and keep original Traditional Chinese chart terms intact. Add local guides in seven more languages and publish interactive pages for nine languages.
+- Provide a [fourth Hugging Face dataset builder](huggingface/rule-evidence/README.md) and [an executed lesson](notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.md). Keep the original 168 pairs and supplemental examples separate.
+
 ## Reading examples and Python data access on main · 2026-12-28
 
 - Add [Japanese](README.ja.md) and [Korean](README.ko.md) walkthroughs for Sapporo and Busan, including day and hour changes. The app's interface languages are unchanged.

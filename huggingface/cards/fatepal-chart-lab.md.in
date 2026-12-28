@@ -24,6 +24,8 @@ tags:
 
 Compare BaZi, Zi Wei Dou Shu and Western natal charts. Pick one of seven experiments, choose a case and enable **Changes only**. The A and B charts differ by exactly one input. You can download the pair as JSON or inspect English field notes, Chinese readings and rule evidence.
 
+[Download the chart app and both test sets · 离线应用与两份测试集](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-HuggingFace.zip) · [Verify the release · 核对校验值](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS)
+
 ## Start with a documented difference
 
 | Question | Try | What to check |
@@ -37,11 +39,17 @@ The comparison interface supports English, simplified Chinese and traditional Ch
 
 [Filter all 168 cases by field](https://prcrecluse.github.io/fatepal/data/#records) · [Find a transcription error](https://prcrecluse.github.io/fatepal/data/four-pillars/#records) · [Source versions and checksums](https://github.com/PRCrecluse/fatepal/blob/main/docs/data-pages.md)
 
+## Why can a corrected time change the evidence under the same sentence?
+
+In the [companion comparison](https://prcrecluse.github.io/fatepal/compare/), 03:02 becomes 02:55:27 on the BaZi clock. The hour stem changes role while the short English relationship note stays the same. Inspect both source values in the chapter and expand the rule checks for the two charts. You can save that page for offline use.
+
+[按章节核对文字与证据](https://prcrecluse.github.io/fatepal/zh-cn/compare/) · [逐章比對解讀與依據](https://prcrecluse.github.io/fatepal/zh-tw/compare/) · [Search 147 patterns](https://prcrecluse.github.io/fatepal/patterns/) · [Nine local time guides](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/docs/places/README.md)
+
 ## Does an empty Life palace mean the Zi Wei chart is incomplete?
 
 In [FPX-001 A, Life palace](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life), the principal-star list at 寅 is empty. The opposite palace at 申 contains Tian Ji and Tai Yin. Open the chart fields under the chapter to see both records. The public case link carries only the selected case, language, side, system and chapter.
 
-[English guide and worked examples](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/english.md) · [39-chapter Markdown report](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-FPX-001-A.md) · [Look up a chapter in a local MCP client](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/agents.md#reading-a-chapter-in-english)
+[English guide and worked examples](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/docs/english.md) · [39-chapter Markdown report](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-FPX-001-A.md) · [Look up a chapter in a local MCP client](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/docs/agents.md#reading-a-chapter-in-english)
 
 ## Compare clock conventions before interpreting a chart
 
@@ -51,7 +59,7 @@ In FPX-049 and FPX-053, the chart-clock month is 戊戌. The same instants expre
 
 [Run the Jupyter notebook](@@NB@@) to check all 18 fields and recreate the seven-group chart. The standalone notebook reads public, hash-checked data files.
 
-Use the [Python example](https://github.com/PRCrecluse/fatepal/blob/main/docs/huggingface.md) to read all 216 records. For a local assistant, [MCP 1.3.0](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/agents.md) can summarize the 24 quarter-hour shifts or look up a transcription test by ID. [Nine city guides](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md) cover additional cases in Japanese, Korean, Vietnamese, Portuguese, Spanish, French, German, Italian and Indonesian.
+Use the [Python example](https://github.com/PRCrecluse/fatepal/blob/main/docs/huggingface.md) to read all 216 records. For a local assistant, [MCP 1.5.0](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/docs/agents.md) can summarize the 24 quarter-hour shifts or look up a transcription test by ID. [Nine city guides](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md) cover additional cases in Japanese, Korean, Vietnamese, Portuguese, Spanish, French, German, Italian and Indonesian.
 
 ## 中文操作
 
@@ -61,6 +69,6 @@ Use the [Python example](https://github.com/PRCrecluse/fatepal/blob/main/docs/hu
 
 ## Privacy, reproduction and credit
 
-This is a static browser application. Chart calculations run locally. The page does not send form inputs to a prediction service. Avoid including private records in downloads you share. For offline use, [download the self-contained release](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html). Inspect [the MCP examples](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/agents.md) to reproduce the same fixture by ID.
+This is a static browser application. Chart calculations run locally. The page does not send form inputs to a prediction service. Avoid including private records in downloads you share. For offline use, [download the self-contained release](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Chart-Lab.html). Inspect [the MCP examples](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/docs/agents.md) to reproduce the same fixture by ID.
 
-Version 1.2.0, 28 December 2026. Software is MIT. English notes by FatePal contributors. FatePal adapted the [OpenFate](https://github.com/openfate-ai) chart and reading rules for side-by-side comparison, evidence display, Chinese script conversion and offline export. Reading text and paired data carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. See [source versions and notices](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/NOTICE.md). Interpretations are for cultural study. Predictions have no established scientific validity.
+Version 1.5.0, 28 December 2026. Software is MIT. English notes by FatePal contributors. FatePal adapted the [OpenFate](https://github.com/openfate-ai) chart and reading rules for side-by-side comparison, evidence display, Chinese script conversion and offline export. Reading text and paired data carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. See [source versions and notices](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/NOTICE.md). Interpretations are for cultural study. Predictions have no established scientific validity.

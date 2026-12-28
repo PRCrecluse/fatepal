@@ -3,6 +3,7 @@
 import { createInterface } from 'node:readline'
 import { chart, compare, evidence, version, project } from './index.mjs'
 import { englishReport } from './english.mjs'
+import { createPatternLookup } from './pattern-evidence.mjs'
 import { chapterURL } from './notes.mjs'
 import { cases, topics } from './cases.mjs'
 import {
@@ -104,6 +105,7 @@ register(
     return { ...cite(c), a: c.a, b: c.b, zone: c.zone, ...compare(c.a, c.b) }
   },
 )
+const patternLookup = createPatternLookup()
 register(
   'explain_pattern',
   'Explain one published chart rule. Keep reviews and missing inputs distinct from matches.',
@@ -114,16 +116,12 @@ register(
     rule: { type: 'string', minLength: 1, maxLength: 100 },
   },
   (args) => {
-    const c = lookup(args.id),
-      report = chart(c[args.side])
-    const result = report.systems[args.system].patterns.find((x) => x.id === args.rule)
-    if (!result) throw Error('Unknown rule. See docs/rules.md or run node src/cli.mjs rules.')
+    const c = lookup(args.id)
     return {
       ...cite(c),
       side: args.side,
       system: args.system,
-      result,
-      attribution: report.attribution,
+      ...patternLookup(c.id, args.side, args.system, args.rule),
     }
   },
 )

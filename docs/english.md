@@ -4,7 +4,7 @@ Open the [example birth chart](https://prcrecluse.github.io/fatepal/#case=FPX-00
 
 The English notes follow the same chapter topics as the Chinese readings. FatePal wrote separate English explanations. Open **Read the Chinese chapter** for the source-language text, or switch to 简体中文 or 繁體中文 to read and export the Chinese report. Rule search accepts English labels and IDs. The detailed rule conditions, some specialist labels and chart symbols retain their Chinese form.
 
-[Download the 39-chapter example](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-FPX-001-A.md) · [Run the local example](../examples/english-report.mjs) · [Trace a chapter with MCP](agents.md#reading-a-chapter-in-english)
+[Download the 39-chapter example](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-FPX-001-A.md) · [Run the local example](../examples/english-report.mjs) · [Trace a chapter with MCP](agents.md#reading-a-chapter-in-english)
 
 ## Why can a hidden stem keep its place and change its role?
 
@@ -46,11 +46,11 @@ For a time-sensitive example, compare [FPX-099 A at 02:22](https://prcrecluse.gi
 3. Confirm the clock and day boundary. Select **Read all three charts**. An edit to the form leaves the previous result on display until you recalculate.
 4. **Download all 13 chapters** saves the selected system. The Markdown contains the entered birth information. Keep it private. Only the published A/B examples have chapter links.
 
-For local use, [download the standalone application](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html). Calculations require no network. Selecting a source or guide link opens an external page.
+For local use, [download the standalone application](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Chart-Lab.html). Calculations require no network. Selecting a source or guide link opens an external page.
 
 ## Reproduce these examples
 
-From a clean checkout of v1.2.0 with Node.js 20 or later, run
+From a clean checkout of v1.5.0 with Node.js 20 or later, run
 
 ```sh
 npm ci --ignore-scripts
@@ -61,4 +61,4 @@ node scripts/check-english.mjs
 
 The default JSON input uses FPX-001 A. Each evidence path is relative to the selected system’s `chart` object. See the [JavaScript example](api.md#english-field-notes), the [chapter generator](../src/notes.mjs) and the [field definitions](../data/README.md). The check walks all 336 sides and their 13,104 English chapters. It checks references and labels. It cannot establish that an interpretation predicts a life event.
 
-Chart Lab 1.2.0 uses Chart Pairs 1.0.0 and the independent time checks from 1.1.0. English notes by FatePal contributors. Charts and chapter topics adapted from [OpenFate Engineering](https://github.com/openfate-ai). The software is MIT. Adapted readings and comparison data are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain [credits and source versions](../NOTICE.md).
+Chart Lab 1.5.0 uses Chart Pairs 1.0.0 and the independent time checks from 1.1.0. English notes by FatePal contributors. Charts and chapter topics adapted from [OpenFate Engineering](https://github.com/openfate-ai). The software is MIT. Adapted readings and comparison data are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain [credits and source versions](../NOTICE.md).

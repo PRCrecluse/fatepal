@@ -1,6 +1,8 @@
 # FatePal Chart Lab 日本語ガイド
 
-[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [比較画面を開く（英語）](https://prcrecluse.github.io/fatepal/#case=FPX-025&lang=en)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
+
+[比較画面を開く（英語）](https://prcrecluse.github.io/fatepal/#case=FPX-025&lang=en)
 
 FatePal Chart Lab では、時刻の設定を一つずつ変えて、**四柱推命（八字）・紫微斗数・西洋占星術**の計算結果を比べられます。比較画面で選べる言語は英語と中国語（簡体字・繁体字）です。ここでは日本語で出力の読み方を説明します。
 

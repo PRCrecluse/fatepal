@@ -180,7 +180,7 @@ test('the documented transcript and all 17 downloadable requests are valid over 
   const input = readFileSync('examples/birth-windows.jsonl', 'utf8')
   const output = invoke('src/mcp.mjs', [], input)
   assert.equal(output.length, 10)
-  assert.equal(output[0].result.serverInfo.version, '1.4.0')
+  assert.equal(output[0].result.serverInfo.version, '1.5.0')
   const results = output.slice(1, 8).map(({ result }) => {
     assert.deepEqual(JSON.parse(result.content[0].text), result.structuredContent)
     return result.structuredContent

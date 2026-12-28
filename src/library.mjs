@@ -18,7 +18,7 @@ const pairs = records('pairs.jsonl')
 const checks = records('checks/cases.jsonl')
 const rules = JSON.parse(load('rules.json'))
 const schema = JSON.parse(load('schema.json'))
-export const serverVersion = '1.4.0'
+export const serverVersion = '1.5.0'
 const proof = (name) => readFileSync(new URL('../verification/' + name, import.meta.url), 'utf8')
 const auditRows = proof('rows.jsonl').trim().split('\n').map(JSON.parse)
 const auditResults = JSON.parse(proof('results.json'))

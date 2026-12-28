@@ -1,6 +1,8 @@
 # FatePal Chart Lab 한국어 안내서
 
-[English](README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [영어로 비교 화면 열기](https://prcrecluse.github.io/fatepal/#case=FPX-025&lang=en)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
+
+[영어로 비교 화면 열기](https://prcrecluse.github.io/fatepal/#case=FPX-025&lang=en)
 
 FatePal Chart Lab은 시간 설정을 하나씩 바꿔 가며 **사주팔자(四柱八字), 자미두수(紫微斗數), 서양 점성술**의 계산 결과를 비교하는 도구입니다. 비교 화면은 영어와 중국어(간체·번체)를 지원합니다. 이 안내서에서는 결과를 읽는 방법을 한국어로 설명합니다.
 

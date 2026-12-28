@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "fatepal-chart-lab",
   "display_name": "FatePal Chart Lab",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Compare BaZi, Zi Wei Dou Shu and Western astrology across birth time ranges and check the evidence offline.",
-  "long_description": "Twelve read-only tools explore 17 birth time windows, 168 chart pairs and 48 Four Pillars transcription checks. Distinguish repeated and skipped clock minutes, compare English and Chinese chapter evidence and cite the exact records. The extension uses fixed synthetic cases. No API key or personal birth details are required.",
+  "long_description": "Twelve read-only tools explore 17 birth time windows, 168 chart pairs and 48 Four Pillars checks. Cite exact input sides, compare Chinese and English chapter fields, or trace one of 147 patterns to its evidence and local replay command. No API key or personal birth details are required.",
   "author": {
     "name": "FatePal contributors",
     "url": "https://fatepal.ai/"

@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs'
 import { version, chart, compare, resolveCivilTime, project, source } from './index.mjs'
+import { readingComparison } from './reading-comparison.mjs'
 import { relationshipReading } from './relationship.mjs'
 import { englishReport } from './english.mjs'
 import { appVersion } from './timing.mjs'
-import { verifyCase } from './library.mjs'
+import { createPatternLookup } from './pattern-evidence.mjs'
+import { citation, verifyCase } from './library.mjs'
 import {
   findBirthWindows,
   compareBirthWindow,
@@ -24,9 +26,12 @@ const help =
   node src/cli.mjs chart [input.json|-]         Full report, default is a synthetic example
   node src/cli.mjs english [input.json|-]       English notes for 39 chapters and their chart fields
   node src/cli.mjs relationship [input.json|-]  Trace the day and hour, or supply just date and gender
+  node src/cli.mjs compare-readings [pair.json|-]  Compare 39 chapters and their evidence for {a,b}
   node src/cli.mjs compare a.json b.json        Diff the summary fields
   node src/cli.mjs time LOCAL IANA_ZONE         Detect a gap, fold or unique time
   node src/cli.mjs rules                        List rule IDs by system
+  node src/cli.mjs case-rule ID SIDE SYSTEM RULE [--root]
+      Explain a rule for one public side. Use --root for the exact JSON document its pointers address.
   node src/cli.mjs rule SYSTEM ID [input.json]  Explain one rule for an input
   node src/cli.mjs birth-windows [TOPIC]        List published examples, including clock gaps
   node src/cli.mjs birth-window ID              Check fields across a whole public window
@@ -59,10 +64,12 @@ function run([cmd, ...args]) {
     chart: [0, 1],
     english: [0, 1],
     relationship: [0, 1],
+    'compare-readings': [0, 1],
     compare: [2, 2],
     time: [2, 2],
     rules: [0, 0],
     rule: [2, 3],
+    'case-rule': [4, 5],
   }
   if (!Object.hasOwn(limits, cmd) || args.length < limits[cmd][0] || args.length > limits[cmd][1])
     throw Error(help)
@@ -103,6 +110,17 @@ function run([cmd, ...args]) {
       return englishReport(load(args[0]))
     case 'chart':
       return chart(load(args[0]))
+    case 'compare-readings': {
+      const pair = load(args[0] ?? new URL('../examples/reading-comparison.json', import.meta.url))
+      if (
+        !pair ||
+        !Object.hasOwn(pair, 'a') ||
+        !Object.hasOwn(pair, 'b') ||
+        Object.keys(pair).length !== 2
+      )
+        throw Error('Expected one object with two keys, a and b.')
+      return readingComparison(pair.a, pair.b)
+    }
     case 'compare':
       if (args[0] === '-' && args[1] === '-') throw Error('Only one input can use stdin.')
       return compare(load(args[0]), load(args[1]))
@@ -118,6 +136,12 @@ function run([cmd, ...args]) {
           ]),
         ),
       }
+    case 'case-rule': {
+      const [id, side, system, rule, option] = args
+      const answer = createPatternLookup()(id, side, system, rule, option)
+      if (option === '--root') return answer
+      return { version, id, side, system, citation: citation(id), ...answer }
+    }
     case 'rule': {
       const [system, id, file] = args
       const { systems, attribution, input } = chart(load(file))

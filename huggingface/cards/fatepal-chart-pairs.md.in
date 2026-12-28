@@ -31,6 +31,16 @@ Version 1.0.0 · 28 December 2026 · [Source snapshot](https://github.com/PRCrec
 
 [Filter by changed field](https://prcrecluse.github.io/fatepal/data/#records) · [简体中文版](https://prcrecluse.github.io/fatepal/zh-cn/data/) · [繁體中文版](https://prcrecluse.github.io/fatepal/zh-tw/data/)
 
+The original chart comparison notebook uses three files from a full [source checkout](https://github.com/PRCrecluse/fatepal/tree/v1.5.0). Without that checkout it retrieves those files from the public project pages and verifies their hashes. For a fully offline lesson from one ZIP, use the separate [Rule Evidence notebook](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb).
+
+[Download the chart app and both test sets · 离线应用与两份测试集](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-HuggingFace.zip) · [Verify the release · 核对校验值](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS)
+
+## How often does a rule outcome change across these pairs?
+
+For this fixed test split, 63 of 168 pairs change at least one outcome when evaluated with Chart Lab 1.5.0. The [separate evidence tables](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/huggingface/rule-evidence/README.md) cover 147 rules on both sides. They contain 49,392 decisions and 455 changes. The original comparison split here remains 168 rows.
+
+[Inspect nine changes in FPX-001](https://prcrecluse.github.io/fatepal/patterns/#FPX-001) · [Download 455 changes as CSV](https://prcrecluse.github.io/fatepal/patterns/changes.csv) · [Run the Python notebook](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb)
+
 ## Which input changes which chart?
 
 The 24 day-boundary pairs change the day pillar every time and never change the hour. In the 24 apparent solar clock comparisons, the day stays fixed and the hour changes 14 times. Selecting the other offset for a repeated time changes seven of 24 rising signs.
@@ -41,7 +51,7 @@ The 24 day-boundary pairs change the day pillar every time and never change the 
 
 ## How can an unchanged hidden stem acquire a different role?
 
-The month branch in [FPX-001 A](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=bazi&chapter=temperament) and [B](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=B&system=bazi&chapter=temperament) keeps 甲 as its principal hidden stem. The day stem changes from 癸 to 甲. Its relationship to 甲 therefore changes from Hurting Officer to Peer. The 18-field dataset records the changed day. To see the derived relationship, recompute each input in [Chart Lab 1.2.0](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/english.md) and check `/pillars/month/hiddenStems/0/tenGod` in each BaZi chart.
+The month branch in [FPX-001 A](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=bazi&chapter=temperament) and [B](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=B&system=bazi&chapter=temperament) keeps 甲 as its principal hidden stem. The day stem changes from 癸 to 甲. Its relationship to 甲 therefore changes from Hurting Officer to Peer. The 18-field dataset records the changed day. To see the derived relationship, recompute each input in [Chart Lab 1.5.0](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/docs/english.md) and check `/pillars/month/hiddenStems/0/tenGod` in each BaZi chart.
 
 ## Does a day boundary change the hour pillar?
 
@@ -102,7 +112,7 @@ The five IDs are FPX-099, FPX-101, FPX-110, FPX-113 and FPX-117. To run the actu
 
 ## Check a result with a local assistant
 
-The [FatePal Chart Lab MCP 1.3.0 guide](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/agents.md) shows how to run `summarize_changes` with `{"topic":"minutes","field":"ascendantSign"}` and check the five IDs above. [Nine more worked examples](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md) use city-specific clocks and coordinates. Those examples are separate from this test split.
+The [FatePal Chart Lab MCP 1.5.0 guide](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/docs/agents.md) shows how to run `summarize_changes` with `{"topic":"minutes","field":"ascendantSign"}` and check the five IDs above. [Nine more worked examples](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md) use city-specific clocks and coordinates. Those examples are separate from this test split.
 
 ## 八字、紫微与西占对照数据
 

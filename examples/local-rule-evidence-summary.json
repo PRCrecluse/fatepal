@@ -1,0 +1,101 @@
+{
+  "available": 147,
+  "selected": [
+    {
+      "system": "bazi",
+      "id": "food",
+      "status": "review",
+      "document": "systems.bazi.chart",
+      "basis": "input",
+      "fields": [
+        {
+          "pointer": "/fourPillars",
+          "value": "丙午 丙申 丙寅 戊子"
+        }
+      ],
+      "failedChecks": [
+        "/checks/1"
+      ]
+    },
+    {
+      "system": "ziwei",
+      "id": "lu-horse",
+      "status": "matched",
+      "document": "openfate-ziwei-natal/1",
+      "basis": "references",
+      "fields": [
+        {
+          "pointer": "/palaces/6/name",
+          "value": "命宮"
+        },
+        {
+          "pointer": "/palaces/6/minorStars/0/name",
+          "value": "天馬"
+        },
+        {
+          "pointer": "/palaces/0/name",
+          "value": "遷移"
+        },
+        {
+          "pointer": "/palaces/3/minorStars/0/name",
+          "value": "祿存"
+        },
+        {
+          "pointer": "/palaces/0/majorStars/0/transformation",
+          "value": "祿"
+        }
+      ],
+      "failedChecks": [
+        "/checks/children/1",
+        "/checks/children/1/children/0",
+        "/checks/children/1/children/1"
+      ]
+    },
+    {
+      "system": "western",
+      "id": "grand-trine",
+      "status": "miss",
+      "document": "openfate-western-natal/1",
+      "basis": "references",
+      "fields": [
+        {
+          "pointer": "/positions/3/longitude",
+          "value": 192.54247200284237
+        },
+        {
+          "pointer": "/positions/7/longitude",
+          "value": 65.49072499372755
+        },
+        {
+          "pointer": "/positions/9/longitude",
+          "value": 303.7537985124595
+        }
+      ],
+      "failedChecks": [
+        "/closest/checks/0",
+        "/closest/checks/1"
+      ],
+      "candidate": [
+        "Venus",
+        "Uranus",
+        "Pluto"
+      ],
+      "degreesFromTarget": [
+        7.05174700911482,
+        8.788673490382848,
+        1.7369264812680285
+      ]
+    },
+    {
+      "system": "ziwei",
+      "id": "water-stars",
+      "status": "needs-input",
+      "document": "openfate-ziwei-natal/1",
+      "basis": "none",
+      "fields": [],
+      "pendingChecks": [
+        "/checks"
+      ]
+    }
+  ]
+}

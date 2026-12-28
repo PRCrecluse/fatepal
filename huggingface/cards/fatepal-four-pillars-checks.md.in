@@ -29,11 +29,17 @@ Version 1.0.0 · Original snapshot 27 December 2026 · [FatePal case browser](ht
 
 [Filter by failed check](https://prcrecluse.github.io/fatepal/data/four-pillars/#records) · [简体中文版](https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/) · [繁體中文版](https://prcrecluse.github.io/fatepal/zh-tw/data/four-pillars/)
 
+[Download the chart app and both test sets · 离线应用与两份测试集](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-HuggingFace.zip) · [Verify the release · 核对校验值](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS)
+
 ## Can four individually valid pillars still conflict?
 
 Yes. In [FP-031](https://prcrecluse.github.io/fatepal/data/four-pillars/#FP-031-note), `甲辰戊寅甲午甲子` parses into four individually valid pairs. With a 甲 year stem the first month should be 丙寅, so the validator flags `year_month`. Check the original record before editing either column.
 
 [FP-044](https://prcrecluse.github.io/fatepal/data/four-pillars/#FP-044-note) has a missing month column. Its two consecutive separators must survive parsing. The year-to-month check is skipped. The day-to-hour check still runs. See [how the hour pillar is calculated](https://fatepal.ai/en/learn/bazi-basics/hour-pillar).
+
+## What does a successful check establish?
+
+The 48 fixtures test how the input checker handles a Four Pillars string. A valid transcription by itself does not establish a birth date, time zone or chart interpretation. For a separate example of how an interpretation reads the four pillars, open [Direct Officer](https://prcrecluse.github.io/fatepal/patterns/#bazi-officer) and compare the match, review and outside outcomes. Each example names the exact string passed to the rule.
 
 ## Load and inspect
 
@@ -73,7 +79,7 @@ The [versioned reference](https://github.com/PRCrecluse/fatepal-devkit/blob/v1.0
 
 ## Check and cite a single example
 
-The [FatePal Chart Lab MCP 1.3.0 guide](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/agents.md) shows how to query `input_check_case` with `{"id":"FP-044"}`. Compare the returned `failed` and `skipped` lists to the source record.
+The [FatePal Chart Lab MCP 1.5.0 guide](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/docs/agents.md) shows how to query `input_check_case` with `{"id":"FP-044"}`. Compare the returned `failed` and `skipped` lists to the source record.
 
 Cite **FatePal contributors, FatePal Four Pillars Checks 1.0.0, FP-044**, with the [permanent example link](https://prcrecluse.github.io/fatepal/data/four-pillars/#FP-044-note). Substitute the ID you tested. The test strings and checker are distributed under [MIT](https://github.com/PRCrecluse/fatepal/blob/main/data/checks/LICENSE).
 

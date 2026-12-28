@@ -105,7 +105,7 @@ def compare_mcp(root, node, queries, documents):
                             input=body.encode(), capture_output=True, timeout=150, check=True)
     replies = iter(result.stdout.splitlines())
     version = json.loads(next(replies))["result"]["serverInfo"]["version"]
-    assert version == "1.4.0"
+    assert version == "1.5.0"
     counts = Counter()
     digest = sha256()
     for i, ((tool, args, expected), line) in enumerate(zip(queries, replies, strict=True), 1):

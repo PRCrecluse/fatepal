@@ -1,0 +1,54 @@
+{
+  "profile": "fatepal-reading-comparison/1",
+  "changedInputs": [
+    "solar"
+  ],
+  "chapter": {
+    "system": "bazi",
+    "id": "love",
+    "language": "en",
+    "kind": "evidence-only"
+  },
+  "changed": {
+    "reading": false,
+    "evidence": true,
+    "paths": true,
+    "values": true
+  },
+  "field": {
+    "pointer": "/pillars/hour/stemTenGod",
+    "left": "正官",
+    "right": "偏财"
+  },
+  "left": {
+    "baziClock": "2000-02-29T03:02:00",
+    "ziweiClock": "2000-02-29T03:02:00",
+    "hour": "壬寅",
+    "citedInteraction": {
+      "pointer": "/interactions/0",
+      "id": "HARM:month:寅|day:巳"
+    },
+    "relationshipRule": "day-hour-harm",
+    "selected": [
+      {
+        "pointer": "/interactions/1/id",
+        "id": "HARM:day:巳|hour:寅",
+        "roles": [
+          "day 巳",
+          "hour 寅"
+        ]
+      }
+    ]
+  },
+  "right": {
+    "baziClock": "2000-02-29T02:55:27",
+    "ziweiClock": "2000-02-29T02:55:28",
+    "hour": "辛丑",
+    "citedInteraction": {
+      "pointer": "/interactions/1",
+      "id": "HARM:month:寅|day:巳"
+    },
+    "relationshipRule": "day-hour-no-link",
+    "selected": []
+  }
+}

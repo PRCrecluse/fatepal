@@ -1,12 +1,28 @@
 # FatePal 排盘实验室
 
-[**在线试算**](https://prcrecluse.github.io/fatepal/#lang=zh-CN) · [English](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [开发者指南](https://fatepal.ai/developers) · [下载离线版](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
+[**在线试算**](https://prcrecluse.github.io/fatepal/#lang=zh-CN) · [开发者指南](https://fatepal.ai/developers) · [下载离线版](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Chart-Lab.html)
+
+[English](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
 
 FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对照工具。固定出生时间、时差和坐标，每次只改一个条件，就能看到哪些字段变化。比较结果可以下载成 JSON，三套中文解读各有 13 章，每章都能展开核对依据。
 
 [逐项筛选三盘对照数据](https://prcrecluse.github.io/fatepal/zh-cn/data/) · [48 条四柱录入校验](https://prcrecluse.github.io/fatepal/zh-cn/data/four-pillars/) · [复算步骤](docs/data-pages.md)
 
 [查十神、藏干与纳音](https://prcrecluse.github.io/fatepal/zh-cn/pillars/) · [35 个紫微斗数实例](experiments/ziwei/README.md)
+
+## 出生时间调几分钟，哪些解读会变？
+
+[在本机对照两份报告](https://prcrecluse.github.io/fatepal/zh-cn/compare/)，逐章查看 **39 章解读**的文字和依据，再展开 **147 条格局规则**，核对每条判定和未通过的条件。下载页面后可离线计算。导出的报告含两组输入，请妥善保管。
+
+| 想核对的问题 | 可以复算的例子 |
+| --- | --- |
+| 两次解读写得一样，依据也一样吗？ | [03:02 的真太阳时样本](docs/reading-comparison.md)校正到 02:55:27，时干十神从正官变为偏财，英文关系短评仍然相同。 |
+| 差一个条件就一定不成格吗？ | [化火格](https://prcrecluse.github.io/fatepal/zh-cn/patterns/#bazi-transform-fire)在 1990 年 5 月 18 日 12:59 命中，13:00 差一项，判为待核。第三个时刻 16:30 才明确不符。 |
+| 换日和调整时间会影响多少条规则？ | [FPX-001](https://prcrecluse.github.io/fatepal/zh-cn/patterns/#FPX-001)改为 23:00 换日后，9 条判定改变。[FPX-099](https://prcrecluse.github.io/fatepal/zh-cn/patterns/#FPX-099)把时钟调后 15 分钟，上升点度数改变，147 条判定均未变。 |
+
+[格局查询](https://prcrecluse.github.io/fatepal/zh-cn/patterns/)支持按简繁中文、英文和别名查找。原有 168 组模拟盘为 106 条规则提供命中例。加入[另选的 81 个时刻](experiments/pattern-coverage/README.md)后，139 条可同时核对命中和明确不符的样本。另有 6 条只有不符例，2 条需要本人经历。这是样本覆盖情况，不能据此判断预测准确率。
+
+[个人输入的本地核对方法](docs/local-rule-evidence.md) · [公开样本的 MCP 复算](docs/pattern-evidence.md) · [中英数据教程](notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb) · [下载 49,392 条原始判定](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Rule-Evidence.zip)
 
 ## 出生时间只记得大概，哪些结果还可以参考？
 
@@ -50,7 +66,7 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 [打开纽约案例](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=zh-CN) · [查看 336 条输入的复核结果](https://prcrecluse.github.io/fatepal/zh-cn/verification/) · [独立复算脚本](verification/check.py) · [逐条差异表](verification/rows.csv)
 
-用 Skyfield、JPL DE421 星历和时区数据独立复算，336 条里有 4 条月柱不同。年柱、日柱、时柱、UTC 时刻、上升星座和紫微安星日期全部吻合。可运行 `node src/cli.mjs verify FPX-049`，也可用 MCP 1.3.0 的 `verify_case`。复核只覆盖这些计算项目，无法证明解读有预测效力。
+用 Skyfield、JPL DE421 星历和时区数据独立复算，336 条里有 4 条月柱不同。年柱、日柱、时柱、UTC 时刻、上升星座和紫微安星日期全部吻合。可运行 `node src/cli.mjs verify FPX-049`，也可用 MCP 1.5.0 的 `verify_case`。复核只覆盖这些计算项目，无法证明解读有预测效力。
 
 ## 月支藏干没变，为什么十神变了？
 
@@ -72,11 +88,11 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 ## 怎样复算？
 
-下载 [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html) 后在浏览器打开，选择简体中文。点选实验，切换样例编号，勾选「仅看变化」。点「查看 A 盘」或「查看 B 盘」可以继续查盘面、判定条件和章节依据。
+下载 [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Chart-Lab.html) 后在浏览器打开，选择简体中文。点选实验，切换样例编号，勾选「仅看变化」。点「查看 A 盘」或「查看 B 盘」可以继续查盘面、判定条件和章节依据。
 
 开发者使用 Node.js 20 或更高版本和 npm。
 
-[v1.2.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.2.0) 包括英文报告、8 个 MCP 工具、最新案例和数据读取示例。[v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) 包含交节复核和 7 个工具。要复现旧版，可选含 6 个工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或含初版 4 个工具与计算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
+[v1.2.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.2.0) 包括英文报告、8 个 MCP 工具、九个当地时间案例和数据读取示例。[v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.1.0) 包含交节复核和 7 个工具。要复现旧版，可选含 6 个工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或含初版 4 个工具与计算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
 
 ```sh
 git clone --depth 1 https://github.com/PRCrecluse/fatepal.git
@@ -103,7 +119,9 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 ## 给 AI 客户端接入本地排盘工具
 
-[下载 MCP 1.4.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/fatepal-chart-lab-1.4.0.mcpb) · [校验文件](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/SHA256SUMS) · [在线生成请求](https://prcrecluse.github.io/fatepal/zh-cn/mcp/) · [复算示例](examples/birth-windows.jsonl)
+[下载 MCP 1.5.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/fatepal-chart-lab-1.5.0.mcpb) · [校验文件](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS) · [在线生成请求](https://prcrecluse.github.io/fatepal/zh-cn/mcp/) · [复算示例](examples/birth-windows.jsonl)
+
+[旧版 MCP 1.4.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/fatepal-chart-lab-1.4.0.mcpb) · [校验文件](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/SHA256SUMS) · [在线生成请求](https://prcrecluse.github.io/fatepal/zh-cn/mcp/) · [复算示例](examples/birth-windows.jsonl)
 
 ### 解读文字没变，依据也没变吗？
 
@@ -116,7 +134,7 @@ node src/cli.mjs birth-minute FPW-003 01:30
 
 第二个例子返回纽约回拨时的两个 01:30。时柱都是乙丑，天顶从金牛座变成双子座。查[案例原始数据](https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json)时看 `/rows/10` 和 `/rows/31`，按从 1 开始的记录编号对读章节时填 11 和 32。
 
-[上一版 MCP 扩展包 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [校验值](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [配置与示例](docs/agents.md)
+[历史版本 MCP 扩展包 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [校验值](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [配置与示例](docs/agents.md)
 
 支持未签名 Node 扩展的客户端可以导入 .mcpb 文件。装好源码依赖后，也可以通过 `node src/mcp.mjs` 启动。可用 `english_chapter` 查看同一示例的英文解说、字段依据和章节链接。新版 12 个只读工具只接受公开案例中的编号、选项、分钟和规则标识，无须提供个人出生资料。
 
@@ -127,6 +145,8 @@ node src/cli.mjs birth-minute FPW-003 01:30
 [东京](docs/places/ja.md)改换日时间，[首尔](docs/places/ko.md)和[巴黎](docs/places/fr.md)校正真太阳时，[胡志明市](docs/places/vi.md)与[罗马](docs/places/it.md)调整记录分钟，[圣保罗](docs/places/pt-br.md)和[马德里](docs/places/es.md)对照回拨时刻，[柏林](docs/places/de.md)和[雅加达](docs/places/id.md)分别改变纬度和经度。
 
 [九语案例索引](docs/places/README.md)列出复算命令。案例不计入 168 组配对，界面仍提供英语、简中和繁中。[Hugging Face Datasets 示例](docs/huggingface.md)可从本地或公开地址读取两套数据。
+
+**按当地时间切换交互案例**　[札幌](https://prcrecluse.github.io/fatepal/ja/guides/) · [부산](https://prcrecluse.github.io/fatepal/ko/guides/) · [TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/) · [Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/) · [Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/) · [Brest](https://prcrecluse.github.io/fatepal/fr/guides/) · [Berlin](https://prcrecluse.github.io/fatepal/de/guides/) · [Napoli](https://prcrecluse.github.io/fatepal/it/guides/) · [Jakarta](https://prcrecluse.github.io/fatepal/id/guides/)
 
 ## 同一地支出现两次，解读取哪一个？
 

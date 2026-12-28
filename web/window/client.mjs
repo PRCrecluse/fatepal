@@ -1,4 +1,5 @@
 import { Converter } from 'opencc-js'
+import { readingScript } from '../reading-script.mjs'
 import { words } from './words.mjs'
 import { examples } from '../../experiments/window/examples.mjs'
 import { option, summary, current, reading, details, links, downloads } from './view.mjs'
@@ -7,13 +8,10 @@ import { csv, markdown, display, at, utc, title } from './format.mjs'
 const $ = (id) => document.getElementById(id)
 const lang = document.documentElement.lang
 const z = words(lang)
-const traditional = lang === 'zh-TW'
-const cc =
-  lang === 'en'
-    ? null
-    : Converter({ from: traditional ? 'cn' : 'tw', to: traditional ? 'tw' : 'cn' })
-const convert = (x) =>
-  cc ? cc(String(x).replaceAll('丑', '\ue190')).replaceAll('\ue190', '丑') : String(x)
+const cc = lang === 'zh-CN' ? Converter({ from: 'tw', to: 'cn' }) : null
+const convert = cc
+  ? (x) => cc(String(x).replaceAll('丑', '\ue190')).replaceAll('\ue190', '丑')
+  : readingScript(lang)
 const zones = Intl.supportedValuesOf?.('timeZone') || []
 $('zones').innerHTML = [...new Set([...examples.map((x) => x.input.zone), 'UTC', ...zones])]
   .sort()

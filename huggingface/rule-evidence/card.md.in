@@ -1,0 +1,147 @@
+---
+pretty_name: FatePal Rule Evidence
+language:
+- en
+- zh
+license: cc-by-4.0
+size_categories:
+- 10K<n<100K
+tags:
+- synthetic
+- regression-testing
+- explainability
+- json-pointer
+- chart-comparison
+- bazi
+- four-pillars
+- zi-wei-dou-shu
+- western-astrology
+- parquet
+configs:
+- config_name: evaluations
+  default: true
+  data_files:
+  - split: test
+    path: evaluations.parquet
+- config_name: rules
+  data_files:
+  - split: test
+    path: rules.parquet
+- config_name: inputs
+  data_files:
+  - split: test
+    path: inputs.parquet
+---
+
+# FatePal Rule Evidence
+
+[Download all tables · 离线数据包](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Rule-Evidence.zip) · [Executed notebook · 已运行的中英教程](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb) · [Reproduce the lesson · 复现步骤](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.md) · [Interactive rules · 格局对照](https://prcrecluse.github.io/fatepal/patterns/)
+
+**Why does the same 01:30 give two different results?** In [FPX-054](https://prcrecluse.github.io/fatepal/#case=FPX-054&lang=en), the Los Angeles clock repeats on 6 November 2022. The input changes only from UTC−07:00 to UTC−08:00. The `small-learning` rule goes from `matched` to `miss`. The Uranus–Moon separation moves from 28.39767° to 27.84424°. For a target of 30° with a 2° allowance, one separation passes and the other falls just outside.
+
+**同一个 01:30，为什么「小學習三角」的判定不同？** [FPX-054](https://prcrecluse.github.io/fatepal/#case=FPX-054&lang=zh-CN) 用洛杉矶 2022 年 11 月 6 日的两次 01:30 作比较。两组输入只有 UTC 偏移量不同，对应的时刻分别为 08:30 UTC 和 09:30 UTC。天王星与月亮的夹角相对 30° 的偏差从 1.60233° 增至 2.15576°，越过了 2° 的容许度。可以核对原始经度、每条边的条件和未通过的候选组合。
+
+[Field guide · 字段说明](FIELDS.md) · [Credits · 来源与署名](attribution.txt) · [Offline verifier · 离线核对](verify.py) · [Checksums · 校验值](SHA256SUMS) · [Provenance · 生成依据](provenance.json)
+
+## What is one row? · 一行代表什么？
+
+FatePal Rule Evidence records how OpenFate engines evaluated the [168 synthetic Chart Pairs](https://prcrecluse.github.io/fatepal/data/). Each side is evaluated against all 147 rules. A row answers one question for one rule on one side. It includes the original status, checks and cited values. **No personal birth records, user histories or observed life outcomes are included.**
+
+本数据集只收录原有的 168 对合成排盘。每对有 `a`、`b` 两侧，每侧计算 147 条规则，共 **49,392 条判定**。可以按规则名、状态、时间或证据类型检索。数据不含个人出生记录、用户历史或真实人生经历。
+
+| HF configuration · 配置 | `test` rows | Key and use · 主键与用途 |
+| --- | ---: | --- |
+| `evaluations` (default) | 49,392 | `id, side, system, rule`. Inspect the status, counterpart, full conditions and cited values. 查单条规则判定、对侧状态、原始条件和引用值。 |
+| `inputs` | 336 | `id, side`. Recover exact time, coordinates, UTC offset, clock and day conventions, plus timing warnings. 查原始设置和时间警告。 |
+| `rules` | 147 | `system, rule`. Search original names, aliases, descriptions, counts and source links where supplied. 查名称、异名、规则说明、分母及引擎提供的出处。 |
+
+All three configurations have one `test` split. The JSONL mirrors contain the same rows in the same order. Joining them again would duplicate the data. [witnesses.csv](raw/witnesses.csv) points to the first example of each of the **273 observed combinations** of system, rule and status. Filter `is_witness = true` to get those rows directly.
+
+三张表都是同一组回归用例的不同视图。JSONL 是等值副本，不能与 Parquet 叠加计数。筛选 `is_witness = true` 可得到 273 条代表记录，每个已出现的“体系、规则、状态”组合只取首例。
+
+## Which results are unresolved? · 哪些情况尚无结论？
+
+| System · 体系 | Rules | Sides × rules | Positive · 肯定 | Negative · 否定 | Unresolved · 未决 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BaZi · 八字 | 28 | 9,408 | 219 `match` | 8,987 `outside` | 202 `review` |
+| Zi Wei Dou Shu · 紫微斗数 | 83 | 27,888 | 1,887 `matched` | 25,329 `miss` | 672 `needs-input` |
+| Western astrology · 西占 | 36 | 12,096 | 1,868 `matched` | 10,228 `miss` | 0 |
+| Total · 总计 | 147 | 49,392 | 3,974 | 44,544 | 874 |
+
+**41 rules have no affirmative example in this set.** Both `water-stars` and `return-in-glory` need information beyond the natal chart on all 336 sides. For FPX-001 a, the first lists no fields and the second supplies five. A citation tells you what the engine checked. It cannot supply a missing observation.
+
+这组用例中有 41 条规则没有正例。`water-stars`（水上駕星）和 `return-in-glory`（衣錦還鄉）在全部 336 侧均为 `needs-input`。前者在 FPX-001 a 的引用为空，后者有五个字段，仍缺少个人经历。应保留未决状态。八字的 `review` 同样单列。
+
+## How can I inspect one result offline? · 怎样离线核对一条判定？
+
+Run these commands in an extracted copy containing exactly the listed files. The first pass uses the Python standard library. The optional `--datasets` pass also compares every loaded Arrow and Hugging Face field with its JSONL value. It uses the [project's Python packages](https://github.com/PRCrecluse/fatepal/blob/a734a6d5588e3c9cd2b35c0d5066e216b92196d1/huggingface/requirements.txt) and a fresh offline cache.
+
+在解压后的独立目录中运行。第一条用 Python 标准库核对清单、引用、分母及配对状态。第二条须预先准备项目的 Python 依赖。后两条分别查看判定与原始文档。请把任何新生成的文件放在此目录外。
+
+```sh
+python3 -IB verify.py
+python3 -IB verify.py --datasets
+python3 -IB verify.py --row FPX-001 a ziwei lights-together
+python3 -IB verify.py --row FPX-001 a ziwei lights-together --root
+```
+
+**Try the filter below.** Each change appears on both sides. Keep `side == "a"` to count it once. The two Western changes here are `irritation-triangle` and `small-learning`, both in FPX-054.
+
+下例检索西占中发生状态变化的配对。变化在两侧都有记录，所以只取 `a` 侧。两条都出现在 FPX-054。
+
+```python
+from pathlib import Path
+import json
+import pyarrow.parquet as pq
+
+rows = pq.read_table(
+    Path("evaluations.parquet"),
+    filters=[("system", "=", "western"), ("side", "=", "a"),
+             ("status_changed", "=", True)],
+    columns=["id", "rule", "status", "other_status", "result_json"],
+).to_pylist()
+assert {(r["id"], r["rule"]) for r in rows} == {
+    ("FPX-054", "irritation-triangle"), ("FPX-054", "small-learning")
+}
+for row in rows:
+    print(row["id"], row["rule"], row["status"], row["other_status"])
+triple = next(r for r in rows if r["rule"] == "small-learning")
+edge = json.loads(triple["result_json"])["instances"][0]["checks"][0]
+print(round(edge["separation"], 5), edge["orb"])  # 28.39767 2
+```
+
+To use Hugging Face Datasets on a local copy, use a fresh process with the dependencies already installed. The following query finds all 41 rules without a positive side.
+
+使用本地 Hugging Face Datasets 查询没有正例的规则。请在新进程中运行。
+
+```python
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as cache:
+    os.environ.update(HF_HOME=cache, HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1",
+                      HF_HUB_DISABLE_IMPLICIT_TOKEN="1", HF_HUB_DISABLE_TELEMETRY="1")
+    from datasets import load_dataset
+    catalog = load_dataset(str(Path.cwd()), name="rules", split="test",
+                           token=False, cache_dir=cache)
+    absent = [r["rule"] for r in catalog if r["positive_sides"] == 0]
+    assert len(absent) == 41
+    print(len(absent))
+```
+
+## What are the limits? · 如何理解这些数字？
+
+- **Shared inputs.** The 336 sides share 232 distinct UTC instants. Across 168 × 147 = 24,696 pair–rule comparisons, 455 native statuses changed in 63 pairs. Some changes involve `review`. Keep both sides and related inputs together when designing tests. These counts describe this fixed set and cannot establish frequencies or predictive validity.
+- **Clock conventions.** FPX-049 and FPX-053 retain 戊戌 for the month. The [UTC timing check](https://prcrecluse.github.io/fatepal/verification/) gives 己亥 for all four sides. Their `timing_warning` flag preserves the discrepancy and the input table records the unavailable cycle onset. No outcome is recomputed with the alternative pillars.
+- **Scope.** BaZi supplies the input pillar string only. Zi Wei uses the natal chart. The Western checks retain full numerical precision. A failed closest candidate demonstrates its own failure. A full search still requires the rule engine.
+
+同一组输入和 UTC 时刻会反复出现，不能把两侧或 49,392 条判定当作独立样本。24,696 个配对规则中有 455 次原始状态变化，涉及 63 对输入，部分变化与 `review` 有关。FPX-049 和 FPX-053 共四侧保留原月柱戊戌，同时注明 UTC 复核月柱己亥及起运计时限制。八字只引用四柱输入，紫微引用本命盘，西占保留计算精度。最近的未通过组合只能说明该组合的条件。这些记录用于核对传统排盘程序，无法验证预测能力。
+
+## Source and reuse · 来源与再利用
+
+[Original paired inputs](https://github.com/PRCrecluse/fatepal/tree/a734a6d5588e3c9cd2b35c0d5066e216b92196d1/data) · @@REPLAY@@
+
+FatePal contributors compiled the tables and comparisons. The original engines, rule names, checks, descriptions and annotations come from OpenFate Engineering and OpenFate. Retain the [source credits](attribution.txt), identify modifications and link [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) when redistributing the data. [MIT](LICENSE-MIT) covers the verification code.
+
+FatePal contributors 整理合成输入、判定和对照表。排盘引擎、规则、判据和说明来自 OpenFate Engineering 及 OpenFate。再分发数据时请注明来源、CC BY 4.0 许可和修改内容。核验程序使用 MIT 许可。

@@ -1,6 +1,8 @@
 # FatePal Chart Lab
 
-[**Try the live comparison**](https://prcrecluse.github.io/fatepal/) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html)
+[**Try the live comparison**](https://prcrecluse.github.io/fatepal/) · [FatePal developer guide](https://fatepal.ai/en/developers) · [Download the offline app](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Chart-Lab.html)
+
+[简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
 
 **FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu (Ziwei) and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
 
@@ -11,6 +13,20 @@
 [Filter by changed field and download Parquet](https://prcrecluse.github.io/fatepal/data/) · [Check 48 Four Pillars inputs](https://prcrecluse.github.io/fatepal/data/four-pillars/)
 
 [BaZi Ten Gods calculator](https://prcrecluse.github.io/fatepal/pillars/) · [35 Zi Wei Dou Shu examples](experiments/ziwei/README.md)
+
+## Which birth chart readings change when I adjust the time?
+
+[Compare two reports locally](https://prcrecluse.github.io/fatepal/compare/) across **39 chapters and 147 pattern rules**. Change the time or a chart setting, then inspect the wording, cited fields and failed checks side by side. The downloadable page works offline. Keep any exported inputs private.
+
+| Question | Reproducible answer |
+| --- | --- |
+| Can the wording stay the same while the evidence changes? | [At 03:02](docs/reading-comparison.md), solar correction moves the BaZi clock to 02:55:27. The hour stem's Ten God changes from Direct Officer to Indirect Wealth. The short English relationship note stays the same. |
+| Does one missed condition rule out a pattern? | [Transformation to Fire](https://prcrecluse.github.io/fatepal/patterns/#bazi-transform-fire) matches at 12:59 on 18 May 1990. One failed check at 13:00 yields `review`. The 16:30 sample yields `outside`. |
+| How many rules change if a new day starts at 23:00? | [FPX-001](https://prcrecluse.github.io/fatepal/patterns/#FPX-001) changes nine of 147 outcomes. [FPX-099](https://prcrecluse.github.io/fatepal/patterns/#FPX-099) moves the clock by 15 minutes and the Ascendant changes degree, with all 147 outcomes unchanged. |
+
+[Search the pattern index](https://prcrecluse.github.io/fatepal/patterns/) by English or Chinese name. The original 168 pairs cover 106 rules with a positive result. [81 additional clock readings](experiments/pattern-coverage/README.md) bring that total to **139**. Six rules have only negative examples and two require personal observations. These counts measure test coverage. They cannot establish predictive accuracy.
+
+Use [a local input](docs/local-rule-evidence.md) or [replay a public rule](docs/pattern-evidence.md). For analysis, open the [executed notebook](notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb) and [download the 49,392 decisions](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Rule-Evidence.zip) in Hugging Face Datasets format.
 
 ## What if I only know my approximate birth time?
 
@@ -67,11 +83,11 @@ For the two New York readings of **01:30 on 7 November 2021**, the answer is no 
 
 [Compare both instants](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) · [Check all 336 inputs](https://prcrecluse.github.io/fatepal/verification/) · [Reproduce with Skyfield and JPL DE421](verification/README.md) · [Download the differences](verification/rows.csv)
 
-The independent script found four month differences in 336 inputs. The calendar year, day and hour pillars, UTC instants, rising signs and Zi Wei placement dates agreed throughout the selected test cases. Use `node src/cli.mjs verify FPX-049` for both reference rows or `verify_case` in MCP 1.3.0. This check covers named calculation fields only. It does not establish predictive validity.
+The independent script found four month differences in 336 inputs. The calendar year, day and hour pillars, UTC instants, rising signs and Zi Wei placement dates agreed throughout the selected test cases. Use `node src/cli.mjs verify FPX-049` for both reference rows or `verify_case` in MCP 1.5.0. This check covers named calculation fields only. It does not establish predictive validity.
 
 ## How do I read my BaZi, Zi Wei Dou Shu and Western birth chart in English?
 
-Open the [chart reader](https://prcrecluse.github.io/fatepal/#view=reader&lang=en), check the local time and UTC offset, and choose **Read all three charts**. Each system has 13 chapters. Expand the evidence under any chapter to see the calculated fields. You can also switch to Chinese or [download the 39-chapter synthetic example](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-FPX-001-A.md).
+Open the [chart reader](https://prcrecluse.github.io/fatepal/#view=reader&lang=en), check the local time and UTC offset, and choose **Read all three charts**. Each system has 13 chapters. Expand the evidence under any chapter to see the calculated fields. You can also switch to Chinese or [download the 39-chapter synthetic example](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-FPX-001-A.md).
 
 | Question | What the example shows | Check the original fields |
 | --- | --- | --- |
@@ -93,7 +109,7 @@ In the June 15, 1995 example, shifting from 09:30 to 11:30 keeps all 14 major st
 
 ## Quick start
 
-**Without a terminal** download [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html) and open it in a modern browser. Choose an experiment, filter changed fields or open either chart. The comparison view supports English, simplified Chinese and traditional Chinese. Read all 39 chapters in English or Chinese and download one system at a time.
+**Without a terminal** download [FatePal-Chart-Lab.html](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Chart-Lab.html) and open it in a modern browser. Choose an experiment, filter changed fields or open either chart. The comparison view supports English, simplified Chinese and traditional Chinese. Read all 39 chapters in English or Chinese and download one system at a time.
 
 **With Node.js 20+ and npm** run these commands from a clean directory.
 
@@ -131,7 +147,9 @@ The **168 synthetic pairs** span seven controlled comparisons. None are user rec
 
 ## How can an AI client check the calculation?
 
-[Download MCP 1.4.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/fatepal-chart-lab-1.4.0.mcpb) · [Verify the extension](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/SHA256SUMS) · [Try a minute in the browser](https://prcrecluse.github.io/fatepal/mcp/) · [Replay the requests](examples/birth-windows.jsonl)
+[Download MCP 1.5.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/fatepal-chart-lab-1.5.0.mcpb) · [Verify the extension](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS) · [Try a minute in the browser](https://prcrecluse.github.io/fatepal/mcp/) · [Replay the requests](examples/birth-windows.jsonl)
+
+[Older version · MCP 1.4.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/fatepal-chart-lab-1.4.0.mcpb) · [Verify the extension](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/SHA256SUMS) · [Try a minute in the browser](https://prcrecluse.github.io/fatepal/mcp/) · [Replay the requests](examples/birth-windows.jsonl)
 
 ### Can a reading stay the same when its evidence changes?
 
@@ -144,9 +162,9 @@ node src/cli.mjs birth-minute FPW-003 01:30
 
 In the second example, the clock went back in New York. [Rows 10 and 31](https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json) have the same hour pillar, 乙丑, but the Midheaven moves from Taurus to Gemini. Use the one-based numbers 11 and 32 for a chapter comparison. [See the data and method](docs/agents.md#compare-birth-time-windows).
 
-[Previous extension · MCP 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [Client setup and examples](docs/agents.md) · [Agent skill](skills/fatepal/SKILL.md)
+[Archive · MCP 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [Client setup and examples](docs/agents.md) · [Agent skill](skills/fatepal/SKILL.md)
 
-**FatePal Chart Lab MCP 1.4.0** provides twelve read-only tools for 168 chart pairs, 48 Four Pillars checks and 17 birth time ranges. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
+**FatePal Chart Lab MCP 1.5.0** provides twelve read-only tools for 168 chart pairs, 48 Four Pillars checks and 17 birth time ranges. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
 
 Use `english_chapter` to inspect the [English chapter and supporting fields](docs/agents.md#reading-a-chapter-in-english) for a published example. Use `chapter_evidence` for its Chinese counterpart.
 
@@ -159,6 +177,8 @@ Follow [nine worked examples](docs/places/README.md) with local clock readings, 
 [日本語 · 東京](docs/places/ja.md) · [한국어 · 서울](docs/places/ko.md) · [Tiếng Việt · TP.HCM](docs/places/vi.md) · [Português · São Paulo](docs/places/pt-br.md) · [Español · Madrid](docs/places/es.md) · [Français · Paris](docs/places/fr.md) · [Deutsch · Berlin](docs/places/de.md) · [Italiano · Roma](docs/places/it.md) · [Bahasa Indonesia · Jakarta](docs/places/id.md)
 
 The guides use synthetic inputs separate from the test splits. The comparison interface supports English and both Chinese scripts. The reader includes original English notes and Chinese readings. Detailed rule conditions retain the source Chinese.
+
+**Open a local time guide and switch between the worked examples**　[札幌](https://prcrecluse.github.io/fatepal/ja/guides/) · [부산](https://prcrecluse.github.io/fatepal/ko/guides/) · [TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/) · [Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/) · [Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/) · [Brest](https://prcrecluse.github.io/fatepal/fr/guides/) · [Berlin](https://prcrecluse.github.io/fatepal/de/guides/) · [Napoli](https://prcrecluse.github.io/fatepal/it/guides/) · [Jakarta](https://prcrecluse.github.io/fatepal/id/guides/)
 
 ## When the same branch appears twice, which pillar does the reading use?
 

@@ -40,3 +40,9 @@ Each example links to a local-language FatePal tool for reading a day stem. Use 
 [聖保羅](pt-br.md)與[馬德里](es.md)都遇到時鐘往回撥。相同的當地時間可對應兩個 UTC 時間點。兩組的上升點度數都會變動，只有馬德里這組跨越星座交界。可先對照 `instant`，再分別查看 `ascendant` 和 `ascendantSign`。
 
 See the [IANA time-zone database](https://www.iana.org/time-zones), [API conventions](../api.md) and [calculation credits](../../NOTICE.md). The synthetic comparisons use OpenFate engines and carry CC BY 4.0 attribution. The test design makes no claim about predictive accuracy or population frequencies.
+
+## Compare the local examples in your browser
+
+[札幌](https://prcrecluse.github.io/fatepal/ja/guides/) · [부산](https://prcrecluse.github.io/fatepal/ko/guides/) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/guides/) · [Português](https://prcrecluse.github.io/fatepal/pt-br/guides/) · [Español](https://prcrecluse.github.io/fatepal/es/guides/) · [Français](https://prcrecluse.github.io/fatepal/fr/guides/) · [Deutsch](https://prcrecluse.github.io/fatepal/de/guides/) · [Italiano](https://prcrecluse.github.io/fatepal/it/guides/) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/guides/)
+
+Each interactive guide pairs a local question with its inputs and exact outputs. Select a second example or save the input JSON. For two custom times, open the [offline report comparison](https://prcrecluse.github.io/fatepal/compare/).

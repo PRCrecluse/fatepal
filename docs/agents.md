@@ -1,12 +1,20 @@
 # Local MCP server for chart comparisons
 
-FatePal Chart Lab MCP 1.4.0 exposes twelve read-only tools over stdio. They operate on 168 synthetic pairs, 48 Four Pillars checks and 17 birth time ranges. All three datasets are at version 1.0.0. The server accepts published IDs, fixed options, rule IDs, clock minutes within a sample and observation numbers. Personal birth details, file paths, network destinations and free-form prompts are outside its input schema.
+FatePal Chart Lab MCP 1.5.0 exposes twelve read-only tools over stdio. They operate on 168 synthetic pairs, 48 Four Pillars checks and 17 birth time ranges. All three datasets are at version 1.0.0. The server accepts published IDs, fixed options, rule IDs, clock minutes within a sample and observation numbers. Personal birth details, file paths, network destinations and free-form prompts are outside its input schema.
+
+## How can a client check a rule?
+
+Choose an FPX example in the [pattern finder](https://prcrecluse.github.io/fatepal/patterns/). Call `explain_pattern` with `{"id":"FPX-021","side":"a","system":"ziwei","rule":"sun-beam-at-mao"}`. The result is `matched`. Inspect the Life palace fields and quote the engine status directly. A failed alternative can be part of a successful result. [Reproduce the evidence on disk](pattern-evidence.md) or [download 273 calls](https://prcrecluse.github.io/fatepal/patterns/requests.jsonl) with the initialization handshake.
+
+Use `evidence.replay` for the selected rule. Resolve `evidence.fields` against the document named in `evidence.root`. Use the input Four Pillars string for BaZi. For Zi Wei and Western rules the full source chart can differ from the compact reading chart. The [81 additional times](../experiments/pattern-coverage/README.md) and personal charts use the [local source tools](local-rule-evidence.md). Keep private data out of the MCP request.
 
 ## Use the desktop extension
 
-[Download FatePal Chart Lab MCP 1.4.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/fatepal-chart-lab-1.4.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/SHA256SUMS) · [Preview the requests](https://prcrecluse.github.io/fatepal/mcp/)
+[Download FatePal Chart Lab MCP 1.5.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/fatepal-chart-lab-1.5.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS) · [Manifest](../extension/manifest.json) · [Preview the requests](https://prcrecluse.github.io/fatepal/mcp/)
 
-[Previous release · MCP 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [Checksums](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [Manifest](../extension/manifest.json) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
+[Older version · FatePal Chart Lab MCP 1.4.0](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/fatepal-chart-lab-1.4.0.mcpb) · [SHA-256](https://github.com/PRCrecluse/fatepal/releases/download/mcp-v1.4.0/SHA256SUMS) · [Preview the requests](https://prcrecluse.github.io/fatepal/mcp/)
+
+[Archive · MCP 1.3.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/fatepal-chart-lab-1.3.0.mcpb) · [Checksums](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/SHA256SUMS) · [简体中文](../README.zh-CN.md) · [繁體中文](../README.zh-TW.md)
 
 Import the .mcpb file in a client that supports Node-based desktop extensions. It contains the server, dependencies, fixtures and notices. No separate npm install or API key is needed for this method. Review the twelve tools before enabling them. The file is unsigned. A client may restrict unsigned extensions. Use the source configuration below in clients that support local stdio.
 
@@ -16,7 +24,7 @@ A correct answer gives **268.8755° and 272.3361°**. The sign changes in **5 of
 
 ## Connect from source
 
-Use the current main branch or tag `mcp-v1.4.0` for all twelve tools. Tag `v1.2.0` contains the previous eight tools. Tag `v1.1.0` contains seven. Tag `mcp-v1.1.0` contains the earlier six. Tag `v1.0.0` contains the original four. Install dependencies in the repository using `npm ci --ignore-scripts`. Replace the example absolute path below with the path of your checkout. Restart the client after changing the configuration.
+Use tag `v1.5.0` or the current main branch for rule evidence. Tag `mcp-v1.4.0` has the same twelve tools with the original pattern reply. Tag `v1.2.0` contains the previous eight tools. Tag `v1.1.0` contains seven. Tag `mcp-v1.1.0` contains the earlier six. Tag `v1.0.0` contains the original four. Install dependencies in the repository using `npm ci --ignore-scripts`. Replace the example absolute path below with the path of your checkout. Restart the client after changing the configuration.
 
 ```json
 {
@@ -66,7 +74,7 @@ node src/mcp.mjs < examples/birth-windows.jsonl
 | `compare_window_chapter` | `{"id":"FPW-004","first":11,"second":32,"system":"ziwei","chapter":1,"language":"zh"}` | With apparent solar time, the Life palace moves from 亥 to 戌. Both the reading and its supporting fields change. |
 | `compare_window_chapter` | `{"id":"FPW-014","first":1,"second":1440,"system":"ziwei","chapter":1,"language":"zh"}` | Matching endpoints obscure the twelve Life palace branches visited during the day. Check the whole interval with `compare_birth_window`. |
 
-**Cite a row.** The [New York file](https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json) has both 01:30 observations at `/rows/10` and `/rows/31`. The source `row`, interval bounds and chapter `firstChange` indices start at zero. The `number` for a chapter comparison starts at one, so use 11 and 32. Minutes that cross midnight use the local date in each row. UTC dates can differ. Keep the case ID, version, URL and JSON pointers together. Verify `citation.sha256` against the original response bytes with its final newline. The server reads bundled records without fetching any URL.
+**Cite a row.** The [New York file](https://prcrecluse.github.io/fatepal/birth-time/cases/FPW-003.json) has both 01:30 observations at `/rows/10` and `/rows/31`. The source `row`, interval bounds and chapter `firstChange` indices start at zero. The `number` for a chapter comparison starts at one, so use 11 and 32. Minutes that cross midnight use the local date in each row. UTC dates can differ. Keep the case ID, version, URL and JSON pointers together. Verify `citation.sha256` against the original file bytes from `citation.json`, including the final newline. The server reads bundled records without fetching any URL.
 
 **Cite an interpretation.** The chapter tool reconstructs the two charts from the archived local times, offsets and settings. Its evidence pointers resolve inside each system’s chart, separately from the record pointers in `citation.pointers`. Compare text and evidence independently. Choose `zh` for the Chinese reading or `en` for separately authored English notes. No interpolation between minute marks is performed.
 
@@ -112,7 +120,7 @@ Clients supporting MCP resources can call `resources/list`, `resources/templates
 | `fatepal://library/birth-windows` | Window topics, summaries, downloads, limits and credits |
 | `fatepal://windows/FPW-003` | Clock intervals, first chapter changes and a verifiable file digest |
 
-The templates accept IDs FPX-001 through FPX-168 and FP-001 through FP-048 respectively. A result includes `citation.url` and links for `en`, `zh-CN` and `zh-TW`. Use the citation for the relevant record. Keep the original license and OpenFate credits on redistributed readings.
+Pair IDs run from FPX-001 through FPX-168. Check IDs run from FP-001 through FP-048. Window IDs run from FPW-001 through FPW-017. Pair and check results use `citation.url` and provide links for `en`, `zh-CN` and `zh-TW`. For a window, use `citation.json` for the case file and `citation.calculator` for the interactive view. Use the citation for the relevant record. Keep the original license and OpenFate credits on redistributed readings.
 
 ## Verify without an assistant
 
@@ -135,7 +143,7 @@ From a clean checkout with dependencies installed, generate `dist/extension`. Mo
 ```sh
 node scripts/extension.mjs
 npx --yes --package=@anthropic-ai/mcpb@2.1.2 mcpb validate dist/extension/manifest.json
-npx --yes --package=@anthropic-ai/mcpb@2.1.2 mcpb pack dist/extension dist/fatepal-chart-lab-1.4.0.mcpb
+npx --yes --package=@anthropic-ai/mcpb@2.1.2 mcpb pack dist/extension dist/fatepal-chart-lab-1.5.0.mcpb
 node dist/extension/server/index.mjs < examples/library.jsonl
 ```
 

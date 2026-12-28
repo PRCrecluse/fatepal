@@ -1,5 +1,18 @@
 # FatePal JavaScript API and command line
 
+[Compare 39 chapters](reading-comparison.md) · [Use exact local inputs for 147 rules](local-rule-evidence.md) · [Resolve a published rule's fields](pattern-evidence.md) · [Find a match or a counterexample](rule-index.md)
+
+Use Node.js 20 or later from a source checkout after `npm ci --ignore-scripts`. To compare two readings and then reproduce the Zi Wei rule whose name mentions Mao, run the following commands.
+
+```sh
+node src/cli.mjs compare-readings examples/reading-comparison.json
+node --input-type=module -e "import { localRuleExample } from './examples/local-rule-evidence.mjs'; import { readFileSync } from 'node:fs'; console.log(localRuleExample(JSON.parse(readFileSync('examples/local-rule-evidence.json'))))"
+node src/cli.mjs case-rule FPX-021 a ziwei sun-beam-at-mao
+node src/cli.mjs case-rule FPX-021 a ziwei sun-beam-at-mao --root
+```
+
+The example's Life palace is at 酉. The calculation checks the presence of Tai Yang and Tian Liang in that palace. The historic ID is preserved. Compare the [complete status matrix](rule-outcomes.md) when you need all pairs.
+
 ## Inspect an exact minute in a public birth time range
 
 These commands use only synthetic examples. Run `birth-windows` without a topic to see all 17.
@@ -69,7 +82,7 @@ console.log(evidence(system, note).map(item => item.pointer))
 
 This is [FPX-001 A, Life palace](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life). `englishReport(input)` accepts the same object as `chart(input)`. It returns an English report with the same `summary`, `timingAudit` and three system charts. Each chapter contains an ID, title, three named parts and a list of evidence paths. Use `chart(input)` for the Chinese chapters, rule conditions and pattern decisions.
 
-The English output uses Chart Lab `appVersion` 1.2.0. The `version` field identifies the 1.0.0 calculation fixtures. [Reading guide](english.md) · [Rebuild the Markdown example](../examples/english-report.mjs)
+The English output uses Chart Lab `appVersion` 1.5.0. The `version` field identifies the 1.0.0 calculation fixtures. [Reading guide](english.md) · [Rebuild the Markdown example](../examples/english-report.mjs)
 
 ## How do I compare a range of times?
 

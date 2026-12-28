@@ -1,5 +1,7 @@
 # Build FatePal for Hugging Face
 
+For **147 pattern rules**, use the [Rule Evidence builder](rule-evidence/README.md) to generate a separate dataset. The [executed notebook](../notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb) follows 455 changes across 63 pairs. It reads a local ZIP or extracted directory. The [rule explorer](https://prcrecluse.github.io/fatepal/patterns/) shows the two original decisions for every pair.
+
 For a minute-by-minute lookup, [run the Python reader](../docs/python-birth-windows.md). The New York examples return two rows for the repeated 01:30 in autumn and no rows for a skipped 02:30 in spring.
 
 For **birth time ranges**, see the [separate dataset builder and loader](../huggingface/windows/README.md). It produces two named configurations from the [17-window study](../experiments/window/README.md). The [windows table](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet) includes two ranges with no valid UTC instant. The [observations table](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet) preserves all 1,841 calculable rows. The original three-project archive below is unchanged.
@@ -12,7 +14,7 @@ If you only need the data, [load the public Parquet files with Hugging Face Data
 | --- | --- | --- | --- |
 | `fatepal-chart-pairs` | Dataset | 168 synthetic A/B comparisons, schema, JSONL, Parquet, chart image and an executed notebook | [CC BY 4.0](../data/attribution.txt) |
 | `fatepal-four-pillars-checks` | Dataset | 48 input checks, their JSONL and Parquet files and a Python validator | [MIT](../data/checks/LICENSE) |
-| `fatepal-chart-lab` | Static Space | Self-contained Chart Lab 1.2.0 with English, simplified Chinese and traditional Chinese reading views | [MIT code](../LICENSE) and [CC BY 4.0 reading credit](../NOTICE.md) |
+| `fatepal-chart-lab` | Static Space | Self-contained Chart Lab 1.5.0 with English, simplified Chinese and traditional Chinese reading views | [MIT code](../LICENSE) and [CC BY 4.0 reading credit](../NOTICE.md) |
 
 Each directory includes a card and its own `SHA256SUMS` file. There is no model or prediction endpoint. The inputs in the datasets are synthetic.
 

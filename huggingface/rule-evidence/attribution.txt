@@ -1,0 +1,40 @@
+FatePal Rule Evidence
+FatePal contributors, 2026
+https://github.com/PRCrecluse/fatepal
+
+FatePal Rule Evidence, including the synthetic input pairs, evaluations,
+rule catalog, references, timing rows and derived tables, is shared under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+The bundled verification program uses the MIT license in LICENSE-MIT.
+
+Original inputs and cross-checks
+FatePal Chart Pairs 1.0.0 and FatePal Chart Lab 1.5.0
+https://github.com/PRCrecluse/fatepal/tree/a734a6d5588e3c9cd2b35c0d5066e216b92196d1/data
+https://github.com/PRCrecluse/fatepal/tree/a734a6d5588e3c9cd2b35c0d5066e216b92196d1/verification
+https://github.com/PRCrecluse/fatepal/blob/a734a6d5588e3c9cd2b35c0d5066e216b92196d1/NOTICE.md
+
+OpenFate Engineering and OpenFate supply the original calculation rules,
+labels, condition trees, explanations, annotations and references. Retain
+their source and corpus credits under CC BY 4.0. The rule catalog preserves
+individual external source links where supplied by those engines.
+
+OpenFate BaZi 2.2.0 and BaZi Corpus 2.1.0
+https://github.com/openfate-ai/bazi-engine/tree/185d5177e1c4403110de3fc3e3b1d46e50220309
+https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0
+OpenFate Zi Wei 0.3.0 and Zi Wei Corpus 1.0.0
+https://github.com/openfate-ai/ziwei-engine/tree/94618605bd2cd21cc8cee7aaba0dfdf28e14fa42
+https://github.com/openfate-ai/ziwei-engine/releases/tag/corpus-v1.0.0
+OpenFate Western 0.3.0 and Western Corpus 1.0.0
+https://github.com/openfate-ai/astrology-engine/tree/665ff8193a59697414b33fb12a11a54989b194b6
+https://github.com/openfate-ai/astrology-engine/releases/tag/corpus-v1.0.0
+
+FatePal contributors selected the fixed inputs and clock conventions, joined
+the engine results to archived comparisons, normalized outcome labels, retained
+native checks, resolved field values, deduplicated root documents, counted
+status changes and prepared the Parquet and JSONL tables. No personal records
+were added. FatePal is independent of OpenFate.
+
+Retain this attribution, link the license and indicate any changes when sharing.
+合成案例、逐项判定与证据表由 FatePal contributors 整理。原始计算、规则、条件和说明
+来自 OpenFate Engineering 与 OpenFate。再次发布数据须保留来源、许可链接及改动说明。

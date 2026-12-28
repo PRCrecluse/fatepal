@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "fixed": {
+    "gender": "female",
+    "offset": 8,
+    "longitude": 120,
+    "latitude": 30,
+    "solar": false,
+    "midnight": true
+  },
+  "pairs": 33,
+  "newInputs": 81,
+  "adjacentControl": {
+    "outside": 14,
+    "review": 1,
+    "miss": 18
+  },
+  "originalPositive": 106,
+  "combinedPositive": 139,
+  "bySystem": {
+    "bazi": [
+      13,
+      15,
+      28
+    ],
+    "ziwei": [
+      62,
+      13,
+      75
+    ],
+    "western": [
+      31,
+      5,
+      36
+    ]
+  },
+  "noPositive": [
+    "ziwei/horse-and-blade",
+    "ziwei/lights-emperor",
+    "ziwei/return-in-glory",
+    "ziwei/shade-seal-body",
+    "ziwei/water-stars",
+    "ziwei/wealth-prison",
+    "ziwei/wealth-seal-lu",
+    "ziwei/wealth-shade-seal"
+  ],
+  "needsInput": [
+    "return-in-glory",
+    "water-stars"
+  ],
+  "additionalReviews": [
+    "follow-dominant",
+    "follow-mixed",
+    "lu",
+    "peer",
+    "transform-fire",
+    "transform-metal",
+    "transform-water",
+    "transform-wood"
+  ],
+  "outcomes": {
+    "original": 273,
+    "combined": 314,
+    "positive": 139,
+    "negative": 145,
+    "review": 28,
+    "needsInput": 2
+  }
+}

@@ -1,6 +1,6 @@
 # FatePal Chart Lab for MCP
 
-This local server exposes twelve read-only tools, six static JSON resources and three templates for synthetic records. Server 1.4.0 includes three version 1.0.0 datasets. It uses Node.js 20 or later. No API key, login or personal birth input is required.
+This local server exposes twelve read-only tools, six static JSON resources and three templates for synthetic records. Server 1.5.0 includes three version 1.0.0 datasets. It uses Node.js 20 or later. No API key, login or personal birth input is required.
 
 ## Try a question
 

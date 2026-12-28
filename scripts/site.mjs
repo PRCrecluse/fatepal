@@ -1,5 +1,8 @@
 // Optional static distribution. Run after npm run build.
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'
+import { buildPatterns } from './patterns.mjs'
+import { buildReader } from './compare-site.mjs'
+import { buildGuides, guideLinks } from './guides.mjs'
 import { buildWindow } from './window.mjs'
 import { buildMcpSite } from './mcp-site.mjs'
 import { buildPillars } from './pillars.mjs'
@@ -22,7 +25,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root)]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -96,6 +99,15 @@ const extra = `<section class="reference" id="examples" lang="en">
 <div class="table" tabindex="0" role="region" aria-label="Case results"><table><thead><tr><th>Case</th><th>Method</th><th>Field</th><th>A</th><th>B</th></tr></thead><tbody>${tr}</tbody></table></div>
 <p>The angle columns use decimal degrees. FPX-049 records New York during a clock rollback. Both UTC instants correspond to the same local time. The 15-minute shift in FPX-099 crosses a sign boundary at 270°. In this set only 5 of the 24 quarter-hour pairs change rising sign.</p>
 <p><a href="${project}/blob/main/README.zh-CN.md" lang="zh-CN">八字、紫微与西占排盘说明</a> · <a href="${project}/blob/main/README.zh-TW.md" lang="zh-TW">繁體中文使用說明</a> · <a href="https://fatepal.ai/en/developers">FatePal developer tools</a></p>
+<h2 id="compare-readings">Which of the 39 chapters changed between two readings?</h2>
+<p>Use two birth times or compare two settings for the same time. Check the wording and the cited fields separately, even when the short English note stays the same. Expand the rule panel to see the checks on your two charts. You can save the calculator and work offline.</p>
+<p><a href="${root}compare/">Compare two reports</a> · <a href="${root}zh-cn/compare/" lang="zh-CN">双盘报告对照</a> · <a href="${root}zh-tw/compare/" lang="zh-TW">雙盤報告比對</a></p>
+<h2 id="pattern-finder">Why does one chart match a pattern while another fails?</h2>
+<p>Find an example by English or Chinese name, alias or rule ID. Compare a match with a failed check for 139 of 147 rules. For Transformation to Fire, a one-minute change moves the result from a match to review. A third time shows a definite negative.</p>
+<p><a href="${root}patterns/">Search all 147 patterns</a> · <a href="${root}zh-cn/patterns/" lang="zh-CN">格局条件与命中例</a> · <a href="${root}zh-tw/patterns/" lang="zh-TW">格局條件與判定範例</a> · <a href="${root}patterns/replays.jsonl">314 full results · JSONL</a></p>
+<h2 id="local-time-guides">What changes when a local birth time crosses a boundary?</h2>
+<p>Try nine regional examples. Each guide includes the chart settings, a comparison you can change, the exact commands and a JSON file. Start with Berlin for a repeated hour, Las Palmas for a missing minute or Naples for an unknown birth time.</p>
+<p>${guideLinks(root,'html')}</p>
 <h2 id="english-notes">How do I verify an English chart reading?</h2>
 <p>Open a public example and expand the chart fields under the chapter. Each system has 13 chapters. The English notes and Chinese readings cover the same topics. We separate calculated values, traditional interpretations and questions for reflection.</p>
 <ul><li>In BaZi the hidden stem 甲 stays in the month branch. Its role changes from Hurting Officer to Peer when the reference day stem changes from 癸 to 甲. Compare <a href="#case=FPX-001&amp;lang=en&amp;side=A&amp;system=bazi&amp;chapter=temperament" target="_blank" rel="noreferrer">midnight</a> with <a href="#case=FPX-001&amp;lang=en&amp;side=B&amp;system=bazi&amp;chapter=temperament" target="_blank" rel="noreferrer">23:00</a>.</li>
@@ -186,6 +198,25 @@ save(
 - [Signed differences for all 336 sides](https://prcrecluse.github.io/fatepal/verification/rows.jsonl)
 - [Nine localized city examples](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md)
 - [Read both datasets with Hugging Face Datasets](https://github.com/PRCrecluse/fatepal/blob/main/docs/huggingface.md)
+
+## Compare two readings on your device
+
+- [Search 147 rules and compare individual checks](${root}patterns/index.md)
+- [查询 147 条格局条件与判定依据](${root}zh-cn/patterns/index.md)
+- [查詢 147 條格局條件與判定依據](${root}zh-tw/patterns/index.md)
+- [Compare nine changes in FPX-001](${root}patterns/#FPX-001)
+- [49,392 decisions as a compact matrix](${root}patterns/outcomes.json)
+- [455 rule status changes as CSV](${root}patterns/changes.csv)
+- [273 public rule requests and the MCP handshake](${root}patterns/requests.jsonl)
+- [Machine-readable rule index](${root}patterns/index.json)
+- [314 example outcomes, one complete command response per line](${root}patterns/replays.jsonl)
+- [Compare 39 chapters and their evidence](${root}compare/index.md)
+- [逐章核对两份报告的文字和依据](${root}zh-cn/compare/index.md)
+- [逐章核對兩份報告的文字與依據](${root}zh-tw/compare/index.md)
+
+## Local time examples with runnable code and JSON
+
+${guideLinks(root,'md')}
 
 ## Dataset
 

@@ -92,7 +92,12 @@ export function relationshipReading(input) {
   if (!input || Object.getPrototypeOf(input) !== Object.prototype)
     throw TypeError('Supply one object.')
   if (!Object.hasOwn(input, 'time')) return dateOnly(input)
-  const calculation = chart(input)
+  return relationshipForChart(chart(input))
+}
+
+// Reuse an existing result in a multi-system report. The cited fields, rule
+// and timing information must all come from this same calculation.
+export function relationshipForChart(calculation) {
   const row = calculation.systems.bazi
   const rule = bazi.readBaziRelationship(row.chart)
   verify(row, rule)

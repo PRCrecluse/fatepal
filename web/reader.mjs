@@ -4,9 +4,8 @@ import { appVersion } from '../src/timing.mjs'
 import { readAll, offsetText } from '../src/engines.mjs'
 import { reportTiming, auditURL } from '../src/timing.mjs'
 import { notice, showNotes } from './timing.mjs'
-import { Converter } from 'opencc-js'
-const simplify = Converter({ from: 'tw', to: 'cn' }),
-  traditional = Converter({ from: 'cn', to: 'tw' })
+import { readingScript, simplify, traditionalize } from './reading-script.mjs'
+export { traditionalize }
 const $ = (id) => document.getElementById(id)
 const make = (tag, value, cls = '') => {
   let el = document.createElement(tag)
@@ -28,14 +27,8 @@ let en = false,
   result,
   input,
   example
-const t = (x) =>
-  en
-    ? String(enLabel(x))
-    : tw
-      ? traditional(String(x).replaceAll('丑', '\uE190')).replaceAll('\uE190', '丑')
-      : simplify(String(x))
-export const traditionalize = (x) =>
-  traditional(String(x).replaceAll('丑', '\uE190')).replaceAll('\uE190', '丑')
+const t = (x) => (en ? String(enLabel(x)) : tw ? traditionalize(x) : simplify(x))
+const sourceText = (x) => (en ? t(x) : readingScript(language)(x))
 const text = (id, x) => {
   $(id).textContent = t(x)
 }
@@ -156,12 +149,12 @@ function renderPatterns() {
   if (!list.length) root.append(make('p', t('没有符合筛选条件的规则。')))
   for (const p of list) {
     const entry = make('details', ''),
-      head = make('summary', (en ? ruleTitle(p) + ' · ' : '') + t(p.name))
+      head = make('summary', (en ? ruleTitle(p) + ' · ' : '') + sourceText(p.name))
     head.append(make('span', t(describe(p.status)), 'status ' + statusKey(p.status)))
     entry.append(
       head,
-      make('small', t([p.group || p.family, p.english, p.id].filter(Boolean).join(' · '))),
-      make('p', t(p.reading || p.description)),
+      make('small', sourceText([p.group || p.family, p.english, p.id].filter(Boolean).join(' · '))),
+      make('p', sourceText(p.reading || p.description)),
     )
     if (en) entry.querySelector('p').lang = 'zh-CN'
     function checks(group) {
@@ -169,7 +162,7 @@ function renderPatterns() {
       for (const x of group) {
         const label = typeof x.label === 'string' ? x.label : ''
         const status = typeof x.ok === 'boolean' ? (x.ok ? '满足' : '未满足') : describe(x.status)
-        const li = make('li', t([label, status].filter(Boolean).join(' · ')))
+        const li = make('li', sourceText([label, tw ? t(status) : status].filter(Boolean).join(' · ')))
         if (x.children?.length) li.append(checks(x.children))
         ul.append(li)
       }
@@ -304,7 +297,7 @@ function render() {
     tr.append(...r.map((v) => make(i === 0 ? 'th' : 'td', t(v))))
   })
   $('table').replaceChildren(table)
-  $('chapters').replaceChildren(...chapters.map((ch, i) => new Option(t(ch.title), i)))
+  $('chapters').replaceChildren(...chapters.map((ch, i) => new Option(sourceText(ch.title), i)))
   show(ix[mode])
 }
 function show(n) {
@@ -315,14 +308,14 @@ function show(n) {
   const c = chapters[i]
   text('chapterNo', String(i + 1).padStart(2, '0') + ' / ' + chapters.length)
   const story = $('story')
-  story.replaceChildren(make('h2', t(c.title)))
+  story.replaceChildren(make('h2', sourceText(c.title)))
   if (c.parts) {
     c.parts.forEach((p) => {
       const sec = make('section', '')
-      sec.append(make('h3', t(p.name)), make('p', t(p.text)))
+      sec.append(make('h3', sourceText(p.name)), make('p', sourceText(p.text)))
       story.append(sec)
     })
-  } else story.append(make('p', t(c.text), 'reading'))
+  } else story.append(make('p', sourceText(c.text), 'reading'))
   $('enContext').hidden = !en
   if (en) {
     $('enScope').textContent = scope
@@ -423,11 +416,11 @@ $('save').onclick = () => {
       '## ' +
       (i + 1) +
       ' · ' +
-      t(c.title) +
+      sourceText(c.title) +
       '\n\n' +
       (c.parts
-        ? c.parts.map((p) => '### ' + t(p.name) + '\n\n' + t(p.text)).join('\n\n')
-        : t(c.text)) +
+        ? c.parts.map((p) => '### ' + sourceText(p.name) + '\n\n' + sourceText(p.text)).join('\n\n')
+        : sourceText(c.text)) +
       (en
         ? '\n\nFields in this chart · ' + c.evidence.map((path) => '`' + path + '`').join(', ')
         : ''),

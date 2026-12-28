@@ -110,7 +110,7 @@ const roman = {
   'transform-metal': 'Transformation to Metal',
   'transform-water': 'Transformation to Water',
   'follow-wealth': 'Following Wealth',
-  'follow-power': 'Following Seven Killings',
+  'follow-power': 'Following Authority',
   'follow-output': 'Following Output',
   'follow-mixed': 'Following the prevailing flow',
   'follow-strength': 'Following strength',
@@ -136,7 +136,7 @@ const roman = {
   'lu-horse-seal': 'Lu, Horse and Seal',
   'nobles-opposite': 'Noble stars in opposition',
   'horse-and-blade': 'Horse and Blade',
-  'seven-kill-north': 'Qi Sha facing north',
+  'seven-kill-north': 'Qi Sha in Life at Yin, Shen, Zi or Wu',
   'lights-both-bright': 'Both lights bright',
   'pearl-at-sea': 'Pearl at sea',
   'lights-together': 'Sun and Moon together',
@@ -194,7 +194,7 @@ const roman = {
   'bell-chang-tuo-wu': 'Ling, Chang, Tuo and Wu',
   'literary-pair': 'Literary pair',
   'assisting-pair': 'Both assistants together',
-  'sun-beam-at-mao': 'Sun and Tian Liang at Mao',
+  'sun-beam-at-mao': 'Tai Yang and Tian Liang in Life',
   'emperor-noon': 'Zi Wei at Wu',
   'emperor-life': 'Zi Wei in Life',
   'born-lu-wealth': 'Hua Lu in Wealth',
@@ -202,7 +202,7 @@ const roman = {
   'machine-moon-three': 'Three of the Ji Yue Tong Liang group',
   'assistants-meet': 'Meeting of the assistants',
   'nobles-meet': 'Meeting of noble stars',
-  'ke-power': 'Ke and Quan together',
+  'ke-power': 'Ke and Quan around Life',
 }
 export const ruleTitle = (p) => p.english || roman[p.id]
 export function englishTable(c, mode) {

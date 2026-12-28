@@ -1,5 +1,11 @@
 # Read FatePal test cases with Hugging Face Datasets
 
+## Which rules change within a pair?
+
+Open the [executed bilingual lesson](../notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb). It groups 49,392 outcomes into 24,696 comparisons, finds 455 status changes and checks a Western aspect using raw longitudes. Download the [Rule Evidence ZIP](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Rule-Evidence.zip) beside the notebook, then follow the [local verification steps](../notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.md). The [builder](../huggingface/rule-evidence/README.md) provides three Parquet configurations and a verifier for use with Hugging Face Datasets.
+
+The same calculation is available as an [interactive chart index](https://prcrecluse.github.io/fatepal/patterns/) and a compact [JSON matrix](https://prcrecluse.github.io/fatepal/patterns/outcomes.json). The 81 [supplemental times](../experiments/pattern-coverage/README.md) do not enter this dataset.
+
 For **birth time ranges**, see the [separate dataset builder and loader](../huggingface/windows/README.md). It produces two named configurations from the [17-window study](../experiments/window/README.md). The [windows table](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet) includes two ranges with no valid UTC instant. The [observations table](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet) preserves all 1,841 calculable rows. The original three-project archive below is unchanged.
 
 [Build the two cards and a static Space](../huggingface/README.md) to inspect all 20 Hub files locally. Use the current main branch for these scripts. The data and the chart reader retain their separate release versions.

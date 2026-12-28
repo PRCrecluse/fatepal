@@ -1,0 +1,58 @@
+# FatePal Chart Lab in italiano
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md)
+
+## Se manca l’ora di nascita, posso inserire mezzanotte?
+
+Supponiamo che di un atto di nascita di Napoli si legga solo la data, **2 marzo 2024**. Se inserisci `00:00`, il programma calcola un pilastro dell’ora e può perfino individuare una relazione tra i rami del giorno e dell’ora. Quella relazione dipenderebbe da un orario che hai scelto tu.
+
+FatePal Chart Lab confronta **BaZi (Quattro Pilastri del Destino)**, **Zi Wei Dou Shu** e **astrologia occidentale**. L’interfaccia di confronto è disponibile in inglese e in cinese semplificato e tradizionale. Per questo esercizio usiamo il [comando dedicato alla lettura delle relazioni nel BaZi](src/relationship.mjs).
+
+### Se conosci solo la data
+
+Usa Node.js 20 o successivo con i dati dei fusi orari. Dopo aver [installato le dipendenze](docs/places/README.md#run) del ramo `main`, esegui questo comando dalla cartella principale del progetto.
+
+```bash
+printf '%s\n' '{"date":"2024-03-02","gender":"female"}' |
+  node src/cli.mjs relationship -
+```
+
+Il comando accetta la data e il parametro `gender`, qui fissato a `female` per la regola tradizionale dei cicli. Restituisce `status: "unknown-hour"` e lascia `basis.pillars.hour` a `null`. Il ramo del giorno, 丑, si riferisce alla data fornita. Il programma non costruisce un tema completo.
+
+### Se ritrovi un orario annotato a margine
+
+Immagina ora di leggere **23:50**. Verifica il fuso di Napoli per quel giorno e prova due convenzioni per il cambio di data. Aggiungiamo la mezzanotte di inizio giornata per vedere l’effetto di un’ora inserita per convenzione. Incolla l’intero blocco in Bash.
+
+```bash
+node src/cli.mjs time 2024-03-02T23:50 Europe/Rome
+
+fatepal_napoli() {
+  printf '{"date":"2024-03-02","time":"%s","offset":1,
+    "latitude":40.85,"longitude":14.27,"gender":"female",
+    "solar":false,"midnight":%s}\n' "$1" "$2" |
+    node src/cli.mjs relationship -
+}
+fatepal_napoli 00:00 true
+fatepal_napoli 23:50 true
+fatepal_napoli 23:50 false
+```
+
+Il comando `time` restituisce un solo istante, le 22:50 UTC del 2 marzo. Per tutti i calcoli usiamo l’ora civile (UTC+01:00) e un punto di prova a 40,85° N e 14,27° E.
+
+| Ora civile | Inizio del giorno | Pilastro del giorno | Pilastro dell’ora | Regola · `rule.ruleId` |
+| --- | --- | --- | --- | --- |
+| 00:00 | Mezzanotte | 乙丑 | 丙子 | `day-hour-combination` |
+| 23:50 | Mezzanotte | 乙丑 | 戊子 | `day-hour-combination` |
+| 23:50 | 23:00 | 丙寅 | 戊子 | `day-hour-no-link` |
+
+Per leggere `fourPillars` segui l’ordine anno, mese, giorno, ora. Nelle prime due righe cambia il primo carattere del pilastro dell’ora. I rami rimangono 丑 e 子, quindi la regola seleziona la stessa combinazione. Puoi verificarlo in `selected[0].roles`.
+
+Nell’ultima riga `midnight: false` fa iniziare il nuovo giorno alle 23:00. Il ramo del giorno diventa 寅. La lista `selected` è vuota anche qui, come nel caso senza orario, ma `status` vale `available`. Il calcolo ha potuto esaminare i rami e non ha selezionato un legame diretto.
+
+[Come verificare i riferimenti della lettura](docs/relationship-reading.md) · [A Roma, un minuto cambia il pilastro dell’ora](docs/places/it.md) · [Confronto interattivo FPX-001 in inglese](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en)
+
+## Limiti, dati e attribuzione
+
+I dati dell’esempio di Napoli sono fittizi. Le regole descrivono rapporti tra elementi di un singolo tema. Non stabiliscono la compatibilità tra persone e non dimostrano la validità di previsioni. Dopo l’installazione puoi lavorare senza rete. Evita di lasciare dati personali nella cronologia della shell o di allegare un resoconto privato a una segnalazione pubblica.
+
+Il confronto e gli esempi sono opera di chi ha contribuito a FatePal. I motori e le regole di lettura originali provengono da OpenFate. Il codice è distribuito con [licenza MIT](LICENSE). I dati di [Chart Pairs](data/attribution.txt), il catalogo delle regole e i testi adattati sono soggetti alla [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se li riutilizzi, conserva le [attribuzioni](NOTICE.md), indica la licenza e segnala le modifiche.

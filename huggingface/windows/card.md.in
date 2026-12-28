@@ -31,6 +31,8 @@ configs:
 
 # FatePal Birth Time Windows
 
+[Download both tables and the verifier · 下载两个表和核验工具](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Birth-Time-Windows.zip) · [Python reader · 离线读取方法](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/docs/python-birth-windows.md) · [Interactive time range · 出生时间范围](https://prcrecluse.github.io/fatepal/birth-time/)
+
 **Can 01:30 happen twice?** In New York on 7 November 2021 it did. In `FPW-003`, the two occurrences resolve to 05:30 and 06:30 UTC. Both have the BaZi hour pillar 乙丑. The Midheaven moves from Taurus to Gemini. Keep both offsets when a local record cannot tell them apart.
 
 **同一天的 01:30 可以出现两次吗？** 纽约在 2021 年 11 月 7 日回拨时钟。`FPW-003` 的两次 01:30 分别对应 UTC 05:30 和 06:30，时柱同为乙丑，天顶从金牛座移到双子座。仅凭当地钟面读数无法区分两次出现。
@@ -75,6 +77,8 @@ In `FPW-003`, 36 of 39 original chapter evidence lists remain unchanged. The Eng
 `FPW-003` 的 39 章中，原文有 36 章证据全程不变，英文有 26 章。以西占太阳章为例，原文证据未变，英文证据首次在第 1 行变化。两个版本各自与第 0 行比较。表中只记录变化位置，未收录整篇解读。
 
 ## How do I load the local files? · 如何离线读取？
+
+The verifier checks an exact file list. Run it in the extracted release ZIP directory. A Git checkout or Hub cache can contain extra files and symlinks. 严格校验请使用发行包的独立解压目录，避免 Git 元数据或缓存链接影响核对。
 
 From the downloaded dataset directory, use an environment with `datasets==5.2.0`, `huggingface-hub==2.8.0` and `pyarrow==27.0.0`. 从数据集目录运行，两个配置均由本地 Parquet 提供。
 

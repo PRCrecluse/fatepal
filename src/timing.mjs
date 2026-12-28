@@ -2,7 +2,7 @@
 // Never substitute a month pillar into a report built from the original pillars.
 import lunar from 'lunar-javascript'
 
-export const appVersion = '1.2.0'
+export const appVersion = '1.5.0'
 // The original 336 independent timing checks remain frozen at their own version.
 export const verificationVersion = '1.1.0'
 export const auditURL = 'https://prcrecluse.github.io/fatepal/verification/'

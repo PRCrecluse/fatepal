@@ -1,0 +1,146 @@
+#personal-rules {
+  margin: 1.2rem 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  overflow-wrap: anywhere;
+}
+#personal-rules > summary {
+  padding: 1rem 1.2rem;
+  color: var(--accent);
+  font-weight: 680;
+  cursor: pointer;
+  background: var(--soft);
+  border-radius: 0.8rem;
+}
+#personal-rules[open] > summary {
+  border-radius: 0.8rem 0.8rem 0 0;
+}
+.rule-body {
+  padding: 1rem clamp(0.75rem, 2vw, 1.3rem);
+}
+.rule-pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.85rem;
+  margin: 1rem 0 1.3rem;
+}
+.rule-pickers label,
+.rule-pickers select {
+  min-width: 0;
+  max-width: 100%;
+}
+.rule-pickers select {
+  width: 100%;
+  display: block;
+  font-size: 1rem;
+  margin-top: 0.3rem;
+  text-overflow: ellipsis;
+}
+.rule-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1.1rem 0;
+  align-items: start;
+}
+.rule-side {
+  min-width: 0;
+  max-width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+}
+.rule-side h4 {
+  font-size: 1.14rem;
+}
+.rule-side h4 code {
+  font-size: 0.83rem;
+  font-weight: 520;
+}
+.rule-body .gap {
+  color: var(--brown);
+  margin: 0.75rem 0;
+}
+.small-rule,
+.rule-body .muted {
+  font-size: 0.91rem;
+  color: var(--muted);
+  margin: 0.35rem 0;
+}
+.spotlight {
+  margin: 0.8rem 0;
+  padding: 0.65rem 0.8rem;
+  background: var(--paper);
+  border-radius: 0.4rem;
+}
+.rule-body .condition {
+  background: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 0.45rem 0;
+}
+.condition summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 590;
+  min-height: 2.2rem;
+  padding: 0.2rem 0;
+}
+.condition dl,
+.condition ul,
+.condition dd {
+  margin: 0.4rem 0;
+}
+.condition li {
+  margin: 0.7rem 0;
+}
+.condition ul {
+  padding-left: 1.2rem;
+}
+.condition dl {
+  display: block;
+}
+.condition dd {
+  font-weight: 600;
+}
+.condition pre {
+  font: 0.82rem/1.55 var(--mono);
+  white-space: pre-wrap;
+  max-height: 26rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0.7rem;
+}
+@media (max-width: 760px) {
+  .rule-pair,
+  .rule-pickers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #personal-rules > summary {
+    padding: 0.85rem;
+  }
+  .rule-side {
+    padding: 0.75rem;
+  }
+}
+@media print {
+  #personal-rules:not([open]),
+  .rule-pickers {
+    display: none;
+  }
+  .rule-pair {
+    display: block;
+  }
+  .rule-side {
+    margin-top: 0.75rem;
+    break-inside: avoid;
+  }
+  .condition pre {
+    max-height: none;
+  }
+}

@@ -1,0 +1,12 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"fatepal-local","version":"1.0.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"resources/read","params":{"uri":"fatepal://pairs/FPX-001"}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"a","system":"ziwei","rule":"lights-together"}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"a","system":"ziwei","rule":"brocade"}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"a","system":"ziwei","rule":"water-stars"}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"a","system":"ziwei","rule":"return-in-glory"}}}
+{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"a","system":"western","rule":"grand-trine"}}}
+{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"a","system":"western","rule":"sign-stellium"}}}
+{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"a","system":"bazi","rule":"hurting"}}}
+{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"b","system":"bazi","rule":"dominant-wood"}}}
+{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"explain_pattern","arguments":{"id":"FPX-001","side":"a","system":"bazi","rule":"officer"}}}
