@@ -89,6 +89,8 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 ## 数据与许可
 
+从主分支运行 [Hugging Face 打包示例](huggingface/README.md)，可在本机生成两套数据和一个静态 Space。校验程序会比对全部 20 个文件，并核对 216 条记录的每个字段。打包过程无需账号，也不会上传资料。
+
 样例为合成数据，每组只改变一项输入。数据用于核对实现，不能据此推算现实中的发生比例。解读仅供文化研究和自我观察。请勿在公开问题中提交真实出生资料。
 
 FatePal 制作对照实验、时区检查、浏览器界面与开发工具。计算及中文解读规则来自 [OpenFate](https://github.com/openfate-ai)。[软件](LICENSE)和[四柱录入校验样例](data/checks/LICENSE)均采用 MIT 许可。三盘对照数据与改编解读按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。请保留[版本与改编说明](NOTICE.md)，引用时标明[软件版本](CITATION.cff)和样例编号。

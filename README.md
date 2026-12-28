@@ -121,6 +121,8 @@ The guides use synthetic inputs separate from the test splits. The comparison in
 
 ## Load with Hugging Face Datasets
 
+[Build the two datasets and static Space locally](huggingface/README.md) from the current main branch. After building the app, run `python3 huggingface/build.py`. The package contains 20 files. The [offline verifier](huggingface/verify.py) checks every field of both test splits against JSONL.
+
 ![Changes per group of 24 comparisons. The day changes in all 24 rollover cases and the hour changes in 14 apparent solar time cases.](docs/assets/field-changes.png)
 
 The [executed Jupyter notebook](examples/chart_comparisons.ipynb) uses the two typed Parquet files and the 336 independent reference rows. It checks all 18 fields, recreates this chart and demonstrates why FP-044 keeps an empty month column. Use the original files offline or fetch the verified public copies.

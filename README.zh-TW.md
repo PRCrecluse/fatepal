@@ -87,6 +87,8 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 
 ## 資料與授權
 
+在主分支依照 [Hugging Face 打包說明](huggingface/README.md)操作，即可在本機建立兩組資料集和一個靜態 Space。驗證程式會比對全部 20 個檔案，逐欄核對 216 筆資料。打包時無須登入，也不會上傳資料。
+
 範例全為合成資料，僅用來檢查演算法。命理解讀供文化研究與自我觀察。請勿在公開討論區貼出真實出生資料。
 
 FatePal 製作對照實驗、時區檢查、瀏覽器介面及開發工具。排盤和中文解讀規則來自 [OpenFate](https://github.com/openfate-ai)。[軟體](LICENSE)與[四柱輸入檢查範例](data/checks/LICENSE)均採用 MIT 授權。三盤對照資料與改編解讀依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 標示出處。請保留[版本及改編說明](NOTICE.md)，引用時附上[軟體版本](CITATION.cff)和範例編號。

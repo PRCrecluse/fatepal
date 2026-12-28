@@ -1,0 +1,115 @@
+---
+pretty_name: FatePal Chart Pairs
+language:
+- en
+- zh
+license: cc-by-4.0
+size_categories:
+- n<1K
+tags:
+- synthetic
+- bazi
+- four-pillars
+- zi-wei-dou-shu
+- chinese-astrology
+- western-astrology
+- time-zones
+- regression-testing
+- jsonl
+configs:
+- config_name: default
+  data_files:
+  - split: test
+    path: test.parquet
+---
+
+# FatePal Chart Pairs
+
+**168 synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology.** Each pair changes one setting, then records which of 18 fields changed. Use this test split to reproduce a chart discrepancy, check a calendar implementation or evaluate whether an assistant can explain a time conversion.
+
+Version 1.0.0 · 28 December 2026 · [Source snapshot](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/data/README.md) · [FatePal developer tools](https://fatepal.ai/en/developers) · [Try the chart explorer](@@SPACE@@)
+
+[Filter by changed field](https://prcrecluse.github.io/fatepal/data/#records) · [简体中文版](https://prcrecluse.github.io/fatepal/zh-cn/data/) · [繁體中文版](https://prcrecluse.github.io/fatepal/zh-tw/data/)
+
+## Which input changes which chart?
+
+The 24 day-boundary pairs change the day pillar every time and never change the hour. In the 24 apparent solar clock comparisons, the day stays fixed and the hour changes 14 times. Selecting the other offset for a repeated time changes seven of 24 rising signs.
+
+![Changed pairs out of 24 per group, with columns for BaZi, Zi Wei Dou Shu and Western astrology](@@CHART@@)
+
+[Notebook with executed cells](@@NB@@) · [Preview and source](https://github.com/PRCrecluse/fatepal/blob/main/examples/chart_comparisons.ipynb) · [Python environment](https://github.com/PRCrecluse/fatepal/blob/main/docs/huggingface.md)
+
+## How can an unchanged hidden stem acquire a different role?
+
+The month branch in [FPX-001 A](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=bazi&chapter=temperament) and [B](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=B&system=bazi&chapter=temperament) keeps 甲 as its principal hidden stem. The day stem changes from 癸 to 甲. Its relationship to 甲 therefore changes from Hurting Officer to Peer. The 18-field dataset records the changed day. To see the derived relationship, recompute each input in [Chart Lab 1.2.0](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/english.md) and check `/pillars/month/hiddenStems/0/tenGod` in each BaZi chart.
+
+## Does a day boundary change the hour pillar?
+
+In [FPX-001](https://prcrecluse.github.io/fatepal/data/#FPX-001-note), moving the day boundary from 00:00 to 23:00 changes the day pillar from 癸亥 to 甲子. The hour stays 甲子. Both inputs refer to 2024-02-29 at 23:55, UTC+8, at 120° E and 30.25° N. Both Ascendants are 237.9188°. See [the two day conventions](https://fatepal.ai/en/learn/calendar/zi-hour-rollover). The result is specific to this implementation.
+
+## Can the same local clock reading mean two UTC times?
+
+[FPX-049](https://prcrecluse.github.io/fatepal/data/#FPX-049-note) gives 05:30 UTC and 06:30 UTC for New York on November 7, 2021 at 01:30. [FPX-065](https://prcrecluse.github.io/fatepal/data/#FPX-065-note) uses a half-hour rollback on Lord Howe Island. Keep both alternatives when the original record cannot distinguish them. [Time-zone method](https://fatepal.ai/en/learn/calendar/birth-time-zone-conversion).
+
+## Can 15 minutes change a rising sign?
+
+The Ascendant moves in all 24 quarter-hour pairs and crosses a sign boundary in five. In [FPX-099](https://prcrecluse.github.io/fatepal/data/#FPX-099-note) it moves from 268.8755° to 272.3361°, from Sagittarius into Capricorn. These fixtures deliberately probe boundaries, so the proportion does not estimate a population rate. [Read the worked example](https://fatepal.ai/en/learn/ascendant-birth-time).
+
+## Why can the month pillar differ on the same local date?
+
+The [independent cross-check](https://prcrecluse.github.io/fatepal/verification/) compares all 336 sides with a Python implementation using Skyfield, JPL DE421 and tzdata. On November 7, 2021, both New York instants in [FPX-049](https://prcrecluse.github.io/fatepal/verification/#FPX-049-A) follow the 225° solar term. The original chart-clock month is 戊戌. Comparing the instants in the term table's time zone gives 己亥 on both sides. The same difference occurs in Los Angeles in FPX-053. Those readings keep the original month and use an earlier estimate for luck-cycle timing.
+
+Four of 336 month pillars differ under the two conventions. Eleven of 24 apparent solar clocks differ by one displayed second between BaZi and Zi Wei. Year, day and hour pillars, rising signs, UTC instants and Zi Wei placement dates agreed across the selected inputs. The original version 1.0.0 rows remain unchanged.
+
+[Signed differences in CSV](https://prcrecluse.github.io/fatepal/verification/rows.csv) · [JSONL](https://prcrecluse.github.io/fatepal/verification/rows.jsonl) · [Definitions, methods and sources](https://github.com/PRCrecluse/fatepal/blob/v1.1.0/verification/README.md) · [简体中文复核](https://prcrecluse.github.io/fatepal/zh-cn/verification/) · [繁體中文核對](https://prcrecluse.github.io/fatepal/zh-tw/verification/)
+
+## Load the test split
+
+The Viewer reads a typed Parquet copy so local dates and clock readings remain strings. The original JSONL download is included for line-based tools.
+
+Run `python3 -m pip install datasets==5.2.0` in a fresh Python 3.12 environment. The [verification example](https://github.com/PRCrecluse/fatepal/blob/main/docs/huggingface.md) compares every field with its source JSONL, including empty strings and nulls.
+
+```python
+from datasets import load_dataset
+
+pairs = load_dataset("@@PAIRS_ID@@", split="test", revision="v1.0.0")
+assert len(pairs) == 168
+row = next(p for p in pairs if p["id"] == "FPX-001")
+print(row["left"]["day"], row["right"]["day"])  # 癸亥 甲子
+print([p["id"] for p in pairs if p["topic"] == "minutes" and "ascendantSign" in p["changed"]])
+```
+
+The five IDs are FPX-099, FPX-101, FPX-110, FPX-113 and FPX-117. To run the actual calculations, install the [pinned JavaScript project](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/README.md) and use `node src/cli.mjs case FPX-099` or `npm run verify`. These commands run locally after dependency installation.
+
+## Coverage and fields
+
+| Group | IDs | What changes on input |
+| --- | --- | --- |
+| rollover | FPX-001–024 | Midnight or 23:00 boundary |
+| solar | FPX-025–048 | Civil or apparent solar clock |
+| fold | FPX-049–072 | Which UTC offset applies during a clock rollback |
+| hour | FPX-073–096 | One minute across a two-hour branch boundary |
+| minutes | FPX-097–120 | Fifteen minutes within a clock hour |
+| latitude | FPX-121–144 | 10° N to 45° N |
+| longitude | FPX-145–168 | 111° E to 126° E |
+
+- `id`, `topic` and `version` identify a comparison. `guide` links to a calculation walkthrough and `zone` gives the IANA identifier for a fold.
+- `a` and `b` contain local date, time, numeric UTC offset in hours, longitude, latitude, traditional cycle input, and solar and midnight flags. `changedInputs` names the one field that differs.
+- `left` and `right` contain the UTC instant, local chart clocks, pillars, Zi Wei placement date, Life and Body palace branches, main stars in Life, geocentric longitudes, rising sign and three sorted lists of matched rule IDs.
+- `changed` and `stable` compare the summary field values exactly at the published precision. Equal numbers of matched rules may conceal different IDs.
+
+[Download the JSONL](https://huggingface.co/datasets/@@PAIRS_ID@@/resolve/v1.0.0/pairs.jsonl) · [Schema](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/data/schema.json) · [Rule dictionary](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/docs/rules.md) · [Reproducible CLI and MCP tools](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/docs/agents.md)
+
+## Check a result with a local assistant
+
+The [FatePal Chart Lab MCP 1.3.0 guide](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/agents.md) shows how to run `summarize_changes` with `{"topic":"minutes","field":"ascendantSign"}` and check the five IDs above. [Nine more worked examples](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md) use city-specific clocks and coordinates. Those examples are separate from this test split.
+
+## 八字、紫微与西占对照数据
+
+从 FPX-025 开始，东经 115°、东八区的 01:04 经[真太阳时校正](https://fatepal.ai/learn/calendar/mean-apparent-solar-time)后为 00:31:26，时柱从癸丑回到壬子。若要查四柱本身有没有抄错，请用[四柱录入校验数据集](@@CHECKS@@)。繁體讀者可參考[子時換日說明](https://fatepal.ai/zh-tw/learn/calendar/zi-hour-rollover)。
+
+## Sources, limitations and citation
+
+The [FatePal generator](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/scripts/generate.mjs) computes the outputs from [hand-specified cases](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/src/cases.mjs) using OpenFate BaZi 2.2.0, Zi Wei 0.3.0 and Western 0.3.0. No personal records or biographies were collected. These are software regression targets. The same implementation generates the labels, so agreement cannot establish independent astronomical accuracy or predictive validity. The dataset is not designed to infer real birthdays or guide decisions about people.
+
+Cite **FatePal contributors, FatePal Chart Pairs 1.0.0**, the relevant IDs and [OpenFate sources](https://github.com/PRCrecluse/fatepal/blob/v1.0.0/NOTICE.md). The inputs, selected chart outputs, paired comparisons and rule identifiers are distributed with [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. Preserve credits and describe any modifications. File hashes are listed in `SHA256SUMS`.

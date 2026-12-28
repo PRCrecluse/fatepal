@@ -1,5 +1,7 @@
 # Read FatePal test cases with Hugging Face Datasets
 
+[Build the two cards and a static Space](../huggingface/README.md) to inspect all 20 Hub files locally. Use the current main branch for these scripts. The data and the chart reader retain their separate release versions.
+
 Use Hugging Face’s [Parquet loader](https://huggingface.co/docs/datasets/loading#parquet) to inspect the two version 1.0.0 test splits. The files are available from the GitHub checkout and the project site. Both workflows work without an account.
 
 | Question | Test split | Download |

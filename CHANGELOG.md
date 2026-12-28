@@ -1,5 +1,10 @@
 # Changelog
 
+## Local Hugging Face packaging on main · 2026-12-28
+
+- Build two dataset folders and one static Space from local sources with fixed ZIP metadata. [Verify](huggingface/README.md) all 20 files and each field of 216 records offline.
+- Keep the calculator, MCP server, datasets, independent time checks and existing release assets unchanged.
+
 ## Chart Lab 1.2.0 and MCP 1.3.0 · 2026-12-28
 
 - Add [39 English chapters](docs/english.md) with field references, searchable English rule labels, local Markdown downloads and the original Chinese text available alongside. Keep the calculation engines, original Chinese chapters and datasets unchanged.

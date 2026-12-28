@@ -1,0 +1,66 @@
+---
+title: FatePal Chart Lab
+short_description: Compare BaZi, Zi Wei and Western charts in 168 paired cases
+emoji: 🧭
+colorFrom: green
+colorTo: yellow
+sdk: static
+app_file: index.html
+license: mit
+pinned: false
+tags:
+- bazi
+- ziwei
+- western-astrology
+- time-zones
+- data-visualization
+- synthetic-data
+@@DATASETS@@
+---
+
+# FatePal Chart Lab
+
+[Open-source code](https://github.com/PRCrecluse/fatepal) · [168 synthetic comparisons](@@PAIRS@@) · [48 Four Pillars validation fixtures](@@CHECKS@@) · [FatePal developer guide](https://fatepal.ai/en/developers)
+
+Compare BaZi, Zi Wei Dou Shu and Western natal charts. Pick one of seven experiments, choose a case and enable **Changes only**. The A and B charts differ by exactly one input. You can download the pair as JSON or inspect English field notes, Chinese readings and rule evidence.
+
+## Start with a documented difference
+
+| Question | Try | What to check |
+| --- | --- | --- |
+| Which day pillar applies after 23:00? | FPX-001 | In this example the day switches from 癸亥 to 甲子. The hour remains 甲子. [See both conventions](https://fatepal.ai/en/learn/calendar/zi-hour-rollover). |
+| Does solar correction change the hour? | FPX-025 | A 01:04 local time becomes 00:31:26. [Check longitude and the equation of time](https://fatepal.ai/en/learn/calendar/mean-apparent-solar-time). |
+| Can a local time occur twice? | FPX-049 | New York 01:30 maps to two UTC instants an hour apart. [Check the timezone](https://fatepal.ai/en/learn/calendar/birth-time-zone-conversion). |
+| Can fifteen minutes change a sign? | FPX-099 | The Ascendant moves through 270°. [Check the crossing](https://fatepal.ai/en/learn/ascendant-birth-time). |
+
+The comparison interface supports English, simplified Chinese and traditional Chinese. Select **Chart reader** to work with a different input. Read 13 chapters in each system in English or Chinese. The English notes explain calculated values and include prompts for reflection. The detailed rule conditions retain their Chinese text. Open the rule list to search 28 BaZi, 83 Zi Wei and 36 Western rule definitions.
+
+[Filter all 168 cases by field](https://prcrecluse.github.io/fatepal/data/#records) · [Find a transcription error](https://prcrecluse.github.io/fatepal/data/four-pillars/#records) · [Source versions and checksums](https://github.com/PRCrecluse/fatepal/blob/main/docs/data-pages.md)
+
+## Does an empty Life palace mean the Zi Wei chart is incomplete?
+
+In [FPX-001 A, Life palace](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life), the principal-star list at 寅 is empty. The opposite palace at 申 contains Tian Ji and Tai Yin. Open the chart fields under the chapter to see both records. The public case link carries only the selected case, language, side, system and chapter.
+
+[English guide and worked examples](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/english.md) · [39-chapter Markdown report](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-FPX-001-A.md) · [Look up a chapter in a local MCP client](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/agents.md#reading-a-chapter-in-english)
+
+## Compare clock conventions before interpreting a chart
+
+In FPX-049 and FPX-053, the chart-clock month is 戊戌. The same instants expressed in the calendar table’s time zone give 己亥. The reader and its Markdown export flag the fallback timing estimate. [Inspect 336 independent checks](https://prcrecluse.github.io/fatepal/verification/) or call the MCP tool `verify_case` with the pair ID. The published examples are from Chart Pairs 1.0.0.
+
+## Reproduce a comparison
+
+[Run the Jupyter notebook](@@NB@@) to check all 18 fields and recreate the seven-group chart. The standalone notebook reads public, hash-checked data files.
+
+Use the [Python example](https://github.com/PRCrecluse/fatepal/blob/main/docs/huggingface.md) to read all 216 records. For a local assistant, [MCP 1.3.0](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/agents.md) can summarize the 24 quarter-hour shifts or look up a transcription test by ID. [Nine city guides](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md) cover additional cases in Japanese, Korean, Vietnamese, Portuguese, Spanish, French, German, Italian and Indonesian.
+
+## 中文操作
+
+切换到英文可以查看 39 章英文说明及对应的中文解读。选择「对照实验」切换样例，勾选「仅看变化」逐项核对。点击「查看 A 盘」或「查看 B 盘」可以展开章节依据，或下载当前系统的 13 章报告。另有[四柱录入测试](https://fatepal.ai/developers/examples)，可检查分栏、配对和跨柱冲突。
+
+繁體中文可在右上角切換。選擇「三盤對讀」，輸入當地日期與時間，確認出生當時的 UTC 時差。遇到回撥的重複時刻，請查核原始紀錄。[繁體使用說明](https://github.com/PRCrecluse/fatepal/blob/main/README.zh-TW.md)
+
+## Privacy, reproduction and credit
+
+This is a static browser application. Chart calculations run locally. The page does not send form inputs to a prediction service. Avoid including private records in downloads you share. For offline use, [download the self-contained release](https://github.com/PRCrecluse/fatepal/releases/download/v1.2.0/FatePal-Chart-Lab.html). Inspect [the MCP examples](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/docs/agents.md) to reproduce the same fixture by ID.
+
+Version 1.2.0, 28 December 2026. Software is MIT. English notes by FatePal contributors. FatePal adapted the [OpenFate](https://github.com/openfate-ai) chart and reading rules for side-by-side comparison, evidence display, Chinese script conversion and offline export. Reading text and paired data carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. See [source versions and notices](https://github.com/PRCrecluse/fatepal/blob/v1.2.0/NOTICE.md). Interpretations are for cultural study. Predictions have no established scientific validity.

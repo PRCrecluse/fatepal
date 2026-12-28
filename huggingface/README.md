@@ -1,0 +1,75 @@
+# Build FatePal for Hugging Face
+
+Build a static chart reader and two test datasets using only the files in this repository. The builder writes **20 files** to three separate directories and puts a copy in **one ZIP archive**. It works offline after installing the build dependencies. It does not read credentials, create repositories or upload files.
+
+If you only need the data, [load the public Parquet files with Hugging Face Datasets](../docs/huggingface.md). For a quick comparison, [open the Life palace example](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en&side=A&system=ziwei&chapter=life).
+
+| Output directory | Hub type | Contents | License |
+| --- | --- | --- | --- |
+| `fatepal-chart-pairs` | Dataset | 168 synthetic A/B comparisons, schema, JSONL, Parquet, chart image and an executed notebook | [CC BY 4.0](../data/attribution.txt) |
+| `fatepal-four-pillars-checks` | Dataset | 48 input checks, their JSONL and Parquet files and a Python validator | [MIT](../data/checks/LICENSE) |
+| `fatepal-chart-lab` | Static Space | Self-contained Chart Lab 1.2.0 with English, simplified Chinese and traditional Chinese reading views | [MIT code](../LICENSE) and [CC BY 4.0 reading credit](../NOTICE.md) |
+
+Each directory includes a card and its own `SHA256SUMS` file. There is no model or prediction endpoint. The inputs in the datasets are synthetic.
+
+## Build a local preview
+
+From a clean checkout of the current main branch with Node.js 20+ and Python 3.12, run these commands in the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+python3 huggingface/build.py
+```
+
+Open `dist/huggingface/fatepal-chart-lab/index.html` in a browser. The interactive parts calculate locally. With `FPX-001` selected, switch to the reader for side A. Under Zi Wei Dou Shu, Life at 寅 lists no principal stars. The Travel palace at 申 contains Tian Ji and Tai Yin. The chapter explains the two locations and links each claim to its chart fields.
+
+The archive is `dist/huggingface/FatePal-HuggingFace.zip`. The default cards use the public GitHub and Pages links. Rebuilding from identical inputs produces a ZIP with the same file order, timestamps and checksums. Use a new output directory for another build.
+
+## Check every dataset row
+
+A fresh Python 3.12 environment was tested with these versions. Install the dependencies before going offline.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r huggingface/requirements.txt
+.venv/bin/python -B huggingface/verify.py
+```
+
+The [verifier](verify.py) checks all 20 packaged files against the sources, reads the two local `test` splits, compares **every loaded field** with the original JSONL and checks the Space metadata. It disables Hub access during verification. The dataset cards select only `test.parquet` so JSONL does not become an extra split.
+
+To use the local dataset directly, run the next example with the same Python environment.
+
+```python
+from pathlib import Path
+from datasets import load_dataset
+
+root = Path("dist/huggingface")
+pairs = load_dataset(str((root / "fatepal-chart-pairs").resolve()), split="test")
+checks = load_dataset(str((root / "fatepal-four-pillars-checks").resolve()), split="test")
+
+assert len(pairs) == 168 and len(checks) == 48
+assert sum(row["ok"] for row in checks) == 12
+print([row["id"] for row in pairs
+       if row["topic"] == "minutes" and "ascendantSign" in row["changed"]])
+# ['FPX-099', 'FPX-101', 'FPX-110', 'FPX-113', 'FPX-117']
+```
+
+## Format links for a Hub namespace
+
+Set `HUB_OWNER` to a public username or organization name. Only use a namespace you control. The two commands below prepare and verify a local copy. They do not authenticate, publish or check whether that namespace is available.
+
+```sh
+python3 huggingface/build.py --namespace "$HUB_OWNER" --output dist/linked
+.venv/bin/python -B huggingface/verify.py --namespace "$HUB_OWNER" --output dist/linked
+```
+
+The linked cards expect two dataset repositories and one static Space with the directory names above. They refer to the data tag `v1.0.0` for the original test splits and the notebook. The Space card declares both dataset IDs. A dataset repository takes only its own subdirectory. The static Space uses `index.html` as its entry point. The [Hub documentation](https://huggingface.co/docs/hub/spaces-sdks-static) describes static Spaces.
+
+## Attribution and limits
+
+[Chart Pairs](../data/README.md) and [Four Pillars Checks](../data/checks/README.md) answer different questions. The former compares chart settings. The latter tests how supplied columns are parsed and checked. Pooling them into a single accuracy score would mix incompatible tasks.
+
+The [independent clock checks](../verification/README.md) document four month-pillar differences in 336 inputs. Read the stated conventions before interpreting those cases. The software tests make no claim about predictive validity.
+
+FatePal contributors wrote the comparison tool and English commentary. Chart computation and reading topics are adapted from [OpenFate Engineering](https://github.com/openfate-ai). Keep the [source notices](../NOTICE.md) and dataset attribution with redistributed files.
