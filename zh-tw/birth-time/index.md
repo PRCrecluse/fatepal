@@ -97,14 +97,17 @@ FPW-016 當地時間為 23:00，八字與紫微校正後分別是 22:59:59 和 2
 - [Parquet · observations.parquet](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet)
 - [Parquet · windows.parquet](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet)
 - [Parquet · SHA-256](https://prcrecluse.github.io/fatepal/birth-time/parquet/SHA256SUMS)
-- [Hugging Face Datasets · 重算方式與限制](https://github.com/PRCrecluse/fatepal/tree/main/huggingface/windows)
-- [重算方式與限制](https://github.com/PRCrecluse/fatepal/tree/main/experiments/window)
-- [Skyfield · DE421](https://github.com/PRCrecluse/fatepal/tree/main/experiments/window/reference)
+- [Hugging Face Datasets · 重算方式與限制](https://github.com/PRCrecluse/fatepal/blob/main/huggingface/windows/README.md)
+- [重算方式與限制](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/README.md)
+- [Skyfield · DE421](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md)
 
 ## 參考與授權
 
 FatePal 撰寫範例、計算介面與核對程式。命盤解讀與規則改編自 OpenFate。程式碼採用 MIT 授權，範例資料與改寫的解讀採用 CC BY 4.0 授權。第三方元件沿用各自的授權。
 
+- [為什麼子時的日柱不同，時柱卻相同？](https://fatepal.ai/zh-tw/learn/calendar/zi-hour-rollover)
+- [如何將鐘錶時間換算成平太陽時與真太陽時？](https://fatepal.ai/zh-tw/learn/calendar/mean-apparent-solar-time)
+- [檢視原始碼 · scan.mjs](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/scan.mjs)
 - [IANA · Time Zone Database](https://www.iana.org/time-zones)
 - [Python · zoneinfo](https://docs.python.org/3/library/zoneinfo.html)
 - [PEP 495 · Local time disambiguation](https://peps.python.org/pep-0495/)

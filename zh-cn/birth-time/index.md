@@ -97,14 +97,17 @@ FPW-016 的当地时间是 23:00，八字和紫微校正后分别是 22:59:59 �
 - [Parquet · observations.parquet](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet)
 - [Parquet · windows.parquet](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet)
 - [Parquet · SHA-256](https://prcrecluse.github.io/fatepal/birth-time/parquet/SHA256SUMS)
-- [Hugging Face Datasets · 复算方法与限制](https://github.com/PRCrecluse/fatepal/tree/main/huggingface/windows)
-- [复算方法与限制](https://github.com/PRCrecluse/fatepal/tree/main/experiments/window)
-- [Skyfield · DE421](https://github.com/PRCrecluse/fatepal/tree/main/experiments/window/reference)
+- [Hugging Face Datasets · 复算方法与限制](https://github.com/PRCrecluse/fatepal/blob/main/huggingface/windows/README.md)
+- [复算方法与限制](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/README.md)
+- [Skyfield · DE421](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md)
 
 ## 参考与授权
 
 FatePal 编写示例、计算界面和核验脚本。排盘解读与规则改编自 OpenFate。代码采用 MIT 许可，样本数据和改编解读采用 CC BY 4.0 许可。第三方组件沿用各自许可。
 
+- [为什么子时的日柱不同，时柱却相同？](https://fatepal.ai/learn/calendar/zi-hour-rollover)
+- [怎样从钟表时间换算平太阳时与真太阳时？](https://fatepal.ai/learn/calendar/mean-apparent-solar-time)
+- [查看源码 · scan.mjs](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/scan.mjs)
 - [IANA · Time Zone Database](https://www.iana.org/time-zones)
 - [Python · zoneinfo](https://docs.python.org/3/library/zoneinfo.html)
 - [PEP 495 · Local time disambiguation](https://peps.python.org/pep-0495/)

@@ -97,14 +97,17 @@ Each sample uses second zero of one local minute. Results depend on the time-zon
 - [Parquet · observations.parquet](https://prcrecluse.github.io/fatepal/birth-time/parquet/observations.parquet)
 - [Parquet · windows.parquet](https://prcrecluse.github.io/fatepal/birth-time/parquet/windows.parquet)
 - [Parquet · SHA-256](https://prcrecluse.github.io/fatepal/birth-time/parquet/SHA256SUMS)
-- [Hugging Face Datasets · Method and limitations](https://github.com/PRCrecluse/fatepal/tree/main/huggingface/windows)
-- [Method and limitations](https://github.com/PRCrecluse/fatepal/tree/main/experiments/window)
-- [Skyfield · DE421](https://github.com/PRCrecluse/fatepal/tree/main/experiments/window/reference)
+- [Hugging Face Datasets · Method and limitations](https://github.com/PRCrecluse/fatepal/blob/main/huggingface/windows/README.md)
+- [Method and limitations](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/README.md)
+- [Skyfield · DE421](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/reference/README.md)
 
 ## Sources and licenses
 
 FatePal selected the examples and built the calculator and verification scripts. Chart readings and rules adapt OpenFate sources. Code is MIT. Example rows and adapted readings are CC BY 4.0. Third-party components retain their licenses.
 
+- [Why can two charts share the Zi hour but differ on the day?](https://fatepal.ai/en/learn/calendar/zi-hour-rollover)
+- [How do I convert a recorded time to mean and apparent solar time?](https://fatepal.ai/en/learn/calendar/mean-apparent-solar-time)
+- [Source · scan.mjs](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/scan.mjs)
 - [IANA · Time Zone Database](https://www.iana.org/time-zones)
 - [Python · zoneinfo](https://docs.python.org/3/library/zoneinfo.html)
 - [PEP 495 · Local time disambiguation](https://peps.python.org/pep-0495/)
