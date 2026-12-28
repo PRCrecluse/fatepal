@@ -20,8 +20,10 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 开发者使用 Node.js 20 或更高版本和 npm。
 
+主分支包括最新案例和数据读取示例。复现固定发行版时，可选含 6 个工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或含初版 4 个工具与计算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
+
 ```sh
-git clone --branch v1.0.0 --depth 1 https://github.com/PRCrecluse/fatepal.git
+git clone --depth 1 https://github.com/PRCrecluse/fatepal.git
 cd fatepal
 npm ci --ignore-scripts
 node src/cli.mjs case FPX-001
@@ -50,6 +52,12 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 支持未签名 Node 扩展的客户端可以导入 .mcpb 文件。装好源码依赖后，也可以通过 `node src/mcp.mjs` 启动。6 个只读工具只接收编号、选项和规则标识，不需要上传个人出生资料。
 
 试着问「真太阳时校正后，24 组里有几组时柱变了？请列编号，再解释 FPX-025。」先用 `summarize_changes` 查询 `solar` 和 `hour`，结果应为 14 组。再用 `compare_case` 可查到 01:04 校正为 00:31:26，时柱从癸丑变为壬子。[回查这一组](https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-025-note)
+
+## 九个城市，九个当地时间问题
+
+[东京](docs/places/ja.md)改换日时间，[首尔](docs/places/ko.md)和[巴黎](docs/places/fr.md)校正真太阳时，[胡志明市](docs/places/vi.md)与[罗马](docs/places/it.md)调整记录分钟，[圣保罗](docs/places/pt-br.md)和[马德里](docs/places/es.md)对照回拨时刻，[柏林](docs/places/de.md)和[雅加达](docs/places/id.md)分别改变纬度和经度。
+
+[九语案例索引](docs/places/README.md)列出复算命令。案例不计入 168 组配对，界面仍提供英语、简中和繁中。[Hugging Face Datasets 示例](docs/huggingface.md)可从本地或公开地址读取两套数据。
 
 ## 数据与许可
 

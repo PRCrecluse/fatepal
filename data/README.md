@@ -45,6 +45,8 @@ The selection deliberately emphasizes boundaries and includes repeated calendar 
 - `baziMatches`, `ziweiMatches` and `westernMatches` list positive rule IDs in sorted order. Look them up in [rules.json](rules.json). This companion file contains 147 definitions by ID, name, group and aliases.
 - `changed` and `stable` partition the 18 summary field names. No tolerance is used after the engine's own rounding. Interpret only the displayed fields.
 
+See the [Hugging Face Datasets example](../docs/huggingface.md) for loading the same records from a checkout or a public URL.
+
 ## Reproducibility and attribution
 
 Run `npm ci --ignore-scripts` and `npm run verify` in the project root. The published fixtures used Node 26.13.1 with tzdb 2026e. Verify other runtimes against the frozen data. In particular, time-zone databases can change. Each fold case includes numeric offsets and UTC instants so the assumptions are explicit.

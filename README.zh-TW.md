@@ -20,8 +20,10 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 開發者可安裝 Node.js 20 以上版本及 npm，執行下列指令。
 
+主分支包含最新範例與資料讀取程式。若要重現指定版本，可選有 6 個工具的 [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0)，或保留原有 4 個工具與計算器的 [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0)。
+
 ```sh
-git clone --branch v1.0.0 --depth 1 https://github.com/PRCrecluse/fatepal.git
+git clone --depth 1 https://github.com/PRCrecluse/fatepal.git
 cd fatepal
 npm ci --ignore-scripts
 node src/cli.mjs case FPX-001
@@ -48,6 +50,12 @@ node src/cli.mjs time 2021-11-07T01:30 America/New_York
 若用戶端支援未簽署的 Node 擴充套件，可直接匯入 .mcpb 檔。安裝原始碼所需的套件後，也能以 `node src/mcp.mjs` 啟動。6 個唯讀工具只接受範例編號、選項和規則代碼，無須提供個人出生資料。
 
 可以問「校正真太陽時後，24 組中有幾組的時柱改變？請列出編號，並說明 FPX-025。」以 `summarize_changes` 查詢 `solar` 和 `hour`，會得到 14 組。再用 `compare_case` 可核對 01:04 如何校正為 00:31:26，時柱從癸丑變成壬子。[查看這組範例](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-025-note)
+
+## 九個城市的時間與位置範例
+
+[東京](docs/places/ja.md)示範換日設定，[首爾](docs/places/ko.md)和[巴黎](docs/places/fr.md)校正真太陽時，[胡志明市](docs/places/vi.md)與[羅馬](docs/places/it.md)調整紀錄時間。[聖保羅](docs/places/pt-br.md)和[馬德里](docs/places/es.md)示範時鐘往回撥的情況，[柏林](docs/places/de.md)和[雅加達](docs/places/id.md)則分別調整緯度與經度。
+
+[九種語言的範例索引](docs/places/README.md)列出重現步驟。這些範例未計入 168 組對照資料，操作介面仍提供英文、簡中和繁中。可透過 [Hugging Face Datasets 範例](docs/huggingface.md)直接讀取本機或公開檔案。
 
 ## 資料與授權
 

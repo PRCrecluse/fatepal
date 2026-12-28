@@ -1,5 +1,10 @@
 # Changelog
 
+## Examples added to main · 2026-12-28
+
+- Added nine local clock and coordinate [walkthroughs](docs/places/README.md) with separate synthetic inputs.
+- Added a verified [Hugging Face Datasets loader](docs/huggingface.md) for local and public Parquet copies. Neither test split changed.
+
 ## MCP extension 1.1.0 · 2026-12-28
 
 - Added a self-contained [MCP bundle](extension/README.md), two more local tools and four JSON resources.

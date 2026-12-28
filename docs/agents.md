@@ -14,7 +14,7 @@ A correct answer gives **268.8755° and 272.3361°**. The sign changes in **5 of
 
 ## Connect from source
 
-Install dependencies in the repository using `npm ci --ignore-scripts`. Replace the example absolute path below with the path of your checkout. Restart the client after changing the configuration.
+Use the current main branch or the `mcp-v1.1.0` tag for these six tools. Tag `v1.0.0` contains the original four. Install dependencies in the repository using `npm ci --ignore-scripts`. Replace the example absolute path below with the path of your checkout. Restart the client after changing the configuration.
 
 ```json
 {

@@ -31,8 +31,10 @@ The day pillar changes while the hour pillar stays fixed under these rules. The 
 
 **With Node.js 20+ and npm** run these commands from a clean directory.
 
+The main branch includes the nine local guides and data loaders. For a frozen checkout, use [mcp-v1.1.0](https://github.com/PRCrecluse/fatepal/releases/tag/mcp-v1.1.0) for the six-tool extension or [v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/v1.0.0) for the original four tools and calculator.
+
 ```sh
-git clone --branch v1.0.0 --depth 1 https://github.com/PRCrecluse/fatepal.git
+git clone --depth 1 https://github.com/PRCrecluse/fatepal.git
 cd fatepal
 npm ci --ignore-scripts
 node src/cli.mjs case FPX-001
@@ -68,6 +70,18 @@ The **168 synthetic pairs** span seven controlled comparisons. None are user rec
 **FatePal Chart Lab MCP 1.1.0** includes six read-only tools and 216 synthetic records. For a client that supports unsigned Node-based MCP bundles, import the downloaded file. For a stdio client, run `node src/mcp.mjs` from the installed source. Neither setup needs a FatePal account.
 
 Ask which quarter-hour shifts change the rising sign. `summarize_changes` gives the five IDs. `compare_case` explains [why FPX-099 crosses 270°](https://prcrecluse.github.io/fatepal/data/#FPX-099-note). For a different kind of problem, `input_check_case` shows [why an empty month can coexist with a day–hour error](https://prcrecluse.github.io/fatepal/data/four-pillars/#FP-044-note). The result links to the case in three languages.
+
+## Why does a chart change from one city to another?
+
+Follow [nine worked examples](docs/places/README.md) with local clock readings, UTC offsets and explicit coordinates. In São Paulo, two records of 23:30 give different Ascendant degrees within the same sign. In Madrid, the repeated local time crosses a sign boundary. Run `node examples/places.mjs es` from the current main branch to reproduce the second result.
+
+[日本語 · 東京](docs/places/ja.md) · [한국어 · 서울](docs/places/ko.md) · [Tiếng Việt · TP.HCM](docs/places/vi.md) · [Português · São Paulo](docs/places/pt-br.md) · [Español · Madrid](docs/places/es.md) · [Français · Paris](docs/places/fr.md) · [Deutsch · Berlin](docs/places/de.md) · [Italiano · Roma](docs/places/it.md) · [Bahasa Indonesia · Jakarta](docs/places/id.md)
+
+The guides use synthetic inputs separate from the test splits. The comparison interface supports English and both Chinese scripts. The full readings are in Chinese.
+
+## Load with Hugging Face Datasets
+
+[Use the Python example](docs/huggingface.md) to compare the Parquet and JSONL fields in all 216 records. It works from a local checkout or with anonymous downloads from the project site. [Get the script](examples/load_datasets.py).
 
 ## Related FatePal tools
 
