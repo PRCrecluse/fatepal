@@ -2,6 +2,18 @@
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
 
+## Three chart studies
+
+- [Reverse BaZi search](https://prcrecluse.github.io/fatepal/reverse-bazi/index.md)
+- [Zi Wei Dou Shu palace lookup](https://prcrecluse.github.io/fatepal/palaces/index.md)
+- [Whole-sign and equal houses](https://prcrecluse.github.io/fatepal/houses/index.md)
+- [八字四柱反查](https://prcrecluse.github.io/fatepal/zh-cn/reverse-bazi/index.md)
+- [紫微斗数单宫查询](https://prcrecluse.github.io/fatepal/zh-cn/palaces/index.md)
+- [整宫制与等宫制对照](https://prcrecluse.github.io/fatepal/zh-cn/houses/index.md)
+- [八字四柱反查](https://prcrecluse.github.io/fatepal/zh-tw/reverse-bazi/index.md)
+- [紫微斗數單宮查詢](https://prcrecluse.github.io/fatepal/zh-tw/palaces/index.md)
+- [整宮制與等宮制比較](https://prcrecluse.github.io/fatepal/zh-tw/houses/index.md)
+
 ## Calculation and documentation
 
 - [Seven worked pairs](https://prcrecluse.github.io/fatepal/#examples)

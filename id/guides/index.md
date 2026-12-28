@@ -75,6 +75,14 @@ Perhitungan ini memakai FatePal Chart Lab **1.5.0**. Antarmuka tersedia dalam ba
 
 Kontributor FatePal menyusun perbandingan ini dengan mesin hitung dan aturan penafsiran dari OpenFate. Kode menggunakan [lisensi MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). [Data Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), katalog aturan, dan teks penafsiran yang diadaptasi menggunakan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Saat membagikannya kembali, cantumkan [kredit dan sumber](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), lisensi, serta perubahan yang Anda buat.
 
+## Tiga cara memeriksa perbedaan hasil
+
+- [Cari waktu dari empat pilar BaZi](https://prcrecluse.github.io/fatepal/reverse-bazi/) Pada 15 Juni 1995, pukul 09.00 hingga 10.59 menghasilkan empat pilar yang sama pada 120° BT dan UTC+08.00. Pukul 09.37 hanya salah satu kemungkinan.
+- [Periksa satu istana Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/palaces/) Pada bagan B FPX-018, istana Karier tidak memiliki bintang utama. Wen Chang dengan Hua Ke tetap berada di sana. Tian Ji dan Tian Liang berada di istana seberangnya.
+- [Bandingkan dua sistem rumah](https://prcrecluse.github.io/fatepal/houses/) Dalam contoh Taipei, bujur Venus tetap. Venus berada di rumah ke-3 menurut sistem tanda utuh dan rumah ke-2 menurut sistem rumah sama besar yang dimulai dari asenden.
+
+Ketiga tautan membuka alat berbahasa Inggris dengan data simulasi.
+
 [FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
 
 ## Contoh wilayah lain

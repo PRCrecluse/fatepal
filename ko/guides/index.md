@@ -88,6 +88,14 @@ node fatepal-local.mjs --allow-local-inputs < requests.jsonl
 
 비교 기능과 검증 예시는 FatePal contributors가 만들었습니다. 세 계산 엔진과 중국어 해설의 바탕이 된 규칙은 OpenFate에서 가져왔습니다. 소프트웨어에는 [MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE), [Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt)와 [Birth Time Windows 예시 자료](https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md), 규칙 목록과 각색한 해설에는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)이 적용됩니다. 재배포할 때는 [NOTICE.md](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md)에 따라 원출처와 라이선스, 변경 사항을 밝혀 주세요.
 
+## 시각과 계산 방식에 따라 달라지는 세 가지 결과
+
+- [사주로 시간대 찾기](https://prcrecluse.github.io/fatepal/reverse-bazi/) 동경 120도, UTC+08:00의 표준시로 계산하면 1995년 6월 15일 09:00부터 10:59까지 사주가 乙亥 壬午 丁丑 乙巳로 같습니다. 09:37도 여기에 포함됩니다.
+- [자미두수 궁별 확인](https://prcrecluse.github.io/fatepal/palaces/) FPX-018의 B 명반은 관록궁에 주성이 없어도 문창화과가 있습니다. 대궁인 부부궁의 천기와 천량은 따로 표시됩니다.
+- [하우스 체계 비교](https://prcrecluse.github.io/fatepal/houses/) 타이베이 예시에서 금성의 황경은 그대로입니다. 홀 사인 방식에서는 3하우스에, 상승점을 기준으로 한 이퀄 하우스 방식에서는 2하우스에 놓입니다.
+
+세 도구 모두 가상 자료를 사용하며 링크를 열면 영어 화면이 나옵니다.
+
 [FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
 
 ## 다른 지역의 예시

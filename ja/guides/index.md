@@ -86,6 +86,14 @@ node fatepal-local.mjs --allow-local-inputs < requests.jsonl
 
 比較機能と検証例は FatePal contributors が作成しました。3種類の計算エンジンと中国語の解説の基になった規則は OpenFate によるものです。ソフトウェアは [MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE)、[Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt)・規則集・翻案した解説は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。再配布の際は [NOTICE.md](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md) に従い、出典、ライセンス、変更点を明記してください。
 
+## 時刻や流派の違いを確かめる三つの例
+
+- [四柱から時刻を逆引き](https://prcrecluse.github.io/fatepal/reverse-bazi/)　東経120度、UTC+08:00の標準時で計算すると、1995年6月15日に「乙亥 壬午 丁丑 乙巳」となるのは09:00から10:59まで。09:37もその一つです。
+- [紫微斗数の十二宮](https://prcrecluse.github.io/fatepal/palaces/)　FPX-018のBでは官禄宮に主星がなくても文昌化科が残ります。対宮から借りる天機・天梁とは分けて確認できます。
+- [ハウス方式を比較](https://prcrecluse.github.io/fatepal/houses/)　台北の例では金星の黄経は変わりません。ホールサインでは第3ハウス、アセンダントを起点とするイコールハウスでは第2ハウスです。
+
+各リンクは英語版です。架空のデータを使い、端末上で計算できます。
+
 [FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
 
 ## 各地の例

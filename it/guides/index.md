@@ -74,6 +74,14 @@ I dati dell’esempio di Napoli sono fittizi. Le regole descrivono rapporti tra 
 
 Il confronto e gli esempi sono opera di chi ha contribuito a FatePal. I motori e le regole di lettura originali provengono da OpenFate. Il codice è distribuito con [licenza MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). I dati di [Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), il catalogo delle regole e i testi adattati sono soggetti alla [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se li riutilizzi, conserva le [attribuzioni](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), indica la licenza e segnala le modifiche.
 
+## Tre calcoli da verificare nel browser
+
+- [Risali agli orari compatibili con i quattro pilastri](https://prcrecluse.github.io/fatepal/reverse-bazi/) Il 15 giugno 1995, a 120° di longitudine est e con il fuso UTC+08:00, ogni minuto dalle 09:00 alle 10:59 dà gli stessi quattro pilastri. Le 09:37 sono una delle 120 possibilità.
+- [Esamina un palazzo dello Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/palaces/) Nel tema B di FPX-018, il palazzo della Carriera non ha stelle principali. Wen Chang con Hua Ke si trova comunque in quel palazzo. Tian Ji e Tian Liang sono nel palazzo opposto.
+- [Confronta due sistemi di case](https://prcrecluse.github.io/fatepal/houses/) Nell’esempio di Taipei, la longitudine di Venere resta invariata. Venere si trova in casa 3 con il sistema a segno intero e in casa 2 con le case uguali a partire dall’Ascendente.
+
+I tre strumenti sono in inglese e usano dati simulati.
+
 [FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
 
 ## Altre località

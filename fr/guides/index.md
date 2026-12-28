@@ -75,6 +75,14 @@ Les données utilisées pour Brest sont fictives. Ces essais vérifient des conv
 
 Les contributeurs de FatePal ont conçu la comparaison. Les moteurs et les règles d’interprétation d’origine proviennent d’OpenFate. Le code est sous [licence MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). Les [données de Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), le catalogue des règles et les textes adaptés sont sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). En cas de réutilisation, conservez les [mentions d’origine](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), citez la licence et précisez vos modifications.
 
+## Trois calculs à vérifier dans le navigateur
+
+- [Retrouver les heures compatibles avec les quatre piliers](https://prcrecluse.github.io/fatepal/reverse-bazi/) Le 15 juin 1995, à 120° de longitude est et en heure civile UTC+08:00, toutes les minutes de 9 h à 10 h 59 donnent les mêmes quatre piliers. 9 h 37 est une possibilité parmi 120.
+- [Examiner un palais du Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/palaces/) Dans le thème B de FPX-018, le palais de la Carrière ne contient aucun astre principal. Wen Chang y porte pourtant Hua Ke. Tian Ji et Tian Liang se trouvent dans le palais opposé.
+- [Comparer deux systèmes de maisons](https://prcrecluse.github.io/fatepal/houses/) Dans le cas de Taipei, la longitude de Vénus reste identique. Elle se trouve en maison 3 avec les signes entiers et en maison 2 avec les maisons égales à partir de l’Ascendant.
+
+Ces trois liens ouvrent des outils en anglais. Les exemples utilisent des données fictives.
+
 [FatePal.ai · Developer examples](https://fatepal.ai/en/developers/examples)
 
 ## Autres villes
