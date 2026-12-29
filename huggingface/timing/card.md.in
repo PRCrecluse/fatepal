@@ -1,0 +1,127 @@
+---
+pretty_name: FatePal Timing
+language:
+- en
+- zh
+license: cc-by-4.0
+size_categories:
+- 10K<n<100K
+tags:
+- synthetic
+- regression-testing
+- civil-time
+- four-pillars
+- zi-wei-dou-shu
+- western-astrology
+- explainability
+- parquet
+configs:
+- config_name: endpoints
+  default: true
+  data_files:
+  - split: test
+    path: endpoints.parquet
+- config_name: birth_seconds
+  data_files:
+  - split: test
+    path: birth_seconds.parquet
+- config_name: ziwei_layers
+  data_files:
+  - split: test
+    path: ziwei_layers.parquet
+- config_name: transit_aspects
+  data_files:
+  - split: test
+    path: transit_aspects.parquet
+---
+
+# FatePal Timing 1.0.0
+
+[简体中文](#简体中文) · [繁體中文](#繁體中文) · [Fields and joins](FIELDS.md) · [Source record](provenance.json) · [Credits](attribution.txt)
+
+On `FPX-103-A`, looking up 2025 in the BaZi decade table gives row 2, 乙酉. At noon on 9 August the active row is still **1, 甲申**. The ten-year anniversary falls on 5 September at 16:22. This is one of ten endpoints where looking up the year and checking the actual boundary give different answers.
+
+The dataset tests time handling and source references in three open-source chart calculations. It expands **168 synthetic Chart Pairs into 336 endpoints**. The two sides keep their published birth inputs. No personal records, forecasts or reader interpretations are included.
+
+@@SOURCE@@
+
+## Pick a table
+
+Every configuration has one `test` split. The counts below are records at different levels of detail. Joining them on the endpoint alone without filtering would multiply rows.
+
+| Configuration | Rows | One row represents |
+| --- | ---: | --- |
+| `endpoints` | 336 | A published side, its birth settings, the cycle at the target, natal palaces and unrounded Western coordinates |
+| `birth_seconds` | 20,160 | One candidate birth second within the published minute, with a timing receipt or a reason it is unavailable |
+| `ziwei_layers` | 6,720 | One of four transformations in one of five Zi Wei layers, with pointers to the natal star, its original mark and the stem table |
+| `transit_aspects` | 40,320 | One transiting body against one fixed natal point, including pairs outside the 6° orb |
+
+Use `endpoint_id` such as `FPX-002-A`, or equivalently `pair_id` and `side`. Each endpoint has 60 second rows, 20 Zi Wei rows and 120 Western rows. Side A maps to `a` and `left` in Chart Pairs, B to `b` and `right`. To connect with FatePal Chart Studies, look for the endpoint ID in its `aliases` lists.
+
+## One target with three meanings
+
+The fixed label **2025-08-09 12:00:00 UTC+08:00** comes after every source birth. It also falls on day 16 of leap lunar month 6. The split-half convention advances the effective month to 7 for palace placement. This tests a calendar boundary with one reproducible target.
+
+- **BaZi** compares a nominal civil label with the first onset and its ten-year anniversaries. The annual boundary uses Li Chun at the target offset. At second 00, 300 endpoints have an active cycle, 32 have yet to reach the first onset and 4 lack a valid timing receipt.
+- **Zi Wei** uses the supplied date. The five layers are natal, decade, age, year and month. Twenty-six endpoints use the childhood rule in the decade layer. On `FPX-002-A`, Wu Qu (武曲) carries Quan (權) at birth and Ke (科) in the month. Both pointers lead to the same natal star.
+- **Western** uses one instant, 04:00 UTC. The nearest major aspect lies within 6° for 10,042 pairs. Of these, 5,062 are applying and 4,980 separating. The other 30,278 keep a null phase. On `FPX-001-A`, retrograde Saturn is 0.126027° from a sextile with natal Pluto and is closing in. Geometry uses unrounded values.
+
+## A minute can contain 60 different onsets
+
+Only `birth_seconds` expands the recorded minutes. The other tables use the published minute at second 00. In these fixtures the pillars stay constant within every minute. For 332 endpoints the 60 candidates give 60 distinct nominal onsets. On `FPX-002-A`, the birth second advances from 10 to 11 and the calculated first onset moves back from 20:08:10 to 19:08:11 on 15 September 2001. The engine counts one symbolic hour per complete 30 seconds to the selected solar term.
+
+Both sides of `FPX-049` and `FPX-053` retain all 240 unavailable seconds. The engine reports `PILLAR_TERM_BOUNDARY_MISMATCH`. The UTC instant and four pillars remain usable even when the onset is unavailable. No earlier timing method fills these nulls.
+
+Forty-eight endpoints have a recorded IANA zone. The supplied offset selects one of two occurrences. The other 288 have only their recorded offset. No zone is inferred from coordinates. The pinned apparent-solar conversion uses the start of a minute for its pillar clock. The actual civil second still enters the onset interval.
+
+## Run a check offline
+
+From a local copy of this dataset, the verifier needs only the Python standard library. It checks all JSONL records before printing one example.
+
+```sh
+python3 verify.py --endpoint FPX-002-A
+python3 verify.py --parquet
+```
+
+The second command also compares every Parquet value with its JSONL mirror and requires PyArrow. To inspect any configuration with the Datasets library, run this example from that same local directory. @@LOCATION@@
+
+```python
+from pathlib import Path
+from datasets import load_dataset
+
+table = load_dataset(str(Path.cwd()), "birth_seconds", split="test")
+print([(r["second"], r["onset"]) for r in table
+       if r["endpoint_id"] == "FPX-002-A" and r["second"] in (10, 11)])
+```
+
+## Limits
+
+The sample balances seven deliberate input changes, with 24 pairs per topic. The 336 endpoints share 232 distinct birth instants and 288 distinct combinations of instant and location. Keep paired and duplicate observations together when evaluating a model. A single transit instant cannot estimate event frequency. Never use these generated seconds to infer a person's birth time.
+
+The verifier reconstructs intervals, calendar offsets, layer positions, references and angular geometry from the recorded evidence. It relies on the pinned calendars and ephemeris. These tests provide no evidence of predictive accuracy.
+
+## 简体中文
+
+这四张表来自 168 对合成输入，共 336 个端点。统一查询 2025 年 8 月 9 日 12:00:00（UTC+8）。八字按民用时间标签核对起运，紫微用当天日期，西占用 04:00 UTC 的行星位置。按 `endpoint_id` 连接各表，先选秒数、时间层或行星组合，再合并。
+
+- `birth_seconds` 共 20,160 行。`FPX-002-A` 从出生第 10 秒到第 11 秒，起运从 2001 年 9 月 15 日 20:08:10 回到 19:08:11。每满 30 个实秒折算一个小时。`FPX-049` 与 `FPX-053` 两边共 240 行保留失败原因，未替换成旧算法结果。
+- `endpoints` 按原始分钟的第 00 秒计算。300 例已起运，32 例尚未起运，4 例缺少有效起运依据。10 例按年查表会与实际边界不符。`FPX-103-A` 查年表是乙酉，9 月 5 日 16:22 前仍在甲申。
+- `ziwei_layers` 共 6,720 行。本命、大限、小限、流年、流月各有四条四化记录，26 例的大限层采用童限。查询日是闰六月十六，排流月宫位用第 7 月。`FPX-002-A` 武曲本命化权、流月化科，原星位置可沿指针核对。
+- `transit_aspects` 共 40,320 行。10,042 行在 6° 容许度内，5,062 行趋近、4,980 行远离，另 30,278 行的相位阶段留空。`FPX-001-A` 行运土星逆行，正趋近与本命冥王星的六分相，偏差约 0.126027°。
+
+只有 48 个端点记录了时区，其余 288 个沿用原始偏移。数据只用于复算，不能据此反推真实出生时间或评估预测准确性。下载后可用 `python3 verify.py --endpoint FPX-002-A` 离线核验。
+
+## 繁體中文
+
+這四張表取自 168 對合成輸入，共 336 個端點。統一查詢 2025 年 8 月 9 日 12:00:00（UTC+8）。八字以民用時間標示核對起運，紫微採用當天日期，西洋占星使用 04:00 UTC 的行星位置。以 `endpoint_id` 串接各表，先選定秒數、時間層或行星組合再合併。
+
+- `birth_seconds` 共 20,160 筆。`FPX-002-A` 的出生秒數從 10 增至 11，起運從 2001 年 9 月 15 日 20:08:10 提前到 19:08:11。每滿 30 個實秒折算一小時。`FPX-049` 和 `FPX-053` 兩側共 240 筆保留失敗原因，未以舊演算法的結果補值。
+- `endpoints` 按原始分鐘的第 00 秒計算。300 例已起運，32 例尚未起運，4 例缺少有效起運依據。10 例依年份查表會與實際分界不符。`FPX-103-A` 查年表是乙酉，9 月 5 日 16:22 前仍在甲申。
+- `ziwei_layers` 共 6,720 筆。本命、大限、小限、流年、流月各有四筆四化紀錄，26 例的大限層採用童限。查詢日是閏六月十六，安流月命宮時用第 7 月。`FPX-002-A` 武曲本命化權、流月化科，可沿欄位路徑核對同一顆星。
+- `transit_aspects` 共 40,320 筆。其中 10,042 筆在 6° 容許度內，5,062 筆趨近、4,980 筆遠離，另 30,278 筆的相位階段留空。`FPX-001-A` 行運土星逆行，正趨近與本命冥王星的六分相，偏差約 0.126027°。
+
+只有 48 個端點附有時區，其餘 288 個沿用原始時差。這批資料僅供重算，無法據此推斷真實出生時間或衡量預測準確度。下載後可執行 `python3 verify.py --endpoint FPX-002-A` 離線核對。
+
+## Attribution
+
+Synthetic data, adaptations and original explanations © FatePal contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit OpenFate Engineering, OpenFate, SylarLong and iztro contributors, 6tail and Donald Cross. The verifier uses the [MIT license](LICENSE). Preserve [the full source notices](attribution.txt) and describe changes when redistributing.

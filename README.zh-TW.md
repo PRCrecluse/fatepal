@@ -22,6 +22,10 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [查詢十神、藏干與納音](https://prcrecluse.github.io/fatepal/zh-tw/pillars/) · [35 個紫微斗數範例](experiments/ziwei/README.md)
 
+[**依問題查資料集**](https://prcrecluse.github.io/fatepal/zh-tw/datasets/) · [查詢起運、流月和行運的原始紀錄](https://prcrecluse.github.io/fatepal/zh-tw/timing-data/) · [執行雙語筆記本](notebooks/timing/README.md)
+
+晚一秒出生，為什麼起運時間反而提早將近一小時？[比對 FPX-002-A 的第 10 秒和第 11 秒](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#birth_seconds)，再用 Hugging Face Datasets 核對原始紀錄。指南收錄六份資料集的 14 張測試表，每張都附上可執行的 Python 範例。
+
 ## 怎麼反查四柱、查紫微單宮和比較宮位制？
 
 - [八字四柱反查](https://prcrecluse.github.io/fatepal/zh-tw/reverse-bazi/)　在東經 120°、UTC+08:00 的設定下，採用鐘錶時間排盤，1995 年 6 月 15 日共有 120 個整分符合「乙亥 壬午 丁丑 乙巳」。09:00 和 09:37 都符合，無法只憑四柱推定出生的確切分鐘。

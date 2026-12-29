@@ -1,0 +1,86 @@
+{
+  "pairs": [
+    "Was ändert sich, wenn der Tag um 23:00 Uhr beginnt?",
+    "Ein Paar von Horoskopen mit einer gezielt veränderten Einstellung.",
+    "Bei FPX-001 bleibt die Geburtszeit bei 23:55 Uhr. Durch den anderen Tagesbeginn ändern sich die Tagessäule und das für Zi Wei verwendete Kalenderdatum.",
+    "Vergleichen Sie beide Seiten des Paars, bevor Sie einen Unterschied auf die Uhrzeit zurückführen."
+  ],
+  "checks": [
+    "Akzeptiert die Eingabeprüfung auch drei Säulen?",
+    "Eine Texteingabe und das Ergebnis ihrer Prüfung.",
+    "FP-013 enthält drei Säulen. Die Eingabe scheitert bereits an der Formatprüfung. Monat und Stunde werden daher nicht mehr geprüft.",
+    "Unterscheiden Sie zwischen einer ausgelassenen und einer fehlgeschlagenen Prüfung."
+  ],
+  "windows": [
+    "Wie viele Zeitpunkte kann ein Zeitfenster umfassen?",
+    "Ein Zeitfenster in Ortszeit mit Berechnungseinstellungen und Ergebnisübersicht.",
+    "FPW-003 umfasst in New York 21 verschiedene Minutenangaben auf der Uhr. Weil die Stunde zweimal vorkommt, ergeben sich 42 Beobachtungen.",
+    "Zählen Sie die lokalen Minutenangaben und die UTC-Zeitpunkte getrennt."
+  ],
+  "observations": [
+    "In New York ist es zweimal 01:30 Uhr. Welcher Zeitpunkt ist gemeint?",
+    "Ein konkretes Vorkommen einer lokalen Minute mit bekanntem UTC-Versatz.",
+    "Bei FPW-003 entspricht 01:30 Uhr beim ersten Mal 05:30 UTC und beim zweiten Mal 06:30 UTC.",
+    "Behalten Sie beim Gruppieren nach Ortszeit den UTC-Versatz und die laufende Nummer des Vorkommens bei."
+  ],
+  "inputs": [
+    "Warum fehlt der genaue Beginn des ersten Glückszyklus?",
+    "Eine Seite eines Horoskoppaars mit beiden Zeitangaben.",
+    "Bei FPX-049 ergibt die für das Horoskop verwendete Uhrzeit die Monatssäule 戊戌. Der tatsächliche Zeitpunkt liegt nach dem Wechsel des Sonnenabschnitts und ergibt 己亥. Das Programm gibt deshalb keinen Zyklusbeginn aus.",
+    "Prüfen Sie bei einer fehlenden Zeitangabe zuerst den Grund im Feld onset_reason."
+  ],
+  "rules": [
+    "Wie oft bleibt die Zuordnung zum Muster „Direct Officer“ offen?",
+    "Eine Regel für ein Muster und die Häufigkeit der Ergebnisse über alle eingegebenen Horoskope hinweg.",
+    "Bei der BaZi-Regel für 正官格 sind 12 Ergebnisse positiv, 320 negativ und 4 ungeklärt.",
+    "Die Zahlen gelten für die ausgewählten Testfälle. Sie erlauben keine Schätzung, wie häufig das Muster allgemein vorkommt."
+  ],
+  "evaluations": [
+    "Ändert sich das Regelergebnis bei einer anderen Tagesgrenze?",
+    "Die Auswertung einer Regel für eine Seite eines Paars.",
+    "Bei FPX-001 erfüllt A die Bedingungen für 傷官格. B liegt außerhalb dieser Bedingungen.",
+    "Der Wechsel ist auf beiden Seiten vermerkt. Zählen Sie die Kombination aus Paar und Regel nur einmal."
+  ],
+  "pillar_reverse": [
+    "Wie ergeben zwei Suchen in einem Zeitfenster von 21 Minuten zusammen 41 Treffer?",
+    "Eine Rückwärtssuche mit vorgegebenem Ziel und Zeitfenster.",
+    "Für FPW-004.1 gibt es 20 passende Minutenangaben auf der Uhr, für FPW-004.2 sind es 21. Gemeinsam decken sie 42 UTC-Zeitpunkte ab.",
+    "Dieselbe Ortszeit kann auf beide Suchziele passen. Die Summe der Treffer zählt solche Minuten doppelt."
+  ],
+  "ziwei_borrowing": [
+    "Kann ein Palast ohne Hauptsterne eine Wandlung aufweisen?",
+    "Ein Palast und die Grundlage seiner Deutung.",
+    "Bei FPX-002-B und FPX-020-B entleiht der Partnerschaftspalast seine Hauptsterne jeweils dem gegenüberliegenden Palast. Nur im zweiten Fall gibt es eine Wandlung im Partnerschaftspalast selbst.",
+    "Unterscheiden Sie den untersuchten Palast von dem Palast, aus dem die Sterne entliehen werden."
+  ],
+  "house_placements": [
+    "Warum steht Saturn in einem System in Haus 7 und im anderen in Haus 6?",
+    "Ein Himmelskörper in einem Horoskop, berechnet mit zwei Häusersystemen.",
+    "Bei FPX-051-A steht Saturn im Ganzzeichensystem in Haus 7. Bei äqualen Häusern steht er in Haus 6, knapp vor der nächsten Häuserspitze.",
+    "Prüfen Sie anhand der ungerundeten ekliptikalen Länge, ob der Himmelskörper die Häuserspitze bereits überschritten hat."
+  ],
+  "endpoints": [
+    "Kann die Jahresangabe zum falschen Zehnjahreszyklus führen?",
+    "Ein Geburtseintrag, ausgewertet zum gemeinsamen Bezugszeitpunkt.",
+    "Bei FPX-103-A verweist die Jahrestabelle auf Zyklus 2. Nach dem genauen Wechselzeitpunkt gerechnet gilt am Stichtag noch Zyklus 1.",
+    "Aus dem Anfangsjahr allein gehen Monat, Tag und Uhrzeit des Wechsels nicht hervor."
+  ],
+  "birth_seconds": [
+    "Kann eine Sekunde den rechnerischen Zyklusbeginn um fast eine Stunde vorverlegen?",
+    "Ein möglicher Sekundenwert innerhalb der dokumentierten Geburtsminute.",
+    "Ändert man bei FPX-002-A die Geburtssekunde von 10 auf 11, verschiebt sich der Beginn am selben Tag von 20:08:10 auf 19:08:11 Uhr.",
+    "Bei der Umrechnung entfällt ein Rest von weniger als 30 Sekunden. Zugleich rückt die angegebene Geburtszeit um eine Sekunde vor."
+  ],
+  "ziwei_layers": [
+    "Trägt derselbe Stern auf jeder Zeitebene dieselbe Wandlung?",
+    "Eine Wandlung auf einer Zeitebene des Zi Wei.",
+    "Bei FPX-002-A trägt 武曲 im Geburtshoroskop die Wandlung 權 und auf der Monatsebene die Wandlung 科.",
+    "Halten Sie beim Vergleichen der Palastnamen sowohl den Stern als auch seine Zeitebene fest."
+  ],
+  "transit_aspects": [
+    "Liegt Venus noch innerhalb der Grenze von 6°?",
+    "Ein Himmelskörper im Transit und ein fester Bezugspunkt im Geburtshoroskop.",
+    "Beim Aspekt zwischen der Venus im Transit und Saturn im Geburtshoroskop liegt FPX-082-B knapp innerhalb der Grenze und FPX-034-A knapp außerhalb. Gerundet ergeben beide Abweichungen 6,000°.",
+    "Vergleichen Sie die ungerundete Abweichung mit dem Grenzwert, bevor Sie die Anzeige formatieren. Der Grenzwert selbst zählt noch mit."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "pairs": [
+    "What changes when the day begins at 23:00?",
+    "One pair of charts with a controlled change.",
+    "FPX-001 keeps the birth time at 23:55. Switching the day boundary changes the day pillar and the calendar date used for Zi Wei.",
+    "Compare both sides of the pair before attributing a difference to the clock."
+  ],
+  "checks": [
+    "Will the chart reader accept three pillars?",
+    "One text input and its validation result.",
+    "FP-013 contains three pillars. It fails the format check before month or hour checks can run.",
+    "A skipped check is different from a failed check."
+  ],
+  "windows": [
+    "How many instants can one time window contain?",
+    "One local time interval with its calculation settings and summary.",
+    "FPW-003 covers 21 local minute labels in New York. The repeated hour gives 42 observations.",
+    "Count the minute labels separately from the UTC instants."
+  ],
+  "observations": [
+    "Which New York 01:30 does this record mean?",
+    "One occurrence of a local minute with a known offset.",
+    "In FPW-003, the first 01:30 maps to 05:30 UTC and the second to 06:30 UTC.",
+    "Keep the offset and occurrence number when you group records by local time."
+  ],
+  "inputs": [
+    "Why does a chart have no usable onset time?",
+    "One side of a chart pair with the two clock readings.",
+    "In FPX-049 the chart clock yields 戊戌 for the month. The instant falls after the solar term and gives 己亥. The engine withholds the onset.",
+    "Check the reason field before treating a missing time as an empty result."
+  ],
+  "rules": [
+    "How often is the Direct Officer pattern unresolved?",
+    "One pattern rule with counts over all input charts.",
+    "The BaZi rule for 正官格 has 12 positive, 320 negative and 4 unresolved results.",
+    "These counts describe a selected test collection. They do not estimate prevalence."
+  ],
+  "evaluations": [
+    "Did the rule change when the day boundary moved?",
+    "One rule evaluated on one side of a pair.",
+    "On FPX-001 the 傷官格 rule matches A and falls outside the conditions on B.",
+    "A change appears on both sides. Count the pair and the rule once."
+  ],
+  "pillar_reverse": [
+    "Why do two searches give 41 matches in a 21-minute window?",
+    "One reverse search with a specified target and time window.",
+    "FPW-004.1 and FPW-004.2 match 20 and 21 clock labels respectively. Together they cover 42 UTC instants.",
+    "One local label can match both targets. Adding the two counts does not give the number of unique minutes."
+  ],
+  "ziwei_borrowing": [
+    "Can a palace without major stars still have a transformation?",
+    "One palace and the source of its reading.",
+    "The Partnership palaces of FPX-002-B and FPX-020-B both borrow major stars. Only the second has a local transformation.",
+    "Keep the original palace separate from the palace supplying the borrowed stars."
+  ],
+  "house_placements": [
+    "Why is Saturn in house 7 in one system and house 6 in the other?",
+    "One body in one chart under two house systems.",
+    "In FPX-051-A, whole-sign houses put Saturn in house 7. Equal houses put it in house 6, just before the next cusp.",
+    "Use the unrounded longitude when testing whether a body has crossed a cusp."
+  ],
+  "endpoints": [
+    "Can a year label select the wrong ten-year cycle?",
+    "One birth record checked at the shared target date.",
+    "For FPX-103-A the year table points to cycle 2. On the target date the precise boundary still places it in cycle 1.",
+    "A start year does not specify the month, day and time of a transition."
+  ],
+  "birth_seconds": [
+    "Can one second move the nominal onset back almost an hour?",
+    "One candidate second within a recorded birth minute.",
+    "For FPX-002-A, changing the birth second from 10 to 11 moves the onset from 20:08:10 to 19:08:11 on the same date.",
+    "The conversion drops any remainder below 30 seconds. The recorded birth clock also moves by one second."
+  ],
+  "ziwei_layers": [
+    "Does the same star carry the same transformation in every layer?",
+    "One transformation in one Zi Wei time layer.",
+    "In FPX-002-A, 武曲 carries 權 on the natal chart and 科 in the monthly layer.",
+    "Keep both the star and its layer when comparing palace names."
+  ],
+  "transit_aspects": [
+    "Which side of the 6° limit is Venus on?",
+    "One transiting body paired with a fixed natal point.",
+    "For Venus and natal Saturn, FPX-082-B is just inside the limit and FPX-034-A is just outside. Both deviations round to 6.000°.",
+    "Test the full deviation against the inclusive limit before formatting it for display."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "pairs": [
+    "Nếu tính ngày mới từ 23:00 thì lá số thay đổi thế nào?",
+    "Một cặp lá số chỉ khác nhau ở một thiết lập.",
+    "Trong FPX-001, giờ sinh được giữ ở 23:55. Khi đổi mốc sang ngày mới, cả trụ ngày và ngày dùng để an sao Tử Vi đều thay đổi.",
+    "Hãy đối chiếu cả hai lá số và các thiết lập trước khi kết luận khác biệt là do cách tính giờ."
+  ],
+  "checks": [
+    "Nếu chỉ nhập ba trụ thì chương trình có chấp nhận không?",
+    "Một chuỗi ký tự đầu vào và kết quả kiểm tra.",
+    "FP-013 chỉ có ba trụ. Chuỗi nhập vào sai định dạng nên chương trình dừng trước bước kiểm tra trụ tháng và trụ giờ.",
+    "Phân biệt bước bị bỏ qua với bước đã chạy và phát hiện lỗi."
+  ],
+  "windows": [
+    "Nếu ghi theo từng phút, một khoảng giờ có bao nhiêu lượt quan sát?",
+    "Một khoảng giờ địa phương kèm thiết lập tính toán và kết quả tổng hợp.",
+    "FPW-003 có 21 mốc phút theo giờ New York. Khi đồng hồ được chỉnh lùi, mỗi mốc xuất hiện hai lần nên có 42 dòng quan sát.",
+    "Đếm riêng số mốc phút trên đồng hồ địa phương và số thời điểm phân biệt theo UTC."
+  ],
+  "observations": [
+    "Ở New York, đồng hồ chỉ 01:30 hai lần. Dòng này ghi lần nào?",
+    "Một lần xuất hiện của một mốc phút địa phương, kèm độ lệch so với UTC.",
+    "Trong FPW-003, lần đầu đồng hồ chỉ 01:30 ứng với 05:30 UTC, lần sau ứng với 06:30 UTC.",
+    "Khi nhóm theo giờ địa phương, hãy giữ cả độ lệch so với UTC và số thứ tự lần xuất hiện."
+  ],
+  "inputs": [
+    "Vì sao đã lập được lá số mà vẫn thiếu thời điểm khởi vận?",
+    "Dữ liệu đầu vào của một lá số trong cặp, kèm hai mốc giờ dùng để tính.",
+    "Trong FPX-049, giờ lập lá số cho trụ tháng Mậu Tuất (戊戌). Thời điểm sinh đã qua mốc giao tiết nên cho Kỷ Hợi (己亥). Chương trình không trả về thời điểm khởi vận.",
+    "Khi thiếu thời điểm khởi vận, hãy đọc lý do trong trường onset_reason trước khi kết luận là không có kết quả."
+  ],
+  "rules": [
+    "Có bao nhiêu lá số chưa thể kết luận về cách Chính Quan?",
+    "Một quy tắc xét cách cục, kèm số liệu tổng hợp trên toàn bộ lá số đầu vào.",
+    "Theo quy tắc xét cách Chính Quan (正官格) trong Bát tự, có 12 lá số đạt điều kiện, 320 lá số không đạt và 4 lá số chưa thể kết luận.",
+    "Đây là số liệu của các trường hợp được chọn để kiểm thử. Không thể dùng chúng để ước tính mức độ phổ biến của cách cục này."
+  ],
+  "evaluations": [
+    "Đổi mốc sang ngày mới có làm thay đổi kết quả xét cách cục không?",
+    "Kết quả áp dụng một quy tắc cho một lá số trong cặp.",
+    "Trong FPX-001, lá số A thỏa điều kiện của cách Thương Quan (傷官格), còn lá số B nằm ngoài các điều kiện đó.",
+    "Cùng một thay đổi được ghi ở cả hai phía. Với mỗi cặp lá số và mỗi quy tắc, chỉ đếm thay đổi đó một lần."
+  ],
+  "pillar_reverse": [
+    "Vì sao hai lượt tra ngược trong 21 phút lại có tổng cộng 41 kết quả khớp?",
+    "Một lượt tra ngược với tứ trụ cần tìm và khoảng giờ đã chọn.",
+    "FPW-004.1 khớp với 20 mốc phút địa phương, còn FPW-004.2 khớp với 21 mốc. Hai lượt tra bao quát 42 thời điểm theo UTC.",
+    "Một mốc phút địa phương có thể khớp với cả hai tứ trụ. Cộng hai số đếm sẽ tính trùng một số mốc phút."
+  ],
+  "ziwei_borrowing": [
+    "Cung vô chính diệu có thể có sao hóa ngay tại cung đó không?",
+    "Một cung và nguồn sao dùng để luận cung đó.",
+    "Cung Phu Thê của FPX-002-B và FPX-020-B đều mượn chính tinh từ cung đối diện. Chỉ lá số thứ hai có sao hóa ngay tại cung Phu Thê.",
+    "Khi đối chiếu, hãy tách rõ cung đang xét và cung đối diện cho mượn chính tinh."
+  ],
+  "house_placements": [
+    "Đổi hệ nhà, vì sao vị trí của sao Thổ chuyển từ nhà 7 sang nhà 6?",
+    "Vị trí của một thiên thể trên cùng lá số theo hai hệ nhà.",
+    "Trong FPX-051-A, sao Thổ ở nhà 7 theo hệ toàn cung. Theo hệ nhà chia đều, sao Thổ ở nhà 6, ngay trước đỉnh nhà kế tiếp.",
+    "Dùng kinh độ hoàng đạo chưa làm tròn để kiểm tra thiên thể đã vượt qua đỉnh nhà hay chưa."
+  ],
+  "endpoints": [
+    "Chỉ nhìn vào năm có thể chọn nhầm đại vận không?",
+    "Kết quả đối chiếu ngày giờ sinh của một trường hợp với mốc thời gian chung.",
+    "Với FPX-103-A, bảng tra theo năm cho đại vận thứ 2. Nếu xét đúng thời điểm giao vận thì tại mốc đối chiếu, lá số vẫn ở đại vận thứ 1.",
+    "Năm bắt đầu chưa cho biết tháng, ngày và giờ giao vận."
+  ],
+  "birth_seconds": [
+    "Vì sao sinh muộn một giây mà giờ khởi vận lại sớm gần một giờ?",
+    "Kết quả ứng với một giây cụ thể trong phút sinh đã ghi.",
+    "Với FPX-002-A, khi đổi phần giây của giờ sinh từ 10 sang 11, thời điểm khởi vận chuyển từ 20:08:10 về 19:08:11 cùng ngày.",
+    "Phép quy đổi bỏ phần dư dưới 30 giây. Bản thân giờ sinh dùng làm mốc tính cũng tiến thêm một giây."
+  ],
+  "ziwei_layers": [
+    "Từ lá số gốc sang lưu nguyệt, cùng một sao có thể hóa khác đi không?",
+    "Một lần hóa của một sao ở tầng đang xét trên lá số Tử Vi.",
+    "Trong FPX-002-A, Vũ Khúc (武曲) hóa Quyền (權) trên lá số gốc và hóa Khoa (科) ở tầng lưu nguyệt.",
+    "Khi so sánh tên cung, hãy ghi cả tên sao và tầng đang xét."
+  ],
+  "transit_aspects": [
+    "Góc chiếu của sao Kim có nằm trong giới hạn sai lệch 6° không?",
+    "Một thiên thể quá cảnh ghép với một điểm cố định trên lá số gốc.",
+    "Với sao Kim quá cảnh và sao Thổ trên lá số gốc, độ lệch ở FPX-082-B vừa dưới ngưỡng, còn ở FPX-034-A vừa trên ngưỡng. Làm tròn thì cả hai đều hiện 6,000°.",
+    "Hãy so sánh độ lệch chưa làm tròn với giới hạn trước khi định dạng để hiển thị. Giá trị đúng bằng giới hạn vẫn được tính."
+  ]
+}

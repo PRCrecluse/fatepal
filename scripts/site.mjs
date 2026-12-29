@@ -8,6 +8,8 @@ import { buildLuckSite } from './luck-site.mjs'
 import { buildSecondSite } from './second-site.mjs'
 import { buildZiweiTimingSite } from './ziwei-timing-site.mjs'
 import { buildTransitSite } from './transit-site.mjs'
+import { buildTimingDataSite } from './timing-data-site.mjs'
+import { buildDatasetSite, datasetNavigation, datasetReferences } from './dataset-site.mjs'
 import { buildDateStudySite } from './date-study-site.mjs'
 import { buildHouseLab } from './house-lab.mjs'
 import { buildLocalSite } from './local-site.mjs'
@@ -37,7 +39,7 @@ const description =
   'Try 168 synthetic chart pairs in your browser. Compare the BaZi day pillar at 23:00, apparent solar time, repeated UTC offsets and the rising sign.'
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
-const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root), ...await buildReportSite(out, root), ...await buildLuckSite(out, root), ...await buildSecondSite(out, root), ...await buildZiweiTimingSite(out, root), ...await buildTransitSite(out, root), ...await buildDateStudySite(out, root)]
+const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root), ...await buildReportSite(out, root), ...await buildLuckSite(out, root), ...await buildSecondSite(out, root), ...await buildZiweiTimingSite(out, root), ...await buildTransitSite(out, root), ...await buildDateStudySite(out, root), ...buildDatasetSite(out, root), ...await buildTimingDataSite(out, root)]
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -181,6 +183,16 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="pillar-experiment">Can a Ten God change while the hour pillar stays fixed?</h2>
 <p>Yes. In FPX-001, the hour pillar stays 甲子. With a midnight boundary the day stem is 癸 and the hour stem 甲 is Hurting Officer. With a 23:00 boundary the day stem is 甲 and the same hour stem reads Friend (Peer). Try <a href="pillars/#FPB-GUI-01">Gui with Jia Zi</a> and <a href="pillars/#FPB-JIA-01">Jia with Jia Zi</a>.</p>
 <p><a href="pillars/">BaZi Ten Gods and hidden stems</a> · <a href="zh-cn/pillars/" lang="zh-CN">十神、藏干与十二长生查询</a> · <a href="zh-tw/pillars/" lang="zh-TW">十神、藏干與十二長生查詢</a> · <a href="${project}/blob/main/experiments/ziwei/README.md">35 Zi Wei comparisons</a></p>
+<h2 id="datasets">Which table explains a chart difference?</h2>
+<p>Start with the row that changes. The six FatePal datasets contain 14 test tables and 123,938 rows, including repeated charts. Each guide gives the original values, file, row number, license and a local Python example.</p>
+<nav aria-label="Dataset guides by language" class="dataset-languages">${datasetNavigation()}</nav>
+<p>At 20:08:10 and 19:08:11 the displayed onset times are almost an hour apart. In FPX-002-A the birth times differ by one second. Inspect the remainder in the original table.</p>
+<nav aria-label="Timing data explorer" class="timing-nav">
+<div lang="en"><a href="timing-data/">Explore 67,536 timing records</a> · <a href="timing-data/#FPX-002-A/seconds/11">See the eleventh second</a> · <a href="datasets/#birth_seconds">Reproduce both rows in Python</a></div>
+<div lang="zh-CN"><a href="zh-cn/timing-data/">查询 67,536 条起运、流月和行运记录</a> · <a href="zh-cn/timing-data/#FPX-002-A/seconds/11">查看第 11 秒</a> · <a href="zh-cn/datasets/#birth_seconds">用 Python 核对两行原始记录</a></div>
+<div lang="zh-TW"><a href="zh-tw/timing-data/">查詢 67,536 筆起運、流月與行運資料</a> · <a href="zh-tw/timing-data/#FPX-002-A/seconds/11">查看第 11 秒</a> · <a href="zh-tw/datasets/#birth_seconds">用 Python 核對兩筆原始紀錄</a></div>
+</nav>
+<p><a href="${project}/blob/timing-data-v1.0.0/notebooks/timing/FatePal-Timing.ipynb">Timing notebook with outputs</a> · <a href="${project}/releases/download/timing-data-v1.0.0/FatePal-Timing.zip">JSONL, Parquet and field guide</a></p>
 <h2 id="dataset">FatePal Chart Pairs</h2>
 <p>Version ${version}, released 28 December 2026. All 168 pairs are synthetic. Each includes two inputs, two 18-field summaries and their differences. The fixtures test software conventions. They do not establish the validity or frequency of astrological predictions.</p>
 <p><a href="data/">Explore the results and filter by field</a> · <a href="zh-cn/data/" lang="zh-CN">逐项筛选三盘数据</a> · <a href="zh-tw/data/" lang="zh-TW">逐欄篩選三盤資料</a></p>
@@ -200,6 +212,11 @@ const top = `<title>${title}</title>
 .reports-entry a{color:#175748;display:none;text-decoration:underline;text-underline-offset:4px}
 html[lang="en"] .reports-entry a[lang="en"],html[lang="zh-CN"] .reports-entry a[lang="zh-CN"],html[lang="zh-TW"] .reports-entry a[lang="zh-TW"]{display:inline-block}
 @media print{.reports-entry{display:none}}
+.reference .dataset-languages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));width:100%;align-items:stretch;line-height:1.4;gap:8px;margin:18px 0}
+.reference .dataset-languages a{display:flex;align-items:center;min-width:0;white-space:normal;overflow-wrap:anywhere;border:1px solid #cdd9cb;border-radius:9px;background:#fffdf8;padding:10px 13px;min-height:44px;color:#154f41;text-underline-offset:3px}
+.reference .dataset-languages a:hover,.reference .dataset-languages a:focus-visible{background:#e8f0e5}
+.reference nav[aria-label="Timing data explorer"]{grid-template-columns:minmax(0,1fr)}
+.reference nav[aria-label="Timing data explorer"] a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .timing-nav{display:grid;gap:11px;text-wrap:pretty}
 .timing-nav>div{min-width:0;overflow-wrap:anywhere}
 .timing-nav a{display:inline-block;padding:3px 0}
@@ -366,6 +383,20 @@ save(
 ## Local time examples with runnable code and JSON
 
 ${guideLinks(root,'md')}
+
+## Synthetic test data by question
+
+Six datasets share charts across 14 tables. The sum of 123,938 rows includes repeated chart IDs. Use the specified release, case, configuration and settings. Do not infer predictive accuracy or population frequencies from this collection.
+
+${datasetReferences(root)}
+
+- [Timing data explorer](${root}timing-data/index.md) — first onset, birth seconds, Zi Wei layers and transit angles for 336 chart inputs.
+- [起运、出生秒、流月与行运数据](${root}zh-cn/timing-data/index.md)
+- [起運、出生秒、流月與行運資料](${root}zh-tw/timing-data/index.md)
+- [Shared table catalog with row keys and example values](${project}/blob/timing-data-v1.0.0/web/datasets/catalog.json)
+- [Timing fields, keys and units](${project}/blob/timing-data-v1.0.0/huggingface/timing/FIELDS.md)
+- [Executed notebook and offline checks](${project}/blob/timing-data-v1.0.0/notebooks/timing/README.md)
+- [FatePal Timing 1.0.0, JSONL and Parquet](${project}/releases/download/timing-data-v1.0.0/FatePal-Timing.zip)
 
 ## Dataset
 

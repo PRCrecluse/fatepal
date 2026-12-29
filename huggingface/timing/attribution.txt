@@ -1,0 +1,39 @@
+FatePal Timing 1.0.0 · Synthetic calculation records and evidence
+
+Data, original explanations and adaptations are licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Credit FatePal contributors, OpenFate Engineering, OpenFate, SylarLong and iztro
+contributors, 6tail and Donald Cross. Include the sources and describe your changes.
+The new export and verification software is MIT. See LICENSE for those terms.
+
+数据、原创说明与改编内容采用 CC BY 4.0。再分发时请保留上述署名、来源与许可，并注明修改。新代码采用 MIT。
+資料、原創說明與改寫內容採用 CC BY 4.0。再次散布時請保留上述署名、來源及授權，並註明修改。新程式碼採用 MIT。
+
+Inputs and adaptations
+
+FatePal contributors · FatePal Chart Pairs 1.0.0
+https://github.com/PRCrecluse/fatepal/tree/v1.0.0/data
+https://github.com/PRCrecluse/fatepal
+The Timing exporter keeps both published sides, expands each minute into 60
+candidate seconds, compares one target to the cycle table and onset boundaries,
+traces five Zi Wei layers and computes cross-chart angular differences. Projection
+fields and interpretation-free checks replace the original display layouts.
+See provenance.json for source status, content digests and calculation versions.
+No real birth records, reading chapters, account data or ephemeris binaries are included.
+
+OpenFate Engineering and OpenFate · Original calculation code under MIT
+BaZi 2.2.0 · https://github.com/openfate-ai/bazi-engine/tree/185d5177e1c4403110de3fc3e3b1d46e50220309
+Zi Wei 0.3.0 · https://github.com/openfate-ai/ziwei-engine/tree/94618605bd2cd21cc8cee7aaba0dfdf28e14fa42
+Western 0.3.0 · https://github.com/openfate-ai/astrology-engine/tree/665ff8193a59697414b33fb12a11a54989b194b6
+Original OpenFate corpora and rule references under CC BY 4.0
+https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0
+https://github.com/openfate-ai/ziwei-engine/releases/tag/corpus-v1.0.0
+https://github.com/openfate-ai/astrology-engine/releases/tag/corpus-v1.0.0
+
+Runtime credits include OpenFate true-solar-time 4.0.2, 6tail and contributors
+for lunar-javascript 1.7.7 and lunar-typescript 1.8.7, lunar-lite 0.2.9,
+SylarLong and contributors for iztro 2.5.8 and Donald Cross for Astronomy
+Engine 2.1.19. Calculation libraries are not included in the dataset. Their
+source notices remain in the calculation checkout under NOTICE.md and vendor/.
+The lookup keys and carrier names in the reference projection come from the
+pinned iztro tables. The original iztro license follows in the packaged copy.

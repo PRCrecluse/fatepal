@@ -19,6 +19,8 @@ Contoh ini memakai tanggal **29 Februari 2024**. Titik A berada di Jakarta, 6,20
 
 Di A, waktu hasil koreksi mundur **5 menit 5 detik**. Di B, waktunya maju **11 menit 32 detik**. Jadi, periksalah jam hasil koreksi sebelum menyimpulkan bahwa pilar jam akan berganti. Tiga pilar pertama, yaitu tahun, bulan, dan hari, tetap **甲辰 丙寅 癸亥**.
 
+**[Pukul 01.30 yang mana?](https://prcrecluse.github.io/fatepal/id/datasets/#observations)** Di New York, jam yang sama muncul dua kali saat waktu musim panas berakhir. Bandingkan dua baris FPW-003 dan periksa selisih waktu terhadap UTC dengan Python. [Lihat 14 tabel dalam 6 set data](https://prcrecluse.github.io/fatepal/id/datasets/).
+
 ## Uji satu pengaturan pada setiap titik
 
 Gunakan Node.js 20 atau lebih baru dengan data zona waktu ICU dan npm. Ikuti [petunjuk pemasangan](docs/places/README.md#run), lalu jalankan seluruh blok ini di Bash dari direktori utama proyek. Lintang selatan ditulis dengan tanda minus. Gunakan titik desimal di dalam kode.

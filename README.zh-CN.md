@@ -22,6 +22,10 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 [查十神、藏干与纳音](https://prcrecluse.github.io/fatepal/zh-cn/pillars/) · [35 个紫微斗数实例](experiments/ziwei/README.md)
 
+[**按问题查数据集**](https://prcrecluse.github.io/fatepal/zh-cn/datasets/) · [查看起运、流月和行运原始记录](https://prcrecluse.github.io/fatepal/zh-cn/timing-data/) · [运行双语笔记本](notebooks/timing/README.md)
+
+出生时间晚一秒，为什么起运时间反而提前将近一小时？[对照 FPX-002-A 的第 10 秒和第 11 秒](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#birth_seconds)，再用 Hugging Face Datasets 核对原表。指南收录六份数据集的 14 张测试表，每张都附了可运行的 Python 示例。
+
 ## 如何反查四柱、核对紫微单宫和比较宫制？
 
 - [八字四柱反查](https://prcrecluse.github.io/fatepal/zh-cn/reverse-bazi/)　东经 120°、UTC+08:00，用钟表时间排盘，1995 年 6 月 15 日有 120 个分钟符合「乙亥 壬午 丁丑 乙巳」。09:00 和 09:37 都符合，单凭四柱无法确定唯一的出生分钟。

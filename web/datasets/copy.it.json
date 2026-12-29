@@ -1,0 +1,86 @@
+{
+  "pairs": [
+    "Che cosa cambia se il giorno inizia alle 23:00?",
+    "Una coppia di temi in cui si modifica un solo parametro.",
+    "In FPX-001 l’ora di nascita resta fissata alle 23:55. Spostando l’inizio del giorno cambiano il pilastro del giorno e la data usata per lo Zi Wei.",
+    "Confronta entrambi i temi della coppia prima di attribuire una differenza all’orario."
+  ],
+  "checks": [
+    "Il programma accetta un testo con tre pilastri?",
+    "Un testo in ingresso e l’esito della convalida.",
+    "FP-013 contiene tre pilastri. Il controllo del formato fallisce prima che il programma possa verificare il mese o l’ora.",
+    "Distingui un controllo non eseguito da un controllo con esito negativo."
+  ],
+  "windows": [
+    "A quanti istanti può corrispondere un solo intervallo orario?",
+    "Un intervallo in ora locale con le impostazioni di calcolo e un riepilogo dei risultati.",
+    "In FPW-003 l’orologio di New York indica 21 minuti distinti. Poiché la stessa ora si ripete, le osservazioni sono 42.",
+    "Conta separatamente i minuti indicati dall’orologio locale e gli istanti in UTC."
+  ],
+  "observations": [
+    "A New York l’orologio segna due volte le 01:30. A quale delle due si riferisce la riga?",
+    "Una singola occorrenza di un minuto locale con lo scarto noto rispetto a UTC.",
+    "In FPW-003 le 01:30 corrispondono alle 05:30 UTC la prima volta e alle 06:30 UTC la seconda.",
+    "Quando raggruppi le righe per ora locale, conserva lo scarto e il numero progressivo dell’occorrenza."
+  ],
+  "inputs": [
+    "Perché manca l’ora di inizio del primo ciclo di fortuna?",
+    "Uno dei due temi di una coppia con entrambi gli orari.",
+    "In FPX-049 l’orario usato per calcolare il tema dà 戊戌 come pilastro del mese. L’istante di nascita cade dopo il cambio di termine solare e dà 己亥. Il motore non restituisce quindi l’ora di inizio del ciclo.",
+    "Se manca l’orario, leggi il motivo nel campo onset_reason prima di concludere che il risultato sia vuoto."
+  ],
+  "rules": [
+    "Quanto spesso resta incerta l’attribuzione della configurazione «Direct Officer»?",
+    "Una regola per riconoscere una configurazione, con il conteggio degli esiti su tutti i temi in ingresso.",
+    "La regola BaZi per 正官格 dà 12 esiti positivi, 320 negativi e 4 indeterminati.",
+    "Questi numeri descrivono una selezione di casi di test. Non permettono di stimare la frequenza della configurazione nella popolazione."
+  ],
+  "evaluations": [
+    "Spostando l’inizio del giorno cambia l’esito della regola?",
+    "La verifica di una regola su uno dei due temi di una coppia.",
+    "In FPX-001 il tema A soddisfa le condizioni della regola 傷官格. Il tema B non le soddisfa.",
+    "La variazione è segnalata su entrambi i temi. Conta ogni combinazione di coppia e regola una volta sola."
+  ],
+  "pillar_reverse": [
+    "Come fanno due ricerche a dare 41 corrispondenze in un intervallo di 21 minuti?",
+    "Una ricerca inversa con un obiettivo e un intervallo orario definiti.",
+    "FPW-004.1 trova 20 minuti distinti sull’orologio locale e FPW-004.2 ne trova 21. Insieme coprono 42 istanti in UTC.",
+    "Lo stesso minuto sull’orologio può corrispondere a entrambi gli obiettivi. Sommando i risultati si contano due volte i minuti in comune."
+  ],
+  "ziwei_borrowing": [
+    "Un palazzo senza stelle principali può avere una trasformazione?",
+    "Un palazzo e la fonte su cui si basa la sua lettura.",
+    "Sia in FPX-002-B sia in FPX-020-B il Palazzo della Coppia prende in prestito le stelle principali dal palazzo opposto. Solo nel secondo caso c’è una trasformazione nel Palazzo della Coppia stesso.",
+    "Tieni distinto il palazzo che stai esaminando da quello in cui si trovano le stelle prese in prestito."
+  ],
+  "house_placements": [
+    "Perché Saturno è in casa 7 in un sistema e in casa 6 nell’altro?",
+    "La posizione di un astro nello stesso tema secondo due sistemi di case.",
+    "In FPX-051-A il sistema a segno intero colloca Saturno in casa 7. Con le case uguali Saturno è in casa 6, appena prima della cuspide successiva.",
+    "Usa la longitudine senza arrotondarla per verificare se l’astro ha oltrepassato la cuspide."
+  ],
+  "endpoints": [
+    "L’anno da solo può far scegliere il ciclo decennale sbagliato?",
+    "Un dato di nascita valutato alla data di riferimento comune.",
+    "Per FPX-103-A la tabella annuale indica il ciclo 2. Se si considera l’istante esatto del passaggio, alla data di riferimento è ancora in corso il ciclo 1.",
+    "L’anno di inizio non specifica il mese, il giorno e l’ora del passaggio."
+  ],
+  "birth_seconds": [
+    "Un secondo può anticipare di quasi un’ora l’inizio teorico del ciclo?",
+    "Un possibile secondo nel minuto di nascita registrato.",
+    "In FPX-002-A, cambiando il secondo di nascita da 10 a 11, l’inizio del ciclo si sposta dalle 20:08:10 alle 19:08:11 dello stesso giorno.",
+    "La conversione scarta ogni resto inferiore a 30 secondi. Anche l’ora di nascita registrata avanza di un secondo."
+  ],
+  "ziwei_layers": [
+    "Una stella ha la stessa trasformazione a ogni livello temporale?",
+    "Una trasformazione a un determinato livello temporale dello Zi Wei.",
+    "In FPX-002-A la stella 武曲 ha la trasformazione 權 nel tema natale e 科 nel livello mensile.",
+    "Quando confronti i nomi dei palazzi, conserva sia la stella sia il suo livello temporale."
+  ],
+  "transit_aspects": [
+    "Venere rientra nel limite di 6°?",
+    "Un astro in transito abbinato a un punto fisso del tema natale.",
+    "Per l’aspetto tra Venere in transito e Saturno natale, FPX-082-B è appena dentro il limite e FPX-034-A appena fuori. Entrambi gli scarti arrotondati risultano pari a 6,000°.",
+    "Confronta lo scarto non arrotondato con il limite prima di formattarlo per la visualizzazione. Il valore limite è incluso."
+  ]
+}

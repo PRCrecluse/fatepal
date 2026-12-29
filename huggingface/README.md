@@ -1,5 +1,9 @@
 # Build FatePal for Hugging Face
 
+Find a table by question in the [twelve-language guide](https://prcrecluse.github.io/fatepal/datasets/) or use the [table index](catalog/README.md). It covers six collections. Each example includes a record key and runnable Python code for an extracted Parquet file.
+
+[Timing](timing/README.md) adds 336 endpoint rows, 20,160 birth-second candidates, 6,720 Zi Wei transformations and 40,320 transit pairs. [Inspect the records](https://prcrecluse.github.io/fatepal/timing-data/) or [verify the notebook](../notebooks/timing/README.md). See [field definitions](timing/FIELDS.md) for unrounded angles, offsets and onset conventions.
+
 [Chart Studies](studies/README.md) covers 73 reverse requests, 1,500 Zi Wei palace records and 2,880 planet placements. Run its [independent builder](studies/build.py) from the pinned calculation sources, then load its three test splits separately.
 
 For **147 pattern rules**, use the [Rule Evidence builder](rule-evidence/README.md) to generate a separate dataset. The [executed notebook](../notebooks/rule-evidence/FatePal-Rule-Evidence-Lab.ipynb) follows 455 changes across 63 pairs. It reads a local ZIP or extracted directory. The [rule explorer](https://prcrecluse.github.io/fatepal/patterns/) shows the two original decisions for every pair.

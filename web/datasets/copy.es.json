@@ -1,0 +1,86 @@
+{
+  "pairs": [
+    "¿Qué cambia si el día empieza a las 23:00?",
+    "Un par de cartas en el que se modifica un solo parámetro.",
+    "En las dos cartas de FPX-001, el nacimiento figura a las 23:55. Al cambiar la hora de inicio del día, cambian el pilar del día y la fecha que usa Zi Wei.",
+    "Compara las dos cartas del par antes de atribuir una diferencia a la hora."
+  ],
+  "checks": [
+    "¿Acepta el programa una entrada de tres pilares?",
+    "Un texto introducido y el resultado de su validación.",
+    "FP-013 contiene tres pilares. La validación del formato falla antes de que el programa pueda comprobar el mes o la hora.",
+    "Distingue entre una comprobación que no se ejecutó y una que falló."
+  ],
+  "windows": [
+    "¿A cuántos instantes puede corresponder un mismo intervalo horario?",
+    "Un intervalo en hora local con los ajustes de cálculo y un resumen de los resultados.",
+    "En FPW-003, el reloj de Nueva York marca 21 minutos distintos. La repetición de la hora da lugar a 42 observaciones.",
+    "Cuenta por separado las indicaciones del reloj local y los instantes en UTC."
+  ],
+  "observations": [
+    "En Nueva York, el reloj marca las 01:30 dos veces. ¿A cuál corresponde esta fila?",
+    "Una de las veces que aparece un minuto en el reloj local, con su desfase respecto a UTC.",
+    "En FPW-003, las 01:30 corresponden a las 05:30 UTC la primera vez y a las 06:30 UTC la segunda.",
+    "Al agrupar las filas por hora local, conserva el desfase y el número de aparición de cada minuto."
+  ],
+  "inputs": [
+    "¿Por qué falta la hora de inicio del primer ciclo de suerte?",
+    "Una de las dos cartas de un par con las dos lecturas horarias.",
+    "En FPX-049, la hora usada para levantar la carta da 戊戌 como pilar del mes. El instante de nacimiento es posterior al cambio de término solar y da 己亥. Por eso el motor no indica la hora de inicio del ciclo.",
+    "Si falta la hora, consulta el motivo en el campo onset_reason antes de concluir que no hay resultado."
+  ],
+  "rules": [
+    "¿Con qué frecuencia queda sin resolver el patrón «Direct Officer»?",
+    "Una regla de identificación de patrones y el recuento de resultados para todas las cartas de entrada.",
+    "La regla de BaZi para 正官格 da 12 resultados positivos, 320 negativos y 4 sin resolver.",
+    "Las cifras describen una selección de casos de prueba. No permiten estimar la frecuencia del patrón en la población."
+  ],
+  "evaluations": [
+    "¿Cambia el resultado de la regla al mover el inicio del día?",
+    "La evaluación de una regla en una de las dos cartas de un par.",
+    "En FPX-001, la carta A cumple las condiciones de la regla 傷官格. La carta B queda fuera de esas condiciones.",
+    "El cambio se refleja en ambas cartas. Cuenta cada combinación de par y regla una sola vez."
+  ],
+  "pillar_reverse": [
+    "¿Cómo pueden dos búsquedas dar 41 coincidencias en un intervalo de 21 minutos?",
+    "Una búsqueda inversa con un objetivo y un intervalo horario definidos.",
+    "FPW-004.1 coincide con 20 minutos distintos del reloj local y FPW-004.2 con 21. Entre ambas búsquedas se cubren 42 instantes en UTC.",
+    "Un mismo minuto del reloj puede coincidir con ambos objetivos. Si sumas las dos cifras, contarás dos veces los minutos que tienen en común."
+  ],
+  "ziwei_borrowing": [
+    "¿Puede haber una transformación en un palacio sin estrellas principales?",
+    "Un palacio y la fuente en la que se basa su lectura.",
+    "Tanto en FPX-002-B como en FPX-020-B, el Palacio de la Pareja toma prestadas las estrellas principales del palacio opuesto. Solo en el segundo caso hay una transformación en el propio Palacio de la Pareja.",
+    "Distingue el palacio que estudias del palacio donde están las estrellas prestadas."
+  ],
+  "house_placements": [
+    "¿Por qué Saturno está en la casa 7 en un sistema y en la casa 6 en el otro?",
+    "Un astro de una misma carta según dos sistemas de casas.",
+    "En FPX-051-A, el sistema de signo entero sitúa a Saturno en la casa 7. Con casas iguales, queda en la casa 6, justo antes de la siguiente cúspide.",
+    "Usa la longitud sin redondear para comprobar si el astro ha cruzado la cúspide."
+  ],
+  "endpoints": [
+    "¿Puede el año por sí solo llevar a elegir el ciclo de diez años equivocado?",
+    "Un registro de nacimiento evaluado en la fecha de referencia común.",
+    "En FPX-103-A, la tabla anual indica el ciclo 2. Si se tiene en cuenta el instante preciso del cambio, en la fecha de referencia sigue vigente el ciclo 1.",
+    "El año de inicio no especifica el mes, el día ni la hora del cambio de ciclo."
+  ],
+  "birth_seconds": [
+    "¿Puede un segundo adelantar casi una hora el inicio teórico del ciclo?",
+    "Un segundo posible dentro del minuto de nacimiento registrado.",
+    "En FPX-002-A, al cambiar el segundo de nacimiento de 10 a 11, el inicio del ciclo pasa de las 20:08:10 a las 19:08:11 del mismo día.",
+    "La conversión descarta cualquier resto inferior a 30 segundos. La hora de nacimiento registrada también avanza un segundo."
+  ],
+  "ziwei_layers": [
+    "¿Lleva una estrella la misma transformación en todos los niveles temporales?",
+    "Una transformación en un nivel temporal de Zi Wei.",
+    "En FPX-002-A, 武曲 lleva la transformación 權 en la carta natal y 科 en el nivel mensual.",
+    "Al comparar los nombres de los palacios, conserva tanto la estrella como su nivel temporal."
+  ],
+  "transit_aspects": [
+    "¿Está Venus dentro del límite de 6°?",
+    "Un astro en tránsito emparejado con un punto fijo de la carta natal.",
+    "Para el aspecto entre Venus en tránsito y Saturno natal, FPX-082-B queda apenas dentro del límite y FPX-034-A apenas fuera. Las dos desviaciones redondeadas dan 6,000°.",
+    "Compara la desviación sin redondear con el límite antes de darle formato para mostrarla. El valor límite está incluido."
+  ]
+}

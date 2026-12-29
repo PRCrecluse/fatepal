@@ -1,5 +1,11 @@
 # Changelog
 
+## Timing Data 1.0.0 for Chart Lab 1.5.0 · 2026-12-28
+
+- [Find a table by question](https://prcrecluse.github.io/fatepal/datasets/). Twelve language editions connect 14 tables to exact sample rows, local Python examples, licenses and original files. The [catalog](web/datasets/catalog.json) includes lookup keys and download checksums.
+- [Compare the two sides of a timing record](https://prcrecluse.github.io/fatepal/timing-data/). Search by FPX ID or JSONL line, copy a direct link or export one row in English, Simplified Chinese or Traditional Chinese. The application includes the data for offline use.
+- [Rebuild the four timing tables](huggingface/timing/README.md) or [check the executed notebook](notebooks/timing/README.md). The fixed calculation sources are tagged `timing-v1.0.0`. The 67,536 synthetic records include 336 endpoints, 20,160 candidate birth seconds, 6,720 Zi Wei transformations and 40,320 transit pairs.
+
 ## Timing 1.0.0 for Chart Lab 1.5.0 · 2026-12-28
 
 - [Compare two birth times on the same date](docs/date-study.md). The worked example separates a BaZi year label from the onset date, locates Zi Wei monthly transformations and distinguishes applying from separating transit aspects. Each result includes its calculation settings.

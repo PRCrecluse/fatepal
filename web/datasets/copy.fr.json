@@ -1,0 +1,86 @@
+{
+  "pairs": [
+    "Qu’est-ce qui change si le jour commence à 23:00 ?",
+    "Une paire de thèmes où un seul paramètre est modifié.",
+    "Dans FPX-001, l’heure de naissance reste fixée à 23:55. Modifier le début du jour change le pilier du jour et la date retenue pour le Zi Wei.",
+    "Comparez les deux thèmes de la paire avant d’attribuer un écart à l’heure."
+  ],
+  "checks": [
+    "Le programme accepte-t-il une saisie de trois piliers ?",
+    "Un texte saisi et le résultat de sa validation.",
+    "FP-013 contient trois piliers. Le contrôle du format échoue avant que le programme puisse vérifier le mois ou l’heure.",
+    "Distinguez un contrôle non exécuté d’un contrôle qui a échoué."
+  ],
+  "windows": [
+    "À combien d’instants une même plage horaire peut-elle correspondre ?",
+    "Un intervalle en heure locale avec ses paramètres de calcul et un bilan des résultats.",
+    "Dans FPW-003, l’horloge affiche 21 minutes distinctes à New York. Comme la même heure se répète, on obtient 42 observations.",
+    "Comptez séparément les minutes affichées en heure locale et les instants en UTC."
+  ],
+  "observations": [
+    "À New York, l’horloge indique deux fois 01:30. À quel instant cette ligne correspond-elle ?",
+    "Une occurrence précise d’une minute locale, avec son décalage par rapport à UTC.",
+    "Dans FPW-003, 01:30 correspond à 05:30 UTC au premier passage et à 06:30 UTC au second.",
+    "Si vous regroupez les lignes par heure locale, conservez le décalage et le numéro d’occurrence."
+  ],
+  "inputs": [
+    "Pourquoi l’heure de début du premier cycle de chance manque-t-elle ?",
+    "L’un des deux thèmes d’une paire, avec les deux indications horaires.",
+    "Dans FPX-049, l’heure retenue pour dresser le thème donne 戊戌 pour le pilier du mois. L’instant de naissance se situe après le changement de terme solaire et donne 己亥. Le programme ne fournit donc pas l’heure de début du cycle.",
+    "Si l’heure manque, consultez le motif dans le champ onset_reason avant de conclure à une absence de résultat."
+  ],
+  "rules": [
+    "À quelle fréquence le statut de la configuration « Direct Officer » reste-t-il indéterminé ?",
+    "Une règle de reconnaissance d’une configuration, avec le décompte des résultats sur l’ensemble des thèmes soumis.",
+    "Pour la règle de BaZi associée à 正官格, on obtient 12 résultats positifs, 320 négatifs et 4 indéterminés.",
+    "Ces chiffres décrivent une sélection de cas de test. Ils ne permettent pas d’estimer la fréquence de cette configuration dans la population."
+  ],
+  "evaluations": [
+    "Le résultat de la règle change-t-il si l’on déplace le début du jour ?",
+    "L’évaluation d’une règle sur l’un des deux thèmes d’une paire.",
+    "Dans FPX-001, le thème A remplit les conditions de la règle 傷官格. Le thème B ne les remplit pas.",
+    "Le changement est signalé des deux côtés. Comptez une seule fois la combinaison de la paire et de la règle."
+  ],
+  "pillar_reverse": [
+    "Comment deux recherches sur 21 minutes peuvent-elles donner 41 correspondances ?",
+    "Une recherche inversée avec une cible et une plage horaire définies.",
+    "FPW-004.1 donne 20 minutes distinctes sur l’horloge locale et FPW-004.2 en donne 21. Ensemble, ces résultats couvrent 42 instants en UTC.",
+    "Une même minute affichée peut correspondre aux deux cibles. L’addition des deux résultats compte ces minutes deux fois."
+  ],
+  "ziwei_borrowing": [
+    "Un palais sans étoile principale peut-il présenter une transformation ?",
+    "Un palais et la source de son interprétation.",
+    "Dans FPX-002-B et FPX-020-B, le Palais du couple emprunte ses étoiles principales au palais opposé. Seul le second cas présente une transformation dans le Palais du couple lui-même.",
+    "Distinguez le palais étudié de celui où se trouvent les étoiles empruntées."
+  ],
+  "house_placements": [
+    "Pourquoi le choix du système place-t-il Saturne en maison 7 ou en maison 6 ?",
+    "La position d’un astre dans un même thème selon deux systèmes de maisons.",
+    "Dans FPX-051-A, le système des signes entiers place Saturne en maison 7. En maisons égales, Saturne se trouve en maison 6, juste avant la cuspide suivante.",
+    "Utilisez la longitude sans l’arrondir pour vérifier si l’astre a franchi une cuspide."
+  ],
+  "endpoints": [
+    "L’année seule peut-elle conduire à choisir le mauvais cycle de dix ans ?",
+    "Une fiche de naissance examinée à la date de référence commune.",
+    "Pour FPX-103-A, la table annuelle indique le cycle 2. Si l’on tient compte de l’instant précis du changement, la date de référence se situe encore dans le cycle 1.",
+    "L’année de début ne précise ni le mois, ni le jour, ni l’heure du changement de cycle."
+  ],
+  "birth_seconds": [
+    "Une seconde peut-elle avancer de près d’une heure le début théorique du cycle ?",
+    "Une seconde possible dans la minute de naissance enregistrée.",
+    "Dans FPX-002-A, si la seconde de naissance passe de 10 à 11, le début du cycle passe de 20:08:10 à 19:08:11 le même jour.",
+    "La conversion écarte tout reste inférieur à 30 secondes. L’heure de naissance enregistrée avance elle aussi d’une seconde."
+  ],
+  "ziwei_layers": [
+    "Une étoile porte-t-elle la même transformation à chaque échelle de temps ?",
+    "Une transformation à une échelle de temps donnée du Zi Wei.",
+    "Dans FPX-002-A, 武曲 porte la transformation 權 dans le thème natal et 科 à l’échelle du mois.",
+    "Pour comparer les noms des palais, gardez à la fois le nom de l’étoile et l’échelle de temps."
+  ],
+  "transit_aspects": [
+    "Vénus se trouve-t-elle encore dans la limite de 6° ?",
+    "Un astre en transit associé à un point fixe du thème natal.",
+    "Pour l’aspect entre Vénus en transit et Saturne du thème natal, FPX-082-B est juste en deçà de la limite et FPX-034-A juste au-delà. Les deux écarts arrondis valent 6,000°.",
+    "Comparez l’écart non arrondi à la limite avant de le mettre en forme pour l’affichage. La valeur limite est incluse."
+  ]
+}

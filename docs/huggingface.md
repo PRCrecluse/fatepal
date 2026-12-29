@@ -1,5 +1,17 @@
 # Read FatePal test cases with Hugging Face Datasets
 
+## Which file answers my question?
+
+Start with the [data guide](https://prcrecluse.github.io/fatepal/datasets/). The [catalog and build instructions](../huggingface/catalog/README.md) cover six collections with 14 Parquet tables. In each HTML or Markdown example the Python code verifies the selected file before reading the `test` split. Code uses a local path. Archives and individual datasets have different names.
+
+### Why do two values of 6.000° yield opposite results?
+
+[Compare the original transit rows](https://prcrecluse.github.io/fatepal/datasets/#transit_aspects). Venus against natal Saturn is just inside the inclusive 6° limit in FPX-082-B and just outside it in FPX-034-A. The stored deviations are 5.999993658385904° and 6.000308333624105°. Rounding before the comparison loses the distinction.
+
+[Download FatePal Timing](https://github.com/PRCrecluse/fatepal/releases/download/timing-data-v1.0.0/FatePal-Timing.zip) · [Inspect the raw record](https://prcrecluse.github.io/fatepal/timing-data/#FPX-034-A/transit/Venus/Saturn) · [Check the executed notebook](../notebooks/timing/README.md)
+
+## How do I compare two house systems?
+
 For reverse searches, native and borrowed Zi Wei stars or two house systems, [build Chart Studies](../huggingface/studies/README.md). Its three test splits have different units. Use the [field guide](../huggingface/studies/FIELDS.md) to select and join rows.
 
 [Open the executed Chart Studies notebook](../notebooks/chart-studies/FatePal-Chart-Studies.ipynb) to compare reverse pillar matches, Zi Wei reading sources and house systems on one synthetic evidence set. [Verify the saved outputs](../notebooks/chart-studies/README.md) offline using the source release.

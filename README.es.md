@@ -61,6 +61,8 @@ node src/cli.mjs birth-minute FPW-005 02:30
 
 El resultado también indica `gap`. En esta [consulta de datos publicados](src/birth-windows.mjs), la lista vacía se llama `rows`. Si solo conoces el día, la [lectura de BaZi sin hora](docs/relationship-reading.md) permite dejar el pilar de la hora sin calcular.
 
+**[¿Cómo puede un segundo adelantar el inicio del ciclo casi una hora?](https://prcrecluse.github.io/fatepal/es/datasets/#birth_seconds)** Compara los segundos 10 y 11 del caso FPX-002-A. El ejemplo en Python permite comprobar el resto que se descarta en la conversión. [Consultar 14 tablas de seis conjuntos de datos](https://prcrecluse.github.io/fatepal/es/datasets/).
+
 ## ¿Qué pasa si intento calcular la carta de las 01:30 con el servidor MCP local?
 
 Descarga `FatePal-Local-MCP-1.5.0.zip` desde la [página de la versión](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0). Descomprímelo y abre Bash en esa carpeta. Con `shasum` y Node.js 20 o posterior puedes probar los ejemplos. La petición 5 reproduce un salto de hora en Nueva York.

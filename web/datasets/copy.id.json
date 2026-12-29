@@ -1,0 +1,86 @@
+{
+  "pairs": [
+    "Apa yang berubah jika hari baru dimulai pukul 23:00?",
+    "Sepasang bagan yang hanya berbeda dalam satu pengaturan.",
+    "Pada FPX-001, waktu kelahiran tetap pukul 23:55. Menggeser batas pergantian hari mengubah pilar hari dan tanggal yang dipakai untuk menempatkan bintang dalam Zi Wei Dou Shu.",
+    "Bandingkan masukan dan hasil kedua bagan sebelum menyimpulkan bahwa perbedaan itu berasal dari cara menghitung waktu."
+  ],
+  "checks": [
+    "Apakah program menerima masukan yang hanya berisi tiga pilar?",
+    "Satu masukan teks beserta hasil validasinya.",
+    "FP-013 hanya memuat tiga pilar. Pemeriksaan format gagal sehingga program berhenti sebelum memeriksa pilar bulan dan pilar jam.",
+    "Bedakan pemeriksaan yang dilewati dari pemeriksaan yang sudah dijalankan dan gagal."
+  ],
+  "windows": [
+    "Jika dicatat per menit, ada berapa pengamatan dalam satu rentang waktu?",
+    "Satu rentang waktu setempat beserta pengaturan dan ringkasan hasil perhitungan.",
+    "Pada FPW-003, jam di New York menunjukkan 21 waktu berbeda jika dibaca per menit. Ketika jam dimundurkan, setiap menit itu terulang sehingga ada 42 baris pengamatan.",
+    "Hitung secara terpisah jumlah menit yang berbeda pada jam setempat dan jumlah titik waktu yang berbeda dalam UTC."
+  ],
+  "observations": [
+    "Di New York, pukul 01:30 terjadi dua kali. Baris ini mencatat yang mana?",
+    "Satu kemunculan waktu setempat pada menit tertentu, beserta selisihnya terhadap UTC.",
+    "Dalam FPW-003, pukul 01:30 yang pertama bertepatan dengan 05:30 UTC dan yang kedua dengan 06:30 UTC.",
+    "Saat mengelompokkan baris menurut waktu setempat, pertahankan selisih terhadap UTC dan nomor urut kemunculannya."
+  ],
+  "inputs": [
+    "Mengapa waktu mulai siklus belum bisa dihitung meski bagan sudah tersedia?",
+    "Masukan untuk salah satu bagan dalam pasangan, beserta dua waktu yang dipakai dalam perhitungan.",
+    "Pada FPX-049, jam untuk menyusun bagan menghasilkan pilar bulan 戊戌. Saat kelahiran, batas pergantian bulan menurut kalender surya BaZi sudah terlewati, jadi hasilnya 己亥. Mesin hitung tidak memberikan waktu mulai siklus.",
+    "Jika waktu mulai kosong, periksa dulu alasannya di kolom onset_reason."
+  ],
+  "rules": [
+    "Berapa banyak bagan yang belum bisa dinilai untuk pola Zheng Guan?",
+    "Satu aturan pola beserta jumlah hasil penilaiannya untuk seluruh bagan masukan.",
+    "Untuk pola Zheng Guan (正官格) dalam BaZi, 12 bagan memenuhi syarat, 320 tidak memenuhi syarat, dan 4 belum bisa dipastikan.",
+    "Jumlah ini hanya menggambarkan kasus yang dipilih untuk pengujian. Angka tersebut tidak menunjukkan seberapa umum pola itu di masyarakat."
+  ],
+  "evaluations": [
+    "Apakah hasil penilaian berubah saat batas pergantian hari digeser?",
+    "Hasil penerapan satu aturan pada salah satu bagan dalam pasangan.",
+    "Pada FPX-001, bagan A memenuhi syarat pola Shang Guan (傷官格), sedangkan bagan B tidak.",
+    "Perubahan yang sama tercatat di kedua sisi. Hitung sekali saja untuk setiap kombinasi pasangan bagan dan aturan."
+  ],
+  "pillar_reverse": [
+    "Mengapa dua pencarian dalam rentang 21 menit menghasilkan 41 kecocokan?",
+    "Satu pencarian waktu berdasarkan empat pilar target dan rentang waktu yang ditentukan.",
+    "FPW-004.1 cocok dengan 20 waktu pada jam setempat dan FPW-004.2 dengan 21 waktu. Kedua pencarian itu mencakup 42 titik waktu dalam UTC.",
+    "Menit yang sama pada jam setempat dapat cocok dengan kedua target. Jika hasilnya langsung dijumlahkan, ada menit yang terhitung dua kali."
+  ],
+  "ziwei_borrowing": [
+    "Bisakah istana tanpa bintang utama tetap memiliki transformasi sendiri?",
+    "Satu istana dan asal bintang yang menjadi dasar penafsirannya.",
+    "Istana Pasangan pada FPX-002-B dan FPX-020-B sama-sama meminjam bintang utama dari istana di seberangnya. Hanya bagan kedua yang memiliki transformasi di Istana Pasangan itu sendiri.",
+    "Bedakan istana yang sedang dibaca dari istana asal bintang yang dipinjam."
+  ],
+  "house_placements": [
+    "Mengapa Saturnus berpindah dari rumah ke-7 ke rumah ke-6 saat sistemnya diganti?",
+    "Posisi satu benda langit pada bagan yang sama menurut dua sistem rumah.",
+    "Pada FPX-051-A, sistem tanda utuh menempatkan Saturnus di rumah ke-7. Menurut sistem rumah sama besar, Saturnus masih di rumah ke-6, tepat sebelum batas rumah berikutnya.",
+    "Gunakan bujur ekliptika yang belum dibulatkan untuk memeriksa apakah benda langit sudah melewati batas rumah."
+  ],
+  "endpoints": [
+    "Cukupkah tahun untuk menentukan siklus sepuluh tahunan?",
+    "Satu catatan kelahiran yang diperiksa pada waktu acuan yang sama untuk semua bagan.",
+    "Tabel tahunan FPX-103-A menunjuk siklus ke-2. Jika dilihat dari waktu pergantian siklus, bagan ini masih berada dalam siklus ke-1 pada waktu acuan.",
+    "Tahun mulai saja belum memberi tahu bulan, tanggal, dan jam pergantian siklus."
+  ],
+  "birth_seconds": [
+    "Mengapa selisih satu detik bisa memajukan awal siklus hampir satu jam?",
+    "Satu kemungkinan nilai detik dalam menit kelahiran yang tercatat.",
+    "Pada FPX-002-A, mengubah detik kelahiran dari 10 menjadi 11 menggeser awal siklus dari pukul 20:08:10 ke 19:08:11 pada tanggal yang sama.",
+    "Konversi mengabaikan sisa yang kurang dari 30 detik. Waktu kelahiran yang menjadi titik awal hitungan juga maju satu detik."
+  ],
+  "ziwei_layers": [
+    "Apakah transformasi sebuah bintang selalu sama di setiap periode?",
+    "Satu transformasi pada periode tertentu dalam Zi Wei Dou Shu.",
+    "Pada FPX-002-A, Wu Qu (武曲) membawa Hua Quan (權) di bagan kelahiran dan Hua Ke (科) di bagan bulanan.",
+    "Saat membandingkan nama istana, catat nama bintang dan periode bagan yang sedang dibaca."
+  ],
+  "transit_aspects": [
+    "Apakah aspek Venus masih dalam batas toleransi 6°?",
+    "Satu benda langit yang sedang transit dipasangkan dengan satu titik tetap pada bagan kelahiran.",
+    "Pada aspek Venus terhadap Saturnus di bagan kelahiran, simpangan FPX-082-B sedikit di bawah batas, sedangkan FPX-034-A sedikit di atasnya. Keduanya dibulatkan menjadi 6,000°.",
+    "Bandingkan simpangan asli dengan batas sebelum membulatkannya untuk tampilan. Nilai yang tepat sama dengan batas masih termasuk."
+  ]
+}

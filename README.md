@@ -26,6 +26,10 @@ On 1 December 2002, one chart is still before onset and the other is in 癸未. 
 
 [BaZi Ten Gods calculator](https://prcrecluse.github.io/fatepal/pillars/) · [35 Zi Wei Dou Shu examples](experiments/ziwei/README.md)
 
+[**Find the dataset for a calculation**](https://prcrecluse.github.io/fatepal/datasets/) · [Look up a timing record](https://prcrecluse.github.io/fatepal/timing-data/) · [Run the bilingual notebook](notebooks/timing/README.md)
+
+Can a one-second difference move the calculated onset by nearly an hour? Compare [seconds 10 and 11 of FPX-002-A](https://prcrecluse.github.io/fatepal/datasets/#birth_seconds). The guide links to the exact records and includes a Python check using Hugging Face Datasets. Its 14 tables come from six datasets with different units.
+
 ## Which minute, palace or house should I check?
 
 - [Reverse BaZi search](https://prcrecluse.github.io/fatepal/reverse-bazi/) At 120° E and UTC+08:00, 乙亥 壬午 丁丑 乙巳 matches 120 civil minutes on 15 June 1995. Both 09:00 and 09:37 fit. The four pillars cannot identify a unique minute.

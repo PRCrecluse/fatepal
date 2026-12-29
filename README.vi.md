@@ -16,6 +16,8 @@ FatePal Chart Lab cho phép đối chiếu **Bát tự, Tử Vi Đẩu Số và 
 
 Các số đo là kinh độ hoàng đạo, tính từ 0° Bạch Dương. Điểm Mọc vượt mốc 240° trước khi Thiên Đỉnh vượt mốc 150°. Lấy mẫu mỗi phút chỉ cho biết **phút đầu tiên ghi nhận cung mới**. Muốn biết chính xác thời điểm chuyển cung đến từng giây thì ba dòng trên chưa đủ.
 
+**[Vì sao sao Thổ ở nhà 7 lại chuyển sang nhà 6?](https://prcrecluse.github.io/fatepal/vi/datasets/#house_placements)** Đối chiếu hai cách chia nhà trên cùng lá số FPX-051-A. Ví dụ Python dùng kinh độ chưa làm tròn để kiểm tra vị trí so với đỉnh nhà. [Tra cứu 14 bảng trong 6 bộ dữ liệu](https://prcrecluse.github.io/fatepal/vi/datasets/).
+
 ## Tìm hai lần chuyển cung trong kết quả
 
 Dùng Node.js 20 trở lên có dữ liệu múi giờ ICU và npm. Sau khi [cài các gói phụ thuộc](docs/places/README.md#run), mở Bash tại thư mục gốc của dự án và chạy cả khối sau. Giá trị `female` được giữ cố định cho quy tắc tính đại vận.
