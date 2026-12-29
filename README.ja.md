@@ -85,6 +85,16 @@ node fatepal-local.mjs --allow-local-inputs < requests.jsonl
 
 比較機能と検証例は FatePal contributors が作成しました。3種類の計算エンジンと中国語の解説の基になった規則は OpenFate によるものです。ソフトウェアは [MIT](LICENSE)、[Chart Pairs](data/attribution.txt)・規則集・翻案した解説は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。再配布の際は [NOTICE.md](NOTICE.md) に従い、出典、ライセンス、変更点を明記してください。
 
+## 子の刻なのに、時柱の照合で差が出るのはなぜ？
+
+札幌の22時35分を真太陽時に直すと23時16分53秒です。[経度差と均時差の計算](https://fatepal.ai/ja/learn/calendar/mean-apparent-solar-time)を確認してから、次の四柱を[FatePalの入力チェック](https://fatepal.ai/ja/developers/examples)に貼り付けてください。
+
+```text
+甲辰 甲戌 辛未 庚子
+```
+
+表示された日干の辛から子の刻を求めると、照合結果は戊子です。この例では日柱を午前0時に切り替えますが、時干は23時から翌日の壬を使うため庚子になります。標準時23時35分の例を真太陽時に直すと翌日の0時16分53秒です。日柱が壬申に替わり、時柱は庚子のままで照合結果と一致します。
+
 ## 時刻や流派の違いを確かめる三つの例
 
 - [四柱から時刻を逆引き](https://prcrecluse.github.io/fatepal/ja/reverse-bazi/)　東経120度、UTC+08:00の標準時で計算すると、1995年6月15日に「乙亥 壬午 丁丑 乙巳」となるのは09:00から10:59まで。09:37もその一つです。

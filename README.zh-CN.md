@@ -198,6 +198,8 @@ node src/cli.mjs birth-minute FPW-003 01:30
 
 **按当地时间切换交互案例**　[札幌](https://prcrecluse.github.io/fatepal/ja/guides/) · [부산](https://prcrecluse.github.io/fatepal/ko/guides/) · [TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/) · [Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/) · [Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/) · [Brest](https://prcrecluse.github.io/fatepal/fr/guides/) · [Berlin](https://prcrecluse.github.io/fatepal/de/guides/) · [Napoli](https://prcrecluse.github.io/fatepal/it/guides/) · [Jakarta](https://prcrecluse.github.io/fatepal/id/guides/)
 
+**为什么排盘器给出的子时，四柱校验器会提示复核？** 法国布雷斯特的例子中，真太阳时是前一天 23:43:08。按午夜换日，排盘器显示乙丑日、戊子时。只用日干乙推子时，校验器会得到丙子。先核对[子时换日约定](https://fatepal.ai/learn/calendar/zi-hour-rollover)，再看[两次复算的步骤](docs/places/city-pillars.md)和[九座城市的 29 组设置](examples/city-pillars.jsonl)。
+
 ## 同一地支出现两次，解读取哪一个？
 
 示例四柱为乙亥、辛巳、丙寅、己亥。年支和时支都是亥。日时六合取的是日支寅和时支亥，月时相冲取的是月支巳和时支亥。只搜第一个「亥」会误用年支。[查看完整条件与证据位置](docs/relationship-reading.md) · [在本地运行关系解读](examples/relationship-reading.mjs)。只有日期时，程序保留时辰未知的状态。

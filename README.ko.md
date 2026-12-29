@@ -87,6 +87,16 @@ node fatepal-local.mjs --allow-local-inputs < requests.jsonl
 
 비교 기능과 검증 예시는 FatePal contributors가 만들었습니다. 세 계산 엔진과 중국어 해설의 바탕이 된 규칙은 OpenFate에서 가져왔습니다. 소프트웨어에는 [MIT](LICENSE), [Chart Pairs](data/attribution.txt)와 [Birth Time Windows 예시 자료](experiments/window/NOTICE.md), 규칙 목록과 각색한 해설에는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)이 적용됩니다. 재배포할 때는 [NOTICE.md](NOTICE.md)에 따라 원출처와 라이선스, 변경 사항을 밝혀 주세요.
 
+## 일주가 바뀌었는데 시주는 왜 그대로일까요?
+
+부산의 3월 1일 0시 12분을 진태양시로 바꾸면 2월 29일 23시 35분 55초입니다. [FatePal 사주 입력 검사](https://fatepal.ai/ko/developers/examples)에 아래 네 기둥을 붙여 넣어 보세요.
+
+```text
+甲辰 丙寅 癸亥 甲子
+```
+
+검사기는 화면에 적힌 일간 계(癸)를 기준으로 자시를 계산해 임자(壬子)를 제시합니다. 이 예제에서는 자정까지 계해일을 유지하지만 시각의 천간은 밤 11시부터 다음 날의 갑(甲)을 기준으로 삼아 갑자(甲子)가 됩니다. [자시에 날짜를 바꾸는 두 방식](https://fatepal.ai/ko/learn/calendar/zi-hour-rollover)을 비교한 뒤 표준시로 돌아가면 일주와 시주가 모두 갑자입니다.
+
 ## 시각과 계산 방식에 따라 달라지는 세 가지 결과
 
 - [사주로 시간대 찾기](https://prcrecluse.github.io/fatepal/ko/reverse-bazi/) 동경 120도, UTC+08:00의 표준시로 계산하면 1995년 6월 15일 09:00부터 10:59까지 사주가 乙亥 壬午 丁丑 乙巳로 같습니다. 09:37도 여기에 포함됩니다.

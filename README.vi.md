@@ -71,6 +71,16 @@ Ví dụ dùng FatePal Chart Lab **1.5.0** và Birth Time Windows **1.0.0**. Gia
 
 FatePal contributors xây dựng công cụ đối chiếu. Các bộ tính và quy tắc luận giải gốc do OpenFate cung cấp. Mã nguồn dùng [giấy phép MIT](LICENSE). [Dữ liệu Birth Time Windows](experiments/window/NOTICE.md), [Chart Pairs](data/attribution.txt), danh mục quy tắc và phần luận giải đã biên soạn lại dùng [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Khi chia sẻ lại, hãy [ghi công tác giả và dẫn nguồn](NOTICE.md), kèm giấy phép và nêu rõ những thay đổi của bạn.
 
+## Vì sao cả ba phút đều cho cùng một cảnh báo về trụ giờ?
+
+Dán bốn trụ của mốc 23:25 vào [công cụ kiểm tra Tứ trụ của FatePal](https://fatepal.ai/vi/developers/examples). Thử lại với 23:24 và 23:26. Ba mốc có cùng chuỗi dù điểm Mọc và Thiên Đỉnh đổi cung ở những phút khác nhau.
+
+```text
+甲辰 丙寅 癸亥 甲子
+```
+
+Nếu lấy can Quý (癸) của ngày đang hiển thị để tính giờ Tý, công cụ kiểm tra sẽ cho Nhâm Tý (壬子). Trong ví dụ này, ngày vẫn là Quý Hợi đến nửa đêm, còn can giờ đã được tính theo ngày Giáp Tý kế tiếp từ 23:00 nên trụ giờ là Giáp Tý (甲子). Hãy [đối chiếu hai cách đổi ngày trong giờ Tý](https://fatepal.ai/vi/learn/calendar/zi-hour-rollover) trước khi sửa dữ liệu.
+
 ## Ba cách kiểm tra kết quả lá số
 
 - [Tra ngược giờ từ tứ trụ](https://prcrecluse.github.io/fatepal/vi/reverse-bazi/) Với kinh độ 120° Đông và múi giờ UTC+08:00, từ 09:00 đến 10:59 ngày 15/06/1995 đều cho cùng một tứ trụ. 09:37 chỉ là một trong các thời điểm phù hợp.

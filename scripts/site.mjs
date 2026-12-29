@@ -382,6 +382,9 @@ save(
 
 ## Local time examples with runnable code and JSON
 
+- [Why a printed day can give a different Zi hour](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/city-pillars.md)
+- [29 synthetic city settings with the printed-day hour check, JSON Lines](https://raw.githubusercontent.com/PRCrecluse/fatepal/main/examples/city-pillars.jsonl)
+
 ${guideLinks(root,'md')}
 
 ## Synthetic test data by question

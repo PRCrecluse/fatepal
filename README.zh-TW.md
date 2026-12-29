@@ -196,6 +196,8 @@ node src/cli.mjs birth-minute FPW-003 01:30
 
 **切換各地的時間範例**　[札幌](https://prcrecluse.github.io/fatepal/ja/guides/) · [부산](https://prcrecluse.github.io/fatepal/ko/guides/) · [TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/) · [Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/) · [Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/) · [Brest](https://prcrecluse.github.io/fatepal/fr/guides/) · [Berlin](https://prcrecluse.github.io/fatepal/de/guides/) · [Napoli](https://prcrecluse.github.io/fatepal/it/guides/) · [Jakarta](https://prcrecluse.github.io/fatepal/id/guides/)
 
+**為什麼排盤結果看似完整，核對四柱時卻要再確認子時？** 以法國布雷斯特為例，換算成真太陽時是前一天 23:43:08。採午夜換日，排盤結果為乙丑日、戊子時。若只依日干乙推算，子時會得出丙子。可先核對[子時換日的兩種算法](https://fatepal.ai/zh-tw/learn/calendar/zi-hour-rollover)，再查看[計算步驟](docs/places/city-pillars.md)與[九座城市的 29 組設定](examples/city-pillars.jsonl)。
+
 ## 相同的地支出現兩次，解讀採用哪一個？
 
 以乙亥、辛巳、丙寅、己亥為例，年支和時支都是亥。日、時兩支的寅亥六合，取日支寅和時支亥。月、時兩支的巳亥相沖，取月支巳和時支亥。若只搜尋第一個「亥」，就會誤用年支。[查看排盤條件與欄位](docs/relationship-reading.md) · [在本機試算](examples/relationship-reading.mjs)。只有日期時，程式會保留時辰未知的狀態。

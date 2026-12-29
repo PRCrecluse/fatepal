@@ -235,6 +235,8 @@ The guides use synthetic inputs separate from the test splits. The comparison in
 
 **Open a local time guide and switch between the worked examples**　[札幌](https://prcrecluse.github.io/fatepal/ja/guides/) · [부산](https://prcrecluse.github.io/fatepal/ko/guides/) · [TP.HCM](https://prcrecluse.github.io/fatepal/vi/guides/) · [Cuiabá](https://prcrecluse.github.io/fatepal/pt-br/guides/) · [Las Palmas](https://prcrecluse.github.io/fatepal/es/guides/) · [Brest](https://prcrecluse.github.io/fatepal/fr/guides/) · [Berlin](https://prcrecluse.github.io/fatepal/de/guides/) · [Napoli](https://prcrecluse.github.io/fatepal/it/guides/) · [Jakarta](https://prcrecluse.github.io/fatepal/id/guides/)
 
+**Why does a Zi-hour chart sometimes fail a Four Pillars check?** In Brest, the corrected time is 23:43:08. With a midnight day boundary, the chart shows 乙丑 and 戊子. A check based only on the displayed day gives 丙子. [Reproduce the two conventions](docs/places/city-pillars.md) or [inspect all 29 city settings](examples/city-pillars.jsonl).
+
 ## When the same branch appears twice, which pillar does the reading use?
 
 On June 4, 1995 at 21:37, UTC+08:00, our example gives 乙亥 辛巳 丙寅 己亥. Both the year and hour carry 亥. The selected combination uses the **day and hour**. The clash uses the **month and hour**. [Inspect the exact positions](docs/relationship-reading.md) and see what the [local JavaScript example](examples/relationship-reading.mjs) leaves blank when the hour is unknown.
