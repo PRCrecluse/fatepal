@@ -77,6 +77,16 @@ Les contributeurs de FatePal ont conçu la comparaison. Les moteurs et les règl
 
 **[Que change le passage au jour suivant à 23 h ?](https://prcrecluse.github.io/fatepal/fr/datasets/#pairs)** Dans le cas FPX-001, l’heure de naissance reste fixée à 23 h 55. Comparez les deux piliers du jour et les dates utilisées en Zi Wei à partir du fichier Parquet. [Consulter les 14 tables de six jeux de données](https://prcrecluse.github.io/fatepal/fr/datasets/).
 
+## Pourquoi le contrôle propose-t-il 丙子 à la place de 戊子 ?
+
+À Brest, les deux calculs en heure solaire donnent 23 h 43 min 08 s le 30 juin. Copiez les quatre piliers obtenus avec le changement de jour à minuit dans le [vérificateur de saisie de FatePal](https://fatepal.ai/fr/developers/examples).
+
+```text
+甲辰 庚午 乙丑 戊子
+```
+
+Le vérificateur part du tronc 乙 affiché pour le jour et en déduit 丙子. Le calcul de la carte utilise déjà le tronc du lendemain pour l’heure, d’où 戊子. Remplacez uniquement le pilier du jour 乙丑 par 丙寅. Le contrôle retrouve alors 戊子. Vous pouvez [comparer les deux conventions de changement de jour](https://fatepal.ai/fr/learn/calendar/zi-hour-rollover) en gardant la même heure.
+
 ## Trois calculs à vérifier dans le navigateur
 
 - [Retrouver les heures compatibles avec les quatre piliers](https://prcrecluse.github.io/fatepal/fr/reverse-bazi/) Le 15 juin 1995, à 120° de longitude est et en heure civile UTC+08:00, toutes les minutes de 9 h à 10 h 59 donnent les mêmes quatre piliers. 9 h 37 est une possibilité parmi 120.

@@ -618,6 +618,11 @@ node fatepal-local.mjs --allow-local-inputs &lt; requests.jsonl
 <h2>Phiên bản, quyền riêng tư và nguồn</h2>
 <p>Ví dụ dùng FatePal Chart Lab <strong>1.5.0</strong> và Birth Time Windows <strong>1.0.0</strong>. Giao diện có tiếng Anh, tiếng Trung giản thể và tiếng Trung phồn thể. Sau khi cài đặt, bạn có thể chạy đoạn mã trên ngoại tuyến. Hãy dùng dữ liệu giả lập khi chia sẻ kết quả. Ngày giờ sinh và tọa độ thật có thể còn trong lịch sử dòng lệnh. Các phép đối chiếu này dùng để kiểm tra cách lập lá số và không chứng minh khả năng dự đoán.</p>
 <p>FatePal contributors xây dựng công cụ đối chiếu. Các bộ tính và quy tắc luận giải gốc do OpenFate cung cấp. Mã nguồn dùng <a href="https://github.com/PRCrecluse/fatepal/blob/main/LICENSE">giấy phép MIT</a>. <a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md">Dữ liệu Birth Time Windows</a>, <a href="https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt">Chart Pairs</a>, danh mục quy tắc và phần luận giải đã biên soạn lại dùng <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Khi chia sẻ lại, hãy <a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">ghi công tác giả và dẫn nguồn</a>, kèm giấy phép và nêu rõ những thay đổi của bạn.</p>
+<h2>Vì sao cả ba phút đều cho cùng một cảnh báo về trụ giờ?</h2>
+<p>Dán bốn trụ của mốc 23:25 vào <a href="https://fatepal.ai/vi/developers/examples">công cụ kiểm tra Tứ trụ của FatePal</a>. Thử lại với 23:24 và 23:26. Ba mốc có cùng chuỗi dù điểm Mọc và Thiên Đỉnh đổi cung ở những phút khác nhau.</p>
+<pre tabindex="0"><code class="language-text">甲辰 丙寅 癸亥 甲子
+</code></pre>
+<p>Nếu lấy can Quý (癸) của ngày đang hiển thị để tính giờ Tý, công cụ kiểm tra sẽ cho Nhâm Tý (壬子). Trong ví dụ này, ngày vẫn là Quý Hợi đến nửa đêm, còn can giờ đã được tính theo ngày Giáp Tý kế tiếp từ 23:00 nên trụ giờ là Giáp Tý (甲子). Hãy <a href="https://fatepal.ai/vi/learn/calendar/zi-hour-rollover">đối chiếu hai cách đổi ngày trong giờ Tý</a> trước khi sửa dữ liệu.</p>
 <h2>Ba cách kiểm tra kết quả lá số</h2>
 <ul>
 <li><a href="https://prcrecluse.github.io/fatepal/vi/reverse-bazi/">Tra ngược giờ từ tứ trụ</a> Với kinh độ 120° Đông và múi giờ UTC+08:00, từ 09:00 đến 10:59 ngày 15/06/1995 đều cho cùng một tứ trụ. 09:37 chỉ là một trong các thời điểm phù hợp.</li>

@@ -624,6 +624,11 @@ node fatepal-local.mjs --allow-local-inputs &lt; requests.jsonl
 <h2>プライバシーと出典</h2>
 <p>依存パッケージの導入後は、<a href="https://github.com/PRCrecluse/fatepal/blob/main/src/cli.mjs">コマンドライン版</a>をオフラインで使えます。実際の生年月日や座標をシェルの履歴に残さないようにし、入力を含むレポートは公開しないでください。</p>
 <p>比較機能と検証例は FatePal contributors が作成しました。3種類の計算エンジンと中国語の解説の基になった規則は OpenFate によるものです。ソフトウェアは <a href="https://github.com/PRCrecluse/fatepal/blob/main/LICENSE">MIT</a>、<a href="https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt">Chart Pairs</a>・規則集・翻案した解説は <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> です。再配布の際は <a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">NOTICE.md</a> に従い、出典、ライセンス、変更点を明記してください。</p>
+<h2>子の刻なのに、時柱の照合で差が出るのはなぜ？</h2>
+<p>札幌の22時35分を真太陽時に直すと23時16分53秒です。<a href="https://fatepal.ai/ja/learn/calendar/mean-apparent-solar-time">経度差と均時差の計算</a>を確認してから、次の四柱を<a href="https://fatepal.ai/ja/developers/examples">FatePalの入力チェック</a>に貼り付けてください。</p>
+<pre tabindex="0"><code class="language-text">甲辰 甲戌 辛未 庚子
+</code></pre>
+<p>表示された日干の辛から子の刻を求めると、照合結果は戊子です。この例では日柱を午前0時に切り替えますが、時干は23時から翌日の壬を使うため庚子になります。標準時23時35分の例を真太陽時に直すと翌日の0時16分53秒です。日柱が壬申に替わり、時柱は庚子のままで照合結果と一致します。</p>
 <h2>時刻や流派の違いを確かめる三つの例</h2>
 <ul>
 <li><a href="https://prcrecluse.github.io/fatepal/ja/reverse-bazi/">四柱から時刻を逆引き</a>　東経120度、UTC+08:00の標準時で計算すると、1995年6月15日に「乙亥 壬午 丁丑 乙巳」となるのは09:00から10:59まで。09:37もその一つです。</li>

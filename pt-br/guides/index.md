@@ -70,6 +70,16 @@ O registro de Cuiabá é fictício e não faz parte da [base pública de compara
 
 Os colaboradores do FatePal criaram os testes e a comparação. Os motores de cálculo e as regras originais de interpretação vêm do OpenFate. O código usa a [licença MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). A base [Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), o catálogo de regras e as interpretações adaptadas estão sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ao reutilizar esse material, mantenha os [créditos e as fontes](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), indique a licença e descreva as alterações.
 
+## Por que o verificador pede para conferir a hora nas duas leituras?
+
+Cole os quatro pilares no [verificador de entradas do FatePal](https://fatepal.ai/pt-br/developers/examples). As duas ocorrências das 23h30 em Cuiabá têm a mesma sequência, embora correspondam a instantes separados por uma hora.
+
+```text
+己亥 丙寅 甲申 丙子
+```
+
+Com o tronco do dia exibido, 甲, o verificador calcula 甲子 para a hora Zi. Neste exemplo, o dia continua sendo 甲申 até a meia-noite, mas o cálculo da hora já usa o tronco do dia seguinte a partir das 23h. Por isso a carta mostra 丙子. Compare [as duas regras de mudança de dia na hora Zi](https://fatepal.ai/pt-br/learn/calendar/zi-hour-rollover). O aviso aparece nas duas leituras e não permite escolher entre UTC−03 e UTC−04.
+
 ## Três cálculos para conferir no navegador
 
 - [Buscar horários pelos quatro pilares](https://prcrecluse.github.io/fatepal/pt-br/reverse-bazi/) A 120° de longitude leste, com o relógio em UTC+08:00, todos os minutos das 09:00 às 10:59 de 15 de junho de 1995 produzem os mesmos quatro pilares. 09:37 é uma das possibilidades.

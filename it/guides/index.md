@@ -76,6 +76,16 @@ I dati dell’esempio di Napoli sono fittizi. Le regole descrivono rapporti tra 
 
 Il confronto e gli esempi sono opera di chi ha contribuito a FatePal. I motori e le regole di lettura originali provengono da OpenFate. Il codice è distribuito con [licenza MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). I dati di [Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), il catalogo delle regole e i testi adattati sono soggetti alla [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se li riutilizzi, conserva le [attribuzioni](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), indica la licenza e segnala le modifiche.
 
+## Come si controlla l’ora senza confondere mezzanotte con un dato mancante?
+
+Se l’ora di nascita a Napoli è ignota, lascia il campo vuoto. Per provare il caso distinto delle 23:50, con cambio di giorno a mezzanotte, incolla i quattro pilastri nello [strumento di verifica di FatePal](https://fatepal.ai/it/developers/examples).
+
+```text
+甲辰 丙寅 乙丑 戊子
+```
+
+Dal tronco del giorno 乙 lo strumento ricava 丙子. Il calcolo della carta usa già il tronco del giorno successivo per l’ora e restituisce 戊子. Prova a sostituire solo 乙丑 con 丙寅, come nel caso con cambio di giorno alle 23:00. Ora la verifica conferma 戊子. [Confronta le due convenzioni per l’ora Zi](https://fatepal.ai/it/learn/calendar/zi-hour-rollover) prima di correggere il dato.
+
 ## Tre calcoli da verificare nel browser
 
 - [Risali agli orari compatibili con i quattro pilastri](https://prcrecluse.github.io/fatepal/it/reverse-bazi/) Il 15 giugno 1995, a 120° di longitudine est e con il fuso UTC+08:00, ogni minuto dalle 09:00 alle 10:59 dà gli stessi quattro pilastri. Le 09:37 sono una delle 120 possibilità.

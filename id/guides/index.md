@@ -77,6 +77,16 @@ Perhitungan ini memakai FatePal Chart Lab **1.5.0**. Antarmuka tersedia dalam ba
 
 Kontributor FatePal menyusun perbandingan ini dengan mesin hitung dan aturan penafsiran dari OpenFate. Kode menggunakan [lisensi MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). [Data Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), katalog aturan, dan teks penafsiran yang diadaptasi menggunakan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Saat membagikannya kembali, cantumkan [kredit dan sumber](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), lisensi, serta perubahan yang Anda buat.
 
+## Bagaimana cara memeriksa perubahan dari jam Kuda ke jam Kambing?
+
+Masukkan empat pilar titik A ke [pemeriksa input BaZi FatePal](https://fatepal.ai/id/developers/examples). Untuk titik B, ganti hanya pilar terakhir dengan `己未`. Keduanya sesuai dengan batang hari 癸.
+
+```text
+甲辰 丙寅 癸亥 戊午
+```
+
+Pada pukul 12.50 WIB, kedua titik masih berada dalam jam Kuda. Setelah koreksi Matahari, jam di titik A menunjukkan 12.44.55, sedangkan di titik B sudah 13.01.32. Hasil pemeriksaan teks saja belum menentukan bujur mana yang dipakai. Gunakan [latihan batas jam menurut bujur](https://fatepal.ai/id/learn/calendar/hour-longitude-threshold) untuk menelusuri mengapa kedua waktu itu mengapit pukul 13.00.
+
 ## Tiga cara memeriksa perbedaan hasil
 
 - [Cari waktu dari empat pilar BaZi](https://prcrecluse.github.io/fatepal/id/reverse-bazi/) Pada 15 Juni 1995, pukul 09.00 hingga 10.59 menghasilkan empat pilar yang sama pada 120° BT dan UTC+08.00. Pukul 09.37 hanya salah satu kemungkinan.

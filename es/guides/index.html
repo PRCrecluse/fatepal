@@ -626,6 +626,11 @@ node fatepal-local.mjs --allow-local-inputs &lt; requests.jsonl
 <h2>Uso y fuentes</h2>
 <p>Los horarios de prueba son ficticios. Sirven para verificar el cálculo, sin atribuir capacidad predictiva a las interpretaciones. Los comandos funcionan sin conexión tras la instalación. Evita que tus datos de nacimiento queden en el historial de la terminal o en informes de errores públicos.</p>
 <p>Los colaboradores de FatePal diseñaron la comparación y los ejemplos. OpenFate aporta los motores y las reglas de interpretación originales. El código se distribuye bajo <a href="https://github.com/PRCrecluse/fatepal/blob/main/LICENSE">MIT</a>. Los <a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/window/NOTICE.md">datos de Birth Time Windows</a>, <a href="https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt">Chart Pairs</a>, el catálogo de reglas y las lecturas adaptadas se publican bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Conserva los <a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">créditos</a>, cita la licencia e indica los cambios que hagas.</p>
+<h2>¿Puede una comprobación de los pilares detectar la hora que falta?</h2>
+<p>Copia los cuatro pilares de las 00:59 en el <a href="https://fatepal.ai/es/developers/examples">verificador de FatePal</a>. Para probar las 02:00, sustituye el último par por <code>乙丑</code>. Los dos resultados concuerdan con el tronco del día 甲.</p>
+<pre tabindex="0"><code class="language-text">甲辰 丁卯 甲午 甲子
+</code></pre>
+<p>Entre esos dos instantes solo pasó un minuto. El 31 de marzo de 2024, a las 00:59 en Las Palmas le siguieron las 02:00. Para la 01:30 no hay un instante UTC que corresponda a esa hora local. Deja esa fila sin pilares y <a href="https://fatepal.ai/es/learn/calendar/birth-time-zone-conversion">comprueba primero la conversión de la hora local a UTC</a>.</p>
 <h2>Tres cálculos para comprobar en el navegador</h2>
 <ul>
 <li><a href="https://prcrecluse.github.io/fatepal/es/reverse-bazi/">Buscar horas a partir de los cuatro pilares</a> A 120° de longitud este, con el reloj en UTC+08:00, todos los minutos entre las 09:00 y las 10:59 del 15 de junio de 1995 dan los mismos cuatro pilares. Las 09:37 son una de las posibilidades.</li>

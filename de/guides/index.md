@@ -92,6 +92,16 @@ Die Beispiele verwenden FatePal Chart Lab **1.5.0**. Die Bedienoberfläche gibt 
 
 Die Mitwirkenden von FatePal haben die Vergleiche entwickelt. Die Rechenprogramme und die ursprünglichen Deutungsregeln stammen von OpenFate. Der Quellcode steht unter der [MIT-Lizenz](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). Für die [Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), den Regelkatalog und die bearbeiteten Deutungstexte gilt [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geben Sie bei der Weitergabe [Urheber und Quellen](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), die Lizenz und eigene Änderungen an.
 
+## Kann die Prüfung der vier Säulen die beiden Uhrzeiten unterscheiden?
+
+Kopieren Sie die vier Säulen für die erste Berliner Sonnenzeit in die [Eingabeprüfung von FatePal](https://fatepal.ai/de/developers/examples). Ersetzen Sie anschließend nur die letzte Säule durch `甲寅`. Beide Varianten passen zum Tagesstamm 戊.
+
+```text
+乙巳 丙戌 戊辰 癸丑
+```
+
+Der Unterschied steckt in der Zeitangabe. Aus 02:55 Uhr mit UTC+02:00 wird eine Sonnenzeit von 02:04:40 Uhr. Mit UTC+01:00 ergibt sich 03:04:40 Uhr, also bereits die nächste Doppelstunde. Um die richtige Variante zu wählen, müssen Sie [die Ortszeit einem UTC-Zeitpunkt zuordnen](https://fatepal.ai/de/learn/calendar/birth-time-zone-conversion). Die vier Säulen allein lösen die Mehrdeutigkeit der Uhrzeit nicht auf.
+
 ## Drei Rechenbeispiele zum Nachprüfen
 
 - [Uhrzeiten aus den vier Säulen ermitteln](https://prcrecluse.github.io/fatepal/de/reverse-bazi/) Am 15. Juni 1995 ergeben alle Minuten von 09:00 bis 10:59 Uhr dieselben vier Säulen. Das gilt für 120° Ost und die Ortszeit mit UTC+08:00. Auch 09:37 Uhr passt.

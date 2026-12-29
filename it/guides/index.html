@@ -618,6 +618,11 @@ node fatepal-local.mjs --allow-local-inputs &lt; requests.jsonl
 <h2>Limiti, dati e attribuzione</h2>
 <p>I dati dell’esempio di Napoli sono fittizi. Le regole descrivono rapporti tra elementi di un singolo tema. Non stabiliscono la compatibilità tra persone e non dimostrano la validità di previsioni. Dopo l’installazione puoi lavorare senza rete. Evita di lasciare dati personali nella cronologia della shell o di allegare un resoconto privato a una segnalazione pubblica.</p>
 <p>Il confronto e gli esempi sono opera di chi ha contribuito a FatePal. I motori e le regole di lettura originali provengono da OpenFate. Il codice è distribuito con <a href="https://github.com/PRCrecluse/fatepal/blob/main/LICENSE">licenza MIT</a>. I dati di <a href="https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt">Chart Pairs</a>, il catalogo delle regole e i testi adattati sono soggetti alla <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Se li riutilizzi, conserva le <a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">attribuzioni</a>, indica la licenza e segnala le modifiche.</p>
+<h2>Come si controlla l’ora senza confondere mezzanotte con un dato mancante?</h2>
+<p>Se l’ora di nascita a Napoli è ignota, lascia il campo vuoto. Per provare il caso distinto delle 23:50, con cambio di giorno a mezzanotte, incolla i quattro pilastri nello <a href="https://fatepal.ai/it/developers/examples">strumento di verifica di FatePal</a>.</p>
+<pre tabindex="0"><code class="language-text">甲辰 丙寅 乙丑 戊子
+</code></pre>
+<p>Dal tronco del giorno 乙 lo strumento ricava 丙子. Il calcolo della carta usa già il tronco del giorno successivo per l’ora e restituisce 戊子. Prova a sostituire solo 乙丑 con 丙寅, come nel caso con cambio di giorno alle 23:00. Ora la verifica conferma 戊子. <a href="https://fatepal.ai/it/learn/calendar/zi-hour-rollover">Confronta le due convenzioni per l’ora Zi</a> prima di correggere il dato.</p>
 <h2>Tre calcoli da verificare nel browser</h2>
 <ul>
 <li><a href="https://prcrecluse.github.io/fatepal/it/reverse-bazi/">Risali agli orari compatibili con i quattro pilastri</a> Il 15 giugno 1995, a 120° di longitudine est e con il fuso UTC+08:00, ogni minuto dalle 09:00 alle 10:59 dà gli stessi quattro pilastri. Le 09:37 sono una delle 120 possibilità.</li>
