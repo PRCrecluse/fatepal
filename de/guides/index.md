@@ -10,6 +10,8 @@ Am **26. Oktober 2025** gab es in Berlin zweimal 02:55 Uhr. Beim ersten Mal galt
 
 Mit FatePal Chart Lab lassen sich **BaZi (Vier Säulen), Zi Wei Dou Shu und westliche Astrologie** für beide Zeitpunkte berechnen. Im Berliner Beispiel ändert sich der Grad des Aszendenten in jedem Fall. Ob sich auch die Stundensäule ändert, hängt davon ab, welche Uhrzeit der Berechnung zugrunde liegt.
 
+**[Welche der beiden Uhrzeiten ist gemeint?](https://prcrecluse.github.io/fatepal/de/datasets/#observations)** Beim Zurückstellen der Uhr in New York kommt 01:30 Uhr zweimal vor. Zwei Zeilen aus FPW-003 und ein Python-Beispiel zeigen, wie sich die UTC-Zeitpunkte unterscheiden. [Sechs Datensätze mit 14 Tabellen durchsuchen](https://prcrecluse.github.io/fatepal/de/datasets/).
+
 ## Zuerst die Ortszeit prüfen
 
 Für die Beispiele brauchen Sie Node.js ab Version 20 mit ICU-Zeitzonendaten und npm. Folgen Sie der [Anleitung zur Einrichtung](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run) und führen Sie die Befehle im Stammverzeichnis des Projekts aus.

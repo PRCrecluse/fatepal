@@ -53,6 +53,8 @@ Nell’ultima riga `midnight: false` fa iniziare il nuovo giorno alle 23:00. Il 
 
 [Come verificare i riferimenti della lettura](https://github.com/PRCrecluse/fatepal/blob/main/docs/relationship-reading.md) · [A Roma, un minuto cambia il pilastro dell’ora](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/it.md) · [Confronto interattivo FPX-001 in inglese](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en)
 
+**[Due scarti di 6,000° rientrano entrambi nel limite?](https://prcrecluse.github.io/fatepal/it/datasets/#transit_aspects)** Confronta i valori di Venere e Saturno prima di arrotondarli. Il codice Python legge le righe originali dei casi FPX-082-B e FPX-034-A. [Consulta 14 tabelle in sei raccolte di dati](https://prcrecluse.github.io/fatepal/it/datasets/).
+
 ## Come distinguo un dato mancante da una regola non soddisfatta?
 
 Scarica `FatePal-Local-MCP-1.5.0.zip` dalla [pagina della versione](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0) ed estrai i file. Apri Bash nella cartella estratta e prova gli esempi con `shasum` e Node.js 20 o successivo.

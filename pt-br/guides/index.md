@@ -47,6 +47,8 @@ Confira se `changedInputs` contém apenas `offset`. O BaZi usa a mesma hora civi
 
 [Como o código trata cada relógio](https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs) · [Campos da comparação](https://github.com/PRCrecluse/fatepal/blob/main/src/index.mjs) · [Outros exemplos de horários repetidos](https://github.com/PRCrecluse/fatepal/blob/main/docs/guide.md#fpx-049)
 
+**[Qual das duas ocorrências de 01h30?](https://prcrecluse.github.io/fatepal/pt-br/datasets/#observations)** No exemplo FPW-003, o relógio volta uma hora em Nova York. Confira as duas linhas e use Python para identificar o horário UTC de cada uma. [Explorar as 14 tabelas de seis conjuntos de dados](https://prcrecluse.github.io/fatepal/pt-br/datasets/).
+
 ## Como conferir as duas ocorrências das 23h30 pelo MCP local?
 
 Baixe `FatePal-Local-MCP-1.5.0.zip` na [página da versão](https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0) e descompacte o arquivo. Na pasta extraída, rode os exemplos no Bash com `shasum` e Node.js 20 ou superior. A consulta de número 4 usa um horário repetido em Nova York.

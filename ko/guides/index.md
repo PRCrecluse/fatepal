@@ -23,6 +23,8 @@ FatePal Chart Lab은 시간 설정을 하나씩 바꿔 가며 **사주팔자(四
 
 자정을 사이에 두고 날짜는 달라져도 보정 전후가 모두 자시(子時)에 들어갑니다. 이 예에서는 시주가 그대로입니다. [서양 점성술 계산](https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs)에는 두 경우 모두 같은 좌표와 같은 시각(2월 29일 15:12 UTC)을 사용합니다. 그래서 상승점의 황경(`ascendant`)도 **234.4269°**로 같습니다.
 
+**[21분 동안 두 검색 결과를 더하면 왜 41분이 될까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#pillar_reverse)** 시계가 한 시간 뒤로 돌아간 날에는 같은 시각이 두 번 나타납니다. 실제 행과 Python 예제로 두 검색이 겹치는 구간을 확인하세요. [데이터 세트 6개와 표 14개 살펴보기](https://prcrecluse.github.io/fatepal/ko/datasets/).
+
 ## 직접 계산하기
 
 시간대 데이터가 포함된 Node.js 20 이상과 npm을 준비하고 [설치 절차](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/README.md#run)에 따라 `main` 브랜치에서 필요한 패키지를 설치하세요. 저장소 최상위 폴더에서 아래 블록을 **Bash**에 한 번에 붙여 넣으세요. `female`은 전통적인 대운 계산 규칙을 선택하기 위해 고정한 예시 값입니다.

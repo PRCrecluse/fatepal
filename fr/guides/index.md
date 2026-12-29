@@ -75,6 +75,8 @@ Les données utilisées pour Brest sont fictives. Ces essais vérifient des conv
 
 Les contributeurs de FatePal ont conçu la comparaison. Les moteurs et les règles d’interprétation d’origine proviennent d’OpenFate. Le code est sous [licence MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). Les [données de Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), le catalogue des règles et les textes adaptés sont sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). En cas de réutilisation, conservez les [mentions d’origine](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), citez la licence et précisez vos modifications.
 
+**[Que change le passage au jour suivant à 23 h ?](https://prcrecluse.github.io/fatepal/fr/datasets/#pairs)** Dans le cas FPX-001, l’heure de naissance reste fixée à 23 h 55. Comparez les deux piliers du jour et les dates utilisées en Zi Wei à partir du fichier Parquet. [Consulter les 14 tables de six jeux de données](https://prcrecluse.github.io/fatepal/fr/datasets/).
+
 ## Trois calculs à vérifier dans le navigateur
 
 - [Retrouver les heures compatibles avec les quatre piliers](https://prcrecluse.github.io/fatepal/fr/reverse-bazi/) Le 15 juin 1995, à 120° de longitude est et en heure civile UTC+08:00, toutes les minutes de 9 h à 10 h 59 donnent les mêmes quatre piliers. 9 h 37 est une possibilité parmi 120.

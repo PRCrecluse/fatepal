@@ -614,6 +614,7 @@ JS
 <pre tabindex="0"><code class="language-bash">node src/cli.mjs birth-minute FPW-005 02:30
 </code></pre>
 <p>El resultado también indica <code>gap</code>. En esta <a href="https://github.com/PRCrecluse/fatepal/blob/main/src/birth-windows.mjs">consulta de datos publicados</a>, la lista vacía se llama <code>rows</code>. Si solo conoces el día, la <a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/relationship-reading.md">lectura de BaZi sin hora</a> permite dejar el pilar de la hora sin calcular.</p>
+<p><strong><a href="https://prcrecluse.github.io/fatepal/es/datasets/#birth_seconds">¿Cómo puede un segundo adelantar el inicio del ciclo casi una hora?</a></strong> Compara los segundos 10 y 11 del caso FPX-002-A. El ejemplo en Python permite comprobar el resto que se descarta en la conversión. <a href="https://prcrecluse.github.io/fatepal/es/datasets/">Consultar 14 tablas de seis conjuntos de datos</a>.</p>
 <h2>¿Qué pasa si intento calcular la carta de las 01:30 con el servidor MCP local?</h2>
 <p>Descarga <code>FatePal-Local-MCP-1.5.0.zip</code> desde la <a href="https://github.com/PRCrecluse/fatepal/releases/tag/local-mcp-v1.5.0">página de la versión</a>. Descomprímelo y abre Bash en esa carpeta. Con <code>shasum</code> y Node.js 20 o posterior puedes probar los ejemplos. La petición 5 reproduce un salto de hora en Nueva York.</p>
 <pre tabindex="0"><code class="language-bash">shasum -a 256 -c SHA256SUMS
