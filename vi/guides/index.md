@@ -16,6 +16,10 @@ FatePal Chart Lab cho phép đối chiếu **Bát tự, Tử Vi Đẩu Số và 
 | 23:25 | 16:25 | 240,0157° · Nhân Mã | 149,7585° · Sư Tử |
 | 23:26 | 16:26 | 240,2463° · Nhân Mã | 150,0208° · Xử Nữ |
 
+[**Công cụ MCP cục bộ cho Bát tự, Tử vi và chiêm tinh phương Tây**](https://prcrecluse.github.io/fatepal/vi/local-tools/) · [Tải ZIP ngoại tuyến](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Lược đồ đầu vào](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
+
+[Thử ví dụ của thành phố](https://prcrecluse.github.io/fatepal/vi/local-tools/#region) · `node check.mjs --city ho-chi-minh` · [Kiểm tra cả 18 ví dụ](https://prcrecluse.github.io/fatepal/vi/local-tools/#start)
+
 Các số đo là kinh độ hoàng đạo, tính từ 0° Bạch Dương. Điểm Mọc vượt mốc 240° trước khi Thiên Đỉnh vượt mốc 150°. Lấy mẫu mỗi phút chỉ cho biết **phút đầu tiên ghi nhận cung mới**. Muốn biết chính xác thời điểm chuyển cung đến từng giây thì ba dòng trên chưa đủ.
 
 **[Vì sao sao Thổ ở nhà 7 lại chuyển sang nhà 6?](https://prcrecluse.github.io/fatepal/vi/datasets/#house_placements)** Đối chiếu hai cách chia nhà trên cùng lá số FPX-051-A. Ví dụ Python dùng kinh độ chưa làm tròn để kiểm tra vị trí so với đỉnh nhà. [Tra cứu 15 bảng trong 7 bộ dữ liệu](https://prcrecluse.github.io/fatepal/vi/datasets/).

@@ -1,0 +1,4 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"fatepal-synthetic-check","version":"1.0.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"local_rule","arguments":{"input":{"date":"1995-06-15","time":"09:37","gender":"female","longitude":120,"latitude":30,"offset":8,"solar":false,"midnight":false},"system":"western","rule":"grand-trine"}}}

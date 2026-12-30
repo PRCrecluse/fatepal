@@ -1,0 +1,7 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"fatepal-synthetic-check","version":"1.0.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"local_chart","arguments":{"input":{"date":"2024-04-04","time":"14:58","latitude":25.033,"longitude":121.5654,"offset":8,"gender":"female","solar":false,"midnight":false,"timeZone":"Asia/Taipei"},"includeClocks":true}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"local_chart","arguments":{"input":{"date":"2024-04-04","time":"14:58","latitude":25.033,"longitude":121.5654,"offset":8,"gender":"female","solar":true,"midnight":false,"timeZone":"Asia/Taipei"},"includeClocks":true}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"local_chart","arguments":{"input":{"date":"2024-04-04","time":"15:02","latitude":25.033,"longitude":121.5654,"offset":8,"gender":"female","solar":false,"midnight":false,"timeZone":"Asia/Taipei"},"includeClocks":true}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"local_chart","arguments":{"input":{"date":"2024-04-04","time":"15:02","latitude":25.033,"longitude":121.5654,"offset":8,"gender":"female","solar":true,"midnight":false,"timeZone":"Asia/Taipei"},"includeClocks":true}}}

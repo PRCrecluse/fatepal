@@ -1,0 +1,2476 @@
+{
+  "distribution": "local-guide-v1.0.0",
+  "serverInfo": {
+    "name": "fatepal-local",
+    "version": "1.5.0"
+  },
+  "protocolVersion": "2025-11-25",
+  "tools": [
+    {
+      "name": "local_resolve_time",
+      "description": "Resolve a local minute with an IANA time zone. Reports a gap, one instant or every fold candidate, with no automatic selection.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "local": {
+            "type": "string",
+            "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+            "maxLength": 16,
+            "description": "Gregorian YYYY-MM-DDTHH:mm, 1901 through 2098."
+          },
+          "timeZone": {
+            "type": "string",
+            "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+            "maxLength": 96,
+            "description": "IANA zone such as America/New_York, or UTC."
+          }
+        },
+        "required": [
+          "local",
+          "timeZone"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_catalog",
+      "description": "List chapter numbers and rule IDs for one system. No birth details are needed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "system": {
+            "type": "string",
+            "enum": [
+              "bazi",
+              "ziwei",
+              "western"
+            ]
+          }
+        },
+        "required": [
+          "system"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_chart",
+      "description": "Return the three chart summaries, matched IDs and timing checks. Clock timestamps and BaZi cycle details are separate opt-ins.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "includeClocks": {
+            "type": "boolean",
+            "default": false,
+            "description": "Return the instant and chart clocks. These timestamps can identify the record."
+          },
+          "includeCycle": {
+            "type": "boolean",
+            "default": false,
+            "description": "Return the BaZi cycle direction, precise onset time and first cycle with their sources. The onset time can reveal the recorded minute. Values stay null when unavailable."
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_chapter",
+      "description": "Read one of 13 chapters with its original Chinese text, English notes or both. Includes the source rule ID where present and pointers into the selected chart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "system": {
+            "type": "string",
+            "enum": [
+              "bazi",
+              "ziwei",
+              "western"
+            ]
+          },
+          "chapter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 13
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh",
+              "both"
+            ]
+          }
+        },
+        "required": [
+          "input",
+          "system",
+          "chapter",
+          "language"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_rule",
+      "description": "Check one rule from local_catalog and inspect its sources. Keep review and needs-input distinct. Omit observations unless explicitly supplied for the relevant Zi Wei rule.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "system": {
+            "type": "string",
+            "enum": [
+              "bazi",
+              "ziwei",
+              "western"
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "maxLength": 100,
+            "description": "Exact rule ID for this system from local_catalog."
+          },
+          "observations": {
+            "description": "Optional only if already volunteered. Never infer these or ask for a history.",
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "youthSetback": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "youthSetback"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "yearOutcomes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 150,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "age": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 150
+                        },
+                        "outcome": {
+                          "type": "string",
+                          "enum": [
+                            "favorable",
+                            "difficult"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "age",
+                        "outcome"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "yearOutcomes"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "input",
+          "system",
+          "rule"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_relationship",
+      "description": "Inspect day and hour branches in a single BaZi chart. For an unknown hour, send only date and gender. No assumptions about a partner.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "requiredTzdb": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                    "maxLength": 7,
+                    "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+                  },
+                  "timeZone": {
+                    "type": "string",
+                    "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                    "maxLength": 96,
+                    "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                    "maxLength": 10,
+                    "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+                  },
+                  "time": {
+                    "type": "string",
+                    "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                    "maxLength": 5,
+                    "description": "Known local HH:mm. Do not infer a missing time."
+                  },
+                  "gender": {
+                    "type": "string",
+                    "enum": [
+                      "female",
+                      "male"
+                    ]
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180,
+                    "description": "Degrees east, negative for west."
+                  },
+                  "latitude": {
+                    "type": "number",
+                    "exclusiveMinimum": -90,
+                    "exclusiveMaximum": 90,
+                    "description": "Degrees north, negative for south."
+                  },
+                  "offset": {
+                    "type": "number",
+                    "minimum": -12,
+                    "maximum": 14,
+                    "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+                  },
+                  "solar": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+                  },
+                  "midnight": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Start the day at midnight. False starts at 23:00."
+                  }
+                },
+                "required": [
+                  "date",
+                  "time",
+                  "gender",
+                  "longitude",
+                  "latitude",
+                  "offset"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                    "maxLength": 10,
+                    "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+                  },
+                  "gender": {
+                    "type": "string",
+                    "enum": [
+                      "female",
+                      "male"
+                    ]
+                  }
+                },
+                "required": [
+                  "date",
+                  "gender"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_compare_chapter",
+      "description": "Compare a selected chapter and its cited evidence at two complete inputs. A stable reading can have different evidence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "left": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "right": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "system": {
+            "type": "string",
+            "enum": [
+              "bazi",
+              "ziwei",
+              "western"
+            ]
+          },
+          "chapter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 13
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh",
+              "both"
+            ]
+          }
+        },
+        "required": [
+          "left",
+          "right",
+          "system",
+          "chapter",
+          "language"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_personal_report",
+      "description": "Explore one question across BaZi, Zi Wei and Western charts. Read the Markdown, another possible explanation and structured evidence. Use only explicitly supplied settings for one person. Keep uncertain times open. Do not infer intentions, predict outcomes or give advice. Even a report without clocks can be identifying.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic",
+          "language",
+          "left"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "work",
+              "connection",
+              "rhythm"
+            ],
+            "description": "Choose work for a handover, connection for an agreement or rhythm for a break."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "description": "Use zh-CN or zh for simplified Chinese."
+          },
+          "left": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false,
+            "description": "One complete chart with a known local minute and its UTC offset."
+          },
+          "right": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false,
+            "description": "Optional second complete input for another time or convention."
+          },
+          "includeClocks": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only on explicit request. Both outputs then include identifying dates, clocks, offsets and any supplied zone."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_reverse_pillars",
+      "description": "Check four known pillars against up to 44,640 inclusive civil minutes. Use synthetic examples or your own settings only. Relative ranges start at zero and can identify a record. Never infer identity or select an unknown birth minute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "pillars": {
+                "type": "string",
+                "maxLength": 11,
+                "pattern": "^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]( [甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]){3}$",
+                "description": "Four valid pairs in year, month, day, hour order with single spaces."
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 16,
+                "description": "First inclusive local minute, YYYY-MM-DDTHH:mm."
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 16,
+                "description": "Last inclusive local minute. At most 44,640 labels including both ends."
+              },
+              "probe": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 16,
+                "description": "Optional local minute inside the span. Check every occurrence."
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "solar": {
+                "type": "boolean",
+                "description": "Use apparent solar time when true and civil time when false."
+              },
+              "midnight": {
+                "type": "boolean",
+                "description": "Start the chart day at midnight when true or 23:00 when false."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "IANA zone or UTC. Omit offset to check gaps and folds."
+              },
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "Fixed UTC offset in hours. Use instead of a zone. No transition checks."
+              }
+            },
+            "required": [
+              "pillars",
+              "from",
+              "to",
+              "longitude",
+              "solar",
+              "midnight"
+            ],
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "timeZone": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "timeZone"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "offset": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "offset"
+                ]
+              }
+            ],
+            "not": {
+              "type": "object",
+              "properties": {
+                "offset": {
+                  "type": "number"
+                },
+                "requiredTzdb": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "offset",
+                "requiredTzdb"
+              ]
+            }
+          },
+          "includeClocks": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only by explicit request. Return identifying local, UTC and chart clock readings and offsets for this call."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "default": "en"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_ziwei_palaces",
+      "description": "Inspect all twelve natal palaces, original star arrays, transformations and the reading source for every palace. Borrowing never moves stars. Use only a known minute. Chart data can be identifying.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "default": "en"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_compare_houses",
+      "description": "Compare whole-sign and ascendant-based equal houses at one instant. Supply both coordinates or neither. Without a location, only geocentric positions are available. Positions can identify a record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "datetime": {
+                "type": "string",
+                "maxLength": 25,
+                "pattern": "^(?:19|20)\\d{2}-\\d\\d-\\d\\dT\\d\\d:\\d\\d(?::\\d\\d)?(?:Z|[+-]\\d\\d:\\d\\d)$|^(?:19|20)\\d{2}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.000Z$",
+                "description": "Gregorian YYYY-MM-DDTHH:mm[:ss] followed by Z or a known UTC offset within ±14:00, 1900–2099."
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              }
+            },
+            "required": [
+              "datetime"
+            ],
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "latitude": {
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ]
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "latitude": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "latitude"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "longitude": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "longitude"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "body": {
+            "type": "string",
+            "enum": [
+              "Sun",
+              "Moon",
+              "Mercury",
+              "Venus",
+              "Mars",
+              "Jupiter",
+              "Saturn",
+              "Uranus",
+              "Neptune",
+              "Pluto"
+            ],
+            "description": "Optional. Include the unrounded longitude and, if located, the cusp intervals for this body."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "default": "en"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_luck_cycle",
+      "description": "Trace the first BaZi onset, derived ten-year boundaries, Li Chun and branch interactions over a year, day, minute or second. Only use an explicitly supplied known birth minute. Derived rows can identify a chart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "query": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "minimum": 1901,
+                    "maximum": 2199
+                  },
+                  "termOffset": {
+                    "type": "number",
+                    "minimum": -12,
+                    "maximum": 14,
+                    "description": "UTC offset in hours for displaying Li Chun. Onset stays on the nominal birth calendar."
+                  }
+                },
+                "required": [
+                  "year",
+                  "termOffset"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20[0-9]{2}|21[0-9]{2})-[0-9]{2}-[0-9]{2}$",
+                    "maxLength": 10,
+                    "description": "Gregorian YYYY-MM-DD, 1901–2199."
+                  },
+                  "time": {
+                    "type": "string",
+                    "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?$",
+                    "maxLength": 8,
+                    "description": "Known HH:mm or HH:mm:ss. A minute selects a BaZi interval and its first instant for transits."
+                  },
+                  "termOffset": {
+                    "type": "number",
+                    "minimum": -12,
+                    "maximum": 14,
+                    "description": "UTC offset in hours for displaying Li Chun. Onset stays on the nominal birth calendar."
+                  }
+                },
+                "required": [
+                  "date",
+                  "termOffset"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "includeTable": {
+            "type": "boolean",
+            "default": false,
+            "description": "Add nine cycle rows, ages and Ten Gods. With includeClocks also return the engine receipt including identifying birth UTC and calendar years."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "default": "en"
+          },
+          "includeClocks": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only by explicit request. Add identifying calendar dates, onsets or transit UTC readings to this response."
+          }
+        },
+        "required": [
+          "input",
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_ziwei_timing",
+      "description": "Read five Zi Wei layers and trace all four transformations to natal stars. Supply an effective calendar date. No time-of-day conversion. The palace layout may be identifying.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+            "maxLength": 10,
+            "description": "Effective Gregorian calendar date, 1901–2098. Use the label as entered."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "default": "en"
+          },
+          "includeClocks": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only by explicit request. Add identifying calendar dates, onsets or transit UTC readings to this response."
+          }
+        },
+        "required": [
+          "input",
+          "date"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_transit_aspects",
+      "description": "Compare a fixed natal chart with one transit instant. Tests a selected or nearest major aspect for each body pair, in increasing deviation order. Follow next with the same target. Exact angles may identify a chart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?$",
+                "maxLength": 8,
+                "description": "Known HH:mm or HH:mm:ss. A minute selects a BaZi interval and its first instant for transits."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "transit": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto"
+                ]
+              },
+              "natal": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Ascendant",
+                  "Midheaven"
+                ]
+              },
+              "aspect": {
+                "type": "string",
+                "enum": [
+                  "conjunction",
+                  "sextile",
+                  "square",
+                  "trine",
+                  "opposition"
+                ]
+              },
+              "orb": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 12,
+                "default": 6,
+                "description": "Inclusive deviation in degrees. Without an aspect, test the nearest of five major angles."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 119,
+            "default": 0,
+            "description": "Zero-based position within the filtered and sorted rows."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 10
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "default": "en"
+          },
+          "includeClocks": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only by explicit request. Add identifying calendar dates, onsets or transit UTC readings to this response."
+          }
+        },
+        "required": [
+          "input",
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_timing_report",
+      "description": "Compare one or two supplied birth records at one target. BaZi uses nominal labels, Zi Wei uses the supplied date and the transit uses one instant. Select a transit and natal point. Never infer a birth time, combine systems into a score or present a forecast. Derived fields can identify someone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "left": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "right": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Known local HH:mm. Do not infer a missing time."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?$",
+                "maxLength": 8,
+                "description": "Known HH:mm or HH:mm:ss. A minute selects a BaZi interval and its first instant for transits."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "transit": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto"
+                ]
+              },
+              "natal": {
+                "type": "string",
+                "enum": [
+                  "Sun",
+                  "Moon",
+                  "Mercury",
+                  "Venus",
+                  "Mars",
+                  "Jupiter",
+                  "Saturn",
+                  "Uranus",
+                  "Neptune",
+                  "Pluto",
+                  "Ascendant",
+                  "Midheaven"
+                ]
+              },
+              "aspect": {
+                "type": "string",
+                "enum": [
+                  "conjunction",
+                  "sextile",
+                  "square",
+                  "trine",
+                  "opposition"
+                ]
+              },
+              "orb": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 12,
+                "default": 6,
+                "description": "Inclusive deviation in degrees. Without an aspect, test the nearest of five major angles."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "offset",
+              "transit",
+              "natal"
+            ],
+            "additionalProperties": false
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "default": "en"
+          },
+          "includeClocks": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only by explicit request. Add identifying calendar dates, onsets or transit UTC readings to this response."
+          }
+        },
+        "required": [
+          "left",
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_branch_interactions",
+      "description": "Look up Earthly Branch interactions. Omit an unknown hour. Keep dayun and annual as separate roles. Remove each context role in turn to verify which relations depend on it. Do not infer transformations or scores.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branches": {
+            "type": "object",
+            "properties": {
+              "yearBranch": {
+                "type": "string",
+                "enum": [
+                  "子",
+                  "丑",
+                  "寅",
+                  "卯",
+                  "辰",
+                  "巳",
+                  "午",
+                  "未",
+                  "申",
+                  "酉",
+                  "戌",
+                  "亥"
+                ]
+              },
+              "monthBranch": {
+                "type": "string",
+                "enum": [
+                  "子",
+                  "丑",
+                  "寅",
+                  "卯",
+                  "辰",
+                  "巳",
+                  "午",
+                  "未",
+                  "申",
+                  "酉",
+                  "戌",
+                  "亥"
+                ]
+              },
+              "dayBranch": {
+                "type": "string",
+                "enum": [
+                  "子",
+                  "丑",
+                  "寅",
+                  "卯",
+                  "辰",
+                  "巳",
+                  "午",
+                  "未",
+                  "申",
+                  "酉",
+                  "戌",
+                  "亥"
+                ]
+              },
+              "hourBranch": {
+                "type": "string",
+                "enum": [
+                  "子",
+                  "丑",
+                  "寅",
+                  "卯",
+                  "辰",
+                  "巳",
+                  "午",
+                  "未",
+                  "申",
+                  "酉",
+                  "戌",
+                  "亥"
+                ]
+              },
+              "dayunBranch": {
+                "type": "string",
+                "enum": [
+                  "子",
+                  "丑",
+                  "寅",
+                  "卯",
+                  "辰",
+                  "巳",
+                  "午",
+                  "未",
+                  "申",
+                  "酉",
+                  "戌",
+                  "亥"
+                ]
+              },
+              "annualBranch": {
+                "type": "string",
+                "enum": [
+                  "子",
+                  "丑",
+                  "寅",
+                  "卯",
+                  "辰",
+                  "巳",
+                  "午",
+                  "未",
+                  "申",
+                  "酉",
+                  "戌",
+                  "亥"
+                ]
+              }
+            },
+            "required": [
+              "yearBranch",
+              "monthBranch",
+              "dayBranch"
+            ],
+            "additionalProperties": false
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "default": "en"
+          }
+        },
+        "required": [
+          "branches"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_bazi_seconds",
+      "description": "Inspect BaZi at a recorded second or over every second of a birth minute. Keep unavailable rows and multiple offsets separate. Never infer missing seconds. The solar correction uses the start of the minute. Include clocks only when identifying UTC and onset details are explicitly requested.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "birth": {
+            "type": "object",
+            "properties": {
+              "requiredTzdb": {
+                "type": "string",
+                "pattern": "^[0-9]{4}[a-z]{1,3}$",
+                "maxLength": 7,
+                "description": "Optional. Supply with timeZone to require the tzdb version reported by local_resolve_time. Reject a version mismatch."
+              },
+              "timeZone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "Optional IANA zone or UTC. Checks the given offset at this minute. A gap or mismatch stops the calculation."
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?$",
+                "maxLength": 8,
+                "description": "Known birth time. HH:mm:ss checks one stated second. HH:mm checks all 60 seconds without choosing one."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "UTC offset in hours at this instant, including DST, in whole minutes. Resolve any fold first."
+              },
+              "solar": {
+                "type": "boolean",
+                "default": true,
+                "description": "Use apparent solar time for BaZi and Zi Wei. False uses civil time."
+              },
+              "midnight": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start the day at midnight. False starts at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "time",
+              "gender",
+              "longitude",
+              "latitude",
+              "offset"
+            ],
+            "additionalProperties": false
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ],
+            "default": "en"
+          },
+          "includeClocks": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only by explicit request. Add identifying calendar dates, onsets or transit UTC readings to this response."
+          }
+        },
+        "required": [
+          "birth"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "local_birth_time_report",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^(?:19(?:0[1-9]|[1-9][0-9])|20(?:[0-8][0-9]|9[0-8]))-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$",
+                "maxLength": 10,
+                "description": "Gregorian YYYY-MM-DD, 1901 through 2098."
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Degrees east, negative for west."
+              },
+              "latitude": {
+                "type": "number",
+                "exclusiveMinimum": -90,
+                "exclusiveMaximum": 90,
+                "description": "Degrees north, negative for south."
+              },
+              "gender": {
+                "type": "string",
+                "enum": [
+                  "female",
+                  "male"
+                ]
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "First local HH:mm, inclusive. Omit both endpoints for the day."
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "maxLength": 5,
+                "description": "Last local HH:mm, inclusive. An earlier end means the following day."
+              },
+              "zone": {
+                "type": "string",
+                "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+-]+)+)$",
+                "maxLength": 96,
+                "description": "IANA zone. Retain all occurrences. Omit offset in this mode."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": -12,
+                "maximum": 14,
+                "description": "Only if fixed throughout. Hours east of UTC, whole minutes."
+              },
+              "solar": {
+                "type": "boolean",
+                "description": "Apply apparent solar time to BaZi and Zi Wei."
+              },
+              "midnight": {
+                "type": "boolean",
+                "description": "True starts the day at midnight. False starts it at 23:00."
+              }
+            },
+            "required": [
+              "date",
+              "longitude",
+              "latitude",
+              "gender",
+              "solar",
+              "midnight"
+            ],
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "required": [
+                  "zone"
+                ]
+              },
+              {
+                "required": [
+                  "offset"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "from": [
+                "to"
+              ],
+              "to": [
+                "from"
+              ]
+            }
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "work",
+              "connection",
+              "rhythm"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "zh-CN",
+              "zh-TW",
+              "zh"
+            ]
+          },
+          "includeClocks": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only by explicit request. Reveal the example times and time ranges in the result."
+          },
+          "line": {
+            "type": "string",
+            "enum": [
+              "opening",
+              "finding",
+              "alternative",
+              "check1",
+              "check2"
+            ],
+            "description": "Optional. Read variants of this prompt, up to six runs per page."
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2879,
+            "description": "Zero-based start returned by the previous page for the same line and inputs."
+          }
+        },
+        "required": [
+          "input",
+          "language",
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "description": "Compare five prompts and their supporting chart fields across one date or range. Use only explicitly supplied data and conventions. A named zone resolves gaps and both sides of a fold. Never infer an hour or assign probabilities. Partial results cannot speak for the entire interval. Cultural reflection only. Even without clocks, answers may be identifying."
+    }
+  ]
+}

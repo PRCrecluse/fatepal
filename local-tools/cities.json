@@ -1,0 +1,2474 @@
+{
+  "profile": "fatepal-local-cities/1",
+  "tag": "local-guide-v1.0.0",
+  "license": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/local-tools/NOTICE.md",
+  "stations": [
+    {
+      "key": "new-york",
+      "language": "en",
+      "name": "New York",
+      "zone": "America/New_York",
+      "date": "2021-11-07",
+      "rows": [
+        {
+          "label": "01:30 UTC−04:00",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2021-11-07",
+                  "time": "01:30",
+                  "latitude": 40.7128,
+                  "longitude": -74.006,
+                  "offset": -4,
+                  "gender": "female",
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "America/New_York"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "fold"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2021-11-07T05:30:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2021-11-07T01:30:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "辛丑 戊戌 己未 乙丑"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "戌"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 57.4125
+            }
+          ]
+        },
+        {
+          "label": "01:30 UTC−05:00",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2021-11-07",
+                  "time": "01:30",
+                  "latitude": 40.7128,
+                  "longitude": -74.006,
+                  "offset": -5,
+                  "gender": "female",
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "America/New_York"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "fold"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2021-11-07T06:30:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2021-11-07T01:30:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "辛丑 戊戌 己未 乙丑"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "戌"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 71.6983
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#region",
+      "walkthrough": null,
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/local-tools/cities.mjs",
+      "replay": "cities/new-york.jsonl",
+      "sha256": "333cde01ba06046354758d439807300beac72d1bc1f1140c984ceaf15c140faf"
+    },
+    {
+      "key": "beijing",
+      "language": "zh-CN",
+      "name": "北京",
+      "zone": "Asia/Shanghai",
+      "date": "2024-02-04",
+      "rows": [
+        {
+          "label": "16:26",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-02-04",
+                  "time": "16:26",
+                  "latitude": 39.9042,
+                  "longitude": 116.4074,
+                  "offset": 8,
+                  "gender": "female",
+                  "solar": false,
+                  "midnight": false,
+                  "timeZone": "Asia/Shanghai"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-04T08:26:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-04T16:26:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "癸卯 乙丑 戊戌 庚申"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "巳"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Leo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 18.3406
+            }
+          ]
+        },
+        {
+          "label": "16:30",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-02-04",
+                  "time": "16:30",
+                  "latitude": 39.9042,
+                  "longitude": 116.4074,
+                  "offset": 8,
+                  "gender": "female",
+                  "solar": false,
+                  "midnight": false,
+                  "timeZone": "Asia/Shanghai"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-04T08:30:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-04T16:30:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 戊戌 庚申"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "巳"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Leo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 19.4154
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/zh-cn/local-tools/#region",
+      "walkthrough": null,
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/local-tools/cities.mjs",
+      "replay": "cities/beijing.jsonl",
+      "sha256": "74ae8eeeba768f6ec856486a1e75f8563d2c3cc7b4b039e5ae27a893f9e8e5fa"
+    },
+    {
+      "key": "taipei",
+      "language": "zh-TW",
+      "name": "臺北",
+      "zone": "Asia/Taipei",
+      "date": "2024-04-04",
+      "rows": [
+        {
+          "label": "14:58 標準時間",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-04-04",
+                  "time": "14:58",
+                  "latitude": 25.033,
+                  "longitude": 121.5654,
+                  "offset": 8,
+                  "gender": "female",
+                  "solar": false,
+                  "midnight": false,
+                  "timeZone": "Asia/Taipei"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-04-04T06:58:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-04-04T14:58:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丁卯 戊戌 己未"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "申"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 61.28
+            }
+          ]
+        },
+        {
+          "label": "14:58 真太陽時",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-04-04",
+                  "time": "14:58",
+                  "latitude": 25.033,
+                  "longitude": 121.5654,
+                  "offset": 8,
+                  "gender": "female",
+                  "solar": true,
+                  "midnight": false,
+                  "timeZone": "Asia/Taipei"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-04-04T06:58:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-04-04T15:01:22"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丁卯 戊戌 庚申"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "未"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 61.28
+            }
+          ]
+        },
+        {
+          "label": "15:02 標準時間",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-04-04",
+                  "time": "15:02",
+                  "latitude": 25.033,
+                  "longitude": 121.5654,
+                  "offset": 8,
+                  "gender": "female",
+                  "solar": false,
+                  "midnight": false,
+                  "timeZone": "Asia/Taipei"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-04-04T07:02:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-04-04T15:02:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丁卯 戊戌 庚申"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "未"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 62.2388
+            }
+          ]
+        },
+        {
+          "label": "15:02 真太陽時",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-04-04",
+                  "time": "15:02",
+                  "latitude": 25.033,
+                  "longitude": 121.5654,
+                  "offset": 8,
+                  "gender": "female",
+                  "solar": true,
+                  "midnight": false,
+                  "timeZone": "Asia/Taipei"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-04-04T07:02:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-04-04T15:05:23"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 戊辰 戊戌 庚申"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "未"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 62.2388
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/zh-tw/local-tools/#region",
+      "walkthrough": null,
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/local-tools/cities.mjs",
+      "replay": "cities/taipei.jsonl",
+      "sha256": "918223eabf73d2bb09039092fc199b0d2c6bff01936c0cec54f6a23121e66ccd"
+    },
+    {
+      "key": "sapporo",
+      "language": "ja",
+      "name": "札幌",
+      "zone": "Asia/Tokyo",
+      "date": "2024-11-03",
+      "rows": [
+        {
+          "label": "22:35 · 標準時",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-11-03",
+                  "gender": "female",
+                  "time": "22:35",
+                  "offset": 9,
+                  "longitude": 141.35,
+                  "latitude": 43.06,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Asia/Tokyo"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-11-03T13:35:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-11-03T22:35:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 甲戌 辛未 己亥"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "子"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Leo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 30.5155
+            }
+          ]
+        },
+        {
+          "label": "22:35 · 真太陽時",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-11-03",
+                  "gender": "female",
+                  "time": "22:35",
+                  "offset": 9,
+                  "longitude": 141.35,
+                  "latitude": 43.06,
+                  "solar": true,
+                  "midnight": true,
+                  "timeZone": "Asia/Tokyo"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-11-03T13:35:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-11-03T23:16:53"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 甲戌 辛未 庚子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "亥"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Leo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 30.5155
+            }
+          ]
+        },
+        {
+          "label": "23:35 · 標準時",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-11-03",
+                  "gender": "female",
+                  "time": "23:35",
+                  "offset": 9,
+                  "longitude": 141.35,
+                  "latitude": 43.06,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Asia/Tokyo"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-11-03T14:35:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-11-03T23:35:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 甲戌 辛未 庚子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "亥"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Leo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 45.9106
+            }
+          ]
+        },
+        {
+          "label": "23:35 · 真太陽時",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-11-03",
+                  "gender": "female",
+                  "time": "23:35",
+                  "offset": 9,
+                  "longitude": 141.35,
+                  "latitude": 43.06,
+                  "solar": true,
+                  "midnight": true,
+                  "timeZone": "Asia/Tokyo"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-11-03T14:35:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-11-04T00:16:53"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 甲戌 壬申 庚子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "亥"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Leo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 45.9106
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/ja/local-tools/#region",
+      "walkthrough": "https://prcrecluse.github.io/fatepal/ja/guides/",
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs",
+      "replay": "cities/sapporo.jsonl",
+      "sha256": "0b8b5d841e2f8d5c38e33acb4f1809b92f949c94fb81ef35bcf8ff1b51a23fb4"
+    },
+    {
+      "key": "busan",
+      "language": "ko",
+      "name": "부산",
+      "zone": "Asia/Seoul",
+      "date": "2024-03-01",
+      "rows": [
+        {
+          "label": "한국 표준시",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-03-01",
+                  "gender": "female",
+                  "time": "00:12",
+                  "offset": 9,
+                  "longitude": 129.08,
+                  "latitude": 35.18,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Asia/Seoul"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-29T15:12:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-03-01T00:12:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 甲子 甲子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Scorpio"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 154.1235
+            }
+          ]
+        },
+        {
+          "label": "진태양시",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-03-01",
+                  "gender": "female",
+                  "time": "00:12",
+                  "offset": 9,
+                  "longitude": 129.08,
+                  "latitude": 35.18,
+                  "solar": true,
+                  "midnight": true,
+                  "timeZone": "Asia/Seoul"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-29T15:12:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-29T23:35:55"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 癸亥 甲子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Scorpio"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 154.1235
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/ko/local-tools/#region",
+      "walkthrough": "https://prcrecluse.github.io/fatepal/ko/guides/",
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs",
+      "replay": "cities/busan.jsonl",
+      "sha256": "c24324c7b011ee1d53d14f5f9ee88e9e7d54feadb035e9a0730720e92e925129"
+    },
+    {
+      "key": "ho-chi-minh",
+      "language": "vi",
+      "name": "TP.HCM",
+      "zone": "Asia/Ho_Chi_Minh",
+      "date": "2024-02-29",
+      "rows": [
+        {
+          "label": "23:24",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-02-29",
+                  "gender": "female",
+                  "time": "23:24",
+                  "offset": 7,
+                  "longitude": 106.6297,
+                  "latitude": 10.8231,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Asia/Ho_Chi_Minh"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-29T16:24:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-29T23:24:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 癸亥 甲子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Scorpio"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 149.4963
+            }
+          ]
+        },
+        {
+          "label": "23:25",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-02-29",
+                  "gender": "female",
+                  "time": "23:25",
+                  "offset": 7,
+                  "longitude": 106.6297,
+                  "latitude": 10.8231,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Asia/Ho_Chi_Minh"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-29T16:25:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-29T23:25:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 癸亥 甲子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Sagittarius"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 149.7585
+            }
+          ]
+        },
+        {
+          "label": "23:26",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-02-29",
+                  "gender": "female",
+                  "time": "23:26",
+                  "offset": 7,
+                  "longitude": 106.6297,
+                  "latitude": 10.8231,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Asia/Ho_Chi_Minh"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-29T16:26:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-29T23:26:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 癸亥 甲子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Sagittarius"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 150.0208
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/vi/local-tools/#region",
+      "walkthrough": "https://prcrecluse.github.io/fatepal/vi/guides/",
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs",
+      "replay": "cities/ho-chi-minh.jsonl",
+      "sha256": "64936e515aa3acce8ff5701754ab7c3e52b07f4a4dac296783020fe6117599df"
+    },
+    {
+      "key": "jakarta",
+      "language": "id",
+      "name": "Jakarta",
+      "zone": "Asia/Jakarta",
+      "date": "2024-02-29",
+      "rows": [
+        {
+          "label": "A · WIB",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-02-29",
+                  "gender": "female",
+                  "time": "12:50",
+                  "offset": 7,
+                  "longitude": 106.8456,
+                  "latitude": -6.2088,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Asia/Jakarta"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-29T05:50:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-29T12:50:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 癸亥 戊午"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "申"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Gemini"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 352.2578
+            }
+          ]
+        },
+        {
+          "label": "A · Matahari",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-02-29",
+                  "gender": "female",
+                  "time": "12:50",
+                  "offset": 7,
+                  "longitude": 106.8456,
+                  "latitude": -6.2088,
+                  "solar": true,
+                  "midnight": true,
+                  "timeZone": "Asia/Jakarta"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-29T05:50:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-29T12:44:55"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 癸亥 戊午"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "申"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Gemini"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 352.2578
+            }
+          ]
+        },
+        {
+          "label": "B · WIB",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-02-29",
+                  "gender": "female",
+                  "time": "12:50",
+                  "offset": 7,
+                  "longitude": 111,
+                  "latitude": -6.2088,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Asia/Jakarta"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-29T05:50:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-29T12:50:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 癸亥 戊午"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "申"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Gemini"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 356.7789
+            }
+          ]
+        },
+        {
+          "label": "B · Matahari",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-02-29",
+                  "gender": "female",
+                  "time": "12:50",
+                  "offset": 7,
+                  "longitude": 111,
+                  "latitude": -6.2088,
+                  "solar": true,
+                  "midnight": true,
+                  "timeZone": "Asia/Jakarta"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-02-29T05:50:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-02-29T13:01:32"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 癸亥 己未"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "未"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Gemini"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 356.7789
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/id/local-tools/#region",
+      "walkthrough": "https://prcrecluse.github.io/fatepal/id/guides/",
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs",
+      "replay": "cities/jakarta.jsonl",
+      "sha256": "5c1f5b7cc8a99544eb1fe5efa0d19bcdba4c2470296c9cfe5add1d857212caee"
+    },
+    {
+      "key": "berlin",
+      "language": "de",
+      "name": "Berlin",
+      "zone": "Europe/Berlin",
+      "date": "2025-10-26",
+      "rows": [
+        {
+          "label": "UTC+02 · Ortszeit",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2025-10-26",
+                  "gender": "female",
+                  "time": "02:55",
+                  "offset": 2,
+                  "longitude": 13.405,
+                  "latitude": 52.52,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Europe/Berlin"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "fold"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2025-10-26T00:55:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2025-10-26T02:55:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "乙巳 丙戌 戊辰 癸丑"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "酉"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 63.82
+            }
+          ]
+        },
+        {
+          "label": "UTC+01 · Ortszeit",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2025-10-26",
+                  "gender": "female",
+                  "time": "02:55",
+                  "offset": 1,
+                  "longitude": 13.405,
+                  "latitude": 52.52,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Europe/Berlin"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "fold"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2025-10-26T01:55:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2025-10-26T02:55:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "乙巳 丙戌 戊辰 癸丑"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "酉"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 77.908
+            }
+          ]
+        },
+        {
+          "label": "UTC+02 · Sonnenzeit",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2025-10-26",
+                  "gender": "female",
+                  "time": "02:55",
+                  "offset": 2,
+                  "longitude": 13.405,
+                  "latitude": 52.52,
+                  "solar": true,
+                  "midnight": true,
+                  "timeZone": "Europe/Berlin"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "fold"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2025-10-26T00:55:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2025-10-26T02:04:40"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "乙巳 丙戌 戊辰 癸丑"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "酉"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 63.82
+            }
+          ]
+        },
+        {
+          "label": "UTC+01 · Sonnenzeit",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2025-10-26",
+                  "gender": "female",
+                  "time": "02:55",
+                  "offset": 1,
+                  "longitude": 13.405,
+                  "latitude": 52.52,
+                  "solar": true,
+                  "midnight": true,
+                  "timeZone": "Europe/Berlin"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "fold"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2025-10-26T01:55:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2025-10-26T03:04:40"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "乙巳 丙戌 戊辰 甲寅"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "申"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Virgo"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 77.908
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/de/local-tools/#region",
+      "walkthrough": "https://prcrecluse.github.io/fatepal/de/guides/",
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs",
+      "replay": "cities/berlin.jsonl",
+      "sha256": "881142a27d8557410bb34df6f425fdfa22f7b6f559d26dc252b197cf26bba66c"
+    },
+    {
+      "key": "cuiaba",
+      "language": "pt-BR",
+      "name": "Cuiabá",
+      "zone": "America/Cuiaba",
+      "date": "2019-02-16",
+      "rows": [
+        {
+          "label": "Primeira · UTC−03",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2019-02-16",
+                  "gender": "female",
+                  "time": "23:30",
+                  "offset": -3,
+                  "longitude": -56.1,
+                  "latitude": -15.6,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "America/Cuiaba"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "fold"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2019-02-17T02:30:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2019-02-16T23:30:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "己亥 丙寅 甲申 丙子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Scorpio"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 125.8148
+            }
+          ]
+        },
+        {
+          "label": "Segunda · UTC−04",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2019-02-16",
+                  "gender": "female",
+                  "time": "23:30",
+                  "offset": -4,
+                  "longitude": -56.1,
+                  "latitude": -15.6,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "America/Cuiaba"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "fold"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2019-02-17T03:30:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2019-02-16T23:30:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "己亥 丙寅 甲申 丙子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Sagittarius"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 140.8342
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/pt-br/local-tools/#region",
+      "walkthrough": "https://prcrecluse.github.io/fatepal/pt-br/guides/",
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs",
+      "replay": "cities/cuiaba.jsonl",
+      "sha256": "47719933e60e2159e20ab94439e8462260b70f88f645357a9e20b51a49e02a62"
+    },
+    {
+      "key": "las-palmas",
+      "language": "es",
+      "name": "Las Palmas",
+      "zone": "Atlantic/Canary",
+      "date": "2024-03-31",
+      "rows": [
+        {
+          "label": "00:59",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-03-31",
+                  "gender": "female",
+                  "time": "00:59",
+                  "offset": 0,
+                  "longitude": -15.43,
+                  "latitude": 28.12,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Atlantic/Canary"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-03-31T00:59:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-03-31T00:59:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丁卯 甲午 甲子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "卯"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Sagittarius"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 188.9477
+            }
+          ]
+        },
+        {
+          "label": "01:30 · Sin candidato",
+          "name": "local_resolve_time",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_resolve_time",
+              "arguments": {
+                "local": "2024-03-31T01:30",
+                "timeZone": "Atlantic/Canary"
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/status",
+              "operation": "value",
+              "equals": "gap"
+            },
+            {
+              "pointer": "/candidates",
+              "operation": "count",
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "label": "02:00",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-03-31",
+                  "gender": "female",
+                  "time": "02:00",
+                  "offset": 1,
+                  "longitude": -15.43,
+                  "latitude": 28.12,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Atlantic/Canary"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-03-31T01:00:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-03-31T02:00:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丁卯 甲午 乙丑"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Sagittarius"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 189.2199
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/es/local-tools/#region",
+      "walkthrough": "https://prcrecluse.github.io/fatepal/es/guides/",
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs",
+      "replay": "cities/las-palmas.jsonl",
+      "sha256": "5734c231d09c6ab8c74f9ea8b96c1e75d046f15f5eab9868c72d5dc0bb6d6a5e"
+    },
+    {
+      "key": "brest",
+      "language": "fr",
+      "name": "Brest",
+      "zone": "Europe/Paris",
+      "date": "2024-07-01",
+      "rows": [
+        {
+          "label": "Civile · 0 h",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-07-01",
+                  "gender": "female",
+                  "time": "02:05",
+                  "offset": 2,
+                  "longitude": -4.49,
+                  "latitude": 48.39,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Europe/Paris"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-07-01T00:05:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-07-01T02:05:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 庚午 丙寅 己丑"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "巳"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Aries"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 275.7866
+            }
+          ]
+        },
+        {
+          "label": "Solaire · 0 h",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-07-01",
+                  "gender": "female",
+                  "time": "02:05",
+                  "offset": 2,
+                  "longitude": -4.49,
+                  "latitude": 48.39,
+                  "solar": true,
+                  "midnight": true,
+                  "timeZone": "Europe/Paris"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-07-01T00:05:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-06-30T23:43:08"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 庚午 乙丑 戊子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "午"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Aries"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 275.7866
+            }
+          ]
+        },
+        {
+          "label": "Solaire · 23 h",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-07-01",
+                  "gender": "female",
+                  "time": "02:05",
+                  "offset": 2,
+                  "longitude": -4.49,
+                  "latitude": 48.39,
+                  "solar": true,
+                  "midnight": false,
+                  "timeZone": "Europe/Paris"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-07-01T00:05:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-06-30T23:43:08"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 庚午 丙寅 戊子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "午"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Aries"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 275.7866
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/fr/local-tools/#region",
+      "walkthrough": "https://prcrecluse.github.io/fatepal/fr/guides/",
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs",
+      "replay": "cities/brest.jsonl",
+      "sha256": "faf658c605a3934492395fc6461782e96a3fba3fc761375a19321b95e6c1f1d2"
+    },
+    {
+      "key": "naples",
+      "language": "it",
+      "name": "Napoli",
+      "zone": "Europe/Rome",
+      "date": "2024-03-02",
+      "rows": [
+        {
+          "label": "Ora ignota",
+          "name": "local_relationship",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+              "name": "local_relationship",
+              "arguments": {
+                "input": {
+                  "date": "2024-03-02",
+                  "gender": "female"
+                }
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/status",
+              "operation": "value",
+              "equals": "unknown-hour"
+            },
+            {
+              "pointer": "/rule/ruleId",
+              "operation": "value",
+              "equals": "hour-unknown"
+            }
+          ]
+        },
+        {
+          "label": "00:00 · 0 h",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-03-02",
+                  "gender": "female",
+                  "time": "00:00",
+                  "offset": 1,
+                  "longitude": 14.27,
+                  "latitude": 40.85,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Europe/Rome"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-03-01T23:00:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-03-02T00:00:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 乙丑 丙子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Scorpio"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 157.8338
+            }
+          ]
+        },
+        {
+          "label": "23:50 · 0 h",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 5,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-03-02",
+                  "gender": "female",
+                  "time": "23:50",
+                  "offset": 1,
+                  "longitude": 14.27,
+                  "latitude": 40.85,
+                  "solar": false,
+                  "midnight": true,
+                  "timeZone": "Europe/Rome"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-03-02T22:50:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-03-02T23:50:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 乙丑 戊子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Scorpio"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 156.2158
+            }
+          ]
+        },
+        {
+          "label": "23:50 · 23 h",
+          "name": "local_chart",
+          "request": {
+            "jsonrpc": "2.0",
+            "id": 6,
+            "method": "tools/call",
+            "params": {
+              "name": "local_chart",
+              "arguments": {
+                "input": {
+                  "date": "2024-03-02",
+                  "gender": "female",
+                  "time": "23:50",
+                  "offset": 1,
+                  "longitude": 14.27,
+                  "latitude": 40.85,
+                  "solar": false,
+                  "midnight": false,
+                  "timeZone": "Europe/Rome"
+                },
+                "includeClocks": true
+              }
+            }
+          },
+          "checks": [
+            {
+              "pointer": "/zoneChecks/input/status",
+              "operation": "value",
+              "equals": "unique"
+            },
+            {
+              "pointer": "/clocks/instant",
+              "operation": "value",
+              "equals": "2024-03-02T22:50:00.000Z"
+            },
+            {
+              "pointer": "/clocks/baziClock",
+              "operation": "value",
+              "equals": "2024-03-02T23:50:00"
+            },
+            {
+              "pointer": "/summary/pillars",
+              "operation": "value",
+              "equals": "甲辰 丙寅 丙寅 戊子"
+            },
+            {
+              "pointer": "/summary/lifeBranch",
+              "operation": "value",
+              "equals": "寅"
+            },
+            {
+              "pointer": "/summary/ascendantSign",
+              "operation": "value",
+              "equals": "Scorpio"
+            },
+            {
+              "pointer": "/summary/midheaven",
+              "operation": "value",
+              "equals": 156.2158
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/it/local-tools/#region",
+      "walkthrough": "https://prcrecluse.github.io/fatepal/it/guides/",
+      "source": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs",
+      "replay": "cities/naples.jsonl",
+      "sha256": "ebd7d5bcc117ba1108820d7d720c2967d65574ae16d5a80343bd255fdba9417d"
+    }
+  ]
+}

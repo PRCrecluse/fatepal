@@ -1,0 +1,1133 @@
+{
+  "profile": "fatepal-local-examples/1",
+  "tag": "local-guide-v1.0.0",
+  "appVersion": "1.5.0",
+  "protocol": "2025-11-25",
+  "transport": "stdio",
+  "description": "Synthetic requests. Read pointers from result.structuredContent and count only arrays marked count. The replay digest covers the four UTF-8 lines including the final LF.",
+  "license": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/local-tools/NOTICE.md",
+  "distribution": "https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip",
+  "schemas": "https://prcrecluse.github.io/fatepal/local-tools/tools.json",
+  "groups": [
+    {
+      "key": "mcp",
+      "flag": "--allow-local-inputs",
+      "count": 7
+    },
+    {
+      "key": "personal-report",
+      "flag": "--allow-personal-reports",
+      "count": 1
+    },
+    {
+      "key": "chart-studies",
+      "flag": "--allow-chart-studies",
+      "count": 3
+    },
+    {
+      "key": "timing",
+      "flag": "--allow-timing",
+      "count": 6
+    },
+    {
+      "key": "birth-time-report",
+      "flag": "--allow-birth-time-report",
+      "count": 1
+    }
+  ],
+  "cases": [
+    {
+      "name": "local_resolve_time",
+      "group": 0,
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "local_resolve_time",
+          "arguments": {
+            "local": "2021-11-07T01:30",
+            "timeZone": "America/New_York"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl",
+        "line": 5,
+        "sha256": "e658dfd041db4224af8441915551b90cc7d948205cb7d1883bf6164bdd42b89c"
+      },
+      "checks": [
+        {
+          "pointer": "/status",
+          "operation": "value",
+          "equals": "fold"
+        },
+        {
+          "pointer": "/candidates/0/utc",
+          "operation": "value",
+          "equals": "2021-11-07T05:30:00Z"
+        },
+        {
+          "pointer": "/candidates/1/utc",
+          "operation": "value",
+          "equals": "2021-11-07T06:30:00Z"
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_resolve_time",
+      "replay": "examples/local_resolve_time.jsonl",
+      "sha256": "e4cb220504fafe0787fa19e523d3d8f3da027988148698c5951afa21a4f38544"
+    },
+    {
+      "name": "local_catalog",
+      "group": 0,
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "local_catalog",
+          "arguments": {
+            "system": "ziwei"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl",
+        "line": 4,
+        "sha256": "e658dfd041db4224af8441915551b90cc7d948205cb7d1883bf6164bdd42b89c"
+      },
+      "checks": [
+        {
+          "pointer": "/system",
+          "operation": "value",
+          "equals": "ziwei"
+        },
+        {
+          "pointer": "/chapters",
+          "operation": "count",
+          "equals": 13
+        },
+        {
+          "pointer": "/rules",
+          "operation": "count",
+          "equals": 83
+        },
+        {
+          "pointer": "/chapters/0/id",
+          "operation": "value",
+          "equals": "life"
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_catalog",
+      "replay": "examples/local_catalog.jsonl",
+      "sha256": "b5a93f247ff02cf74c1fb84b74b0856e41c98b7af5c5794d4cef6d04e0a0a996"
+    },
+    {
+      "name": "local_chart",
+      "group": 0,
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "local_chart",
+          "arguments": {
+            "input": {
+              "date": "2021-11-07",
+              "time": "01:30",
+              "gender": "female",
+              "longitude": -74.006,
+              "latitude": 40.7128,
+              "offset": -4,
+              "solar": false,
+              "midnight": true,
+              "timeZone": "America/New_York"
+            },
+            "includeClocks": true,
+            "includeCycle": true
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl",
+        "line": 7,
+        "sha256": "e658dfd041db4224af8441915551b90cc7d948205cb7d1883bf6164bdd42b89c"
+      },
+      "checks": [
+        {
+          "pointer": "/zoneChecks/input/occurrence",
+          "operation": "value",
+          "equals": 1
+        },
+        {
+          "pointer": "/summary/pillars",
+          "operation": "value",
+          "equals": "辛丑 戊戌 己未 乙丑"
+        },
+        {
+          "pointer": "/summary/lifeBranch",
+          "operation": "value",
+          "equals": "戌"
+        },
+        {
+          "pointer": "/summary/ascendantSign",
+          "operation": "value",
+          "equals": "Virgo"
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_chart",
+      "replay": "examples/local_chart.jsonl",
+      "sha256": "2447b6a41f643eed420fa1d03224f21c03bd4c8a6bfa77c4a314e7762c789c38"
+    },
+    {
+      "name": "local_chapter",
+      "group": 0,
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "tools/call",
+        "params": {
+          "name": "local_chapter",
+          "arguments": {
+            "input": {
+              "date": "1995-06-15",
+              "time": "09:37",
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "offset": 8,
+              "solar": false,
+              "midnight": false
+            },
+            "system": "ziwei",
+            "chapter": 1,
+            "language": "both"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl",
+        "line": 8,
+        "sha256": "e658dfd041db4224af8441915551b90cc7d948205cb7d1883bf6164bdd42b89c"
+      },
+      "checks": [
+        {
+          "pointer": "/chapter",
+          "operation": "value",
+          "equals": 1
+        },
+        {
+          "pointer": "/fields/~1palaces~111~1branch",
+          "operation": "value",
+          "equals": "丑"
+        },
+        {
+          "pointer": "/fields/~1palaces~111~1stars",
+          "operation": "value",
+          "equals": [
+            "太陽",
+            "太陰"
+          ]
+        },
+        {
+          "pointer": "/rule",
+          "operation": "value",
+          "equals": "zw.life.seat.太陽+太陰.change"
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_chapter",
+      "replay": "examples/local_chapter.jsonl",
+      "sha256": "5cd2cbbbfbe9fa940b3536a75a89207522b371fb565f77f4d9ae1e807bb03d57"
+    },
+    {
+      "name": "local_rule",
+      "group": 0,
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 8,
+        "method": "tools/call",
+        "params": {
+          "name": "local_rule",
+          "arguments": {
+            "input": {
+              "date": "1995-06-15",
+              "time": "09:37",
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "offset": 8,
+              "solar": false,
+              "midnight": false
+            },
+            "system": "western",
+            "rule": "grand-trine"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl",
+        "line": 9,
+        "sha256": "e658dfd041db4224af8441915551b90cc7d948205cb7d1883bf6164bdd42b89c"
+      },
+      "checks": [
+        {
+          "pointer": "/result/id",
+          "operation": "value",
+          "equals": "grand-trine"
+        },
+        {
+          "pointer": "/result/status",
+          "operation": "value",
+          "equals": "miss"
+        },
+        {
+          "pointer": "/result/instances",
+          "operation": "count",
+          "equals": 0
+        },
+        {
+          "pointer": "/evidence/failedChecks",
+          "operation": "count",
+          "equals": 3
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_rule",
+      "replay": "examples/local_rule.jsonl",
+      "sha256": "62147b012ce4da436e08c569cde50540f01488f31f7a6fe96af078765214e69d"
+    },
+    {
+      "name": "local_relationship",
+      "group": 0,
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 11,
+        "method": "tools/call",
+        "params": {
+          "name": "local_relationship",
+          "arguments": {
+            "input": {
+              "date": "1995-06-15",
+              "time": "13:37",
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "offset": 8,
+              "solar": false,
+              "midnight": false
+            }
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl",
+        "line": 12,
+        "sha256": "e658dfd041db4224af8441915551b90cc7d948205cb7d1883bf6164bdd42b89c"
+      },
+      "checks": [
+        {
+          "pointer": "/rule/ruleId",
+          "operation": "value",
+          "equals": "day-hour-clash"
+        },
+        {
+          "pointer": "/selected/0/id",
+          "operation": "value",
+          "equals": "CLASH:day:丑|hour:未"
+        },
+        {
+          "pointer": "/selected/0/pointer",
+          "operation": "value",
+          "equals": "/interactions/0/id"
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_relationship",
+      "replay": "examples/local_relationship.jsonl",
+      "sha256": "77a5e4078779d03ba219856c4ca7c599b2bd28e1c754432fd153695e8d58425c"
+    },
+    {
+      "name": "local_compare_chapter",
+      "group": 0,
+      "flags": [
+        "--allow-local-inputs"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 13,
+        "method": "tools/call",
+        "params": {
+          "name": "local_compare_chapter",
+          "arguments": {
+            "left": {
+              "date": "1995-06-15",
+              "time": "09:37",
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "offset": 8,
+              "solar": false,
+              "midnight": false
+            },
+            "right": {
+              "date": "1995-06-15",
+              "time": "13:37",
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "offset": 8,
+              "solar": false,
+              "midnight": false
+            },
+            "system": "bazi",
+            "chapter": 4,
+            "language": "en"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl",
+        "line": 14,
+        "sha256": "e658dfd041db4224af8441915551b90cc7d948205cb7d1883bf6164bdd42b89c"
+      },
+      "checks": [
+        {
+          "pointer": "/id",
+          "operation": "value",
+          "equals": "love"
+        },
+        {
+          "pointer": "/readings/en/kind",
+          "operation": "value",
+          "equals": "evidence-only"
+        },
+        {
+          "pointer": "/readings/en/changed/reading",
+          "operation": "value",
+          "equals": false
+        },
+        {
+          "pointer": "/readings/en/changed/evidence",
+          "operation": "value",
+          "equals": true
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_compare_chapter",
+      "replay": "examples/local_compare_chapter.jsonl",
+      "sha256": "17376241573ff8636ff9881406aacb666749d007ac2e6c22cca7b5a64ebe00d5"
+    },
+    {
+      "name": "local_personal_report",
+      "group": 1,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-personal-reports"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "local_personal_report",
+          "arguments": {
+            "topic": "work",
+            "language": "zh-CN",
+            "left": {
+              "date": "2016-06-19",
+              "time": "23:36",
+              "gender": "male",
+              "longitude": 120,
+              "latitude": 30.25,
+              "offset": 8,
+              "solar": false,
+              "midnight": true
+            },
+            "right": {
+              "date": "2016-06-19",
+              "time": "23:36",
+              "gender": "male",
+              "longitude": 120,
+              "latitude": 30.25,
+              "offset": 8,
+              "solar": false,
+              "midnight": false
+            }
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-personal-report.jsonl",
+        "line": 4,
+        "sha256": "f2045b611bb0f953a69df37f026d1556c52300fb6de11fb855b0822e7f621c92"
+      },
+      "checks": [
+        {
+          "pointer": "/comparison/changedInputs",
+          "operation": "value",
+          "equals": [
+            "midnight"
+          ]
+        },
+        {
+          "pointer": "/comparison/stable",
+          "operation": "count",
+          "equals": 5
+        },
+        {
+          "pointer": "/comparison/changed",
+          "operation": "count",
+          "equals": 5
+        },
+        {
+          "pointer": "/comparison/changed/0",
+          "operation": "value",
+          "equals": "日干 · 壬 → 癸"
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_personal_report",
+      "replay": "examples/local_personal_report.jsonl",
+      "sha256": "10c07587b71bb2f3ff98c744392aa0a009f1b8c8fbc387f553cbc51a003688e8"
+    },
+    {
+      "name": "local_reverse_pillars",
+      "group": 2,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-chart-studies"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "local_reverse_pillars",
+          "arguments": {
+            "input": {
+              "pillars": "乙亥 壬午 丁丑 乙巳",
+              "from": "1995-06-15T08:30",
+              "to": "1995-06-15T11:30",
+              "longitude": 120,
+              "solar": false,
+              "midnight": false,
+              "offset": 8,
+              "probe": "1995-06-15T09:37"
+            },
+            "language": "en"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl",
+        "line": 4,
+        "sha256": "916abeff4823ef9d8890add7e9839401b215b323c62ef8149ef7bbf50f6ea9d5"
+      },
+      "checks": [
+        {
+          "pointer": "/coverage/checked",
+          "operation": "value",
+          "equals": 181
+        },
+        {
+          "pointer": "/coverage/matchingMinutes",
+          "operation": "value",
+          "equals": 120
+        },
+        {
+          "pointer": "/matches/0/fromMinute",
+          "operation": "value",
+          "equals": 30
+        },
+        {
+          "pointer": "/matches/0/toMinute",
+          "operation": "value",
+          "equals": 149
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_reverse_pillars",
+      "replay": "examples/local_reverse_pillars.jsonl",
+      "sha256": "537b462e40a3959ad285fcef88c3dc547789d3ef4f16ecd486196347a4876f3c"
+    },
+    {
+      "name": "local_ziwei_palaces",
+      "group": 2,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-chart-studies"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "local_ziwei_palaces",
+          "arguments": {
+            "input": {
+              "date": "2016-06-19",
+              "time": "23:36",
+              "gender": "male",
+              "longitude": 120,
+              "latitude": 30.25,
+              "offset": 8,
+              "solar": false,
+              "midnight": true
+            },
+            "language": "en"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl",
+        "line": 7,
+        "sha256": "916abeff4823ef9d8890add7e9839401b215b323c62ef8149ef7bbf50f6ea9d5"
+      },
+      "checks": [
+        {
+          "pointer": "/lifePalaceIndex",
+          "operation": "value",
+          "equals": 4
+        },
+        {
+          "pointer": "/bodyPalaceIndex",
+          "operation": "value",
+          "equals": 4
+        },
+        {
+          "pointer": "/palaces/4/branch",
+          "operation": "value",
+          "equals": "午"
+        },
+        {
+          "pointer": "/palaces/4/majorStars/0/name",
+          "operation": "value",
+          "equals": "七殺"
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_ziwei_palaces",
+      "replay": "examples/local_ziwei_palaces.jsonl",
+      "sha256": "ff42e19826cb3a90c655b6e72f9f162a41c78557154ed97ce672b00dbe5ac334"
+    },
+    {
+      "name": "local_compare_houses",
+      "group": 2,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-chart-studies"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "method": "tools/call",
+        "params": {
+          "name": "local_compare_houses",
+          "arguments": {
+            "input": {
+              "datetime": "2024-04-09T02:00:00+08:00",
+              "latitude": 25.033,
+              "longitude": 121.5654
+            },
+            "language": "en",
+            "body": "Venus"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl",
+        "line": 10,
+        "sha256": "916abeff4823ef9d8890add7e9839401b215b323c62ef8149ef7bbf50f6ea9d5"
+      },
+      "checks": [
+        {
+          "pointer": "/trace/body",
+          "operation": "value",
+          "equals": "Venus"
+        },
+        {
+          "pointer": "/trace/wholeSign/house",
+          "operation": "value",
+          "equals": 3
+        },
+        {
+          "pointer": "/trace/equal/house",
+          "operation": "value",
+          "equals": 2
+        },
+        {
+          "pointer": "/trace/changed",
+          "operation": "value",
+          "equals": true
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_compare_houses",
+      "replay": "examples/local_compare_houses.jsonl",
+      "sha256": "eab9e53aa3a8f5d7e98929986639b2dd0ed9f1d438e3348501f3c1c0642bc550"
+    },
+    {
+      "name": "local_luck_cycle",
+      "group": 3,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-timing"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "local_luck_cycle",
+          "arguments": {
+            "input": {
+              "date": "1995-06-15",
+              "offset": 8,
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "solar": false,
+              "midnight": false,
+              "time": "09:37"
+            },
+            "query": {
+              "year": 2002,
+              "termOffset": 8
+            }
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl",
+        "line": 4,
+        "sha256": "ce2398763c109d8f319f5890a612387ac94d1249d0a3acdee60855cdd045c5e5"
+      },
+      "checks": [
+        {
+          "pointer": "/study/bazi/status",
+          "operation": "value",
+          "equals": "CALCULATED"
+        },
+        {
+          "pointer": "/study/bazi/first/ganZhi",
+          "operation": "value",
+          "equals": "癸未"
+        },
+        {
+          "pointer": "/study/bazi/first/version",
+          "operation": "value",
+          "equals": "DAYUN_SECOND_V2"
+        },
+        {
+          "pointer": "/study/bazi/segments",
+          "operation": "count",
+          "equals": 3
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_luck_cycle",
+      "replay": "examples/local_luck_cycle.jsonl",
+      "sha256": "51f53c26a4b1118314c4e9dc158efaa6ab27abf18ac17b9187f1832ecb511d77"
+    },
+    {
+      "name": "local_ziwei_timing",
+      "group": 3,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-timing"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "local_ziwei_timing",
+          "arguments": {
+            "input": {
+              "date": "1995-06-15",
+              "offset": 8,
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "solar": false,
+              "midnight": false,
+              "time": "09:37"
+            },
+            "date": "2025-08-08",
+            "language": "zh-TW"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl",
+        "line": 5,
+        "sha256": "ce2398763c109d8f319f5890a612387ac94d1249d0a3acdee60855cdd045c5e5"
+      },
+      "checks": [
+        {
+          "pointer": "/study/ziwei/nominalAge",
+          "operation": "value",
+          "equals": 31
+        },
+        {
+          "pointer": "/study/ziwei/layers/monthly/index",
+          "operation": "value",
+          "equals": 9
+        },
+        {
+          "pointer": "/study/ziwei/layers/monthly/stem",
+          "operation": "value",
+          "equals": "癸"
+        },
+        {
+          "pointer": "/study/ziwei/layers/monthly/branch",
+          "operation": "value",
+          "equals": "未"
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_ziwei_timing",
+      "replay": "examples/local_ziwei_timing.jsonl",
+      "sha256": "f891f1b9150a82e977cf70e77f650eebcf04129f298224a201f82c1c451dbde6"
+    },
+    {
+      "name": "local_transit_aspects",
+      "group": 3,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-timing"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "local_transit_aspects",
+          "arguments": {
+            "input": {
+              "date": "1995-06-15",
+              "offset": 8,
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "solar": false,
+              "midnight": false,
+              "time": "09:37"
+            },
+            "target": {
+              "date": "2002-12-01",
+              "time": "13:00:00",
+              "offset": 8,
+              "transit": "Sun",
+              "natal": "Jupiter",
+              "aspect": "conjunction",
+              "orb": 6
+            },
+            "language": "en"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl",
+        "line": 6,
+        "sha256": "ce2398763c109d8f319f5890a612387ac94d1249d0a3acdee60855cdd045c5e5"
+      },
+      "checks": [
+        {
+          "pointer": "/study/western/rows/0/id",
+          "operation": "value",
+          "equals": "Sun:conjunction:Jupiter"
+        },
+        {
+          "pointer": "/study/western/rows/0/inOrb",
+          "operation": "value",
+          "equals": true
+        },
+        {
+          "pointer": "/study/western/rows/0/phase",
+          "operation": "value",
+          "equals": "applying"
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_transit_aspects",
+      "replay": "examples/local_transit_aspects.jsonl",
+      "sha256": "a5c62fdb8ebbb6fbe8eb439a57f67e14b12f3ea79e3aeb7108f5c7c1927710ac"
+    },
+    {
+      "name": "local_timing_report",
+      "group": 3,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-timing"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "local_timing_report",
+          "arguments": {
+            "left": {
+              "date": "1995-06-15",
+              "offset": 8,
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "solar": false,
+              "midnight": false,
+              "time": "09:37"
+            },
+            "right": {
+              "date": "1995-06-15",
+              "offset": 8,
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "solar": false,
+              "midnight": false,
+              "time": "13:37"
+            },
+            "target": {
+              "date": "2002-12-01",
+              "time": "13:00:00",
+              "offset": 8,
+              "transit": "Sun",
+              "natal": "Jupiter",
+              "aspect": "conjunction",
+              "orb": 6
+            },
+            "language": "zh-CN"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl",
+        "line": 7,
+        "sha256": "ce2398763c109d8f319f5890a612387ac94d1249d0a3acdee60855cdd045c5e5"
+      },
+      "checks": [
+        {
+          "pointer": "/study/equal/pillars",
+          "operation": "value",
+          "equals": false
+        },
+        {
+          "pointer": "/study/equal/firstCycle",
+          "operation": "value",
+          "equals": true
+        },
+        {
+          "pointer": "/study/equal/monthlyIndex",
+          "operation": "value",
+          "equals": false
+        },
+        {
+          "pointer": "/study/equal/aspect",
+          "operation": "value",
+          "equals": true
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_timing_report",
+      "replay": "examples/local_timing_report.jsonl",
+      "sha256": "946fb382070a1b1a07fe7441c8ff5320702154c22c14c10940ba3415a08f081d"
+    },
+    {
+      "name": "local_branch_interactions",
+      "group": 3,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-timing"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "method": "tools/call",
+        "params": {
+          "name": "local_branch_interactions",
+          "arguments": {
+            "branches": {
+              "yearBranch": "亥",
+              "monthBranch": "午",
+              "dayBranch": "丑",
+              "hourBranch": "未",
+              "dayunBranch": "未",
+              "annualBranch": "午"
+            },
+            "language": "zh-CN"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl",
+        "line": 10,
+        "sha256": "ce2398763c109d8f319f5890a612387ac94d1249d0a3acdee60855cdd045c5e5"
+      },
+      "checks": [
+        {
+          "pointer": "/study/branchStudy/supplied",
+          "operation": "count",
+          "equals": 6
+        },
+        {
+          "pointer": "/study/branchStudy/interactions",
+          "operation": "count",
+          "equals": 9
+        },
+        {
+          "pointer": "/study/branchStudy/indices/joint",
+          "operation": "count",
+          "equals": 1
+        },
+        {
+          "pointer": "/study/branchStudy/indices/joint/0",
+          "operation": "value",
+          "equals": 5
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_branch_interactions",
+      "replay": "examples/local_branch_interactions.jsonl",
+      "sha256": "1fc631bf20cba2e0db49e0ecf2ff5378af96114cc9b0dac7c696d3c5e85d7514"
+    },
+    {
+      "name": "local_bazi_seconds",
+      "group": 3,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-timing"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 14,
+        "method": "tools/call",
+        "params": {
+          "name": "local_bazi_seconds",
+          "arguments": {
+            "birth": {
+              "date": "1995-06-15",
+              "offset": 8,
+              "gender": "female",
+              "longitude": 120,
+              "latitude": 30,
+              "solar": false,
+              "midnight": false,
+              "time": "09:37"
+            },
+            "language": "zh-CN",
+            "includeClocks": true
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl",
+        "line": 15,
+        "sha256": "ce2398763c109d8f319f5890a612387ac94d1249d0a3acdee60855cdd045c5e5"
+      },
+      "checks": [
+        {
+          "pointer": "/study/precision/counts/seconds",
+          "operation": "value",
+          "equals": 60
+        },
+        {
+          "pointer": "/study/precision/counts/calculated",
+          "operation": "value",
+          "equals": 60
+        },
+        {
+          "pointer": "/study/precision/counts/distinctPillars",
+          "operation": "value",
+          "equals": 1
+        },
+        {
+          "pointer": "/study/precision/counts/distinctOnsets",
+          "operation": "value",
+          "equals": 60
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_bazi_seconds",
+      "replay": "examples/local_bazi_seconds.jsonl",
+      "sha256": "fd54fa13729f7e5d0d3b6223cbc9eb67e536a1cbd9dae0659b76e6c2b14ed4fd"
+    },
+    {
+      "name": "local_birth_time_report",
+      "group": 4,
+      "flags": [
+        "--allow-local-inputs",
+        "--allow-birth-time-report"
+      ],
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "local_birth_time_report",
+          "arguments": {
+            "input": {
+              "date": "2024-04-04",
+              "offset": 8,
+              "latitude": 30.25,
+              "longitude": 120,
+              "gender": "female",
+              "solar": true,
+              "midnight": false,
+              "from": "15:00",
+              "to": "15:09"
+            },
+            "topic": "work",
+            "language": "zh-CN",
+            "line": "finding"
+          }
+        }
+      },
+      "source": {
+        "file": "https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-birth-time-report.jsonl",
+        "line": 4,
+        "sha256": "1151e4f48e185c04e08add7ce7d24c7def6fdbc1da1baebac707c221c79f97a8"
+      },
+      "checks": [
+        {
+          "pointer": "/coverage/calculated",
+          "operation": "value",
+          "equals": 10
+        },
+        {
+          "pointer": "/prompts/1/id",
+          "operation": "value",
+          "equals": "finding"
+        },
+        {
+          "pointer": "/prompts/1/distinct",
+          "operation": "value",
+          "equals": 3
+        },
+        {
+          "pointer": "/prompts/4/id",
+          "operation": "value",
+          "equals": "check2"
+        },
+        {
+          "pointer": "/prompts/4/distinct",
+          "operation": "value",
+          "equals": 1
+        },
+        {
+          "pointer": "/prompts/4/bases",
+          "operation": "value",
+          "equals": 10
+        }
+      ],
+      "url": "https://prcrecluse.github.io/fatepal/local-tools/#local_birth_time_report",
+      "replay": "examples/local_birth_time_report.jsonl",
+      "sha256": "3fd6d3510d1660f0fd4c0aeaaede491c31262ef064d413c8592a037e4e14aca6"
+    }
+  ]
+}

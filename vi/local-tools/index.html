@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP cho Bát tự và Tử vi trên máy bạn · FatePal</title><meta name="description" content="Dùng Node.js để chạy 18 công cụ Bát tự, Tử vi Đẩu số và chiêm tinh phương Tây. Chạy lại từng ví dụ rồi đối chiếu lời giải với các trường mà máy chủ trả về.">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/vi/local-tools/">
+<link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/vi/local-tools/index.md">
+<link rel="alternate" type="application/json" href="https://prcrecluse.github.io/fatepal/local-tools/catalog.json">
+<link rel="alternate" hreflang="en" href="https://prcrecluse.github.io/fatepal/local-tools/">
+<link rel="alternate" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/local-tools/">
+<link rel="alternate" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/local-tools/">
+<link rel="alternate" hreflang="ja" href="https://prcrecluse.github.io/fatepal/ja/local-tools/">
+<link rel="alternate" hreflang="ko" href="https://prcrecluse.github.io/fatepal/ko/local-tools/">
+<link rel="alternate" hreflang="vi" href="https://prcrecluse.github.io/fatepal/vi/local-tools/">
+<link rel="alternate" hreflang="id" href="https://prcrecluse.github.io/fatepal/id/local-tools/">
+<link rel="alternate" hreflang="de" href="https://prcrecluse.github.io/fatepal/de/local-tools/">
+<link rel="alternate" hreflang="pt-BR" href="https://prcrecluse.github.io/fatepal/pt-br/local-tools/">
+<link rel="alternate" hreflang="es" href="https://prcrecluse.github.io/fatepal/es/local-tools/">
+<link rel="alternate" hreflang="fr" href="https://prcrecluse.github.io/fatepal/fr/local-tools/">
+<link rel="alternate" hreflang="it" href="https://prcrecluse.github.io/fatepal/it/local-tools/">
+<link rel="alternate" hreflang="x-default" href="https://prcrecluse.github.io/fatepal/local-tools/">
+<meta property="og:type" content="website"><meta property="og:title" content="MCP cho Bát tự và Tử vi trên máy bạn · FatePal"><meta property="og:description" content="Dùng Node.js để chạy 18 công cụ Bát tự, Tử vi Đẩu số và chiêm tinh phương Tây. Chạy lại từng ví dụ rồi đối chiếu lời giải với các trường mà máy chủ trả về."><meta property="og:url" content="https://prcrecluse.github.io/fatepal/vi/local-tools/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://prcrecluse.github.io/fatepal/vi/local-tools/#page","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/","name":"MCP cho Bát tự và Tử vi trên máy bạn · FatePal","inLanguage":"vi","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"description":"Dùng Node.js để chạy 18 công cụ Bát tự, Tử vi Đẩu số và chiêm tinh phương Tây. Chạy lại từng ví dụ rồi đối chiếu lời giải với các trường mà máy chủ trả về.","license":"https://creativecommons.org/licenses/by/4.0/","mainEntity":{"@id":"https://prcrecluse.github.io/fatepal/vi/local-tools/#tools"},"about":{"@id":"https://prcrecluse.github.io/fatepal/local-tools/#software"}},{"@type":"SoftwareApplication","@id":"https://prcrecluse.github.io/fatepal/local-tools/#software","name":"FatePal Local Tools","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"softwareVersion":"1.0.0","softwareRequirements":"Node.js >= 20","operatingSystem":"Cross-platform","applicationCategory":"DeveloperApplication","url":"https://github.com/PRCrecluse/fatepal/releases/tag/local-guide-v1.0.0","downloadUrl":"https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip","isAccessibleForFree":true,"license":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"ItemList","@id":"https://prcrecluse.github.io/fatepal/vi/local-tools/#tools","name":"Hướng dẫn công cụ","numberOfItems":18,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Question","name":"01:30 ở New York ứng với lúc nào?","identifier":"local_resolve_time","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_resolve_time","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Ngày 07/11/2021, đồng hồ chỉ 01:30 hai lần, tương ứng 05:30 và 06:30 UTC. Giữ cả hai khả năng cho tới khi xác định được độ lệch giờ.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L5"}}},{"@type":"ListItem","position":2,"item":{"@type":"Question","name":"Có thể tra mục lục Tử vi mà chưa biết giờ sinh không?","identifier":"local_catalog","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_catalog","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Có. Mục lục liệt kê 13 chương và 83 mã quy tắc. Chương đầu có mã life. Bạn chưa cần nhập thông tin sinh để chọn chương.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L4"}}},{"@type":"ListItem","position":3,"item":{"@type":"Question","name":"Nếu chọn lần 01:30 đầu tiên thì sao?","identifier":"local_chart","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_chart","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Với UTC−04:00, bốn trụ là 辛丑 戊戌 己未 乙丑. Cung Mệnh ở Tuất (戌) và cung Mọc là Xử Nữ.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L7"}}},{"@type":"ListItem","position":4,"item":{"@type":"Question","name":"Vì sao chương một nhắc đến hai sao?","identifier":"local_chapter","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_chapter","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Cung Mệnh ở Sửu (丑) có cả Thái Dương (太陽) và Thái Âm (太陰). Đối chiếu địa chi, danh sách sao và mã quy tắc để thấy căn cứ của lời giải.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L8"}}},{"@type":"ListItem","position":5,"item":{"@type":"Question","name":"Lá số có Đại Tam Hợp không?","identifier":"local_rule","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_rule","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Không có tổ hợp nào đạt yêu cầu. Ngay cả tổ hợp gần nhất cũng trượt ba phép kiểm tra. Có thể xem riêng từng điều kiện chưa đạt.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L9"}}},{"@type":"ListItem","position":6,"item":{"@type":"Question","name":"Gợi ý về quan hệ dựa vào những chi nào?","identifier":"local_relationship","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_relationship","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Chi ngày Sửu (丑) xung chi giờ Mùi (未). Đường dẫn chỉ đến tương tác trong một lá số. Kết quả không đo mức độ hòa hợp của hai người.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L12"}}},{"@type":"ListItem","position":7,"item":{"@type":"Question","name":"Căn cứ có thể đổi dù lời văn giữ nguyên không?","identifier":"local_compare_chapter","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_compare_chapter","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Khi đổi 09:37 thành 13:37, chương tình cảm Bát tự bằng tiếng Anh giữ nguyên câu chữ. Cả đường dẫn lẫn giá trị được trích đều thay đổi.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L14"}}},{"@type":"ListItem","position":8,"item":{"@type":"Question","name":"Đổi ngày lúc 23 giờ thay vì nửa đêm có ảnh hưởng gì?","identifier":"local_personal_report","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_personal_report","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Với cùng thời điểm 23:36, báo cáo công việc giữ nguyên năm nhận xét và thay đổi năm nhận xét khác. Can ngày chuyển từ Nhâm (壬) sang Quý (癸).","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-personal-report.jsonl#L4"}}},{"@type":"ListItem","position":9,"item":{"@type":"Question","name":"Những phút nào khớp cả bốn trụ?","identifier":"local_reverse_pillars","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_reverse_pillars","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Trong 181 phút từ 08:30 đến hết 11:30 có 120 phút khớp. Tính từ 0, các vị trí 30 đến 149 ứng với 09:00 đến hết 10:59.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L4"}}},{"@type":"ListItem","position":10,"item":{"@type":"Question","name":"Mệnh và Thân có cùng cung không?","identifier":"local_ziwei_palaces","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_ziwei_palaces","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Cả hai có chỉ số 4. Mảng bắt đầu từ 0 nên phần tử thứ năm cho biết chi Ngọ (午) và chính tinh Thất Sát (七殺).","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L7"}}},{"@type":"ListItem","position":11,"item":{"@type":"Question","name":"Đổi cách chia nhà có làm sao Kim di chuyển không?","identifier":"local_compare_houses","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_compare_houses","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Kinh độ của sao Kim giữ nguyên. Hệ nguyên cung đặt sao Kim ở nhà 3, hệ nhà đều ở nhà 2 vì điểm bắt đầu nhà thứ nhất khác nhau.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L10"}}},{"@type":"ListItem","position":12,"item":{"@type":"Question","name":"Vì sao năm 2002 được chia thành ba đoạn?","identifier":"local_luck_cycle","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_luck_cycle","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Lưu niên chuyển từ 辛巳 sang 壬午 trước khi đại vận 癸未 đầu tiên bắt đầu. Hai mốc này chia năm thành ba đoạn để đối chiếu.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L4"}}},{"@type":"ListItem","position":13,"item":{"@type":"Question","name":"Đọc lưu nguyệt ngày 08/08/2025 ở đâu?","identifier":"local_ziwei_timing","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_ziwei_timing","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Ở tuổi mụ 31, lưu nguyệt có chỉ số 9 và can chi 癸未. Hãy đọc can chi này riêng với cung cùng chỉ số trên lá số gốc.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L5"}}},{"@type":"ListItem","position":14,"item":{"@type":"Question","name":"Mặt Trời đang tiến gần vị trí sao Mộc lúc sinh không?","identifier":"local_transit_aspects","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_transit_aspects","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Có. Mặt Trời đã nằm trong dung sai của góc trùng tụ. Trạng thái applying cho biết khoảng cách góc vẫn đang giảm.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L6"}}},{"@type":"ListItem","position":15,"item":{"@type":"Question","name":"Khi giờ sinh lệch bốn tiếng, kết quả nào vẫn giống nhau?","identifier":"local_timing_report","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_timing_report","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Hai giờ 09:37 và 13:37 cho tứ trụ và chỉ số lưu nguyệt khác nhau. Đại vận đầu tiên và góc chiếu đã chọn vẫn trùng nhau.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L7"}}},{"@type":"ListItem","position":16,"item":{"@type":"Question","name":"Có tương tác nào cần cả đại vận và lưu niên không?","identifier":"local_branch_interactions","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_branch_interactions","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Trong chín tương tác từ sáu vị trí, có một tương tác dùng cả hai, ở chỉ số 5. Các chi trùng tên vẫn được tính riêng theo vị trí.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L10"}}},{"@type":"ListItem","position":17,"item":{"@type":"Question","name":"Từng giây có thể làm đổi lúc khởi vận không?","identifier":"local_bazi_seconds","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_bazi_seconds","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Trong 60 giây của phút 09:37, bốn trụ không đổi nhưng có 60 thời điểm khởi vận khác nhau. Biết đến phút vẫn chưa đủ để chọn một thời điểm.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L15"}}},{"@type":"ListItem","position":18,"item":{"@type":"Question","name":"Nếu chỉ biết sinh từ 15:00 đến 15:09, câu nào ổn định?","identifier":"local_birth_time_report","url":"https://prcrecluse.github.io/fatepal/vi/local-tools/#local_birth_time_report","inLanguage":"vi","acceptedAnswer":{"@type":"Answer","text":"Gợi ý thay đổi lúc 15:03 và 15:06. Câu hỏi cuối có một cách diễn đạt với mười nhóm căn cứ khác nhau. Tần suất hay thời lượng không xác định giờ sinh.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-birth-time-report.jsonl#L4"}}}]}]}</script><style>/* SPDX-License-Identifier: MIT */
+:root {
+  color-scheme: light;
+  --ink:#142e2a; --pine:#14554a; --brand:#194e45; --leaf:#18725a;
+  --paper:#fbfbf6; --stroke:#cfdcd3; --muted:#4b625b; --tint:#f0f4ed;
+  --gold:#ffd590; --night:#173f39; --sea:#dcf4ea;
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans",Arial,sans-serif;
+  color:var(--ink);background:var(--paper);
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,h4,p,dl,dd,ul,pre,fieldset,legend {margin:0;padding:0}
+body {overflow-wrap:anywhere}
+html:lang(ko) {word-break:keep-all}
+html:lang(ja), html:lang(zh-CN), html:lang(zh-TW) {line-height:1.8}
+a {color:var(--pine);text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover {color:#8c491e;text-decoration-thickness:2px}
+a,button,summary,input {-webkit-tap-highlight-color:transparent}
+button,summary {cursor:pointer}
+button,input,textarea {font:inherit}
+button {border:0;padding:0;background:none;color:var(--pine);font-weight:600}
+button:hover {text-decoration:underline;text-underline-offset:.2em}
+code,textarea,.kicker,.number,output {font:500 .88rem/1.5 ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+code {white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, textarea:focus-visible {
+  outline:3px solid #ba5a17;outline-offset:4px;border-radius:4px;
+}
+.clock button:focus-visible,.clock a:focus-visible {outline-color:var(--gold)}
+[hidden],html:not(.ready) .js {display:none!important}
+:where(header,main,section,article,nav,div,aside,footer,fieldset,pre,details,summary,code){min-width:0}
+[id] {scroll-margin-top:22px}
+.page {max-width:1240px;width:90%;margin:auto}
+header,header nav,.brand,footer,.refs,.actions,.tool,.presets,.line,.tools-top,.find,.clock .kicker,.runs button {display:flex;align-items:center}
+header,footer,.tool,.presets,.tools-top,.clock .kicker,.line {justify-content:space-between}
+header {border-bottom:1px solid var(--stroke);gap:24px;padding:20px 0}
+header a, .actions a, .library nav a, .tool a {text-decoration:none}
+.brand {font-size:1.35rem;gap:10px;font-weight:675;letter-spacing:-.04em;margin-right:auto}
+.brand svg {flex:none}
+header nav,footer,.refs,.actions {flex-wrap:wrap;gap:9px 23px}
+header nav,footer,.refs,.copy,.find button,.presets,summary {font-size:.91rem}
+header nav a,header summary,footer a,.refs a,.find button,.presets button,.actions a,.copy,.jump {padding-block:8px}
+header nav a {font-weight:560}
+.languages {position:relative}
+.languages summary {color:var(--pine);font-weight:600}
+.languages nav {position:absolute;right:0;top:100%;width:min(420px,90vw);z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:0 10px;border-radius:15px;border:1px solid var(--stroke);padding:14px;background:white;box-shadow:0 12px 40px #143d3222}
+.languages a {padding:8px;border-radius:6px}
+.languages a:hover,.languages [aria-current] {background:var(--tint)}
+h1,h2,h3,h4 {text-wrap:balance;line-height:1.25}
+h1,h2 {font-weight:590;letter-spacing:-.036em}
+h1 {font-size:clamp(2.2rem,4.6vw,4.4rem);line-height:1.12;margin:24px 0}
+h2 {font-size:clamp(1.7rem,2.5vw,2.55rem)}
+h3 {font-weight:620;font-size:clamp(1.15rem,1.8vw,1.49rem);letter-spacing:-.018em;line-height:1.43}
+h4,.start h3 {font-size:.98rem;line-height:1.6;font-weight:640;margin-top:1.3em}
+p {text-wrap:pretty}
+.hero,.start {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(36px,6.5vw,92px)}
+.hero {padding-block:clamp(42px,5vw,72px)}
+.kicker {font-size:.8rem;color:var(--leaf);letter-spacing:.05em}
+.dot {display:inline-block;vertical-align:middle;background:var(--leaf);width:8px;height:8px;border-radius:50%;margin-right:10px}
+.intro p {font-size:clamp(1.1rem,1.45vw,1.34rem);color:#37554c;max-width:41em}
+.actions {margin:32px 0 15px;font-weight:620}
+.actions .cta {padding:13px 20px;background:var(--brand);color:white;border-radius:10px}
+.cta span {margin-left:14px}
+.actions .cta:hover {background:#0d6752}
+.refs {gap:3px 18px}
+.clock {color:#f1fff9;background:var(--night);padding:clamp(22px,3vw,38px);border-radius:20px;box-shadow:inset 0 0 0 1px #0002}
+.clock .kicker {color:var(--gold);border-bottom:1px solid #ffffff3b;padding-bottom:15px;letter-spacing:.02em}
+.clock h2 {font-size:clamp(1.44rem,2vw,1.82rem);letter-spacing:-.02em;margin:20px 0 11px}
+.clock p {color:#d3e7df;font-size:.97rem;line-height:1.57}
+.clock .prompt {font-weight:620;color:white;margin:18px 0 3px}
+.runs {display:grid;grid-template-columns:3fr 3fr 4fr;gap:5px;margin-top:22px}
+.runs button {padding:11px 3px;justify-content:center;flex-wrap:wrap;gap:3px 6px;background:#29554c;color:#edf8f2;font-size:.85rem;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;border-radius:7px;border:1px solid #63857d}
+.runs button b {font:650 .82rem ui-monospace,monospace}
+.runs button[aria-pressed="true"] {background:var(--gold);color:#253a31;border-color:var(--gold)}
+.steps {display:grid;color:#e9f6ed;font-size:.96rem;line-height:1.53}
+.steps b {color:var(--gold);font-size:.88rem}
+.steps ul {padding:4px 0 0 1.19em}
+.steps li::marker {color:var(--gold)}
+.steps [data-sample]+[data-sample] {margin-top:9px}
+.ready .steps [data-sample] {display:block!important;visibility:hidden;grid-area:1/1;margin:0}
+.ready .steps [data-sample]:not([hidden]) {visibility:visible}
+.ready .steps [data-sample]>div {display:none}
+.jump {color:var(--gold);display:inline-block;font-size:.93rem;margin-top:8px}
+.jump:hover {color:white}
+aside {border-block:1px solid var(--stroke);display:grid;gap:16px 35px;grid-template-columns:auto minmax(0,1fr);padding:24px 0;color:var(--muted);font-size:.96rem}
+aside strong {color:var(--pine)}
+.start {padding-block:56px 72px;align-items:start}
+.start h2,.tools-top h2 {margin-top:9px}
+.start p,.credit p {margin:16px 0;color:#344e46}
+.line {align-items:start;gap:14px;background:#e8f0e8;border:1px solid #cfddd1;padding:9px 14px;border-radius:8px;margin-top:7px}
+.line code {padding-block:6px}
+.copy {flex:none;color:var(--pine);font-size:.86rem}
+.line .copy {padding:5px 0}
+fieldset {border:0;width:100%}
+legend {display:block;width:100%;color:var(--muted);font-size:.92rem;font-weight:520;padding-bottom:8px}
+legend output {float:right;font-weight:650;color:var(--pine)}
+fieldset label {display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;cursor:pointer;line-height:1.35;min-height:54px;padding:9px 3px;border-top:1px solid var(--stroke)}
+label span {font-weight:550}
+fieldset code {display:block;font-size:.79rem;color:var(--muted);margin-top:2px}
+fieldset b {font-size:.93rem;font-weight:560;color:var(--pine)}
+input[type="checkbox"] {accent-color:var(--leaf);width:19px;height:19px;margin:0}
+.tools-top {gap:18px 32px;border-block:1px solid var(--stroke);padding:32px 0;flex-wrap:wrap}
+.find {gap:10px;max-width:100%;width:min(100%,490px)}
+.find input {background:#fff;min-width:0;width:100%;color:var(--ink);border:1px solid #a0b9ad;padding:9px 12px;border-radius:9px}
+.find output,.find button {flex:none}
+.library {display:grid;grid-template-columns:minmax(0,246px) minmax(0,1fr);gap:clamp(25px,6vw,86px);align-items:start;padding:44px 0 74px}
+.library nav {position:sticky;top:25px}
+.library nav a {display:flex;justify-content:space-between;gap:8px;font-size:.96rem;border-bottom:1px solid var(--stroke);padding:12px 0;font-weight:560}
+.library nav a b {color:var(--muted);font-weight:450;font-variant-numeric:tabular-nums}
+.library nav a:last-child {margin-top:15px;border:0}
+.library nav a:hover,.tool a:hover {text-decoration:underline}
+.tool-group+.tool-group {margin-top:46px}
+.tool-group h2 {font-size:1.35rem;letter-spacing:-.02em;font-weight:640;padding-bottom:18px;border-bottom:2px solid var(--pine)}
+article {display:grid;grid-template-columns:35px minmax(0,1fr);gap:14px;padding:22px 0 25px;border-bottom:1px solid var(--stroke)}
+article:target {box-shadow:inset 3px 0 var(--leaf);background:#f1f5ed;padding-inline:18px;border-radius:0 9px 9px 0}
+.number {color:var(--muted);padding-top:7px}
+.tool {gap:12px;flex-wrap:wrap}
+.tool a {line-height:1.25}
+.tool code {font-weight:600}
+article h3 {margin:9px 0 7px}
+article p {color:#35534b}
+article summary {color:var(--pine);font-weight:620;margin-top:10px;padding-block:7px}
+.inside {padding:3px 0 7px}
+.inside>h4:first-child {margin-top:6px}
+.inside .tool {margin-top:18px}
+.inside .tool h4 {margin:0}
+dl {margin-top:9px}
+dl div {display:grid;grid-template-columns:1.5fr 1fr;gap:4px 18px;padding:8px 0;border-bottom:1px solid var(--stroke)}
+dt em {color:var(--muted);font-size:.8rem}
+dd code {color:var(--brand);font-weight:650}
+pre {background:#163931;color:#f1fffa;border-radius:10px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;margin:7px 0}
+pre code {font-size:.82rem}
+.inside .refs {margin-top:15px}
+.credit {border-radius:18px;background:var(--tint);padding:clamp(20px,4vw,46px)}
+.credit p {max-width:75ch}
+footer {padding:32px 0}
+#notice:not(:empty),#fallback {position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:22px;background:#103e34;border-radius:12px;padding:16px 25px;color:white;max-width:92vw}
+#fallback {width:32rem}
+#fallback>div {display:flex;gap:14px;align-items:center;justify-content:space-between}
+#fallback textarea {width:100%;min-height:110px;resize:vertical;color:var(--ink);background:white;padding:10px;margin-top:10px;border:1px solid var(--stroke);border-radius:5px}
+#close {font-size:1.6rem;color:white;padding:0 8px}
+@media (max-width:1050px) {
+  .page {width:92%}
+  .hero,.start {gap:30px}
+  .runs button {display:grid;font-size:.78rem}
+  .library {grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+}
+@media (max-width:820px) {
+  .page {max-width:680px;width:91%}
+  header {gap:7px 16px;flex-wrap:wrap;padding:13px 0}
+  header>nav {order:1;width:100%;justify-content:space-between;gap:4px 8px}
+  .hero,.start,.library,aside {grid-template-columns:minmax(0,1fr)}
+  .hero {padding:32px 0}
+  h1 {margin:14px 0;font-size:clamp(2rem,7.4vw,3.4rem)}
+  .intro p {font-size:1.06rem}
+  .actions {margin:20px 0 8px}
+  .clock {padding:23px}
+  .clock h2 {margin-top:15px}
+  aside {gap:6px}
+  .start {padding:35px 0 40px}
+  .library {padding:25px 0 39px}
+  .library nav {position:static;display:flex;flex-wrap:wrap;gap:8px}
+  .library nav a {border:1px solid var(--stroke);border-radius:8px;padding:9px 12px;font-size:.88rem}
+  .library nav a:last-child {display:none}
+  .tools-top {padding:24px 0}
+}
+@media (max-width:540px) {
+  .clock {padding:18px}
+  .languages summary,.actions,header nav {font-size:.88rem}
+  header>.languages {margin-left:auto}
+  .actions,.refs {gap:4px 12px}
+  .runs button {font-size:clamp(.69rem,3.2vw,.83rem);white-space:normal}
+  .intro h1 {line-height:1.2}
+  .line {align-items:center;flex-wrap:wrap;gap:0 8px}
+  .line code {flex:1 1 210px}
+  .line .copy {margin-left:auto}
+  .copy {min-height:42px}
+  .presets button {min-height:44px}
+  .runs {gap:3px}
+  code {font-size:.82rem}
+  .line {padding:9px 11px}
+  .find {display:grid;grid-template-columns:1fr auto}
+  .find input {grid-column:1/-1}
+  .find button {justify-self:end}
+  article {grid-template-columns:1fr;gap:4px}
+  .number {font-size:.78rem;padding:0}
+  article:target {padding-inline:14px}
+  .tools-top {gap:16px}
+  dl div {grid-template-columns:1fr}
+  pre {padding:12px}
+  pre code {font-size:.77rem}
+  .languages nav {width:90vw;gap:0 6px;padding:8px;font-size:.88rem}
+  header {gap:3px 8px}
+  .brand {font-size:1.15rem;gap:6px}
+  header nav,.refs {font-size:.85rem}
+  .kicker {font-size:.76rem}
+}
+@media print {
+  @page {margin:15mm}
+  :root {font-size:10pt}
+  .page {width:auto}
+  header nav,.actions,.copy,.find,.library nav,fieldset,.languages,.js,#notice,#fallback {display:none!important}
+  .clock,pre,article:target,.credit {box-shadow:none;background:transparent;color:black}
+  .clock *, .clock p, .clock .kicker, .steps, .clock .prompt, .jump {color:black}
+  .ready .steps [data-sample] {grid-area:auto;visibility:visible;margin-top:6pt}
+  .ready .steps [data-sample]>div {display:block}
+  .hero,.start,.library {display:block;padding:12px 0}
+  h1 {font-size:25pt}
+  .clock {padding:12px 0}
+  article, .clock, h3, dl, pre {break-inside:avoid}
+  article {grid-template-columns:1fr;gap:2px;padding:12px 0}
+  header,footer {padding:10px 0}
+  .number,.tool,.refs {break-after:avoid}
+  h2,h3,h4 {break-after:avoid}
+}
+
+.region {border-bottom:1px solid var(--stroke);padding:50px 0 56px}
+.place {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:44px;align-items:start;margin-top:15px}
+.place p {margin:15px 0;color:#344e46}
+.place h2 {font-size:clamp(1.38rem,2vw,1.92rem);line-height:1.33}
+.place h3 {font-size:.98rem}
+.place table {width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem;margin:0 0 13px}
+.place caption {text-align:left;font-size:.94rem;color:var(--muted);padding-bottom:8px}
+.place td,.place th {border-bottom:1px solid var(--stroke);padding:11px 8px}
+.place thead th {color:var(--pine);background:#e9f1e9}
+.place tbody th {font-weight:560;color:var(--pine)}
+.place tr>:nth-child(3) {word-break:keep-all}
+@media (max-width:1040px) {
+  .place {grid-template-columns:minmax(0,1fr);gap:25px}
+}
+@media (max-width:650px) {
+  .region {padding:30px 0}
+  .place table,.place caption,.place tbody,.place tbody th,.place tr {display:block}
+  .place caption {width:100%;min-width:0}
+  .place thead {position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+  .place tbody th {padding:7px 12px;background:#e4eee5;color:var(--pine);font-weight:650}
+  .place td {display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 12px;text-align:right;font-variant-numeric:tabular-nums}
+  .place td::before {content:attr(data-label);font-size:.83rem;text-align:left;color:var(--muted);max-width:44%;word-break:normal}
+  .place table {line-height:1.55}
+  .place tr+tr {margin-top:12px}
+}
+@media print {
+  .region {padding:14px 0}
+  .place {display:block}
+  .place table {margin-top:16px;break-inside:avoid}
+}
+</style></head>
+<body><div class="page" id="top">
+<header><a class="brand" href="https://prcrecluse.github.io/fatepal/"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#194e45"/><g fill="none" stroke="#faffeb" stroke-width="1.6"><circle cx="18" cy="18" r="10"/><path d="M5 18h26M18 5v26M11 11l14 14"/></g><circle cx="18" cy="18" r="4" fill="#f1bf77"/></svg>FatePal</a>
+<nav><a href="#tools">Hướng dẫn công cụ</a><a href="index.md">Markdown</a><a href="https://github.com/PRCrecluse/fatepal">GitHub ↗</a></nav>
+<details class="languages"><summary>Tiếng Việt</summary><nav aria-label="Ngôn ngữ"><a lang="en" hreflang="en" href="https://prcrecluse.github.io/fatepal/local-tools/" data-lang>English</a><a lang="zh-CN" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/local-tools/" data-lang>简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/local-tools/" data-lang>繁體中文</a><a lang="ja" hreflang="ja" href="https://prcrecluse.github.io/fatepal/ja/local-tools/" data-lang>日本語</a><a lang="ko" hreflang="ko" href="https://prcrecluse.github.io/fatepal/ko/local-tools/" data-lang>한국어</a><a lang="vi" hreflang="vi" href="https://prcrecluse.github.io/fatepal/vi/local-tools/" data-lang aria-current="page">Tiếng Việt</a><a lang="id" hreflang="id" href="https://prcrecluse.github.io/fatepal/id/local-tools/" data-lang>Bahasa Indonesia</a><a lang="de" hreflang="de" href="https://prcrecluse.github.io/fatepal/de/local-tools/" data-lang>Deutsch</a><a lang="pt-BR" hreflang="pt-BR" href="https://prcrecluse.github.io/fatepal/pt-br/local-tools/" data-lang>Português do Brasil</a><a lang="es" hreflang="es" href="https://prcrecluse.github.io/fatepal/es/local-tools/" data-lang>Español</a><a lang="fr" hreflang="fr" href="https://prcrecluse.github.io/fatepal/fr/local-tools/" data-lang>Français</a><a lang="it" hreflang="it" href="https://prcrecluse.github.io/fatepal/it/local-tools/" data-lang>Italiano</a></nav></details></header>
+<main><div class="hero"><div class="intro"><div class="kicker"><span class="dot"></span>FatePal Local Tools &nbsp; / &nbsp; 1.0.0</div>
+<h1>MCP cho Bát tự và Tử vi trên máy bạn</h1><p>Dùng Node.js để chạy 18 công cụ Bát tự, Tử vi Đẩu số và chiêm tinh phương Tây. Chạy lại từng ví dụ rồi đối chiếu lời giải với các trường mà máy chủ trả về.</p>
+<div class="actions"><a class="cta" href="https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip">Tải ZIP ngoại tuyến <span aria-hidden="true">↓</span></a><a href="#start">Bắt đầu ↓</a></div>
+<div class="refs"><a href="#region">TP.HCM ↘</a><a href="../../local-tools/catalog.json">Ví dụ · JSON</a><a href="../../local-tools/tools.json">Lược đồ đầu vào</a></div></div>
+<section class="clock" aria-labelledby="clock-title">
+<div class="kicker"><span>15:00 — 15:09</span><span>UTC+08:00</span></div>
+<h2 id="clock-title">Điều gì thay đổi sau mỗi phút?</h2>
+<p>Ví dụ dùng giờ Mặt Trời biểu kiến ngày 04/04/2024 tại kinh độ 120° Đông, UTC+08:00. Mười thời điểm cho ba cách gợi ý nhìn lại công việc. Câu hỏi cuối giữ nguyên lời văn dù căn cứ thay đổi từng phút.</p>
+<div class="runs js" role="group" aria-label="Chọn khoảng thời gian"><button type="button" data-run="0" aria-pressed="false"><b>A</b>15:00–15:02</button><button type="button" data-run="1" aria-pressed="false"><b>B</b>15:03–15:05</button><button type="button" data-run="2" aria-pressed="false"><b>C</b>15:06–15:09</button></div>
+<p class="prompt">Trong lần bàn giao gần nhất, bước nào được chú ý?</p>
+<div class="steps" aria-live="polite"><div data-sample="0"><div><b>A · 15:00–15:02</b></div><ul><li>Phân bổ nguồn lực có hạn</li><li>Đối chiếu quyết định với hướng dẫn đáng tin cậy</li></ul></div><div data-sample="1"><div><b>B · 15:03–15:05</b></div><ul><li>Soạn bản nháp để người khác dùng tiếp</li><li>Đối chiếu quyết định với hướng dẫn đáng tin cậy</li></ul></div><div data-sample="2"><div><b>C · 15:06–15:09</b></div><ul><li>Soạn bản nháp để người khác dùng tiếp</li><li>Chia đều một việc với đồng nghiệp</li></ul></div></div>
+<a class="jump" href="#local_birth_time_report">Xem ví dụ <span aria-hidden="true">↘</span></a></section></div>
+<aside><strong>Quyền riêng tư và giới hạn</strong><p>Dữ liệu mẫu đều là giả lập. Máy chủ chạy ngoại tuyến nhưng ứng dụng khách có thể lưu hoặc chuyển tiếp nội dung. Hãy dùng ứng dụng đáng tin cậy, xin phép người liên quan và bỏ tên riêng. Lá số chỉ phục vụ tìm hiểu văn hóa, không xác định giờ sinh hay dự báo sự kiện.</p></aside>
+<section id="region" class="region">
+<div class="kicker">TP.HCM · 2024-02-29 · Asia/Ho_Chi_Minh</div>
+<div class="place"><div><h2>Điểm Mọc và Thiên Đỉnh ở TP.HCM có đổi cung cùng phút không?</h2><p>Điểm Mọc chuyển từ Bọ Cạp sang Nhân Mã lúc 23:25. Đến 23:26, Thiên Đỉnh mới vượt 150°, từ 149,7585° lên 150,0208°. Bốn trụ giữ nguyên cả ba phút.</p>
+<h3>Thử ví dụ của thành phố</h3><div class="line"><code dir="ltr" id="city">node check.mjs --city ho-chi-minh</code><button type="button" class="copy js" data-copy="city">Sao chép</button></div></div>
+<div><table><caption>TP.HCM · 2024-02-29</caption><thead><tr><th scope="col">Giờ ghi nhận</th><th scope="col">Giờ Bát tự</th><th scope="col">Tứ trụ</th><th scope="col">Cung Mọc · Thiên Đỉnh</th></tr></thead>
+<tbody><tr><th scope="row">23:24</th><td data-label="Giờ Bát tự">23:24:00</td><td data-label="Tứ trụ">甲辰 丙寅 癸亥 甲子</td><td data-label="Cung Mọc · Thiên Đỉnh">Scorpio · 149.4963°</td></tr><tr><th scope="row">23:25</th><td data-label="Giờ Bát tự">23:25:00</td><td data-label="Tứ trụ">甲辰 丙寅 癸亥 甲子</td><td data-label="Cung Mọc · Thiên Đỉnh">Sagittarius · 149.7585°</td></tr><tr><th scope="row">23:26</th><td data-label="Giờ Bát tự">23:26:00</td><td data-label="Tứ trụ">甲辰 丙寅 癸亥 甲子</td><td data-label="Cung Mọc · Thiên Đỉnh">Sagittarius · 150.0208°</td></tr></tbody></table>
+<div class="refs"><a href="https://prcrecluse.github.io/fatepal/vi/guides/">Xem cách tính</a><a href="../../local-tools/cities/ho-chi-minh.jsonl" download>Tệp chạy lại · JSONL</a><a href="../../local-tools/cities.json">Yêu cầu · JSON</a><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs">Mã nguồn và dữ liệu mẫu</a></div>
+</div></div></section>
+<section class="start" id="start"><div>
+<div class="kicker">Node.js ≥ 20</div><h2>Bắt đầu</h2>
+<p>Giải nén tệp ZIP rồi mở dòng lệnh trong thư mục đó. Với Node.js 20 trở lên, bạn có thể chạy một ví dụ hoặc kiểm tra toàn bộ mà không cần cài thêm gói hay dùng khóa API.</p><h3>Chạy một ví dụ</h3><div class="line"><code dir="ltr" id="demo">node check.mjs local_birth_time_report</code><button type="button" class="copy js" data-copy="demo">Sao chép</button></div>
+<h3>Kiểm tra cả 18 ví dụ</h3><div class="line"><code dir="ltr" id="batch">node check.mjs</code><button type="button" class="copy js" data-copy="batch">Sao chép</button></div>
+<p>Đọc đường dẫn từ result.structuredContent. Số lượng là độ dài mảng. Lệnh trả về toàn bộ kết quả có cấu trúc. Ngôn ngữ của các trường gốc tùy theo yêu cầu hoặc bộ máy tính toán. 71 phép kiểm tra áp dụng cho những ví dụ này.</p>
+</div>
+<div id="server">
+<div class="kicker">MCP · stdio</div><h2>Chọn công cụ</h2>
+<p>Cờ đầu tiên cho phép nhận dữ liệu cục bộ và bật 7 công cụ cơ bản. Chọn thêm nhóm cần dùng. Với ứng dụng khách stdio, nhập đường dẫn tuyệt đối tới Node và fatepal.mjs, rồi truyền từng cờ dưới dạng một đối số riêng. Trang này chỉ tạo lệnh.</p>
+<fieldset class="js"><legend>Công cụ đã bật <output aria-live="polite" id="enabled">7 / 18</output></legend><label><input type="checkbox" value="--allow-local-inputs" data-flag data-n="7" checked disabled><span>Công cụ cơ bản<code>--allow-local-inputs</code></span><b>7</b></label><label><input type="checkbox" value="--allow-personal-reports" data-flag data-n="1"><span>So sánh cá nhân<code>--allow-personal-reports</code></span><b>+1</b></label><label><input type="checkbox" value="--allow-chart-studies" data-flag data-n="3"><span>Khảo sát lá số<code>--allow-chart-studies</code></span><b>+3</b></label><label><input type="checkbox" value="--allow-timing" data-flag data-n="6"><span>Vận hạn và thời gian<code>--allow-timing</code></span><b>+6</b></label><label><input type="checkbox" value="--allow-birth-time-report" data-flag data-n="1"><span>Chưa rõ giờ sinh<code>--allow-birth-time-report</code></span><b>+1</b></label>
+<div class="presets"><button type="button" data-preset="all">Tất cả</button><button type="button" data-preset="reset">Đặt lại</button></div></fieldset>
+<noscript><p>Công cụ cơ bản · <code>--allow-local-inputs</code></p><p>So sánh cá nhân · <code>--allow-personal-reports</code></p><p>Khảo sát lá số · <code>--allow-chart-studies</code></p><p>Vận hạn và thời gian · <code>--allow-timing</code></p><p>Chưa rõ giờ sinh · <code>--allow-birth-time-report</code></p></noscript>
+<h3>Lệnh khởi động</h3><div class="line"><code dir="ltr" id="launch">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="launch">Sao chép</button></div>
+</div></section>
+<section id="tools"><div class="tools-top"><div><div class="kicker">18 / MCP</div><h2>Hướng dẫn công cụ</h2></div>
+<div class="find js"><input type="search" id="search" maxlength="200" autocomplete="off" spellcheck="false" aria-label="Tìm công cụ hoặc câu hỏi" placeholder="Tìm công cụ hoặc câu hỏi"><output id="matches" aria-live="polite">18 / 18</output><button type="button" id="clear">Đặt lại</button></div></div>
+<div class="library"><nav aria-label="Hướng dẫn công cụ"><a href="#group-0">Công cụ cơ bản <b>7</b></a><a href="#group-1">So sánh cá nhân <b>1</b></a><a href="#group-2">Khảo sát lá số <b>3</b></a><a href="#group-3">Vận hạn và thời gian <b>6</b></a><a href="#group-4">Chưa rõ giờ sinh <b>1</b></a><a href="#top">↑ FatePal</a></nav><div>
+<p id="empty" role="status" hidden>Không tìm thấy ví dụ. Hãy thử cụm từ ngắn hơn.</p><section class="tool-group" id="group-0"><h2>Công cụ cơ bản</h2><article id="local_resolve_time" data-terms="UTC IANA fold New York Công cụ cơ bản --allow-local-inputs "><div class="number">01</div><div class="body">
+<div class="tool"><a href="#local_resolve_time"><code>local_resolve_time</code></a><button type="button" class="copy js" data-copy="local_resolve_time" data-link>Sao chép liên kết</button></div>
+<h3>01:30 ở New York ứng với lúc nào?</h3><p class="answer">Ngày 07/11/2021, đồng hồ chỉ 01:30 hai lần, tương ứng 05:30 và 06:30 UTC. Giữ cả hai khả năng cho tới khi xác định được độ lệch giờ.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_resolve_time-check">node check.mjs local_resolve_time</code><button type="button" class="copy js" data-copy="local_resolve_time-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/status</code></dt><dd><code>&quot;fold&quot;</code></dd></div><div><dt><code>/candidates/0/utc</code></dt><dd><code>&quot;2021-11-07T05:30:00Z&quot;</code></dd></div><div><dt><code>/candidates/1/utc</code></dt><dd><code>&quot;2021-11-07T06:30:00Z&quot;</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_resolve_time-request">Sao chép</button></div>
+<pre><code id="local_resolve_time-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 4,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_resolve_time&quot;,
+    &quot;arguments&quot;: {
+      &quot;local&quot;: &quot;2021-11-07T01:30&quot;,
+      &quot;timeZone&quot;: &quot;America/New_York&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_resolve_time-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_resolve_time-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L5">Dòng dữ liệu gốc 5</a>
+<a href="../../local-tools/examples/local_resolve_time.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_resolve_time">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_catalog" data-terms="Ziwei 紫微斗數 Công cụ cơ bản --allow-local-inputs "><div class="number">02</div><div class="body">
+<div class="tool"><a href="#local_catalog"><code>local_catalog</code></a><button type="button" class="copy js" data-copy="local_catalog" data-link>Sao chép liên kết</button></div>
+<h3>Có thể tra mục lục Tử vi mà chưa biết giờ sinh không?</h3><p class="answer">Có. Mục lục liệt kê 13 chương và 83 mã quy tắc. Chương đầu có mã life. Bạn chưa cần nhập thông tin sinh để chọn chương.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_catalog-check">node check.mjs local_catalog</code><button type="button" class="copy js" data-copy="local_catalog-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/system</code></dt><dd><code>&quot;ziwei&quot;</code></dd></div><div><dt><em>Số lượng</em> <code>/chapters</code></dt><dd><code>13</code></dd></div><div><dt><em>Số lượng</em> <code>/rules</code></dt><dd><code>83</code></dd></div><div><dt><code>/chapters/0/id</code></dt><dd><code>&quot;life&quot;</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_catalog-request">Sao chép</button></div>
+<pre><code id="local_catalog-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_catalog&quot;,
+    &quot;arguments&quot;: {
+      &quot;system&quot;: &quot;ziwei&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_catalog-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_catalog-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L4">Dòng dữ liệu gốc 4</a>
+<a href="../../local-tools/examples/local_catalog.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_catalog">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_chart" data-terms="BaZi Ziwei Western Công cụ cơ bản --allow-local-inputs Tứ trụ"><div class="number">03</div><div class="body">
+<div class="tool"><a href="#local_chart"><code>local_chart</code></a><button type="button" class="copy js" data-copy="local_chart" data-link>Sao chép liên kết</button></div>
+<h3>Nếu chọn lần 01:30 đầu tiên thì sao?</h3><p class="answer">Với UTC−04:00, bốn trụ là 辛丑 戊戌 己未 乙丑. Cung Mệnh ở Tuất (戌) và cung Mọc là Xử Nữ.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_chart-check">node check.mjs local_chart</code><button type="button" class="copy js" data-copy="local_chart-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/zoneChecks/input/occurrence</code></dt><dd><code>1</code></dd></div><div><dt><code>/summary/pillars</code></dt><dd><code>&quot;辛丑 戊戌 己未 乙丑&quot;</code></dd></div><div><dt><code>/summary/lifeBranch</code></dt><dd><code>&quot;戌&quot;</code></dd></div><div><dt><code>/summary/ascendantSign</code></dt><dd><code>&quot;Virgo&quot;</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_chart-request">Sao chép</button></div>
+<pre><code id="local_chart-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 6,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_chart&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;2021-11-07&quot;,
+        &quot;time&quot;: &quot;01:30&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: -74.006,
+        &quot;latitude&quot;: 40.7128,
+        &quot;offset&quot;: -4,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: true,
+        &quot;timeZone&quot;: &quot;America/New_York&quot;
+      },
+      &quot;includeClocks&quot;: true,
+      &quot;includeCycle&quot;: true
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_chart-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_chart-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L7">Dòng dữ liệu gốc 7</a>
+<a href="../../local-tools/examples/local_chart.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_chart">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_chapter" data-terms="Ziwei 紫微 Công cụ cơ bản --allow-local-inputs "><div class="number">04</div><div class="body">
+<div class="tool"><a href="#local_chapter"><code>local_chapter</code></a><button type="button" class="copy js" data-copy="local_chapter" data-link>Sao chép liên kết</button></div>
+<h3>Vì sao chương một nhắc đến hai sao?</h3><p class="answer">Cung Mệnh ở Sửu (丑) có cả Thái Dương (太陽) và Thái Âm (太陰). Đối chiếu địa chi, danh sách sao và mã quy tắc để thấy căn cứ của lời giải.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_chapter-check">node check.mjs local_chapter</code><button type="button" class="copy js" data-copy="local_chapter-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/chapter</code></dt><dd><code>1</code></dd></div><div><dt><code>/fields/~1palaces~111~1branch</code></dt><dd><code>&quot;丑&quot;</code></dd></div><div><dt><code>/fields/~1palaces~111~1stars</code></dt><dd><code>[&quot;太陽&quot;,&quot;太陰&quot;]</code></dd></div><div><dt><code>/rule</code></dt><dd><code>&quot;zw.life.seat.太陽+太陰.change&quot;</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_chapter-request">Sao chép</button></div>
+<pre><code id="local_chapter-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 7,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_chapter&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;09:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      },
+      &quot;system&quot;: &quot;ziwei&quot;,
+      &quot;chapter&quot;: 1,
+      &quot;language&quot;: &quot;both&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_chapter-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_chapter-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L8">Dòng dữ liệu gốc 8</a>
+<a href="../../local-tools/examples/local_chapter.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_chapter">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_rule" data-terms="Western Grand Trine Công cụ cơ bản --allow-local-inputs "><div class="number">05</div><div class="body">
+<div class="tool"><a href="#local_rule"><code>local_rule</code></a><button type="button" class="copy js" data-copy="local_rule" data-link>Sao chép liên kết</button></div>
+<h3>Lá số có Đại Tam Hợp không?</h3><p class="answer">Không có tổ hợp nào đạt yêu cầu. Ngay cả tổ hợp gần nhất cũng trượt ba phép kiểm tra. Có thể xem riêng từng điều kiện chưa đạt.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_rule-check">node check.mjs local_rule</code><button type="button" class="copy js" data-copy="local_rule-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/result/id</code></dt><dd><code>&quot;grand-trine&quot;</code></dd></div><div><dt><code>/result/status</code></dt><dd><code>&quot;miss&quot;</code></dd></div><div><dt><em>Số lượng</em> <code>/result/instances</code></dt><dd><code>0</code></dd></div><div><dt><em>Số lượng</em> <code>/evidence/failedChecks</code></dt><dd><code>3</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_rule-request">Sao chép</button></div>
+<pre><code id="local_rule-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 8,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_rule&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;09:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      },
+      &quot;system&quot;: &quot;western&quot;,
+      &quot;rule&quot;: &quot;grand-trine&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_rule-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_rule-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L9">Dòng dữ liệu gốc 9</a>
+<a href="../../local-tools/examples/local_rule.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_rule">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_relationship" data-terms="BaZi Công cụ cơ bản --allow-local-inputs Tứ trụ"><div class="number">06</div><div class="body">
+<div class="tool"><a href="#local_relationship"><code>local_relationship</code></a><button type="button" class="copy js" data-copy="local_relationship" data-link>Sao chép liên kết</button></div>
+<h3>Gợi ý về quan hệ dựa vào những chi nào?</h3><p class="answer">Chi ngày Sửu (丑) xung chi giờ Mùi (未). Đường dẫn chỉ đến tương tác trong một lá số. Kết quả không đo mức độ hòa hợp của hai người.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_relationship-check">node check.mjs local_relationship</code><button type="button" class="copy js" data-copy="local_relationship-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/rule/ruleId</code></dt><dd><code>&quot;day-hour-clash&quot;</code></dd></div><div><dt><code>/selected/0/id</code></dt><dd><code>&quot;CLASH:day:丑|hour:未&quot;</code></dd></div><div><dt><code>/selected/0/pointer</code></dt><dd><code>&quot;/interactions/0/id&quot;</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_relationship-request">Sao chép</button></div>
+<pre><code id="local_relationship-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 11,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_relationship&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;13:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      }
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_relationship-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_relationship-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L12">Dòng dữ liệu gốc 12</a>
+<a href="../../local-tools/examples/local_relationship.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_relationship">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_compare_chapter" data-terms="BaZi Công cụ cơ bản --allow-local-inputs Tứ trụ"><div class="number">07</div><div class="body">
+<div class="tool"><a href="#local_compare_chapter"><code>local_compare_chapter</code></a><button type="button" class="copy js" data-copy="local_compare_chapter" data-link>Sao chép liên kết</button></div>
+<h3>Căn cứ có thể đổi dù lời văn giữ nguyên không?</h3><p class="answer">Khi đổi 09:37 thành 13:37, chương tình cảm Bát tự bằng tiếng Anh giữ nguyên câu chữ. Cả đường dẫn lẫn giá trị được trích đều thay đổi.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_compare_chapter-check">node check.mjs local_compare_chapter</code><button type="button" class="copy js" data-copy="local_compare_chapter-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/id</code></dt><dd><code>&quot;love&quot;</code></dd></div><div><dt><code>/readings/en/kind</code></dt><dd><code>&quot;evidence-only&quot;</code></dd></div><div><dt><code>/readings/en/changed/reading</code></dt><dd><code>false</code></dd></div><div><dt><code>/readings/en/changed/evidence</code></dt><dd><code>true</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_compare_chapter-request">Sao chép</button></div>
+<pre><code id="local_compare_chapter-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 13,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_compare_chapter&quot;,
+    &quot;arguments&quot;: {
+      &quot;left&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;09:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      },
+      &quot;right&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;13:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      },
+      &quot;system&quot;: &quot;bazi&quot;,
+      &quot;chapter&quot;: 4,
+      &quot;language&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_compare_chapter-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_compare_chapter-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L14">Dòng dữ liệu gốc 14</a>
+<a href="../../local-tools/examples/local_compare_chapter.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_compare_chapter">Cách trích dẫn ↗</a></div>
+</div></details></div></article></section><section class="tool-group" id="group-1"><h2>So sánh cá nhân</h2><article id="local_personal_report" data-terms="BaZi Ziwei Western So sánh cá nhân --allow-local-inputs --allow-personal-reports Tứ trụ"><div class="number">08</div><div class="body">
+<div class="tool"><a href="#local_personal_report"><code>local_personal_report</code></a><button type="button" class="copy js" data-copy="local_personal_report" data-link>Sao chép liên kết</button></div>
+<h3>Đổi ngày lúc 23 giờ thay vì nửa đêm có ảnh hưởng gì?</h3><p class="answer">Với cùng thời điểm 23:36, báo cáo công việc giữ nguyên năm nhận xét và thay đổi năm nhận xét khác. Can ngày chuyển từ Nhâm (壬) sang Quý (癸).</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_personal_report-check">node check.mjs local_personal_report</code><button type="button" class="copy js" data-copy="local_personal_report-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/comparison/changedInputs</code></dt><dd><code>[&quot;midnight&quot;]</code></dd></div><div><dt><em>Số lượng</em> <code>/comparison/stable</code></dt><dd><code>5</code></dd></div><div><dt><em>Số lượng</em> <code>/comparison/changed</code></dt><dd><code>5</code></dd></div><div><dt><code>/comparison/changed/0</code></dt><dd><code>&quot;日干 · 壬 → 癸&quot;</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_personal_report-request">Sao chép</button></div>
+<pre><code id="local_personal_report-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_personal_report&quot;,
+    &quot;arguments&quot;: {
+      &quot;topic&quot;: &quot;work&quot;,
+      &quot;language&quot;: &quot;zh-CN&quot;,
+      &quot;left&quot;: {
+        &quot;date&quot;: &quot;2016-06-19&quot;,
+        &quot;time&quot;: &quot;23:36&quot;,
+        &quot;gender&quot;: &quot;male&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30.25,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: true
+      },
+      &quot;right&quot;: {
+        &quot;date&quot;: &quot;2016-06-19&quot;,
+        &quot;time&quot;: &quot;23:36&quot;,
+        &quot;gender&quot;: &quot;male&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30.25,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      }
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_personal_report-flags">node fatepal.mjs --allow-local-inputs --allow-personal-reports</code><button type="button" class="copy js" data-copy="local_personal_report-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-personal-report.jsonl#L4">Dòng dữ liệu gốc 4</a>
+<a href="../../local-tools/examples/local_personal_report.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_personal_report">Cách trích dẫn ↗</a></div>
+</div></details></div></article></section><section class="tool-group" id="group-2"><h2>Khảo sát lá số</h2><article id="local_reverse_pillars" data-terms="BaZi Khảo sát lá số --allow-local-inputs --allow-chart-studies Tứ trụ"><div class="number">09</div><div class="body">
+<div class="tool"><a href="#local_reverse_pillars"><code>local_reverse_pillars</code></a><button type="button" class="copy js" data-copy="local_reverse_pillars" data-link>Sao chép liên kết</button></div>
+<h3>Những phút nào khớp cả bốn trụ?</h3><p class="answer">Trong 181 phút từ 08:30 đến hết 11:30 có 120 phút khớp. Tính từ 0, các vị trí 30 đến 149 ứng với 09:00 đến hết 10:59.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_reverse_pillars-check">node check.mjs local_reverse_pillars</code><button type="button" class="copy js" data-copy="local_reverse_pillars-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/coverage/checked</code></dt><dd><code>181</code></dd></div><div><dt><code>/coverage/matchingMinutes</code></dt><dd><code>120</code></dd></div><div><dt><code>/matches/0/fromMinute</code></dt><dd><code>30</code></dd></div><div><dt><code>/matches/0/toMinute</code></dt><dd><code>149</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_reverse_pillars-request">Sao chép</button></div>
+<pre><code id="local_reverse_pillars-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_reverse_pillars&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;pillars&quot;: &quot;乙亥 壬午 丁丑 乙巳&quot;,
+        &quot;from&quot;: &quot;1995-06-15T08:30&quot;,
+        &quot;to&quot;: &quot;1995-06-15T11:30&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;offset&quot;: 8,
+        &quot;probe&quot;: &quot;1995-06-15T09:37&quot;
+      },
+      &quot;language&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_reverse_pillars-flags">node fatepal.mjs --allow-local-inputs --allow-chart-studies</code><button type="button" class="copy js" data-copy="local_reverse_pillars-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L4">Dòng dữ liệu gốc 4</a>
+<a href="../../local-tools/examples/local_reverse_pillars.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_reverse_pillars">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_ziwei_palaces" data-terms="Ziwei Khảo sát lá số --allow-local-inputs --allow-chart-studies "><div class="number">10</div><div class="body">
+<div class="tool"><a href="#local_ziwei_palaces"><code>local_ziwei_palaces</code></a><button type="button" class="copy js" data-copy="local_ziwei_palaces" data-link>Sao chép liên kết</button></div>
+<h3>Mệnh và Thân có cùng cung không?</h3><p class="answer">Cả hai có chỉ số 4. Mảng bắt đầu từ 0 nên phần tử thứ năm cho biết chi Ngọ (午) và chính tinh Thất Sát (七殺).</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_ziwei_palaces-check">node check.mjs local_ziwei_palaces</code><button type="button" class="copy js" data-copy="local_ziwei_palaces-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/lifePalaceIndex</code></dt><dd><code>4</code></dd></div><div><dt><code>/bodyPalaceIndex</code></dt><dd><code>4</code></dd></div><div><dt><code>/palaces/4/branch</code></dt><dd><code>&quot;午&quot;</code></dd></div><div><dt><code>/palaces/4/majorStars/0/name</code></dt><dd><code>&quot;七殺&quot;</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_ziwei_palaces-request">Sao chép</button></div>
+<pre><code id="local_ziwei_palaces-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 6,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_ziwei_palaces&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;2016-06-19&quot;,
+        &quot;time&quot;: &quot;23:36&quot;,
+        &quot;gender&quot;: &quot;male&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30.25,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: true
+      },
+      &quot;language&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_ziwei_palaces-flags">node fatepal.mjs --allow-local-inputs --allow-chart-studies</code><button type="button" class="copy js" data-copy="local_ziwei_palaces-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L7">Dòng dữ liệu gốc 7</a>
+<a href="../../local-tools/examples/local_ziwei_palaces.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_ziwei_palaces">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_compare_houses" data-terms="Western Venus Khảo sát lá số --allow-local-inputs --allow-chart-studies "><div class="number">11</div><div class="body">
+<div class="tool"><a href="#local_compare_houses"><code>local_compare_houses</code></a><button type="button" class="copy js" data-copy="local_compare_houses" data-link>Sao chép liên kết</button></div>
+<h3>Đổi cách chia nhà có làm sao Kim di chuyển không?</h3><p class="answer">Kinh độ của sao Kim giữ nguyên. Hệ nguyên cung đặt sao Kim ở nhà 3, hệ nhà đều ở nhà 2 vì điểm bắt đầu nhà thứ nhất khác nhau.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_compare_houses-check">node check.mjs local_compare_houses</code><button type="button" class="copy js" data-copy="local_compare_houses-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/trace/body</code></dt><dd><code>&quot;Venus&quot;</code></dd></div><div><dt><code>/trace/wholeSign/house</code></dt><dd><code>3</code></dd></div><div><dt><code>/trace/equal/house</code></dt><dd><code>2</code></dd></div><div><dt><code>/trace/changed</code></dt><dd><code>true</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_compare_houses-request">Sao chép</button></div>
+<pre><code id="local_compare_houses-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 9,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_compare_houses&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;datetime&quot;: &quot;2024-04-09T02:00:00+08:00&quot;,
+        &quot;latitude&quot;: 25.033,
+        &quot;longitude&quot;: 121.5654
+      },
+      &quot;language&quot;: &quot;en&quot;,
+      &quot;body&quot;: &quot;Venus&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_compare_houses-flags">node fatepal.mjs --allow-local-inputs --allow-chart-studies</code><button type="button" class="copy js" data-copy="local_compare_houses-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L10">Dòng dữ liệu gốc 10</a>
+<a href="../../local-tools/examples/local_compare_houses.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_compare_houses">Cách trích dẫn ↗</a></div>
+</div></details></div></article></section><section class="tool-group" id="group-3"><h2>Vận hạn và thời gian</h2><article id="local_luck_cycle" data-terms="BaZi Vận hạn và thời gian --allow-local-inputs --allow-timing Tứ trụ"><div class="number">12</div><div class="body">
+<div class="tool"><a href="#local_luck_cycle"><code>local_luck_cycle</code></a><button type="button" class="copy js" data-copy="local_luck_cycle" data-link>Sao chép liên kết</button></div>
+<h3>Vì sao năm 2002 được chia thành ba đoạn?</h3><p class="answer">Lưu niên chuyển từ 辛巳 sang 壬午 trước khi đại vận 癸未 đầu tiên bắt đầu. Hai mốc này chia năm thành ba đoạn để đối chiếu.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_luck_cycle-check">node check.mjs local_luck_cycle</code><button type="button" class="copy js" data-copy="local_luck_cycle-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/bazi/status</code></dt><dd><code>&quot;CALCULATED&quot;</code></dd></div><div><dt><code>/study/bazi/first/ganZhi</code></dt><dd><code>&quot;癸未&quot;</code></dd></div><div><dt><code>/study/bazi/first/version</code></dt><dd><code>&quot;DAYUN_SECOND_V2&quot;</code></dd></div><div><dt><em>Số lượng</em> <code>/study/bazi/segments</code></dt><dd><code>3</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_luck_cycle-request">Sao chép</button></div>
+<pre><code id="local_luck_cycle-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_luck_cycle&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;query&quot;: {
+        &quot;year&quot;: 2002,
+        &quot;termOffset&quot;: 8
+      }
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_luck_cycle-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_luck_cycle-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L4">Dòng dữ liệu gốc 4</a>
+<a href="../../local-tools/examples/local_luck_cycle.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_luck_cycle">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_ziwei_timing" data-terms="Ziwei Vận hạn và thời gian --allow-local-inputs --allow-timing "><div class="number">13</div><div class="body">
+<div class="tool"><a href="#local_ziwei_timing"><code>local_ziwei_timing</code></a><button type="button" class="copy js" data-copy="local_ziwei_timing" data-link>Sao chép liên kết</button></div>
+<h3>Đọc lưu nguyệt ngày 08/08/2025 ở đâu?</h3><p class="answer">Ở tuổi mụ 31, lưu nguyệt có chỉ số 9 và can chi 癸未. Hãy đọc can chi này riêng với cung cùng chỉ số trên lá số gốc.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_ziwei_timing-check">node check.mjs local_ziwei_timing</code><button type="button" class="copy js" data-copy="local_ziwei_timing-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/ziwei/nominalAge</code></dt><dd><code>31</code></dd></div><div><dt><code>/study/ziwei/layers/monthly/index</code></dt><dd><code>9</code></dd></div><div><dt><code>/study/ziwei/layers/monthly/stem</code></dt><dd><code>&quot;癸&quot;</code></dd></div><div><dt><code>/study/ziwei/layers/monthly/branch</code></dt><dd><code>&quot;未&quot;</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_ziwei_timing-request">Sao chép</button></div>
+<pre><code id="local_ziwei_timing-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 4,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_ziwei_timing&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;date&quot;: &quot;2025-08-08&quot;,
+      &quot;language&quot;: &quot;zh-TW&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_ziwei_timing-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_ziwei_timing-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L5">Dòng dữ liệu gốc 5</a>
+<a href="../../local-tools/examples/local_ziwei_timing.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_ziwei_timing">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_transit_aspects" data-terms="Western Jupiter Vận hạn và thời gian --allow-local-inputs --allow-timing "><div class="number">14</div><div class="body">
+<div class="tool"><a href="#local_transit_aspects"><code>local_transit_aspects</code></a><button type="button" class="copy js" data-copy="local_transit_aspects" data-link>Sao chép liên kết</button></div>
+<h3>Mặt Trời đang tiến gần vị trí sao Mộc lúc sinh không?</h3><p class="answer">Có. Mặt Trời đã nằm trong dung sai của góc trùng tụ. Trạng thái applying cho biết khoảng cách góc vẫn đang giảm.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_transit_aspects-check">node check.mjs local_transit_aspects</code><button type="button" class="copy js" data-copy="local_transit_aspects-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/western/rows/0/id</code></dt><dd><code>&quot;Sun:conjunction:Jupiter&quot;</code></dd></div><div><dt><code>/study/western/rows/0/inOrb</code></dt><dd><code>true</code></dd></div><div><dt><code>/study/western/rows/0/phase</code></dt><dd><code>&quot;applying&quot;</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_transit_aspects-request">Sao chép</button></div>
+<pre><code id="local_transit_aspects-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 5,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_transit_aspects&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;target&quot;: {
+        &quot;date&quot;: &quot;2002-12-01&quot;,
+        &quot;time&quot;: &quot;13:00:00&quot;,
+        &quot;offset&quot;: 8,
+        &quot;transit&quot;: &quot;Sun&quot;,
+        &quot;natal&quot;: &quot;Jupiter&quot;,
+        &quot;aspect&quot;: &quot;conjunction&quot;,
+        &quot;orb&quot;: 6
+      },
+      &quot;language&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_transit_aspects-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_transit_aspects-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L6">Dòng dữ liệu gốc 6</a>
+<a href="../../local-tools/examples/local_transit_aspects.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_transit_aspects">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_timing_report" data-terms="BaZi Ziwei Western Vận hạn và thời gian --allow-local-inputs --allow-timing Tứ trụ"><div class="number">15</div><div class="body">
+<div class="tool"><a href="#local_timing_report"><code>local_timing_report</code></a><button type="button" class="copy js" data-copy="local_timing_report" data-link>Sao chép liên kết</button></div>
+<h3>Khi giờ sinh lệch bốn tiếng, kết quả nào vẫn giống nhau?</h3><p class="answer">Hai giờ 09:37 và 13:37 cho tứ trụ và chỉ số lưu nguyệt khác nhau. Đại vận đầu tiên và góc chiếu đã chọn vẫn trùng nhau.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_timing_report-check">node check.mjs local_timing_report</code><button type="button" class="copy js" data-copy="local_timing_report-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/equal/pillars</code></dt><dd><code>false</code></dd></div><div><dt><code>/study/equal/firstCycle</code></dt><dd><code>true</code></dd></div><div><dt><code>/study/equal/monthlyIndex</code></dt><dd><code>false</code></dd></div><div><dt><code>/study/equal/aspect</code></dt><dd><code>true</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_timing_report-request">Sao chép</button></div>
+<pre><code id="local_timing_report-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 6,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_timing_report&quot;,
+    &quot;arguments&quot;: {
+      &quot;left&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;right&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;13:37&quot;
+      },
+      &quot;target&quot;: {
+        &quot;date&quot;: &quot;2002-12-01&quot;,
+        &quot;time&quot;: &quot;13:00:00&quot;,
+        &quot;offset&quot;: 8,
+        &quot;transit&quot;: &quot;Sun&quot;,
+        &quot;natal&quot;: &quot;Jupiter&quot;,
+        &quot;aspect&quot;: &quot;conjunction&quot;,
+        &quot;orb&quot;: 6
+      },
+      &quot;language&quot;: &quot;zh-CN&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_timing_report-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_timing_report-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L7">Dòng dữ liệu gốc 7</a>
+<a href="../../local-tools/examples/local_timing_report.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_timing_report">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_branch_interactions" data-terms="BaZi Vận hạn và thời gian --allow-local-inputs --allow-timing Tứ trụ"><div class="number">16</div><div class="body">
+<div class="tool"><a href="#local_branch_interactions"><code>local_branch_interactions</code></a><button type="button" class="copy js" data-copy="local_branch_interactions" data-link>Sao chép liên kết</button></div>
+<h3>Có tương tác nào cần cả đại vận và lưu niên không?</h3><p class="answer">Trong chín tương tác từ sáu vị trí, có một tương tác dùng cả hai, ở chỉ số 5. Các chi trùng tên vẫn được tính riêng theo vị trí.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_branch_interactions-check">node check.mjs local_branch_interactions</code><button type="button" class="copy js" data-copy="local_branch_interactions-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><em>Số lượng</em> <code>/study/branchStudy/supplied</code></dt><dd><code>6</code></dd></div><div><dt><em>Số lượng</em> <code>/study/branchStudy/interactions</code></dt><dd><code>9</code></dd></div><div><dt><em>Số lượng</em> <code>/study/branchStudy/indices/joint</code></dt><dd><code>1</code></dd></div><div><dt><code>/study/branchStudy/indices/joint/0</code></dt><dd><code>5</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_branch_interactions-request">Sao chép</button></div>
+<pre><code id="local_branch_interactions-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 9,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_branch_interactions&quot;,
+    &quot;arguments&quot;: {
+      &quot;branches&quot;: {
+        &quot;yearBranch&quot;: &quot;亥&quot;,
+        &quot;monthBranch&quot;: &quot;午&quot;,
+        &quot;dayBranch&quot;: &quot;丑&quot;,
+        &quot;hourBranch&quot;: &quot;未&quot;,
+        &quot;dayunBranch&quot;: &quot;未&quot;,
+        &quot;annualBranch&quot;: &quot;午&quot;
+      },
+      &quot;language&quot;: &quot;zh-CN&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_branch_interactions-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_branch_interactions-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L10">Dòng dữ liệu gốc 10</a>
+<a href="../../local-tools/examples/local_branch_interactions.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_branch_interactions">Cách trích dẫn ↗</a></div>
+</div></details></div></article><article id="local_bazi_seconds" data-terms="BaZi Vận hạn và thời gian --allow-local-inputs --allow-timing Tứ trụ"><div class="number">17</div><div class="body">
+<div class="tool"><a href="#local_bazi_seconds"><code>local_bazi_seconds</code></a><button type="button" class="copy js" data-copy="local_bazi_seconds" data-link>Sao chép liên kết</button></div>
+<h3>Từng giây có thể làm đổi lúc khởi vận không?</h3><p class="answer">Trong 60 giây của phút 09:37, bốn trụ không đổi nhưng có 60 thời điểm khởi vận khác nhau. Biết đến phút vẫn chưa đủ để chọn một thời điểm.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_bazi_seconds-check">node check.mjs local_bazi_seconds</code><button type="button" class="copy js" data-copy="local_bazi_seconds-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/precision/counts/seconds</code></dt><dd><code>60</code></dd></div><div><dt><code>/study/precision/counts/calculated</code></dt><dd><code>60</code></dd></div><div><dt><code>/study/precision/counts/distinctPillars</code></dt><dd><code>1</code></dd></div><div><dt><code>/study/precision/counts/distinctOnsets</code></dt><dd><code>60</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_bazi_seconds-request">Sao chép</button></div>
+<pre><code id="local_bazi_seconds-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 14,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_bazi_seconds&quot;,
+    &quot;arguments&quot;: {
+      &quot;birth&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;language&quot;: &quot;zh-CN&quot;,
+      &quot;includeClocks&quot;: true
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_bazi_seconds-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_bazi_seconds-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L15">Dòng dữ liệu gốc 15</a>
+<a href="../../local-tools/examples/local_bazi_seconds.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_bazi_seconds">Cách trích dẫn ↗</a></div>
+</div></details></div></article></section><section class="tool-group" id="group-4"><h2>Chưa rõ giờ sinh</h2><article id="local_birth_time_report" data-terms="BaZi Ziwei Western Chưa rõ giờ sinh --allow-local-inputs --allow-birth-time-report Tứ trụ"><div class="number">18</div><div class="body">
+<div class="tool"><a href="#local_birth_time_report"><code>local_birth_time_report</code></a><button type="button" class="copy js" data-copy="local_birth_time_report" data-link>Sao chép liên kết</button></div>
+<h3>Nếu chỉ biết sinh từ 15:00 đến 15:09, câu nào ổn định?</h3><p class="answer">Gợi ý thay đổi lúc 15:03 và 15:06. Câu hỏi cuối có một cách diễn đạt với mười nhóm căn cứ khác nhau. Tần suất hay thời lượng không xác định giờ sinh.</p>
+<details><summary>Xem yêu cầu và các trường</summary><div class="inside">
+<h4>Chạy một ví dụ</h4><div class="line"><code dir="ltr" id="local_birth_time_report-check">node check.mjs local_birth_time_report</code><button type="button" class="copy js" data-copy="local_birth_time_report-check">Sao chép</button></div>
+<h4>Trường cần kiểm tra · <code>result.structuredContent</code></h4><dl><div><dt><code>/coverage/calculated</code></dt><dd><code>10</code></dd></div><div><dt><code>/prompts/1/id</code></dt><dd><code>&quot;finding&quot;</code></dd></div><div><dt><code>/prompts/1/distinct</code></dt><dd><code>3</code></dd></div><div><dt><code>/prompts/4/id</code></dt><dd><code>&quot;check2&quot;</code></dd></div><div><dt><code>/prompts/4/distinct</code></dt><dd><code>1</code></dd></div><div><dt><code>/prompts/4/bases</code></dt><dd><code>10</code></dd></div></dl>
+<div class="tool"><h4>Yêu cầu · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_birth_time_report-request">Sao chép</button></div>
+<pre><code id="local_birth_time_report-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_birth_time_report&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;2024-04-04&quot;,
+        &quot;offset&quot;: 8,
+        &quot;latitude&quot;: 30.25,
+        &quot;longitude&quot;: 120,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;solar&quot;: true,
+        &quot;midnight&quot;: false,
+        &quot;from&quot;: &quot;15:00&quot;,
+        &quot;to&quot;: &quot;15:09&quot;
+      },
+      &quot;topic&quot;: &quot;work&quot;,
+      &quot;language&quot;: &quot;zh-CN&quot;,
+      &quot;line&quot;: &quot;finding&quot;
+    }
+  }
+}</code></pre>
+<h4>Lệnh tối thiểu</h4><div class="line"><code dir="ltr" id="local_birth_time_report-flags">node fatepal.mjs --allow-local-inputs --allow-birth-time-report</code><button type="button" class="copy js" data-copy="local_birth_time_report-flags">Sao chép</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-birth-time-report.jsonl#L4">Dòng dữ liệu gốc 4</a>
+<a href="../../local-tools/examples/local_birth_time_report.jsonl" download>Tệp chạy lại · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/vi/local-tools/#local_birth_time_report">Cách trích dẫn ↗</a></div>
+</div></details></div></article></section></div></div></section>
+<section class="credit"><h2>Cách trích dẫn</h2><p>Khi trích dẫn, ghi tên công cụ, dòng dữ liệu có phiên bản và các trường đã dùng. Khi so sánh, ghi cả múi giờ và mốc đổi ngày. Gói tải về có phiên bản 1.0.0. Máy chủ trả về phiên bản 1.5.0 của ứng dụng dùng chung.</p>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/local-tools/NOTICE.md">Nguồn và giấy phép</a><a href="../../local-tools/answers.json">Hướng dẫn công cụ · JSON</a><a href="https://github.com/PRCrecluse/fatepal/tree/local-guide-v1.0.0/web/local-tools">Phương pháp</a>
+<a href="../../local-tools/requests.jsonl" download>Tệp chạy lại · 18</a>
+<a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle">MCP 2025-11-25</a><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">stdio</a><a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">tools/call</a></div></section>
+</main>
+<footer><a href="https://fatepal.ai/vi/developers">Hướng dẫn lập trình</a><a href="https://prcrecluse.github.io/fatepal/vi/datasets/">Bộ dữ liệu</a><a href="https://github.com/PRCrecluse/fatepal">Mã nguồn và dữ liệu mẫu</a><a href="#top">↑ FatePal</a></footer>
+<div id="notice" role="status" data-done="Đã sao chép"></div>
+<div id="fallback" hidden><div><label for="manual">Hãy chọn văn bản để sao chép</label><button type="button" id="close" aria-label="Đặt lại">×</button></div><textarea id="manual" readonly></textarea></div>
+</div><script>// SPDX-License-Identifier: MIT
+// All inputs on this page select bundled examples. No calls to a server or a client.
+(() => {
+  'use strict'
+  const one = q => document.querySelector(q)
+  const many = q => [...document.querySelectorAll(q)]
+  const controls = many('[data-flag]')
+  const cards = many('article[id]')
+  const output = one('#launch')
+  const runs = many('[data-run]')
+  const samples = many('[data-sample]')
+  const search = one('#search')
+  const label = one('#notice')
+  const base = document.querySelector('link[rel="canonical"]').href
+  const names = new Set(cards.map(c => c.id))
+
+  function showRun(i) {
+    runs.forEach((b, index) => b.setAttribute('aria-pressed', index === i ? 'true' : 'false'))
+    samples.forEach((row, index) => { row.hidden = index !== i })
+  }
+  runs.forEach((b, i) => b.addEventListener('click', () => showRun(i)))
+  showRun(0)
+
+  function sync() {
+    const chosen = controls.filter(c => c.checked)
+    one('#enabled').textContent = chosen.reduce((sum, c) => sum + Number(c.dataset.n), 0) + ' / 18'
+    output.textContent = ['node', 'fatepal.mjs', ...chosen.map(c => c.value)].join(' ')
+  }
+  for (const c of controls) c.addEventListener('change', sync)
+  for (const b of many('[data-preset]')) b.addEventListener('click', () => {
+    for (const c of controls) c.checked = c.disabled || b.dataset.preset === 'all'
+    sync()
+  })
+  sync()
+  const normalize = s => s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').trim()
+  const words = cards.map(el => normalize([el.id, el.dataset.terms, el.querySelector('h3').textContent, el.querySelector('.answer').textContent].join(' ')))
+  function filter() {
+    const keys = normalize(search.value).split(/\s+/)
+    const matched = cards.map((c, i) => {
+      const visible = keys.every(k => words[i].includes(k))
+      c.hidden = !visible
+      return visible
+    }).filter(Boolean).length
+    one('#matches').textContent = matched + ' / 18'
+    one('#empty').hidden = matched !== 0
+    for (const s of many('.tool-group')) s.hidden = !s.querySelector('article:not([hidden])')
+  }
+  search.addEventListener('input', filter)
+  function reset() {
+    search.value = ''
+    filter()
+  }
+  one('#clear').addEventListener('click', () => {
+    reset()
+    search.focus()
+  })
+  function reveal(hash) {
+    const key = hash.slice(1)
+    if (!names.has(key) && !/^group-[0-4]$/.test(key)) return
+    const target = document.getElementById(key)
+    if (search.value) reset()
+    if (names.has(key)) target.querySelector('details').open = true
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
+  }
+  for (const a of many('a[href^="#"]')) a.addEventListener('click', e => {
+    if (e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return
+    linkToTool(a.hash)
+    reveal(a.hash)
+  })
+  const options = many('a[data-lang]')
+  function linkToTool(hash = location.hash) {
+    const anchor = names.has(hash.slice(1)) || ['#region','#tools','#start','#server'].includes(hash) ? hash : ''
+    for (const a of options) a.hash = anchor
+  }
+  addEventListener('hashchange', () => {
+    linkToTool()
+    reveal(location.hash)
+  })
+  addEventListener('pageshow', () => { sync(); filter() })
+  filter()
+  linkToTool()
+  reveal(location.hash)
+  let timer
+  function announce(message) {
+    clearTimeout(timer)
+    label.textContent = message
+    timer = setTimeout(() => { label.textContent = '' }, 3000)
+  }
+  for (const b of many('[data-copy]')) b.addEventListener('click', async () => {
+    const source = document.getElementById(b.dataset.copy)
+    const link = b.hasAttribute('data-link')
+    const value = link ? base + '#' + source.id : source.textContent
+    try {
+      await navigator.clipboard.writeText(value)
+      announce(label.dataset.done)
+    } catch {
+      const fallback = one('#fallback')
+      fallback.hidden = false
+      const box = one('#manual')
+      box.value = value
+      box.focus()
+      box.select()
+    }
+  })
+  one('#close').addEventListener('click', () => { one('#fallback').hidden = true })
+  const menu = one('.languages')
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) menu.open = false
+  })
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return
+    if (!one('#fallback').hidden) one('#fallback').hidden = true
+    else if (menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  document.documentElement.classList.add('ready')
+})()
+</script></body></html>

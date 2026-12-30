@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP local para BaZi y Zi Wei · FatePal</title><meta name="description" content="Ejecuta 18 herramientas de BaZi, Zi Wei Dou Shu y astrología occidental con Node.js. Reproduce un ejemplo y comprueba en qué campos se basa cada interpretación.">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/es/local-tools/">
+<link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/es/local-tools/index.md">
+<link rel="alternate" type="application/json" href="https://prcrecluse.github.io/fatepal/local-tools/catalog.json">
+<link rel="alternate" hreflang="en" href="https://prcrecluse.github.io/fatepal/local-tools/">
+<link rel="alternate" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/local-tools/">
+<link rel="alternate" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/local-tools/">
+<link rel="alternate" hreflang="ja" href="https://prcrecluse.github.io/fatepal/ja/local-tools/">
+<link rel="alternate" hreflang="ko" href="https://prcrecluse.github.io/fatepal/ko/local-tools/">
+<link rel="alternate" hreflang="vi" href="https://prcrecluse.github.io/fatepal/vi/local-tools/">
+<link rel="alternate" hreflang="id" href="https://prcrecluse.github.io/fatepal/id/local-tools/">
+<link rel="alternate" hreflang="de" href="https://prcrecluse.github.io/fatepal/de/local-tools/">
+<link rel="alternate" hreflang="pt-BR" href="https://prcrecluse.github.io/fatepal/pt-br/local-tools/">
+<link rel="alternate" hreflang="es" href="https://prcrecluse.github.io/fatepal/es/local-tools/">
+<link rel="alternate" hreflang="fr" href="https://prcrecluse.github.io/fatepal/fr/local-tools/">
+<link rel="alternate" hreflang="it" href="https://prcrecluse.github.io/fatepal/it/local-tools/">
+<link rel="alternate" hreflang="x-default" href="https://prcrecluse.github.io/fatepal/local-tools/">
+<meta property="og:type" content="website"><meta property="og:title" content="MCP local para BaZi y Zi Wei · FatePal"><meta property="og:description" content="Ejecuta 18 herramientas de BaZi, Zi Wei Dou Shu y astrología occidental con Node.js. Reproduce un ejemplo y comprueba en qué campos se basa cada interpretación."><meta property="og:url" content="https://prcrecluse.github.io/fatepal/es/local-tools/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://prcrecluse.github.io/fatepal/es/local-tools/#page","url":"https://prcrecluse.github.io/fatepal/es/local-tools/","name":"MCP local para BaZi y Zi Wei · FatePal","inLanguage":"es","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"description":"Ejecuta 18 herramientas de BaZi, Zi Wei Dou Shu y astrología occidental con Node.js. Reproduce un ejemplo y comprueba en qué campos se basa cada interpretación.","license":"https://creativecommons.org/licenses/by/4.0/","mainEntity":{"@id":"https://prcrecluse.github.io/fatepal/es/local-tools/#tools"},"about":{"@id":"https://prcrecluse.github.io/fatepal/local-tools/#software"}},{"@type":"SoftwareApplication","@id":"https://prcrecluse.github.io/fatepal/local-tools/#software","name":"FatePal Local Tools","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"softwareVersion":"1.0.0","softwareRequirements":"Node.js >= 20","operatingSystem":"Cross-platform","applicationCategory":"DeveloperApplication","url":"https://github.com/PRCrecluse/fatepal/releases/tag/local-guide-v1.0.0","downloadUrl":"https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip","isAccessibleForFree":true,"license":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"ItemList","@id":"https://prcrecluse.github.io/fatepal/es/local-tools/#tools","name":"Guía de herramientas","numberOfItems":18,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Question","name":"¿Qué instante corresponde a las 01:30 en Nueva York?","identifier":"local_resolve_time","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_resolve_time","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"El 7 de noviembre de 2021 el reloj marcó las 01:30 dos veces, a las 05:30 y a las 06:30 UTC. Conserva ambas opciones hasta confirmar el desfase horario.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L5"}}},{"@type":"ListItem","position":2,"item":{"@type":"Question","name":"¿Puedo consultar un capítulo de Zi Wei sin dar datos de nacimiento?","identifier":"local_catalog","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_catalog","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Sí. El catálogo incluye 13 capítulos y 83 identificadores de reglas. El primer capítulo tiene el identificador life. Puedes elegir el capítulo antes de introducir datos.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L4"}}},{"@type":"ListItem","position":3,"item":{"@type":"Question","name":"¿Qué muestra el primer instante?","identifier":"local_chart","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_chart","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Con UTC−04:00 se elige la primera aparición. Los cuatro pilares son 辛丑 戊戌 己未 乙丑, el Palacio de la Vida está en 戌 y el ascendente es Virgo.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L7"}}},{"@type":"ListItem","position":4,"item":{"@type":"Question","name":"¿Por qué aparecen dos estrellas en el primer capítulo?","identifier":"local_chapter","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_chapter","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"El Palacio de la Vida en 丑 contiene 太陽 y 太陰. Los campos citados indican la rama y ambas estrellas. El identificador de la regla permite rastrear la interpretación.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L8"}}},{"@type":"ListItem","position":5,"item":{"@type":"Question","name":"¿Se forma un gran trígono?","identifier":"local_rule","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_rule","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"No hay coincidencias. Hasta la combinación más cercana incumple tres condiciones. Puedes consultar cada una de las comprobaciones fallidas.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L9"}}},{"@type":"ListItem","position":6,"item":{"@type":"Question","name":"¿Qué ramas explican la pregunta sobre las relaciones?","identifier":"local_relationship","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_relationship","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"La rama del día 丑 está en choque con la de la hora 未. La referencia lleva a una interacción dentro de una sola carta. No mide la compatibilidad de una pareja.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L12"}}},{"@type":"ListItem","position":7,"item":{"@type":"Question","name":"¿Puede mantenerse el texto si cambian los datos citados?","identifier":"local_compare_chapter","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_compare_chapter","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Al pasar de las 09:37 a las 13:37, cambian las rutas y los valores citados en el capítulo de relaciones de BaZi en inglés. La redacción se conserva.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L14"}}},{"@type":"ListItem","position":8,"item":{"@type":"Question","name":"¿Qué cambia si el día empieza a las 23:00 en vez de a medianoche?","identifier":"local_personal_report","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_personal_report","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Para el mismo instante, las 23:36, el informe de trabajo conserva cinco observaciones y cambia otras cinco. El tronco del día pasa de 壬 a 癸.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-personal-report.jsonl#L4"}}},{"@type":"ListItem","position":9,"item":{"@type":"Question","name":"¿Qué minutos coinciden con los cuatro pilares?","identifier":"local_reverse_pillars","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_reverse_pillars","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Entre las 08:30 y las 11:30, ambos extremos incluidos, coinciden 120 de 181 minutos. Contando desde 0, las posiciones 30 a 149 corresponden a las 09:00 hasta las 10:59 inclusive.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L4"}}},{"@type":"ListItem","position":10,"item":{"@type":"Question","name":"¿Coinciden los palacios de la Vida y del Cuerpo?","identifier":"local_ziwei_palaces","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_ziwei_palaces","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Ambos tienen el índice 4. La lista empieza en 0, así que la quinta entrada muestra la rama 午 y la estrella principal 七殺.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L7"}}},{"@type":"ListItem","position":11,"item":{"@type":"Question","name":"¿Se mueve Venus al cambiar el sistema de casas?","identifier":"local_compare_houses","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_compare_houses","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Su longitud permanece fija. Por signos enteros, Venus está en la casa 3. En casas iguales, está en la casa 2 porque cambia la cúspide inicial.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L10"}}},{"@type":"ListItem","position":12,"item":{"@type":"Question","name":"¿Por qué el cálculo de 2002 distingue tres periodos?","identifier":"local_luck_cycle","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_luck_cycle","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"El año pasa de 辛巳 a 壬午 antes de que empiece el primer ciclo de fortuna, 癸未. Estos dos cambios dividen el año en tres tramos.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L4"}}},{"@type":"ListItem","position":13,"item":{"@type":"Question","name":"¿Qué capa mensual se usa el 8 de agosto de 2025?","identifier":"local_ziwei_timing","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_ziwei_timing","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"A los 31 años según el cómputo tradicional, la capa mensual tiene el índice 9 y el par 癸未. Lee el par por separado del palacio natal con el mismo índice.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L5"}}},{"@type":"ListItem","position":14,"item":{"@type":"Question","name":"¿Se acerca el Sol en tránsito a Júpiter natal?","identifier":"local_transit_aspects","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_transit_aspects","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Sí. Ya está dentro del orbe de la conjunción. La fase applying indica que la separación angular sigue disminuyendo.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L6"}}},{"@type":"ListItem","position":15,"item":{"@type":"Question","name":"¿Qué se mantiene al desplazar la hora de nacimiento cuatro horas?","identifier":"local_timing_report","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_timing_report","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Las 09:37 y las 13:37 dan distintos pilares e índices mensuales de Zi Wei. Coinciden el primer ciclo de fortuna y el aspecto elegido.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L7"}}},{"@type":"ListItem","position":16,"item":{"@type":"Question","name":"¿Alguna interacción necesita tanto la rama del ciclo como la anual?","identifier":"local_branch_interactions","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_branch_interactions","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"Entre las nueve interacciones de seis posiciones, una usa ambas ramas, la del índice 5. Cuenta cada posición aunque se repitan los caracteres.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L10"}}},{"@type":"ListItem","position":17,"item":{"@type":"Question","name":"¿Pueden los segundos alterar el inicio del ciclo?","identifier":"local_bazi_seconds","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_bazi_seconds","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"En los 60 segundos de las 09:37 se repiten los mismos cuatro pilares, pero hay 60 inicios distintos. Saber el minuto no basta para elegir uno.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L15"}}},{"@type":"ListItem","position":18,"item":{"@type":"Question","name":"¿Qué parte del informe se mantiene entre las 15:00 y las 15:09?","identifier":"local_birth_time_report","url":"https://prcrecluse.github.io/fatepal/es/local-tools/#local_birth_time_report","inLanguage":"es","acceptedAnswer":{"@type":"Answer","text":"La reflexión cambia a las 15:03 y a las 15:06. La pregunta final conserva su redacción con diez conjuntos de datos distintos. Ni la duración ni la frecuencia revelan la hora de nacimiento.","citation":"https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-birth-time-report.jsonl#L4"}}}]}]}</script><style>/* SPDX-License-Identifier: MIT */
+:root {
+  color-scheme: light;
+  --ink:#142e2a; --pine:#14554a; --brand:#194e45; --leaf:#18725a;
+  --paper:#fbfbf6; --stroke:#cfdcd3; --muted:#4b625b; --tint:#f0f4ed;
+  --gold:#ffd590; --night:#173f39; --sea:#dcf4ea;
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans",Arial,sans-serif;
+  color:var(--ink);background:var(--paper);
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,h4,p,dl,dd,ul,pre,fieldset,legend {margin:0;padding:0}
+body {overflow-wrap:anywhere}
+html:lang(ko) {word-break:keep-all}
+html:lang(ja), html:lang(zh-CN), html:lang(zh-TW) {line-height:1.8}
+a {color:var(--pine);text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover {color:#8c491e;text-decoration-thickness:2px}
+a,button,summary,input {-webkit-tap-highlight-color:transparent}
+button,summary {cursor:pointer}
+button,input,textarea {font:inherit}
+button {border:0;padding:0;background:none;color:var(--pine);font-weight:600}
+button:hover {text-decoration:underline;text-underline-offset:.2em}
+code,textarea,.kicker,.number,output {font:500 .88rem/1.5 ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+code {white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, textarea:focus-visible {
+  outline:3px solid #ba5a17;outline-offset:4px;border-radius:4px;
+}
+.clock button:focus-visible,.clock a:focus-visible {outline-color:var(--gold)}
+[hidden],html:not(.ready) .js {display:none!important}
+:where(header,main,section,article,nav,div,aside,footer,fieldset,pre,details,summary,code){min-width:0}
+[id] {scroll-margin-top:22px}
+.page {max-width:1240px;width:90%;margin:auto}
+header,header nav,.brand,footer,.refs,.actions,.tool,.presets,.line,.tools-top,.find,.clock .kicker,.runs button {display:flex;align-items:center}
+header,footer,.tool,.presets,.tools-top,.clock .kicker,.line {justify-content:space-between}
+header {border-bottom:1px solid var(--stroke);gap:24px;padding:20px 0}
+header a, .actions a, .library nav a, .tool a {text-decoration:none}
+.brand {font-size:1.35rem;gap:10px;font-weight:675;letter-spacing:-.04em;margin-right:auto}
+.brand svg {flex:none}
+header nav,footer,.refs,.actions {flex-wrap:wrap;gap:9px 23px}
+header nav,footer,.refs,.copy,.find button,.presets,summary {font-size:.91rem}
+header nav a,header summary,footer a,.refs a,.find button,.presets button,.actions a,.copy,.jump {padding-block:8px}
+header nav a {font-weight:560}
+.languages {position:relative}
+.languages summary {color:var(--pine);font-weight:600}
+.languages nav {position:absolute;right:0;top:100%;width:min(420px,90vw);z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:0 10px;border-radius:15px;border:1px solid var(--stroke);padding:14px;background:white;box-shadow:0 12px 40px #143d3222}
+.languages a {padding:8px;border-radius:6px}
+.languages a:hover,.languages [aria-current] {background:var(--tint)}
+h1,h2,h3,h4 {text-wrap:balance;line-height:1.25}
+h1,h2 {font-weight:590;letter-spacing:-.036em}
+h1 {font-size:clamp(2.2rem,4.6vw,4.4rem);line-height:1.12;margin:24px 0}
+h2 {font-size:clamp(1.7rem,2.5vw,2.55rem)}
+h3 {font-weight:620;font-size:clamp(1.15rem,1.8vw,1.49rem);letter-spacing:-.018em;line-height:1.43}
+h4,.start h3 {font-size:.98rem;line-height:1.6;font-weight:640;margin-top:1.3em}
+p {text-wrap:pretty}
+.hero,.start {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(36px,6.5vw,92px)}
+.hero {padding-block:clamp(42px,5vw,72px)}
+.kicker {font-size:.8rem;color:var(--leaf);letter-spacing:.05em}
+.dot {display:inline-block;vertical-align:middle;background:var(--leaf);width:8px;height:8px;border-radius:50%;margin-right:10px}
+.intro p {font-size:clamp(1.1rem,1.45vw,1.34rem);color:#37554c;max-width:41em}
+.actions {margin:32px 0 15px;font-weight:620}
+.actions .cta {padding:13px 20px;background:var(--brand);color:white;border-radius:10px}
+.cta span {margin-left:14px}
+.actions .cta:hover {background:#0d6752}
+.refs {gap:3px 18px}
+.clock {color:#f1fff9;background:var(--night);padding:clamp(22px,3vw,38px);border-radius:20px;box-shadow:inset 0 0 0 1px #0002}
+.clock .kicker {color:var(--gold);border-bottom:1px solid #ffffff3b;padding-bottom:15px;letter-spacing:.02em}
+.clock h2 {font-size:clamp(1.44rem,2vw,1.82rem);letter-spacing:-.02em;margin:20px 0 11px}
+.clock p {color:#d3e7df;font-size:.97rem;line-height:1.57}
+.clock .prompt {font-weight:620;color:white;margin:18px 0 3px}
+.runs {display:grid;grid-template-columns:3fr 3fr 4fr;gap:5px;margin-top:22px}
+.runs button {padding:11px 3px;justify-content:center;flex-wrap:wrap;gap:3px 6px;background:#29554c;color:#edf8f2;font-size:.85rem;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;border-radius:7px;border:1px solid #63857d}
+.runs button b {font:650 .82rem ui-monospace,monospace}
+.runs button[aria-pressed="true"] {background:var(--gold);color:#253a31;border-color:var(--gold)}
+.steps {display:grid;color:#e9f6ed;font-size:.96rem;line-height:1.53}
+.steps b {color:var(--gold);font-size:.88rem}
+.steps ul {padding:4px 0 0 1.19em}
+.steps li::marker {color:var(--gold)}
+.steps [data-sample]+[data-sample] {margin-top:9px}
+.ready .steps [data-sample] {display:block!important;visibility:hidden;grid-area:1/1;margin:0}
+.ready .steps [data-sample]:not([hidden]) {visibility:visible}
+.ready .steps [data-sample]>div {display:none}
+.jump {color:var(--gold);display:inline-block;font-size:.93rem;margin-top:8px}
+.jump:hover {color:white}
+aside {border-block:1px solid var(--stroke);display:grid;gap:16px 35px;grid-template-columns:auto minmax(0,1fr);padding:24px 0;color:var(--muted);font-size:.96rem}
+aside strong {color:var(--pine)}
+.start {padding-block:56px 72px;align-items:start}
+.start h2,.tools-top h2 {margin-top:9px}
+.start p,.credit p {margin:16px 0;color:#344e46}
+.line {align-items:start;gap:14px;background:#e8f0e8;border:1px solid #cfddd1;padding:9px 14px;border-radius:8px;margin-top:7px}
+.line code {padding-block:6px}
+.copy {flex:none;color:var(--pine);font-size:.86rem}
+.line .copy {padding:5px 0}
+fieldset {border:0;width:100%}
+legend {display:block;width:100%;color:var(--muted);font-size:.92rem;font-weight:520;padding-bottom:8px}
+legend output {float:right;font-weight:650;color:var(--pine)}
+fieldset label {display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;cursor:pointer;line-height:1.35;min-height:54px;padding:9px 3px;border-top:1px solid var(--stroke)}
+label span {font-weight:550}
+fieldset code {display:block;font-size:.79rem;color:var(--muted);margin-top:2px}
+fieldset b {font-size:.93rem;font-weight:560;color:var(--pine)}
+input[type="checkbox"] {accent-color:var(--leaf);width:19px;height:19px;margin:0}
+.tools-top {gap:18px 32px;border-block:1px solid var(--stroke);padding:32px 0;flex-wrap:wrap}
+.find {gap:10px;max-width:100%;width:min(100%,490px)}
+.find input {background:#fff;min-width:0;width:100%;color:var(--ink);border:1px solid #a0b9ad;padding:9px 12px;border-radius:9px}
+.find output,.find button {flex:none}
+.library {display:grid;grid-template-columns:minmax(0,246px) minmax(0,1fr);gap:clamp(25px,6vw,86px);align-items:start;padding:44px 0 74px}
+.library nav {position:sticky;top:25px}
+.library nav a {display:flex;justify-content:space-between;gap:8px;font-size:.96rem;border-bottom:1px solid var(--stroke);padding:12px 0;font-weight:560}
+.library nav a b {color:var(--muted);font-weight:450;font-variant-numeric:tabular-nums}
+.library nav a:last-child {margin-top:15px;border:0}
+.library nav a:hover,.tool a:hover {text-decoration:underline}
+.tool-group+.tool-group {margin-top:46px}
+.tool-group h2 {font-size:1.35rem;letter-spacing:-.02em;font-weight:640;padding-bottom:18px;border-bottom:2px solid var(--pine)}
+article {display:grid;grid-template-columns:35px minmax(0,1fr);gap:14px;padding:22px 0 25px;border-bottom:1px solid var(--stroke)}
+article:target {box-shadow:inset 3px 0 var(--leaf);background:#f1f5ed;padding-inline:18px;border-radius:0 9px 9px 0}
+.number {color:var(--muted);padding-top:7px}
+.tool {gap:12px;flex-wrap:wrap}
+.tool a {line-height:1.25}
+.tool code {font-weight:600}
+article h3 {margin:9px 0 7px}
+article p {color:#35534b}
+article summary {color:var(--pine);font-weight:620;margin-top:10px;padding-block:7px}
+.inside {padding:3px 0 7px}
+.inside>h4:first-child {margin-top:6px}
+.inside .tool {margin-top:18px}
+.inside .tool h4 {margin:0}
+dl {margin-top:9px}
+dl div {display:grid;grid-template-columns:1.5fr 1fr;gap:4px 18px;padding:8px 0;border-bottom:1px solid var(--stroke)}
+dt em {color:var(--muted);font-size:.8rem}
+dd code {color:var(--brand);font-weight:650}
+pre {background:#163931;color:#f1fffa;border-radius:10px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;margin:7px 0}
+pre code {font-size:.82rem}
+.inside .refs {margin-top:15px}
+.credit {border-radius:18px;background:var(--tint);padding:clamp(20px,4vw,46px)}
+.credit p {max-width:75ch}
+footer {padding:32px 0}
+#notice:not(:empty),#fallback {position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:22px;background:#103e34;border-radius:12px;padding:16px 25px;color:white;max-width:92vw}
+#fallback {width:32rem}
+#fallback>div {display:flex;gap:14px;align-items:center;justify-content:space-between}
+#fallback textarea {width:100%;min-height:110px;resize:vertical;color:var(--ink);background:white;padding:10px;margin-top:10px;border:1px solid var(--stroke);border-radius:5px}
+#close {font-size:1.6rem;color:white;padding:0 8px}
+@media (max-width:1050px) {
+  .page {width:92%}
+  .hero,.start {gap:30px}
+  .runs button {display:grid;font-size:.78rem}
+  .library {grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+}
+@media (max-width:820px) {
+  .page {max-width:680px;width:91%}
+  header {gap:7px 16px;flex-wrap:wrap;padding:13px 0}
+  header>nav {order:1;width:100%;justify-content:space-between;gap:4px 8px}
+  .hero,.start,.library,aside {grid-template-columns:minmax(0,1fr)}
+  .hero {padding:32px 0}
+  h1 {margin:14px 0;font-size:clamp(2rem,7.4vw,3.4rem)}
+  .intro p {font-size:1.06rem}
+  .actions {margin:20px 0 8px}
+  .clock {padding:23px}
+  .clock h2 {margin-top:15px}
+  aside {gap:6px}
+  .start {padding:35px 0 40px}
+  .library {padding:25px 0 39px}
+  .library nav {position:static;display:flex;flex-wrap:wrap;gap:8px}
+  .library nav a {border:1px solid var(--stroke);border-radius:8px;padding:9px 12px;font-size:.88rem}
+  .library nav a:last-child {display:none}
+  .tools-top {padding:24px 0}
+}
+@media (max-width:540px) {
+  .clock {padding:18px}
+  .languages summary,.actions,header nav {font-size:.88rem}
+  header>.languages {margin-left:auto}
+  .actions,.refs {gap:4px 12px}
+  .runs button {font-size:clamp(.69rem,3.2vw,.83rem);white-space:normal}
+  .intro h1 {line-height:1.2}
+  .line {align-items:center;flex-wrap:wrap;gap:0 8px}
+  .line code {flex:1 1 210px}
+  .line .copy {margin-left:auto}
+  .copy {min-height:42px}
+  .presets button {min-height:44px}
+  .runs {gap:3px}
+  code {font-size:.82rem}
+  .line {padding:9px 11px}
+  .find {display:grid;grid-template-columns:1fr auto}
+  .find input {grid-column:1/-1}
+  .find button {justify-self:end}
+  article {grid-template-columns:1fr;gap:4px}
+  .number {font-size:.78rem;padding:0}
+  article:target {padding-inline:14px}
+  .tools-top {gap:16px}
+  dl div {grid-template-columns:1fr}
+  pre {padding:12px}
+  pre code {font-size:.77rem}
+  .languages nav {width:90vw;gap:0 6px;padding:8px;font-size:.88rem}
+  header {gap:3px 8px}
+  .brand {font-size:1.15rem;gap:6px}
+  header nav,.refs {font-size:.85rem}
+  .kicker {font-size:.76rem}
+}
+@media print {
+  @page {margin:15mm}
+  :root {font-size:10pt}
+  .page {width:auto}
+  header nav,.actions,.copy,.find,.library nav,fieldset,.languages,.js,#notice,#fallback {display:none!important}
+  .clock,pre,article:target,.credit {box-shadow:none;background:transparent;color:black}
+  .clock *, .clock p, .clock .kicker, .steps, .clock .prompt, .jump {color:black}
+  .ready .steps [data-sample] {grid-area:auto;visibility:visible;margin-top:6pt}
+  .ready .steps [data-sample]>div {display:block}
+  .hero,.start,.library {display:block;padding:12px 0}
+  h1 {font-size:25pt}
+  .clock {padding:12px 0}
+  article, .clock, h3, dl, pre {break-inside:avoid}
+  article {grid-template-columns:1fr;gap:2px;padding:12px 0}
+  header,footer {padding:10px 0}
+  .number,.tool,.refs {break-after:avoid}
+  h2,h3,h4 {break-after:avoid}
+}
+
+.region {border-bottom:1px solid var(--stroke);padding:50px 0 56px}
+.place {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:44px;align-items:start;margin-top:15px}
+.place p {margin:15px 0;color:#344e46}
+.place h2 {font-size:clamp(1.38rem,2vw,1.92rem);line-height:1.33}
+.place h3 {font-size:.98rem}
+.place table {width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem;margin:0 0 13px}
+.place caption {text-align:left;font-size:.94rem;color:var(--muted);padding-bottom:8px}
+.place td,.place th {border-bottom:1px solid var(--stroke);padding:11px 8px}
+.place thead th {color:var(--pine);background:#e9f1e9}
+.place tbody th {font-weight:560;color:var(--pine)}
+.place tr>:nth-child(3) {word-break:keep-all}
+@media (max-width:1040px) {
+  .place {grid-template-columns:minmax(0,1fr);gap:25px}
+}
+@media (max-width:650px) {
+  .region {padding:30px 0}
+  .place table,.place caption,.place tbody,.place tbody th,.place tr {display:block}
+  .place caption {width:100%;min-width:0}
+  .place thead {position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+  .place tbody th {padding:7px 12px;background:#e4eee5;color:var(--pine);font-weight:650}
+  .place td {display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 12px;text-align:right;font-variant-numeric:tabular-nums}
+  .place td::before {content:attr(data-label);font-size:.83rem;text-align:left;color:var(--muted);max-width:44%;word-break:normal}
+  .place table {line-height:1.55}
+  .place tr+tr {margin-top:12px}
+}
+@media print {
+  .region {padding:14px 0}
+  .place {display:block}
+  .place table {margin-top:16px;break-inside:avoid}
+}
+</style></head>
+<body><div class="page" id="top">
+<header><a class="brand" href="https://prcrecluse.github.io/fatepal/"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#194e45"/><g fill="none" stroke="#faffeb" stroke-width="1.6"><circle cx="18" cy="18" r="10"/><path d="M5 18h26M18 5v26M11 11l14 14"/></g><circle cx="18" cy="18" r="4" fill="#f1bf77"/></svg>FatePal</a>
+<nav><a href="#tools">Guía de herramientas</a><a href="index.md">Markdown</a><a href="https://github.com/PRCrecluse/fatepal">GitHub ↗</a></nav>
+<details class="languages"><summary>Español</summary><nav aria-label="Idioma"><a lang="en" hreflang="en" href="https://prcrecluse.github.io/fatepal/local-tools/" data-lang>English</a><a lang="zh-CN" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/local-tools/" data-lang>简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/local-tools/" data-lang>繁體中文</a><a lang="ja" hreflang="ja" href="https://prcrecluse.github.io/fatepal/ja/local-tools/" data-lang>日本語</a><a lang="ko" hreflang="ko" href="https://prcrecluse.github.io/fatepal/ko/local-tools/" data-lang>한국어</a><a lang="vi" hreflang="vi" href="https://prcrecluse.github.io/fatepal/vi/local-tools/" data-lang>Tiếng Việt</a><a lang="id" hreflang="id" href="https://prcrecluse.github.io/fatepal/id/local-tools/" data-lang>Bahasa Indonesia</a><a lang="de" hreflang="de" href="https://prcrecluse.github.io/fatepal/de/local-tools/" data-lang>Deutsch</a><a lang="pt-BR" hreflang="pt-BR" href="https://prcrecluse.github.io/fatepal/pt-br/local-tools/" data-lang>Português do Brasil</a><a lang="es" hreflang="es" href="https://prcrecluse.github.io/fatepal/es/local-tools/" data-lang aria-current="page">Español</a><a lang="fr" hreflang="fr" href="https://prcrecluse.github.io/fatepal/fr/local-tools/" data-lang>Français</a><a lang="it" hreflang="it" href="https://prcrecluse.github.io/fatepal/it/local-tools/" data-lang>Italiano</a></nav></details></header>
+<main><div class="hero"><div class="intro"><div class="kicker"><span class="dot"></span>FatePal Local Tools &nbsp; / &nbsp; 1.0.0</div>
+<h1>MCP local para BaZi y Zi Wei</h1><p>Ejecuta 18 herramientas de BaZi, Zi Wei Dou Shu y astrología occidental con Node.js. Reproduce un ejemplo y comprueba en qué campos se basa cada interpretación.</p>
+<div class="actions"><a class="cta" href="https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip">Descargar ZIP <span aria-hidden="true">↓</span></a><a href="#start">Primeros pasos ↓</a></div>
+<div class="refs"><a href="#region">Las Palmas ↘</a><a href="../../local-tools/catalog.json">Ejemplos · JSON</a><a href="../../local-tools/tools.json">Esquemas de entrada</a></div></div>
+<section class="clock" aria-labelledby="clock-title">
+<div class="kicker"><span>15:00 — 15:09</span><span>UTC+08:00</span></div>
+<h2 id="clock-title">¿Qué cambia de un minuto a otro?</h2>
+<p>El ejemplo usa la hora solar aparente del 4 de abril de 2024 a 120° E, UTC+08:00. Diez minutos posibles dan lugar a tres versiones de una reflexión sobre el trabajo. La pregunta final es la misma, aunque sus fundamentos cambian cada minuto.</p>
+<div class="runs js" role="group" aria-label="Elegir intervalo"><button type="button" data-run="0" aria-pressed="false"><b>A</b>15:00–15:02</button><button type="button" data-run="1" aria-pressed="false"><b>B</b>15:03–15:05</button><button type="button" data-run="2" aria-pressed="false"><b>C</b>15:06–15:09</button></div>
+<p class="prompt">En la última entrega, ¿qué pasos llamaron la atención?</p>
+<div class="steps" aria-live="polite"><div data-sample="0"><div><b>A · 15:00–15:02</b></div><ul><li>Repartir recursos limitados</li><li>Contrastar una decisión con una guía fiable</li></ul></div><div data-sample="1"><div><b>B · 15:03–15:05</b></div><ul><li>Preparar un borrador que otros puedan reutilizar</li><li>Contrastar una decisión con una guía fiable</li></ul></div><div data-sample="2"><div><b>C · 15:06–15:09</b></div><ul><li>Preparar un borrador que otros puedan reutilizar</li><li>Dividir una tarea a partes iguales con un colega</li></ul></div></div>
+<a class="jump" href="#local_birth_time_report">Ver ejemplo <span aria-hidden="true">↘</span></a></section></div>
+<aside><strong>Privacidad y límites</strong><p>Los ejemplos son ficticios. El servidor funciona sin conexión, pero el cliente puede guardar o reenviar datos. Usa un cliente de confianza, pide consentimiento y omite los nombres. Las cartas sirven para estudiar una tradición cultural. No permiten determinar la hora de nacimiento ni predecir sucesos.</p></aside>
+<section id="region" class="region">
+<div class="kicker">Las Palmas · 2024-03-31 · Atlantic/Canary</div>
+<div class="place"><div><h2>¿Qué ocurrió con las 01:30 en Las Palmas?</h2><p>Tras las 00:59, el reloj pasó a las 02:00. La consulta de las 01:30 devuelve cero instantes. Las horas vecinas sirven de referencia y no sustituyen el dato ausente.</p>
+<h3>Probar el caso local</h3><div class="line"><code dir="ltr" id="city">node check.mjs --city las-palmas</code><button type="button" class="copy js" data-copy="city">Copiar</button></div></div>
+<div><table><caption>Las Palmas · 2024-03-31</caption><thead><tr><th scope="col">Hora registrada</th><th scope="col">Reloj de BaZi</th><th scope="col">Cuatro Pilares</th><th scope="col">Palacio de la Vida</th></tr></thead>
+<tbody><tr><th scope="row">00:59</th><td data-label="Reloj de BaZi">00:59:00</td><td data-label="Cuatro Pilares">甲辰 丁卯 甲午 甲子</td><td data-label="Palacio de la Vida">卯</td></tr><tr><th scope="row">01:30 · Sin candidato</th><td data-label="Reloj de BaZi">gap</td><td data-label="Cuatro Pilares">0</td><td data-label="Palacio de la Vida">—</td></tr><tr><th scope="row">02:00</th><td data-label="Reloj de BaZi">02:00:00</td><td data-label="Cuatro Pilares">甲辰 丁卯 甲午 乙丑</td><td data-label="Palacio de la Vida">寅</td></tr></tbody></table>
+<div class="refs"><a href="https://prcrecluse.github.io/fatepal/es/guides/">Ver el cálculo completo</a><a href="../../local-tools/cities/las-palmas.jsonl" download>Archivo de reproducción · JSONL</a><a href="../../local-tools/cities.json">Solicitud · JSON</a><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/guides/cities.mjs">Código y datos de ejemplo</a></div>
+</div></div></section>
+<section class="start" id="start"><div>
+<div class="kicker">Node.js ≥ 20</div><h2>Primeros pasos</h2>
+<p>Descomprime el ZIP y abre una terminal en esa carpeta. Con Node.js 20 o posterior puedes ejecutar un ejemplo o comprobarlos todos. No necesitas instalar paquetes ni usar una clave de API.</p><h3>Ejecutar un ejemplo</h3><div class="line"><code dir="ltr" id="demo">node check.mjs local_birth_time_report</code><button type="button" class="copy js" data-copy="demo">Copiar</button></div>
+<h3>Comprobar los 18 ejemplos</h3><div class="line"><code dir="ltr" id="batch">node check.mjs</code><button type="button" class="copy js" data-copy="batch">Copiar</button></div>
+<p>Las rutas parten de result.structuredContent. El recuento indica la longitud de una lista. El comando devuelve el resultado estructurado completo. Los campos conservan el idioma de la solicitud o del motor. Las 71 comprobaciones se aplican a estos ejemplos.</p>
+</div>
+<div id="server">
+<div class="kicker">MCP · stdio</div><h2>Elegir herramientas</h2>
+<p>La primera opción permite la entrada local y activa siete herramientas básicas. Añade los grupos que necesites. En un cliente stdio, introduce las rutas absolutas de Node y fatepal.mjs y pasa cada opción como argumento independiente. Esta página solo genera el comando.</p>
+<fieldset class="js"><legend>Herramientas activas <output aria-live="polite" id="enabled">7 / 18</output></legend><label><input type="checkbox" value="--allow-local-inputs" data-flag data-n="7" checked disabled><span>Herramientas básicas<code>--allow-local-inputs</code></span><b>7</b></label><label><input type="checkbox" value="--allow-personal-reports" data-flag data-n="1"><span>Comparación personal<code>--allow-personal-reports</code></span><b>+1</b></label><label><input type="checkbox" value="--allow-chart-studies" data-flag data-n="3"><span>Estudio de cartas<code>--allow-chart-studies</code></span><b>+3</b></label><label><input type="checkbox" value="--allow-timing" data-flag data-n="6"><span>Ciclos y tiempo<code>--allow-timing</code></span><b>+6</b></label><label><input type="checkbox" value="--allow-birth-time-report" data-flag data-n="1"><span>Hora de nacimiento incierta<code>--allow-birth-time-report</code></span><b>+1</b></label>
+<div class="presets"><button type="button" data-preset="all">Todas</button><button type="button" data-preset="reset">Restablecer</button></div></fieldset>
+<noscript><p>Herramientas básicas · <code>--allow-local-inputs</code></p><p>Comparación personal · <code>--allow-personal-reports</code></p><p>Estudio de cartas · <code>--allow-chart-studies</code></p><p>Ciclos y tiempo · <code>--allow-timing</code></p><p>Hora de nacimiento incierta · <code>--allow-birth-time-report</code></p></noscript>
+<h3>Comando del servidor</h3><div class="line"><code dir="ltr" id="launch">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="launch">Copiar</button></div>
+</div></section>
+<section id="tools"><div class="tools-top"><div><div class="kicker">18 / MCP</div><h2>Guía de herramientas</h2></div>
+<div class="find js"><input type="search" id="search" maxlength="200" autocomplete="off" spellcheck="false" aria-label="Buscar herramienta o pregunta" placeholder="Buscar herramienta o pregunta"><output id="matches" aria-live="polite">18 / 18</output><button type="button" id="clear">Restablecer</button></div></div>
+<div class="library"><nav aria-label="Guía de herramientas"><a href="#group-0">Herramientas básicas <b>7</b></a><a href="#group-1">Comparación personal <b>1</b></a><a href="#group-2">Estudio de cartas <b>3</b></a><a href="#group-3">Ciclos y tiempo <b>6</b></a><a href="#group-4">Hora de nacimiento incierta <b>1</b></a><a href="#top">↑ FatePal</a></nav><div>
+<p id="empty" role="status" hidden>No hay ejemplos que coincidan. Prueba con un término más corto.</p><section class="tool-group" id="group-0"><h2>Herramientas básicas</h2><article id="local_resolve_time" data-terms="UTC IANA fold New York Herramientas básicas --allow-local-inputs "><div class="number">01</div><div class="body">
+<div class="tool"><a href="#local_resolve_time"><code>local_resolve_time</code></a><button type="button" class="copy js" data-copy="local_resolve_time" data-link>Copiar enlace</button></div>
+<h3>¿Qué instante corresponde a las 01:30 en Nueva York?</h3><p class="answer">El 7 de noviembre de 2021 el reloj marcó las 01:30 dos veces, a las 05:30 y a las 06:30 UTC. Conserva ambas opciones hasta confirmar el desfase horario.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_resolve_time-check">node check.mjs local_resolve_time</code><button type="button" class="copy js" data-copy="local_resolve_time-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/status</code></dt><dd><code>&quot;fold&quot;</code></dd></div><div><dt><code>/candidates/0/utc</code></dt><dd><code>&quot;2021-11-07T05:30:00Z&quot;</code></dd></div><div><dt><code>/candidates/1/utc</code></dt><dd><code>&quot;2021-11-07T06:30:00Z&quot;</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_resolve_time-request">Copiar</button></div>
+<pre><code id="local_resolve_time-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 4,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_resolve_time&quot;,
+    &quot;arguments&quot;: {
+      &quot;local&quot;: &quot;2021-11-07T01:30&quot;,
+      &quot;timeZone&quot;: &quot;America/New_York&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_resolve_time-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_resolve_time-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L5">Línea de origen 5</a>
+<a href="../../local-tools/examples/local_resolve_time.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_resolve_time">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_catalog" data-terms="Ziwei 紫微斗數 Herramientas básicas --allow-local-inputs "><div class="number">02</div><div class="body">
+<div class="tool"><a href="#local_catalog"><code>local_catalog</code></a><button type="button" class="copy js" data-copy="local_catalog" data-link>Copiar enlace</button></div>
+<h3>¿Puedo consultar un capítulo de Zi Wei sin dar datos de nacimiento?</h3><p class="answer">Sí. El catálogo incluye 13 capítulos y 83 identificadores de reglas. El primer capítulo tiene el identificador life. Puedes elegir el capítulo antes de introducir datos.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_catalog-check">node check.mjs local_catalog</code><button type="button" class="copy js" data-copy="local_catalog-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/system</code></dt><dd><code>&quot;ziwei&quot;</code></dd></div><div><dt><em>Recuento</em> <code>/chapters</code></dt><dd><code>13</code></dd></div><div><dt><em>Recuento</em> <code>/rules</code></dt><dd><code>83</code></dd></div><div><dt><code>/chapters/0/id</code></dt><dd><code>&quot;life&quot;</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_catalog-request">Copiar</button></div>
+<pre><code id="local_catalog-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_catalog&quot;,
+    &quot;arguments&quot;: {
+      &quot;system&quot;: &quot;ziwei&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_catalog-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_catalog-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L4">Línea de origen 4</a>
+<a href="../../local-tools/examples/local_catalog.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_catalog">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_chart" data-terms="BaZi Ziwei Western Herramientas básicas --allow-local-inputs Cuatro Pilares"><div class="number">03</div><div class="body">
+<div class="tool"><a href="#local_chart"><code>local_chart</code></a><button type="button" class="copy js" data-copy="local_chart" data-link>Copiar enlace</button></div>
+<h3>¿Qué muestra el primer instante?</h3><p class="answer">Con UTC−04:00 se elige la primera aparición. Los cuatro pilares son 辛丑 戊戌 己未 乙丑, el Palacio de la Vida está en 戌 y el ascendente es Virgo.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_chart-check">node check.mjs local_chart</code><button type="button" class="copy js" data-copy="local_chart-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/zoneChecks/input/occurrence</code></dt><dd><code>1</code></dd></div><div><dt><code>/summary/pillars</code></dt><dd><code>&quot;辛丑 戊戌 己未 乙丑&quot;</code></dd></div><div><dt><code>/summary/lifeBranch</code></dt><dd><code>&quot;戌&quot;</code></dd></div><div><dt><code>/summary/ascendantSign</code></dt><dd><code>&quot;Virgo&quot;</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_chart-request">Copiar</button></div>
+<pre><code id="local_chart-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 6,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_chart&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;2021-11-07&quot;,
+        &quot;time&quot;: &quot;01:30&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: -74.006,
+        &quot;latitude&quot;: 40.7128,
+        &quot;offset&quot;: -4,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: true,
+        &quot;timeZone&quot;: &quot;America/New_York&quot;
+      },
+      &quot;includeClocks&quot;: true,
+      &quot;includeCycle&quot;: true
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_chart-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_chart-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L7">Línea de origen 7</a>
+<a href="../../local-tools/examples/local_chart.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_chart">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_chapter" data-terms="Ziwei 紫微 Herramientas básicas --allow-local-inputs "><div class="number">04</div><div class="body">
+<div class="tool"><a href="#local_chapter"><code>local_chapter</code></a><button type="button" class="copy js" data-copy="local_chapter" data-link>Copiar enlace</button></div>
+<h3>¿Por qué aparecen dos estrellas en el primer capítulo?</h3><p class="answer">El Palacio de la Vida en 丑 contiene 太陽 y 太陰. Los campos citados indican la rama y ambas estrellas. El identificador de la regla permite rastrear la interpretación.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_chapter-check">node check.mjs local_chapter</code><button type="button" class="copy js" data-copy="local_chapter-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/chapter</code></dt><dd><code>1</code></dd></div><div><dt><code>/fields/~1palaces~111~1branch</code></dt><dd><code>&quot;丑&quot;</code></dd></div><div><dt><code>/fields/~1palaces~111~1stars</code></dt><dd><code>[&quot;太陽&quot;,&quot;太陰&quot;]</code></dd></div><div><dt><code>/rule</code></dt><dd><code>&quot;zw.life.seat.太陽+太陰.change&quot;</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_chapter-request">Copiar</button></div>
+<pre><code id="local_chapter-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 7,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_chapter&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;09:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      },
+      &quot;system&quot;: &quot;ziwei&quot;,
+      &quot;chapter&quot;: 1,
+      &quot;language&quot;: &quot;both&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_chapter-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_chapter-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L8">Línea de origen 8</a>
+<a href="../../local-tools/examples/local_chapter.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_chapter">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_rule" data-terms="Western Grand Trine Herramientas básicas --allow-local-inputs "><div class="number">05</div><div class="body">
+<div class="tool"><a href="#local_rule"><code>local_rule</code></a><button type="button" class="copy js" data-copy="local_rule" data-link>Copiar enlace</button></div>
+<h3>¿Se forma un gran trígono?</h3><p class="answer">No hay coincidencias. Hasta la combinación más cercana incumple tres condiciones. Puedes consultar cada una de las comprobaciones fallidas.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_rule-check">node check.mjs local_rule</code><button type="button" class="copy js" data-copy="local_rule-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/result/id</code></dt><dd><code>&quot;grand-trine&quot;</code></dd></div><div><dt><code>/result/status</code></dt><dd><code>&quot;miss&quot;</code></dd></div><div><dt><em>Recuento</em> <code>/result/instances</code></dt><dd><code>0</code></dd></div><div><dt><em>Recuento</em> <code>/evidence/failedChecks</code></dt><dd><code>3</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_rule-request">Copiar</button></div>
+<pre><code id="local_rule-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 8,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_rule&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;09:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      },
+      &quot;system&quot;: &quot;western&quot;,
+      &quot;rule&quot;: &quot;grand-trine&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_rule-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_rule-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L9">Línea de origen 9</a>
+<a href="../../local-tools/examples/local_rule.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_rule">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_relationship" data-terms="BaZi Herramientas básicas --allow-local-inputs Cuatro Pilares"><div class="number">06</div><div class="body">
+<div class="tool"><a href="#local_relationship"><code>local_relationship</code></a><button type="button" class="copy js" data-copy="local_relationship" data-link>Copiar enlace</button></div>
+<h3>¿Qué ramas explican la pregunta sobre las relaciones?</h3><p class="answer">La rama del día 丑 está en choque con la de la hora 未. La referencia lleva a una interacción dentro de una sola carta. No mide la compatibilidad de una pareja.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_relationship-check">node check.mjs local_relationship</code><button type="button" class="copy js" data-copy="local_relationship-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/rule/ruleId</code></dt><dd><code>&quot;day-hour-clash&quot;</code></dd></div><div><dt><code>/selected/0/id</code></dt><dd><code>&quot;CLASH:day:丑|hour:未&quot;</code></dd></div><div><dt><code>/selected/0/pointer</code></dt><dd><code>&quot;/interactions/0/id&quot;</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_relationship-request">Copiar</button></div>
+<pre><code id="local_relationship-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 11,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_relationship&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;13:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      }
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_relationship-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_relationship-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L12">Línea de origen 12</a>
+<a href="../../local-tools/examples/local_relationship.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_relationship">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_compare_chapter" data-terms="BaZi Herramientas básicas --allow-local-inputs Cuatro Pilares"><div class="number">07</div><div class="body">
+<div class="tool"><a href="#local_compare_chapter"><code>local_compare_chapter</code></a><button type="button" class="copy js" data-copy="local_compare_chapter" data-link>Copiar enlace</button></div>
+<h3>¿Puede mantenerse el texto si cambian los datos citados?</h3><p class="answer">Al pasar de las 09:37 a las 13:37, cambian las rutas y los valores citados en el capítulo de relaciones de BaZi en inglés. La redacción se conserva.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_compare_chapter-check">node check.mjs local_compare_chapter</code><button type="button" class="copy js" data-copy="local_compare_chapter-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/id</code></dt><dd><code>&quot;love&quot;</code></dd></div><div><dt><code>/readings/en/kind</code></dt><dd><code>&quot;evidence-only&quot;</code></dd></div><div><dt><code>/readings/en/changed/reading</code></dt><dd><code>false</code></dd></div><div><dt><code>/readings/en/changed/evidence</code></dt><dd><code>true</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_compare_chapter-request">Copiar</button></div>
+<pre><code id="local_compare_chapter-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 13,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_compare_chapter&quot;,
+    &quot;arguments&quot;: {
+      &quot;left&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;09:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      },
+      &quot;right&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;time&quot;: &quot;13:37&quot;,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      },
+      &quot;system&quot;: &quot;bazi&quot;,
+      &quot;chapter&quot;: 4,
+      &quot;language&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_compare_chapter-flags">node fatepal.mjs --allow-local-inputs</code><button type="button" class="copy js" data-copy="local_compare_chapter-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-mcp.jsonl#L14">Línea de origen 14</a>
+<a href="../../local-tools/examples/local_compare_chapter.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_compare_chapter">Cómo citar ↗</a></div>
+</div></details></div></article></section><section class="tool-group" id="group-1"><h2>Comparación personal</h2><article id="local_personal_report" data-terms="BaZi Ziwei Western Comparación personal --allow-local-inputs --allow-personal-reports Cuatro Pilares"><div class="number">08</div><div class="body">
+<div class="tool"><a href="#local_personal_report"><code>local_personal_report</code></a><button type="button" class="copy js" data-copy="local_personal_report" data-link>Copiar enlace</button></div>
+<h3>¿Qué cambia si el día empieza a las 23:00 en vez de a medianoche?</h3><p class="answer">Para el mismo instante, las 23:36, el informe de trabajo conserva cinco observaciones y cambia otras cinco. El tronco del día pasa de 壬 a 癸.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_personal_report-check">node check.mjs local_personal_report</code><button type="button" class="copy js" data-copy="local_personal_report-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/comparison/changedInputs</code></dt><dd><code>[&quot;midnight&quot;]</code></dd></div><div><dt><em>Recuento</em> <code>/comparison/stable</code></dt><dd><code>5</code></dd></div><div><dt><em>Recuento</em> <code>/comparison/changed</code></dt><dd><code>5</code></dd></div><div><dt><code>/comparison/changed/0</code></dt><dd><code>&quot;日干 · 壬 → 癸&quot;</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_personal_report-request">Copiar</button></div>
+<pre><code id="local_personal_report-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_personal_report&quot;,
+    &quot;arguments&quot;: {
+      &quot;topic&quot;: &quot;work&quot;,
+      &quot;language&quot;: &quot;zh-CN&quot;,
+      &quot;left&quot;: {
+        &quot;date&quot;: &quot;2016-06-19&quot;,
+        &quot;time&quot;: &quot;23:36&quot;,
+        &quot;gender&quot;: &quot;male&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30.25,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: true
+      },
+      &quot;right&quot;: {
+        &quot;date&quot;: &quot;2016-06-19&quot;,
+        &quot;time&quot;: &quot;23:36&quot;,
+        &quot;gender&quot;: &quot;male&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30.25,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false
+      }
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_personal_report-flags">node fatepal.mjs --allow-local-inputs --allow-personal-reports</code><button type="button" class="copy js" data-copy="local_personal_report-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-personal-report.jsonl#L4">Línea de origen 4</a>
+<a href="../../local-tools/examples/local_personal_report.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_personal_report">Cómo citar ↗</a></div>
+</div></details></div></article></section><section class="tool-group" id="group-2"><h2>Estudio de cartas</h2><article id="local_reverse_pillars" data-terms="BaZi Estudio de cartas --allow-local-inputs --allow-chart-studies Cuatro Pilares"><div class="number">09</div><div class="body">
+<div class="tool"><a href="#local_reverse_pillars"><code>local_reverse_pillars</code></a><button type="button" class="copy js" data-copy="local_reverse_pillars" data-link>Copiar enlace</button></div>
+<h3>¿Qué minutos coinciden con los cuatro pilares?</h3><p class="answer">Entre las 08:30 y las 11:30, ambos extremos incluidos, coinciden 120 de 181 minutos. Contando desde 0, las posiciones 30 a 149 corresponden a las 09:00 hasta las 10:59 inclusive.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_reverse_pillars-check">node check.mjs local_reverse_pillars</code><button type="button" class="copy js" data-copy="local_reverse_pillars-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/coverage/checked</code></dt><dd><code>181</code></dd></div><div><dt><code>/coverage/matchingMinutes</code></dt><dd><code>120</code></dd></div><div><dt><code>/matches/0/fromMinute</code></dt><dd><code>30</code></dd></div><div><dt><code>/matches/0/toMinute</code></dt><dd><code>149</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_reverse_pillars-request">Copiar</button></div>
+<pre><code id="local_reverse_pillars-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_reverse_pillars&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;pillars&quot;: &quot;乙亥 壬午 丁丑 乙巳&quot;,
+        &quot;from&quot;: &quot;1995-06-15T08:30&quot;,
+        &quot;to&quot;: &quot;1995-06-15T11:30&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;offset&quot;: 8,
+        &quot;probe&quot;: &quot;1995-06-15T09:37&quot;
+      },
+      &quot;language&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_reverse_pillars-flags">node fatepal.mjs --allow-local-inputs --allow-chart-studies</code><button type="button" class="copy js" data-copy="local_reverse_pillars-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L4">Línea de origen 4</a>
+<a href="../../local-tools/examples/local_reverse_pillars.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_reverse_pillars">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_ziwei_palaces" data-terms="Ziwei Estudio de cartas --allow-local-inputs --allow-chart-studies "><div class="number">10</div><div class="body">
+<div class="tool"><a href="#local_ziwei_palaces"><code>local_ziwei_palaces</code></a><button type="button" class="copy js" data-copy="local_ziwei_palaces" data-link>Copiar enlace</button></div>
+<h3>¿Coinciden los palacios de la Vida y del Cuerpo?</h3><p class="answer">Ambos tienen el índice 4. La lista empieza en 0, así que la quinta entrada muestra la rama 午 y la estrella principal 七殺.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_ziwei_palaces-check">node check.mjs local_ziwei_palaces</code><button type="button" class="copy js" data-copy="local_ziwei_palaces-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/lifePalaceIndex</code></dt><dd><code>4</code></dd></div><div><dt><code>/bodyPalaceIndex</code></dt><dd><code>4</code></dd></div><div><dt><code>/palaces/4/branch</code></dt><dd><code>&quot;午&quot;</code></dd></div><div><dt><code>/palaces/4/majorStars/0/name</code></dt><dd><code>&quot;七殺&quot;</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_ziwei_palaces-request">Copiar</button></div>
+<pre><code id="local_ziwei_palaces-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 6,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_ziwei_palaces&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;2016-06-19&quot;,
+        &quot;time&quot;: &quot;23:36&quot;,
+        &quot;gender&quot;: &quot;male&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30.25,
+        &quot;offset&quot;: 8,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: true
+      },
+      &quot;language&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_ziwei_palaces-flags">node fatepal.mjs --allow-local-inputs --allow-chart-studies</code><button type="button" class="copy js" data-copy="local_ziwei_palaces-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L7">Línea de origen 7</a>
+<a href="../../local-tools/examples/local_ziwei_palaces.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_ziwei_palaces">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_compare_houses" data-terms="Western Venus Estudio de cartas --allow-local-inputs --allow-chart-studies "><div class="number">11</div><div class="body">
+<div class="tool"><a href="#local_compare_houses"><code>local_compare_houses</code></a><button type="button" class="copy js" data-copy="local_compare_houses" data-link>Copiar enlace</button></div>
+<h3>¿Se mueve Venus al cambiar el sistema de casas?</h3><p class="answer">Su longitud permanece fija. Por signos enteros, Venus está en la casa 3. En casas iguales, está en la casa 2 porque cambia la cúspide inicial.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_compare_houses-check">node check.mjs local_compare_houses</code><button type="button" class="copy js" data-copy="local_compare_houses-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/trace/body</code></dt><dd><code>&quot;Venus&quot;</code></dd></div><div><dt><code>/trace/wholeSign/house</code></dt><dd><code>3</code></dd></div><div><dt><code>/trace/equal/house</code></dt><dd><code>2</code></dd></div><div><dt><code>/trace/changed</code></dt><dd><code>true</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_compare_houses-request">Copiar</button></div>
+<pre><code id="local_compare_houses-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 9,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_compare_houses&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;datetime&quot;: &quot;2024-04-09T02:00:00+08:00&quot;,
+        &quot;latitude&quot;: 25.033,
+        &quot;longitude&quot;: 121.5654
+      },
+      &quot;language&quot;: &quot;en&quot;,
+      &quot;body&quot;: &quot;Venus&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_compare_houses-flags">node fatepal.mjs --allow-local-inputs --allow-chart-studies</code><button type="button" class="copy js" data-copy="local_compare_houses-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-chart-studies.jsonl#L10">Línea de origen 10</a>
+<a href="../../local-tools/examples/local_compare_houses.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_compare_houses">Cómo citar ↗</a></div>
+</div></details></div></article></section><section class="tool-group" id="group-3"><h2>Ciclos y tiempo</h2><article id="local_luck_cycle" data-terms="BaZi Ciclos y tiempo --allow-local-inputs --allow-timing Cuatro Pilares"><div class="number">12</div><div class="body">
+<div class="tool"><a href="#local_luck_cycle"><code>local_luck_cycle</code></a><button type="button" class="copy js" data-copy="local_luck_cycle" data-link>Copiar enlace</button></div>
+<h3>¿Por qué el cálculo de 2002 distingue tres periodos?</h3><p class="answer">El año pasa de 辛巳 a 壬午 antes de que empiece el primer ciclo de fortuna, 癸未. Estos dos cambios dividen el año en tres tramos.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_luck_cycle-check">node check.mjs local_luck_cycle</code><button type="button" class="copy js" data-copy="local_luck_cycle-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/bazi/status</code></dt><dd><code>&quot;CALCULATED&quot;</code></dd></div><div><dt><code>/study/bazi/first/ganZhi</code></dt><dd><code>&quot;癸未&quot;</code></dd></div><div><dt><code>/study/bazi/first/version</code></dt><dd><code>&quot;DAYUN_SECOND_V2&quot;</code></dd></div><div><dt><em>Recuento</em> <code>/study/bazi/segments</code></dt><dd><code>3</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_luck_cycle-request">Copiar</button></div>
+<pre><code id="local_luck_cycle-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_luck_cycle&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;query&quot;: {
+        &quot;year&quot;: 2002,
+        &quot;termOffset&quot;: 8
+      }
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_luck_cycle-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_luck_cycle-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L4">Línea de origen 4</a>
+<a href="../../local-tools/examples/local_luck_cycle.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_luck_cycle">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_ziwei_timing" data-terms="Ziwei Ciclos y tiempo --allow-local-inputs --allow-timing "><div class="number">13</div><div class="body">
+<div class="tool"><a href="#local_ziwei_timing"><code>local_ziwei_timing</code></a><button type="button" class="copy js" data-copy="local_ziwei_timing" data-link>Copiar enlace</button></div>
+<h3>¿Qué capa mensual se usa el 8 de agosto de 2025?</h3><p class="answer">A los 31 años según el cómputo tradicional, la capa mensual tiene el índice 9 y el par 癸未. Lee el par por separado del palacio natal con el mismo índice.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_ziwei_timing-check">node check.mjs local_ziwei_timing</code><button type="button" class="copy js" data-copy="local_ziwei_timing-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/ziwei/nominalAge</code></dt><dd><code>31</code></dd></div><div><dt><code>/study/ziwei/layers/monthly/index</code></dt><dd><code>9</code></dd></div><div><dt><code>/study/ziwei/layers/monthly/stem</code></dt><dd><code>&quot;癸&quot;</code></dd></div><div><dt><code>/study/ziwei/layers/monthly/branch</code></dt><dd><code>&quot;未&quot;</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_ziwei_timing-request">Copiar</button></div>
+<pre><code id="local_ziwei_timing-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 4,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_ziwei_timing&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;date&quot;: &quot;2025-08-08&quot;,
+      &quot;language&quot;: &quot;zh-TW&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_ziwei_timing-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_ziwei_timing-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L5">Línea de origen 5</a>
+<a href="../../local-tools/examples/local_ziwei_timing.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_ziwei_timing">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_transit_aspects" data-terms="Western Jupiter Ciclos y tiempo --allow-local-inputs --allow-timing "><div class="number">14</div><div class="body">
+<div class="tool"><a href="#local_transit_aspects"><code>local_transit_aspects</code></a><button type="button" class="copy js" data-copy="local_transit_aspects" data-link>Copiar enlace</button></div>
+<h3>¿Se acerca el Sol en tránsito a Júpiter natal?</h3><p class="answer">Sí. Ya está dentro del orbe de la conjunción. La fase applying indica que la separación angular sigue disminuyendo.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_transit_aspects-check">node check.mjs local_transit_aspects</code><button type="button" class="copy js" data-copy="local_transit_aspects-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/western/rows/0/id</code></dt><dd><code>&quot;Sun:conjunction:Jupiter&quot;</code></dd></div><div><dt><code>/study/western/rows/0/inOrb</code></dt><dd><code>true</code></dd></div><div><dt><code>/study/western/rows/0/phase</code></dt><dd><code>&quot;applying&quot;</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_transit_aspects-request">Copiar</button></div>
+<pre><code id="local_transit_aspects-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 5,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_transit_aspects&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;target&quot;: {
+        &quot;date&quot;: &quot;2002-12-01&quot;,
+        &quot;time&quot;: &quot;13:00:00&quot;,
+        &quot;offset&quot;: 8,
+        &quot;transit&quot;: &quot;Sun&quot;,
+        &quot;natal&quot;: &quot;Jupiter&quot;,
+        &quot;aspect&quot;: &quot;conjunction&quot;,
+        &quot;orb&quot;: 6
+      },
+      &quot;language&quot;: &quot;en&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_transit_aspects-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_transit_aspects-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L6">Línea de origen 6</a>
+<a href="../../local-tools/examples/local_transit_aspects.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_transit_aspects">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_timing_report" data-terms="BaZi Ziwei Western Ciclos y tiempo --allow-local-inputs --allow-timing Cuatro Pilares"><div class="number">15</div><div class="body">
+<div class="tool"><a href="#local_timing_report"><code>local_timing_report</code></a><button type="button" class="copy js" data-copy="local_timing_report" data-link>Copiar enlace</button></div>
+<h3>¿Qué se mantiene al desplazar la hora de nacimiento cuatro horas?</h3><p class="answer">Las 09:37 y las 13:37 dan distintos pilares e índices mensuales de Zi Wei. Coinciden el primer ciclo de fortuna y el aspecto elegido.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_timing_report-check">node check.mjs local_timing_report</code><button type="button" class="copy js" data-copy="local_timing_report-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/equal/pillars</code></dt><dd><code>false</code></dd></div><div><dt><code>/study/equal/firstCycle</code></dt><dd><code>true</code></dd></div><div><dt><code>/study/equal/monthlyIndex</code></dt><dd><code>false</code></dd></div><div><dt><code>/study/equal/aspect</code></dt><dd><code>true</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_timing_report-request">Copiar</button></div>
+<pre><code id="local_timing_report-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 6,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_timing_report&quot;,
+    &quot;arguments&quot;: {
+      &quot;left&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;right&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;13:37&quot;
+      },
+      &quot;target&quot;: {
+        &quot;date&quot;: &quot;2002-12-01&quot;,
+        &quot;time&quot;: &quot;13:00:00&quot;,
+        &quot;offset&quot;: 8,
+        &quot;transit&quot;: &quot;Sun&quot;,
+        &quot;natal&quot;: &quot;Jupiter&quot;,
+        &quot;aspect&quot;: &quot;conjunction&quot;,
+        &quot;orb&quot;: 6
+      },
+      &quot;language&quot;: &quot;zh-CN&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_timing_report-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_timing_report-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L7">Línea de origen 7</a>
+<a href="../../local-tools/examples/local_timing_report.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_timing_report">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_branch_interactions" data-terms="BaZi Ciclos y tiempo --allow-local-inputs --allow-timing Cuatro Pilares"><div class="number">16</div><div class="body">
+<div class="tool"><a href="#local_branch_interactions"><code>local_branch_interactions</code></a><button type="button" class="copy js" data-copy="local_branch_interactions" data-link>Copiar enlace</button></div>
+<h3>¿Alguna interacción necesita tanto la rama del ciclo como la anual?</h3><p class="answer">Entre las nueve interacciones de seis posiciones, una usa ambas ramas, la del índice 5. Cuenta cada posición aunque se repitan los caracteres.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_branch_interactions-check">node check.mjs local_branch_interactions</code><button type="button" class="copy js" data-copy="local_branch_interactions-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><em>Recuento</em> <code>/study/branchStudy/supplied</code></dt><dd><code>6</code></dd></div><div><dt><em>Recuento</em> <code>/study/branchStudy/interactions</code></dt><dd><code>9</code></dd></div><div><dt><em>Recuento</em> <code>/study/branchStudy/indices/joint</code></dt><dd><code>1</code></dd></div><div><dt><code>/study/branchStudy/indices/joint/0</code></dt><dd><code>5</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_branch_interactions-request">Copiar</button></div>
+<pre><code id="local_branch_interactions-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 9,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_branch_interactions&quot;,
+    &quot;arguments&quot;: {
+      &quot;branches&quot;: {
+        &quot;yearBranch&quot;: &quot;亥&quot;,
+        &quot;monthBranch&quot;: &quot;午&quot;,
+        &quot;dayBranch&quot;: &quot;丑&quot;,
+        &quot;hourBranch&quot;: &quot;未&quot;,
+        &quot;dayunBranch&quot;: &quot;未&quot;,
+        &quot;annualBranch&quot;: &quot;午&quot;
+      },
+      &quot;language&quot;: &quot;zh-CN&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_branch_interactions-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_branch_interactions-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L10">Línea de origen 10</a>
+<a href="../../local-tools/examples/local_branch_interactions.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_branch_interactions">Cómo citar ↗</a></div>
+</div></details></div></article><article id="local_bazi_seconds" data-terms="BaZi Ciclos y tiempo --allow-local-inputs --allow-timing Cuatro Pilares"><div class="number">17</div><div class="body">
+<div class="tool"><a href="#local_bazi_seconds"><code>local_bazi_seconds</code></a><button type="button" class="copy js" data-copy="local_bazi_seconds" data-link>Copiar enlace</button></div>
+<h3>¿Pueden los segundos alterar el inicio del ciclo?</h3><p class="answer">En los 60 segundos de las 09:37 se repiten los mismos cuatro pilares, pero hay 60 inicios distintos. Saber el minuto no basta para elegir uno.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_bazi_seconds-check">node check.mjs local_bazi_seconds</code><button type="button" class="copy js" data-copy="local_bazi_seconds-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/study/precision/counts/seconds</code></dt><dd><code>60</code></dd></div><div><dt><code>/study/precision/counts/calculated</code></dt><dd><code>60</code></dd></div><div><dt><code>/study/precision/counts/distinctPillars</code></dt><dd><code>1</code></dd></div><div><dt><code>/study/precision/counts/distinctOnsets</code></dt><dd><code>60</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_bazi_seconds-request">Copiar</button></div>
+<pre><code id="local_bazi_seconds-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 14,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_bazi_seconds&quot;,
+    &quot;arguments&quot;: {
+      &quot;birth&quot;: {
+        &quot;date&quot;: &quot;1995-06-15&quot;,
+        &quot;offset&quot;: 8,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;longitude&quot;: 120,
+        &quot;latitude&quot;: 30,
+        &quot;solar&quot;: false,
+        &quot;midnight&quot;: false,
+        &quot;time&quot;: &quot;09:37&quot;
+      },
+      &quot;language&quot;: &quot;zh-CN&quot;,
+      &quot;includeClocks&quot;: true
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_bazi_seconds-flags">node fatepal.mjs --allow-local-inputs --allow-timing</code><button type="button" class="copy js" data-copy="local_bazi_seconds-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-timing.jsonl#L15">Línea de origen 15</a>
+<a href="../../local-tools/examples/local_bazi_seconds.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_bazi_seconds">Cómo citar ↗</a></div>
+</div></details></div></article></section><section class="tool-group" id="group-4"><h2>Hora de nacimiento incierta</h2><article id="local_birth_time_report" data-terms="BaZi Ziwei Western Hora de nacimiento incierta --allow-local-inputs --allow-birth-time-report Cuatro Pilares"><div class="number">18</div><div class="body">
+<div class="tool"><a href="#local_birth_time_report"><code>local_birth_time_report</code></a><button type="button" class="copy js" data-copy="local_birth_time_report" data-link>Copiar enlace</button></div>
+<h3>¿Qué parte del informe se mantiene entre las 15:00 y las 15:09?</h3><p class="answer">La reflexión cambia a las 15:03 y a las 15:06. La pregunta final conserva su redacción con diez conjuntos de datos distintos. Ni la duración ni la frecuencia revelan la hora de nacimiento.</p>
+<details><summary>Ver solicitud y comprobaciones</summary><div class="inside">
+<h4>Ejecutar un ejemplo</h4><div class="line"><code dir="ltr" id="local_birth_time_report-check">node check.mjs local_birth_time_report</code><button type="button" class="copy js" data-copy="local_birth_time_report-check">Copiar</button></div>
+<h4>Campos esperados · <code>result.structuredContent</code></h4><dl><div><dt><code>/coverage/calculated</code></dt><dd><code>10</code></dd></div><div><dt><code>/prompts/1/id</code></dt><dd><code>&quot;finding&quot;</code></dd></div><div><dt><code>/prompts/1/distinct</code></dt><dd><code>3</code></dd></div><div><dt><code>/prompts/4/id</code></dt><dd><code>&quot;check2&quot;</code></dd></div><div><dt><code>/prompts/4/distinct</code></dt><dd><code>1</code></dd></div><div><dt><code>/prompts/4/bases</code></dt><dd><code>10</code></dd></div></dl>
+<div class="tool"><h4>Solicitud · <code>tools/call</code></h4><button type="button" class="copy js" data-copy="local_birth_time_report-request">Copiar</button></div>
+<pre><code id="local_birth_time_report-request">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;local_birth_time_report&quot;,
+    &quot;arguments&quot;: {
+      &quot;input&quot;: {
+        &quot;date&quot;: &quot;2024-04-04&quot;,
+        &quot;offset&quot;: 8,
+        &quot;latitude&quot;: 30.25,
+        &quot;longitude&quot;: 120,
+        &quot;gender&quot;: &quot;female&quot;,
+        &quot;solar&quot;: true,
+        &quot;midnight&quot;: false,
+        &quot;from&quot;: &quot;15:00&quot;,
+        &quot;to&quot;: &quot;15:09&quot;
+      },
+      &quot;topic&quot;: &quot;work&quot;,
+      &quot;language&quot;: &quot;zh-CN&quot;,
+      &quot;line&quot;: &quot;finding&quot;
+    }
+  }
+}</code></pre>
+<h4>Comando mínimo</h4><div class="line"><code dir="ltr" id="local_birth_time_report-flags">node fatepal.mjs --allow-local-inputs --allow-birth-time-report</code><button type="button" class="copy js" data-copy="local_birth_time_report-flags">Copiar</button></div>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/examples/local-birth-time-report.jsonl#L4">Línea de origen 4</a>
+<a href="../../local-tools/examples/local_birth_time_report.jsonl" download>Archivo de reproducción · JSONL</a>
+<a href="https://prcrecluse.github.io/fatepal/es/local-tools/#local_birth_time_report">Cómo citar ↗</a></div>
+</div></details></div></article></section></div></div></section>
+<section class="credit"><h2>Cómo citar</h2><p>Cita la herramienta, la línea de entrada de la versión usada y los campos consultados. Para comparar cartas, anota también la zona horaria y el criterio de cambio de día. El ZIP es la versión 1.0.0. El servidor muestra la versión 1.5.0 de la aplicación común.</p>
+<div class="refs"><a href="https://github.com/PRCrecluse/fatepal/blob/local-guide-v1.0.0/web/local-tools/NOTICE.md">Fuentes y licencias</a><a href="../../local-tools/answers.json">Guía de herramientas · JSON</a><a href="https://github.com/PRCrecluse/fatepal/tree/local-guide-v1.0.0/web/local-tools">Método</a>
+<a href="../../local-tools/requests.jsonl" download>Archivo de reproducción · 18</a>
+<a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle">MCP 2025-11-25</a><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">stdio</a><a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">tools/call</a></div></section>
+</main>
+<footer><a href="https://fatepal.ai/es/developers">Guía de desarrollo</a><a href="https://prcrecluse.github.io/fatepal/es/datasets/">Conjuntos de datos</a><a href="https://github.com/PRCrecluse/fatepal">Código y datos de ejemplo</a><a href="#top">↑ FatePal</a></footer>
+<div id="notice" role="status" data-done="Copiado"></div>
+<div id="fallback" hidden><div><label for="manual">Selecciona el texto para copiarlo</label><button type="button" id="close" aria-label="Restablecer">×</button></div><textarea id="manual" readonly></textarea></div>
+</div><script>// SPDX-License-Identifier: MIT
+// All inputs on this page select bundled examples. No calls to a server or a client.
+(() => {
+  'use strict'
+  const one = q => document.querySelector(q)
+  const many = q => [...document.querySelectorAll(q)]
+  const controls = many('[data-flag]')
+  const cards = many('article[id]')
+  const output = one('#launch')
+  const runs = many('[data-run]')
+  const samples = many('[data-sample]')
+  const search = one('#search')
+  const label = one('#notice')
+  const base = document.querySelector('link[rel="canonical"]').href
+  const names = new Set(cards.map(c => c.id))
+
+  function showRun(i) {
+    runs.forEach((b, index) => b.setAttribute('aria-pressed', index === i ? 'true' : 'false'))
+    samples.forEach((row, index) => { row.hidden = index !== i })
+  }
+  runs.forEach((b, i) => b.addEventListener('click', () => showRun(i)))
+  showRun(0)
+
+  function sync() {
+    const chosen = controls.filter(c => c.checked)
+    one('#enabled').textContent = chosen.reduce((sum, c) => sum + Number(c.dataset.n), 0) + ' / 18'
+    output.textContent = ['node', 'fatepal.mjs', ...chosen.map(c => c.value)].join(' ')
+  }
+  for (const c of controls) c.addEventListener('change', sync)
+  for (const b of many('[data-preset]')) b.addEventListener('click', () => {
+    for (const c of controls) c.checked = c.disabled || b.dataset.preset === 'all'
+    sync()
+  })
+  sync()
+  const normalize = s => s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').trim()
+  const words = cards.map(el => normalize([el.id, el.dataset.terms, el.querySelector('h3').textContent, el.querySelector('.answer').textContent].join(' ')))
+  function filter() {
+    const keys = normalize(search.value).split(/\s+/)
+    const matched = cards.map((c, i) => {
+      const visible = keys.every(k => words[i].includes(k))
+      c.hidden = !visible
+      return visible
+    }).filter(Boolean).length
+    one('#matches').textContent = matched + ' / 18'
+    one('#empty').hidden = matched !== 0
+    for (const s of many('.tool-group')) s.hidden = !s.querySelector('article:not([hidden])')
+  }
+  search.addEventListener('input', filter)
+  function reset() {
+    search.value = ''
+    filter()
+  }
+  one('#clear').addEventListener('click', () => {
+    reset()
+    search.focus()
+  })
+  function reveal(hash) {
+    const key = hash.slice(1)
+    if (!names.has(key) && !/^group-[0-4]$/.test(key)) return
+    const target = document.getElementById(key)
+    if (search.value) reset()
+    if (names.has(key)) target.querySelector('details').open = true
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
+  }
+  for (const a of many('a[href^="#"]')) a.addEventListener('click', e => {
+    if (e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return
+    linkToTool(a.hash)
+    reveal(a.hash)
+  })
+  const options = many('a[data-lang]')
+  function linkToTool(hash = location.hash) {
+    const anchor = names.has(hash.slice(1)) || ['#region','#tools','#start','#server'].includes(hash) ? hash : ''
+    for (const a of options) a.hash = anchor
+  }
+  addEventListener('hashchange', () => {
+    linkToTool()
+    reveal(location.hash)
+  })
+  addEventListener('pageshow', () => { sync(); filter() })
+  filter()
+  linkToTool()
+  reveal(location.hash)
+  let timer
+  function announce(message) {
+    clearTimeout(timer)
+    label.textContent = message
+    timer = setTimeout(() => { label.textContent = '' }, 3000)
+  }
+  for (const b of many('[data-copy]')) b.addEventListener('click', async () => {
+    const source = document.getElementById(b.dataset.copy)
+    const link = b.hasAttribute('data-link')
+    const value = link ? base + '#' + source.id : source.textContent
+    try {
+      await navigator.clipboard.writeText(value)
+      announce(label.dataset.done)
+    } catch {
+      const fallback = one('#fallback')
+      fallback.hidden = false
+      const box = one('#manual')
+      box.value = value
+      box.focus()
+      box.select()
+    }
+  })
+  one('#close').addEventListener('click', () => { one('#fallback').hidden = true })
+  const menu = one('.languages')
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) menu.open = false
+  })
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return
+    if (!one('#fallback').hidden) one('#fallback').hidden = true
+    else if (menu.open) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
+  document.documentElement.classList.add('ready')
+})()
+</script></body></html>

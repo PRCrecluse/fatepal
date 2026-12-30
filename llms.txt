@@ -2,6 +2,28 @@
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
 
+## Local BaZi, Zi Wei Dou Shu and Western astrology tools for MCP
+FatePal Local Tools 1.0.0 runs offline in Node.js 20 or newer. Seven base tools require explicit permission. Four additional switches expose eleven more tools. Each example traces an answer to a versioned input and checked output fields. These examples use synthetic data. The client may retain requests.
+- [Run 18 examples and check 71 fields or counts](https://github.com/PRCrecluse/fatepal/tree/local-guide-v1.0.0/web/local-tools)
+- [Compare ten possible minutes without guessing a birth time](https://prcrecluse.github.io/fatepal/local-tools/#local_birth_time_report)
+- [Requests, SHA-256 digests, flags, result pointers and expected values](https://prcrecluse.github.io/fatepal/local-tools/catalog.json)
+- [Localized questions with answer sources and tool identifiers](https://prcrecluse.github.io/fatepal/local-tools/answers.json)
+- [Reproduce 37 requests for twelve locations](https://prcrecluse.github.io/fatepal/local-tools/cities.json) Keep missing times, skipped minutes and two occurrences distinct.
+- [All input schemas](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
+- [An offline kit with an example client, server and guides](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip)
+- [Local MCP for BaZi, Zi Wei Dou Shu and Western astrology](https://prcrecluse.github.io/fatepal/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/local-tools/index.md)
+- [八字、紫微斗数与西洋占星的本机 MCP 工具](https://prcrecluse.github.io/fatepal/zh-cn/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/zh-cn/local-tools/index.md)
+- [八字、紫微斗數與西洋占星的本機 MCP 工具](https://prcrecluse.github.io/fatepal/zh-tw/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/zh-tw/local-tools/index.md)
+- [八字・紫微斗数・西洋占星術のローカル MCP ツール](https://prcrecluse.github.io/fatepal/ja/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/ja/local-tools/index.md)
+- [사주팔자·자미두수·서양 점성술용 로컬 MCP 도구](https://prcrecluse.github.io/fatepal/ko/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/ko/local-tools/index.md)
+- [Công cụ MCP cục bộ cho Bát tự, Tử vi và chiêm tinh phương Tây](https://prcrecluse.github.io/fatepal/vi/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/vi/local-tools/index.md)
+- [Alat MCP lokal untuk BaZi, Zi Wei Dou Shu, dan astrologi Barat](https://prcrecluse.github.io/fatepal/id/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/id/local-tools/index.md)
+- [Lokale MCP-Werkzeuge für BaZi, Zi Wei Dou Shu und westliche Astrologie](https://prcrecluse.github.io/fatepal/de/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/de/local-tools/index.md)
+- [Ferramentas MCP locais para BaZi, Zi Wei Dou Shu e astrologia ocidental](https://prcrecluse.github.io/fatepal/pt-br/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/pt-br/local-tools/index.md)
+- [Herramientas MCP locales de BaZi, Zi Wei Dou Shu y astrología occidental](https://prcrecluse.github.io/fatepal/es/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/es/local-tools/index.md)
+- [Outils MCP locaux pour le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale](https://prcrecluse.github.io/fatepal/fr/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/fr/local-tools/index.md)
+- [Strumenti MCP locali per BaZi, Zi Wei Dou Shu e astrologia occidentale](https://prcrecluse.github.io/fatepal/it/local-tools/) · [Markdown](https://prcrecluse.github.io/fatepal/it/local-tools/index.md)
+
 ## If a birth hour is unknown
 
 FatePal Birth Time Report compares five prompts and their cited fields across all valid minutes of a date or shorter range. At 120° E and UTC+08:00 on 4 April 2024, apparent solar time gives a new hour pillar at 15:03 and a new month pillar at 15:06 on the civil clock. All five work prompts stay the same from 15:03 through 15:05. Four keep identical evidence.

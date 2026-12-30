@@ -1,0 +1,4 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"fatepal-synthetic-check","version":"1.0.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"local_compare_houses","arguments":{"input":{"datetime":"2024-04-09T02:00:00+08:00","latitude":25.033,"longitude":121.5654},"language":"en","body":"Venus"}}}

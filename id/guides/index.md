@@ -10,6 +10,10 @@ Untuk contoh di Jakarta ini, **ya**. Di titik kedua yang lebih ke timur, jawaban
 
 FatePal Chart Lab membantu Anda membandingkan **BaZi (Empat Pilar), Zi Wei Dou Shu, dan astrologi Barat**. Kita memakai dua koordinat dari [contoh pergeseran bujur di Jakarta](https://github.com/PRCrecluse/fatepal/blob/main/docs/places/id.md) dan menguji waktu yang lebih dekat ke batas pergantian pilar jam.
 
+[**Alat MCP lokal untuk BaZi, Zi Wei Dou Shu, dan astrologi Barat**](https://prcrecluse.github.io/fatepal/id/local-tools/) · [Unduh ZIP luring](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Skema masukan](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
+
+[Uji contoh kota](https://prcrecluse.github.io/fatepal/id/local-tools/#region) · `node check.mjs --city jakarta` · [Periksa 18 contoh](https://prcrecluse.github.io/fatepal/id/local-tools/#start)
+
 ### Tetapkan dulu waktunya
 
 Contoh ini memakai tanggal **29 Februari 2024**. Titik A berada di Jakarta, 6,2088° LS dan 106,8456° BT. Titik B merupakan titik rekaan di lintang yang sama, pada 111° BT. Kita sengaja memakai WIB (UTC+07:00) di kedua titik untuk menguji pengaruh bujur. Program tidak mencari zona waktu dari koordinat.
