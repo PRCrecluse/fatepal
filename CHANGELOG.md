@@ -1,5 +1,9 @@
 # Changelog
 
+## Late Zi catalog · 2026-12-30
+
+- Restore the [Late Zi reproduction commands](experiments/late-zi/README.md) after the shared directory grew to seven datasets. The study now ships its [original six-collection catalog](experiments/late-zi/catalog.json). The pinned hashes, 1,841 observations and published summary are unchanged.
+
 ## Data guide and clock comparison · 2026-12-30
 
 - Find all seven datasets in [one question index](huggingface/catalog/README.md). The 15 local test tables contain 1,990,194 rows. Six release archives reconstruct the [shared catalog](web/datasets/catalog.json).

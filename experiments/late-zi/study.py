@@ -12,7 +12,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / 'experiments/late-zi'
-CATALOG = ROOT / 'web/datasets/catalog.json'
+# The directory of all FatePal datasets can grow independently of this study.
+CATALOG = HERE / 'catalog.json'
 CATALOG_SHA = '18d217837e2475668c5a69ff1be9e0bef807b53c91122e0b78308405e2dcc7d6'
 CHECKER_SHA = '12259c255f08830300f4ec55a94e981d0541483c9fa70d24fe1ab8b089ac4f4c'
 STEMS = '甲乙丙丁戊己庚辛壬癸'

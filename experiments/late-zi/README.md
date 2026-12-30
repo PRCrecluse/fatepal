@@ -35,12 +35,18 @@ FPW-014 includes every minute of the last civil hour on 29 February. All 31 flag
 
 ## How to reproduce the comparison
 
-Run from the repository root with Python 3.10 or later and PyArrow. The published run used Python 3.12 and PyArrow 27.0.0. This command downloads five GitHub release archives into a local cache, verifies their digests against the [frozen catalog](../../web/datasets/catalog.json) and compares both outputs byte by byte. No birth data, API key or account is needed.
+Run from the repository root with Python 3.10 or later and PyArrow. The published run used Python 3.12 and PyArrow 27.0.0. This command downloads five GitHub release archives into a local cache, verifies their digests against the [frozen catalog](catalog.json) and compares both outputs byte by byte. No birth data, API key or account is needed.
 
 ```sh
 python3 -m pip install pyarrow
 python3 experiments/late-zi/study.py --fetch ./fatepal-study-cache
 ```
+
+Why is there a local catalog? The experiment uses eight tables from six collections. The [current directory](../../web/datasets/catalog.json) also covers newer datasets. The local copy matches the [timing-data-v1.0.0 catalog](https://github.com/PRCrecluse/fatepal/blob/timing-data-v1.0.0/web/datasets/catalog.json) byte for byte. Its SHA-256 is recorded in [summary.json](summary.json). Keep it beside `study.py` so the experiment can be repeated without Git history.
+
+简体中文 · 复算子时换日案例时，请保留脚本旁的 `catalog.json`。它固定了当时的六套数据，新增的四柱索引不参与这项实验。
+
+繁體中文 · 重算子時換日案例時，請保留與腳本放在一起的 `catalog.json`。這份目錄記錄了當時的六套資料，實驗未使用後來新增的四柱索引。
 
 For an offline run use `--archives ./fatepal-study-cache` or `--tables PATH` with a parent directory containing the six unpacked dataset folders. Add `--write-to PATH` to write both results to an empty directory. To repeat the second implementation check, obtain [fatepal_bazi_check.py](https://github.com/PRCrecluse/fatepal-bazi-check/blob/9d47b4aba4df6ee0c7b22d989760e75510d182b6/fatepal_bazi_check.py) and supply `--checker PATH/TO/fatepal_bazi_check.py`. The script checks its pinned digest before use. Without it, only the printed-hour test is applied to the clock records.
 

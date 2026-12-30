@@ -16,6 +16,23 @@ const count = (items, key) => new Set(items.map((x) => x[key])).size
 const digest = (s) => createHash('sha256').update(s).digest('base64')
 const root = 'https://example.org/fatepal/'
 
+test('Late Zi catalog retains the published digest and the original six datasets', () => {
+  const local = read('../../experiments/late-zi/catalog.json')
+  const pinned = JSON.parse(local)
+  const shared = JSON.parse(read('../datasets/catalog.json'))
+  equal(createHash('sha256').update(local).digest('hex'), study.catalog)
+  equal(pinned.split, shared.split)
+  equal(Object.keys(pinned.datasets).length, 6)
+  equal(Object.keys(pinned.tables).length, 14)
+  for (const group of ['datasets', 'tables']) {
+    for (const [name, spec] of Object.entries(pinned[group])) {
+      deepStrictEqual(spec, shared[group][name], name)
+    }
+  }
+  equal('intervals' in pinned.tables, false)
+  equal(shared.tables.intervals.rows, 1866256)
+})
+
 test('late Zi display reconstructs every row across all offsets and changes of date', () => {
   equal(Object.keys(windows).length, 17)
   for (const w of Object.values(windows)) {
