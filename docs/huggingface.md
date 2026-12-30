@@ -1,5 +1,25 @@
 # Read FatePal test cases with Hugging Face Datasets
 
+[Download ten datasets and a static Space](https://github.com/PRCrecluse/fatepal/releases/tag/dataset-guide-v1.0.0) · [Browse 31 tables](https://prcrecluse.github.io/fatepal/datasets/) · [Trace a tool request](../huggingface/catalog/TRACE.md)
+
+## How many hour checks are different?
+
+[FPH-646 and FPH-360](https://prcrecluse.github.io/fatepal/datasets/#mcp_checks) use the same two palace positions and the pillar 壬子. The first keeps two possible placements because the hour convention is unknown. The second assumes identical hour boundaries, ruling out both.
+
+Extract the current archive. From `fatepal-chart-pairs`, verify the published checksums and use the [pinned dependencies](../huggingface/requirements.txt).
+
+```python
+from datasets import load_dataset
+
+rows = load_dataset("parquet", data_files={"test": "mcp_checks.parquet"}, split="test")
+assert len(rows) == len(set(rows["arguments_json"])) == 858
+assert sum(rows["frequency"]) == 4032
+assert len(set(rows["group"])) == 29
+assert sum(r["matches"] != r["same_branch"] for r in rows) == 382
+```
+
+Each `source_calls` element identifies a concrete comparison. [FPX-025-A](https://prcrecluse.github.io/fatepal/datasets/#trace=FPX-025-A-2-swap-shared) contributes one of the two calls behind FPH-360. The [executed notebook](../huggingface/catalog/hour_checks.ipynb) checks the branch, the day convention and both clocks. The [standalone scorer](../experiments/hour-policy/SCORING.md) counts exact placement sets. This synthetic test says nothing about predictive accuracy.
+
 ## Can the rising sign change while the hour pillar stays the same?
 
 [Try 02:53 in Auckland](https://prcrecluse.github.io/fatepal/repeated-time/#repeat=FPX-072-0253-solar_00). On 7 April 2024, both apparent solar hours give 己丑. The ascending signs are Aquarius and Pisces. At 02:52 both are Aquarius. Across 1,320 repeated minutes, there are ten cases where the solar-time pillars agree and the rising signs differ.
@@ -50,7 +70,7 @@ For [辛酉 己亥 乙亥 己卯](https://prcrecluse.github.io/fatepal/pillar-in
 
 ## Which file answers my question?
 
-Start with the [data guide](https://prcrecluse.github.io/fatepal/datasets/). The [catalog and build instructions](../huggingface/catalog/README.md) cover seven collections with 15 Parquet tables totaling 1,990,194 rows. In each HTML or Markdown example the Python code verifies the selected file before reading the `test` split. Code uses a local path. Archives and individual datasets have different names.
+Start with the [data guide](https://prcrecluse.github.io/fatepal/datasets/). The [catalog and build instructions](../huggingface/catalog/README.md) cover ten collections with 31 Parquet tables totaling 2,008,589 rows. In each HTML or Markdown example the Python code verifies the selected file before reading the `test` split. Code uses a local path. Archives and individual datasets have different names.
 
 ### Can I join tables without double-counting a chart?
 

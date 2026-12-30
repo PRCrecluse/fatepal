@@ -26,7 +26,10 @@ test('Late Zi catalog retains the published digest and the original six datasets
   equal(Object.keys(pinned.tables).length, 14)
   for (const group of ['datasets', 'tables']) {
     for (const [name, spec] of Object.entries(pinned[group])) {
-      deepStrictEqual(spec, shared[group][name], name)
+      if (group === 'datasets' && name === 'pairs') {
+        deepStrictEqual(spec, shared.previous.pairs)
+        for (const k of ['name', 'folder', 'license']) equal(spec[k], shared.datasets.pairs[k])
+      } else deepStrictEqual(spec, shared[group][name], name)
     }
   }
   equal('intervals' in pinned.tables, false)

@@ -12,6 +12,10 @@ FatePal Chart Lab MCP 1.5.0 exposes twelve read-only tools over stdio. They oper
 
 For a supplied time, use the [separate local server](local-mcp.md). It accepts custom inputs only when explicitly enabled. It adds no tools to this server or to the desktop extension. Start with [15 synthetic examples](https://prcrecluse.github.io/fatepal/local-mcp/) and use a trusted client. The client may retain or forward your requests and results.
 
+## How do I check the hour assumption?
+
+The separate [FatePal MCP 1.2.0](https://github.com/PRCrecluse/fatepal-mcp/releases/tag/v1.2.0) server includes `compare_bazi_ziwei_hour`. Its [858-request scoring kit](../experiments/hour-policy/README.md) checks exact sets of placements. [Read an example](https://prcrecluse.github.io/fatepal/datasets/#mcp_checks) or [trace one of the 4,032 calls](https://prcrecluse.github.io/fatepal/datasets/#trace=FPX-025-A-2-swap-shared). Use the corresponding server for these requests. The twelve Chart Lab tools documented below have their own schemas.
+
 ## How can a client check a rule?
 
 Choose an FPX example in the [pattern finder](https://prcrecluse.github.io/fatepal/patterns/). Call `explain_pattern` with `{"id":"FPX-021","side":"a","system":"ziwei","rule":"sun-beam-at-mao"}`. The result is `matched`. Inspect the Life palace fields and quote the engine status directly. A failed alternative can be part of a successful result. [Reproduce the evidence on disk](pattern-evidence.md) or [download 273 calls](https://prcrecluse.github.io/fatepal/patterns/requests.jsonl) with the initialization handshake.

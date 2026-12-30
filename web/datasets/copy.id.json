@@ -88,5 +88,101 @@
     "Satu rentang waktu berurutan saat hasil Empat Pilar pada masing-masing dari empat pengaturan tetap sama.",
     "Untuk 甲辰 丁卯 戊戌 庚申, waktu sipil dan waktu matahari sejati masing-masing menghasilkan 123 menit yang cocok. Sebanyak 112 menit cocok dengan keduanya. Setelah digabung, ada 134 menit yang berbeda.",
     "Tabel asli menyertakan menit awal start dan mengecualikan menit akhir stop. Pada 20 Maret 2084, pilar jam menurut waktu sipil berubah pukul 17:00. Menurut waktu matahari sejati, hasilnya masih cocok hingga 17:07."
+  ],
+  "hours": [
+    "Bisakah dua jam berbeda menghasilkan posisi Kehidupan dan Tubuh yang sama?",
+    "Satu susunan yang sudah diketahui diuji dengan satu dari 12 cabang jam.",
+    "Jika Kehidupan di 丑 dan Tubuh di 卯, cabang 丑 memilih ZW-01-01, sedangkan 未 memilih ZW-07-07. Jika Wen Chang di 酉, pilihan kedua gugur.",
+    "Batang langit pada pilar uji hanya contoh. Pengujian ini memeriksa cabang jam sehingga tidak dapat memastikan batang hari."
+  ],
+  "side_checks": [
+    "Apa yang terjadi jika pilar jam pada dua bagan ditukar?",
+    "Satu sisi dari sepasang bagan, diuji dengan pilar jam sendiri dan pilar jam sisi lain.",
+    "Pada FPX-025, pukul 01:04 menurut jam setempat menjadi 00:31:26 menurut waktu Matahari sejati. Pilar jam berubah dari 癸丑 ke 壬子. Dengan asumsi batas yang sama, keduanya tidak cocok setelah ditukar.",
+    "Kolom crossed kosong jika tidak ada susunan yang cocok dengan asumsi tersebut. Kedua bagan sumber tetap tersedia."
+  ],
+  "mcp_checks": [
+    "Kapan pilar jam BaZi dapat mempersempit pilihan dalam Zi Wei?",
+    "Satu kombinasi argumen yang unik untuk alat pembanding beserta hasil yang diharapkan.",
+    "Untuk Istana Kehidupan di 丑, Tubuh di 卯, dan pilar jam 壬子, kedua kandidat tetap ada bila batas jam belum diketahui (FPH-646) atau berbeda (FPH-074). Jika batasnya dianggap sama (FPH-360), keduanya gugur.",
+    "Di antara 4.032 panggilan awal terdapat argumen berulang. Saat menilai per kelompok, satukan baris dengan nilai group yang sama."
+  ],
+  "clock_settings": [
+    "Apakah BaZi dan Zi Wei memakai waktu yang sama hingga hitungan detik?",
+    "Satu masukan tetap yang dihitung dengan salah satu dari empat pengaturan waktu.",
+    "Untuk FPX-001-A dengan solar_23, BaZi memakai 23:42:36 dan Zi Wei 23:42:37. Keduanya masih berada pada jam 子. Jika pergantian hari dipindahkan ke tengah malam, pilar hari berubah.",
+    "Bandingkan waktu hingga detik sebelum mengelompokkan menurut jam. Cabang yang sama bisa menyembunyikan selisih satu detik."
+  ],
+  "clock_references": [
+    "Bagaimana cara menemukan pengaturan untuk satu sisi pasangan?",
+    "Pemetaan kode kasus ke kode masukan dan pengaturan waktu.",
+    "FPX-001-A dan FPX-001-B memiliki kode masukan yang sama. A memakai civil_00 dan B memakai civil_23. Gunakan input_id dan profile sekaligus saat menggabungkan tabel.",
+    "Kolom zone yang kosong tidak berarti UTC. Lihat selisih waktu terhadap UTC di tabel pengaturan."
+  ],
+  "repeat_comparisons": [
+    "Apakah ketiga bagan berubah ketika jam dimundurkan?",
+    "Perbandingan dua kemunculan menit lokal yang sama dengan satu pengaturan.",
+    "Pada FPX-049, kedua pukul 01:00 menurut jam setempat menghasilkan Empat Pilar serta posisi Kehidupan dan Tubuh yang sama. Tanda asenden berubah. Sebanyak 13 bab berubah dalam masing-masing versi bahasa Inggris dan Mandarin.",
+    "Nilai false pada kolom perbedaan berarti kedua nilai sama. Bandingkan jumlah bab untuk setiap bahasa secara terpisah."
+  ],
+  "repeat_windows": [
+    "Menit mana yang muncul dua kali saat jam dimundurkan?",
+    "Satu rentang waktu yang berulang pada tanggal dan zona waktu tertentu.",
+    "Di New York pada 7 November 2021, rentang 01:00 hingga 01:59 berulang. Di Auckland pada 7 April 2024, rentangnya 02:00 hingga 02:59. Masing-masing mencakup 60 menit.",
+    "Menit pertama dan terakhir ikut dihitung. Gunakan selisih UTC yang berlaku di lokasi tersebut pada tanggal itu."
+  ],
+  "repeat_readings": [
+    "Pukul 01:00 yang mana yang dipakai dalam bagan?",
+    "Satu kemunculan waktu lokal beserta pengaturan dan hasil perhitungan bagan.",
+    "Pada FPX-049, pukul 01:00 pertama adalah 05:00 UTC dengan asenden Leo. Yang kedua adalah 06:00 UTC dengan asenden Virgo. Pilar jam keduanya 乙丑.",
+    "Bedakan kemunculan A dan B serta simpan selisih terhadap UTC. Waktu lokal saja cocok dengan dua baris."
+  ],
+  "repeat_reference": [
+    "Mengapa tanda asenden berubah padahal jam menunjukkan waktu yang sama?",
+    "Hasil acuan yang dihitung secara terpisah untuk satu kemunculan.",
+    "Dua pukul 01:00 pada FPX-049 menghasilkan bujur ekliptika asenden sekitar 146,54° dan 158,35°. Keduanya mengapit batas tanda zodiak pada 150°.",
+    "Periksa kedua waktu UTC sebelum membandingkan sudut yang dibulatkan. Nilai acuan dan bagan dihitung secara terpisah."
+  ],
+  "placements": [
+    "Di mana Wen Chang jika bulan dan cabang jam diketahui?",
+    "Satu pasangan bulan dan cabang jam dari 144 susunan.",
+    "Pada bulan pertama dan jam 丑, Wen Chang berada di 酉. Pada bulan ketujuh dan jam 未, letaknya di 卯. Istana Kekayaan berada di 酉 pada keduanya.",
+    "Tentukan bulan penempatan menurut aturan kalender lunar pada bagan. Nomor bulan kalender Masehi saja tidak cukup."
+  ],
+  "life_body": [
+    "Bisakah posisi Kehidupan dan Tubuh menentukan jam?",
+    "Sepasang cabang yang dicatat menurut urutan Kehidupan lalu Tubuh.",
+    "Kehidupan di 丑 dan Tubuh di 卯 menyisakan dua kemungkinan. Jika Tubuh dipindahkan ke 辰, tidak ada susunan yang cocok dengan model ini.",
+    "Jumlah nol menandakan petunjuk yang bertentangan. Kolom kandidat yang kosong tetap merupakan hasil pemeriksaan."
+  ],
+  "triplets": [
+    "Pilihan mana yang tersisa bila posisi Wen Chang ditambahkan?",
+    "Satu kombinasi cabang Kehidupan, Tubuh, dan Wen Chang.",
+    "Jika Kehidupan di 丑 dan Tubuh di 卯, Wen Chang di 酉 memilih ZW-01-01 dan di 卯 memilih ZW-07-07. Di 未 keduanya gugur.",
+    "Wen Chang adalah bintang. Bedakan cabang tempat bintang itu berada dari nama istananya."
+  ],
+  "observation_pairs": [
+    "Dua kolom mana yang dapat membedakan semua 144 susunan?",
+    "Sepasang ciri yang tampak dan jumlah kandidat per hasil pengamatan.",
+    "Kehidupan dan Saudara menghasilkan 12 pola dengan 12 kandidat per pola. Kehidupan dan Zuo Fu menghasilkan 144 pola dengan satu kandidat per pola.",
+    "Jumlah pola menunjukkan daya pembeda dalam model ini. Angka itu tidak mengukur frekuensi di dunia nyata."
+  ],
+  "minimal_triples": [
+    "Kapan ketiga petunjuk harus digunakan bersama?",
+    "Tiga kolom yang dapat membedakan semua susunan hanya jika digunakan bersama.",
+    "Jika dua dari body, bodyIn, dan youbiIn dipakai, tersisa 2, 3, atau 4 kandidat sesuai pasangannya. Ketiganya bersama menyisakan satu kandidat.",
+    "body mencatat cabang Tubuh. bodyIn dan youbiIn mencatat nama istana tempat Tubuh dan You Bi berada."
+  ],
+  "palace_reference": [
+    "Bisakah bulan penempatan berubah meskipun cabang jam sama?",
+    "Satu contoh bertanggal yang terhubung ke baris penempatannya.",
+    "Kedua sisi FPX-009 memakai jam 子. Tanggal untuk Zi Wei berubah dari 10 ke 11 September 2007 dan bulan penempatan maju dari bulan ke-7 ke bulan ke-8.",
+    "Periksa batas pergantian hari sebelum mengonversi ke kalender lunar. Jam setempat pada contoh ini tetap sama."
+  ],
+  "palace_charts": [
+    "Perubahan apa yang memindahkan Wen Chang?",
+    "Sepasang contoh sumber beserta dua kode susunan dan posisi yang berubah.",
+    "Pada FPX-009, bulan berubah sehingga Kehidupan dan Tubuh berpindah, sedangkan Wen Chang tetap. Pada FPX-025, perubahan jam memindahkan ketiganya.",
+    "a_ref dan b_ref adalah nomor baris dalam tabel acuan bertanggal yang dimulai dari 1. Kurangi 1 untuk indeks Python."
   ]
 }

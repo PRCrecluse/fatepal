@@ -88,5 +88,101 @@
     "Un intervallo continuo nel quale i Quattro Pilastri restano invariati per ciascuna delle quattro impostazioni.",
     "Per 甲辰 丁卯 戊戌 庚申, sia la ricerca con l’ora civile sia quella con l’ora solare vera restituiscono 123 minuti. I minuti in comune sono 112. Eliminando i duplicati restano 134 minuti distinti.",
     "La tabella include il minuto iniziale start ed esclude quello finale stop. Il 20 marzo 2084, il pilastro dell’ora cambia alle 17:00 secondo l’ora civile. Con l’ora solare vera la corrispondenza dura fino alle 17:07 comprese."
+  ],
+  "hours": [
+    "Possono coincidere i palazzi della Vita e del Corpo se cambia l’ora?",
+    "Una configurazione nota confrontata con uno dei dodici rami dell’ora.",
+    "Con la Vita in 丑 e il Corpo in 卯, il ramo 丑 seleziona ZW-01-01 e il ramo 未 seleziona ZW-07-07. Wen Chang in 酉 esclude la seconda possibilità.",
+    "Il tronco celeste del pilastro di prova è un esempio. Il controllo riguarda il ramo e non convalida il tronco del giorno."
+  ],
+  "side_checks": [
+    "Che cosa succede scambiando i pilastri dell’ora tra le due carte?",
+    "Una carta della coppia, verificata con il proprio pilastro dell’ora e con quello dell’altra carta.",
+    "In FPX-025, le 01:04 dell’orologio diventano le 00:31:26 in tempo solare vero. Il pilastro passa da 癸丑 a 壬子. A parità di confini orari, dopo lo scambio nessuno dei due pilastri è compatibile.",
+    "Se crossed è vuoto, nessuna configurazione soddisfa questa ipotesi. Entrambe le carte originali restano disponibili."
+  ],
+  "mcp_checks": [
+    "Quando il pilastro dell’ora del BaZi permette di escludere una configurazione dello Zi Wei?",
+    "Una combinazione distinta di argomenti dello strumento di confronto e i risultati attesi.",
+    "Con il palazzo della Vita in 丑, quello del Corpo in 卯 e il pilastro dell’ora 壬子 restano due possibilità se i confini orari sono ignoti (FPH-646) o diversi (FPH-074). Se coincidono (FPH-360), nessuna delle due è compatibile.",
+    "Le 4.032 chiamate originali contengono argomenti ripetuti. Nella valutazione per gruppi tieni insieme le righe con lo stesso valore di group."
+  ],
+  "clock_settings": [
+    "BaZi e Zi Wei usano lo stesso secondo?",
+    "Un input fisso calcolato con uno dei quattro profili orari.",
+    "In FPX-001-A con solar_23, il BaZi usa le 23:42:36 e lo Zi Wei le 23:42:37. Entrambi gli istanti rientrano nell’ora 子. Spostando il cambio di data a mezzanotte cambia il pilastro del giorno.",
+    "Confronta gli orari fino ai secondi prima di raggrupparli per ora. Uno stesso ramo può nascondere un secondo di scarto."
+  ],
+  "clock_references": [
+    "Come trovo il profilo orario di una carta della coppia?",
+    "L’associazione tra codice del caso, identificativo dell’input e profilo orario.",
+    "FPX-001-A e FPX-001-B condividono lo stesso identificativo di input. A usa civil_00 e B usa civil_23. Per unire la tabella dei profili usa sia input_id sia profile.",
+    "Un campo zone vuoto non implica che si usi UTC. Controlla lo scarto rispetto a UTC nella tabella dei profili."
+  ],
+  "repeat_comparisons": [
+    "Quando si porta indietro l’orologio cambiano tutte e tre le carte?",
+    "Confronto tra due occorrenze dello stesso minuto locale con lo stesso profilo.",
+    "Per le due occorrenze delle 01:00 di FPX-049 in ora civile, i Quattro Pilastri e i palazzi della Vita e del Corpo coincidono. Cambia il segno ascendente. Sia in inglese sia in cinese cambiano 13 capitoli.",
+    "Nelle colonne delle differenze, false segnala due valori uguali. Il numero di capitoli si riferisce alla singola lingua."
+  ],
+  "repeat_windows": [
+    "Quali minuti si ripetono quando si porta indietro l’orologio?",
+    "Un intervallo ripetuto in una certa data e in un determinato fuso orario.",
+    "A New York il 7 novembre 2021 si è ripetuto l’intervallo dalle 01:00 alle 01:59. Ad Auckland il 7 aprile 2024 si è ripetuto quello dalle 02:00 alle 02:59. Sono 60 minuti in entrambi i casi.",
+    "Il conteggio comprende il primo e l’ultimo minuto. Usa lo scarto da UTC in vigore nel luogo e nella data indicati."
+  ],
+  "repeat_readings": [
+    "Quale delle due occorrenze delle 01:00 è stata usata per la carta?",
+    "Un’occorrenza dell’ora locale con il profilo e il risultato del calcolo.",
+    "In FPX-049, la prima occorrenza delle 01:00 equivale alle 05:00 UTC con ascendente Leone. La seconda equivale alle 06:00 UTC con ascendente Vergine. Il pilastro dell’ora è 乙丑 in entrambi i casi.",
+    "Distingui le due occorrenze con A e B e conserva lo scarto da UTC. Con la sola ora locale trovi due righe."
+  ],
+  "repeat_reference": [
+    "Perché l’ascendente cambia segno se l’orologio indica la stessa ora?",
+    "Un calcolo di riferimento eseguito separatamente per una delle due occorrenze.",
+    "Per le due occorrenze delle 01:00 in FPX-049, le longitudini eclittiche dell’ascendente sono circa 146,54° e 158,35°. Tra i due valori si trova il confine fra i segni a 150°.",
+    "Verifica entrambi gli istanti in UTC prima di interpretare gli angoli arrotondati. Il riferimento e la carta si calcolano separatamente."
+  ],
+  "placements": [
+    "Dove si trova Wen Chang per un dato mese e ramo dell’ora?",
+    "Una delle 144 combinazioni di mese e ramo dell’ora per posizionare le stelle.",
+    "Nel primo mese, all’ora 丑, Wen Chang si trova in 酉. Nel settimo mese, all’ora 未, si trova in 卯. Il palazzo della Ricchezza è in 酉 in entrambi i casi.",
+    "Determina il mese secondo la convenzione lunare della carta. Il numero del mese gregoriano da solo non basta."
+  ],
+  "life_body": [
+    "I palazzi della Vita e del Corpo bastano per individuare l’ora?",
+    "Due rami nell’ordine Vita e Corpo.",
+    "Con la Vita in 丑 e il Corpo in 卯 restano due possibilità. Spostando il Corpo in 辰, nessuna configurazione è compatibile con questo modello.",
+    "Il valore zero segnala indizi in conflitto. In questo caso i campi vuoti dei candidati sono un risultato valido."
+  ],
+  "triplets": [
+    "Quale opzione rimane aggiungendo la posizione di Wen Chang?",
+    "Una combinazione dei rami della Vita, del Corpo e di Wen Chang.",
+    "Con la Vita in 丑 e il Corpo in 卯, Wen Chang in 酉 indica ZW-01-01 e in 卯 indica ZW-07-07. In 未 esclude entrambe le possibilità.",
+    "Wen Chang è una stella. Distingui il ramo in cui si trova dal nome del palazzo che la ospita."
+  ],
+  "observation_pairs": [
+    "Quali due campi distinguono tutte le 144 configurazioni?",
+    "Una coppia di campi osservabili e il numero di candidati per ogni lettura.",
+    "I palazzi della Vita e dei Fratelli danno 12 schemi con 12 candidati ciascuno. Il palazzo della Vita e Zuo Fu danno 144 schemi con un candidato ciascuno.",
+    "Il numero di schemi misura quanto il modello distingue i casi. Non indica la frequenza nella popolazione."
+  ],
+  "minimal_triples": [
+    "Quando servono tutti e tre gli indizi?",
+    "Tre campi che distinguono tutte le configurazioni soltanto se usati insieme.",
+    "Scegliendo due fra body, bodyIn e youbiIn rimangono 2, 3 o 4 candidati a seconda della coppia. Con tutti e tre ne rimane uno.",
+    "body indica un ramo. bodyIn e youbiIn indicano i nomi dei palazzi in cui si trovano rispettivamente il Corpo e You Bi."
+  ],
+  "palace_reference": [
+    "Il mese di calcolo può cambiare se il ramo dell’ora resta uguale?",
+    "Un esempio con data collegato alla configurazione corrispondente.",
+    "Entrambe le carte di FPX-009 usano l’ora 子. La data per lo Zi Wei passa dal 10 all’11 settembre 2007 e il mese per la posizione delle stelle passa da 7 a 8.",
+    "Controlla l’ora del cambio di data prima della conversione nel calendario lunare. In questa coppia l’orologio indica la stessa ora."
+  ],
+  "palace_charts": [
+    "Quale variazione sposta Wen Chang?",
+    "Una coppia di casi con i due codici di configurazione e le posizioni cambiate.",
+    "In FPX-009 cambia il mese. La Vita e il Corpo si spostano e Wen Chang resta fermo. In FPX-025 cambia l’ora e si spostano tutti e tre.",
+    "a_ref e b_ref indicano i numeri di riga della tabella di riferimento con date a partire da 1. Sottrai 1 per ottenere l’indice Python."
   ]
 }

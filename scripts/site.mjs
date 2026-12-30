@@ -206,8 +206,11 @@ ${guideNavigation()}
 <nav class="dataset-languages" aria-label="Four Pillars reverse lookup by language">${indexLinks(root)}</nav>
 </section>
 <h2 id="datasets">Which table explains a chart difference?</h2>
-<p>Start with the row that changes. Seven FatePal datasets contain 15 test tables and 1,990,194 rows. The original 14 tables contain 123,938 rows, including repeated charts. The additional 1,866,256 rows are time intervals. Each guide gives the original values, file, row number, license and a local Python example.</p>
+<p>Start with the row that changes. Ten FatePal datasets contain 31 test tables and 2,008,589 rows. The original 14 tables contain 123,938 rows, including repeated charts. The Pillar Index adds 1,866,256 time intervals. A further 18,395 rows cover clock settings, repeated local times, Zi Wei placements and hour comparisons. Each guide gives the original values, file, row number, license and a local Python example.</p>
 <p><a href="datasets/#intervals">Why do 123 civil and 123 apparent solar minutes give just 134 distinct minutes?</a> Compare the five source rows at 120° E, UTC+08:00, with a 23:00 day boundary. <a href="datasets/catalog.json">Table catalog (JSON)</a> · <a href="datasets/overlap.json">Minute counts and intervals (JSON)</a></p>
+<p><a href="datasets/#trace=FPX-025-A-2-swap-shared">Trace one comparison to its source rows</a>. The reader connects 336 chart sides with 4,032 calls from the clock, placement and hour tables. <a href="datasets/case-traces.json">Download all traces (JSON)</a>.</p>
+<p><a href="datasets/#mcp_checks">Can the hour pillar rule out a Zi Wei placement?</a> For Life in 丑, Body in 卯 and 壬子, an unknown hour convention leaves two placements. <a href="datasets/#FPH-360">Assuming a shared convention</a> leaves none. Try all three settings or <a href="${project}/tree/main/experiments/hour-policy">score a tool on 858 distinct requests</a>.</p>
+<p><a href="${project}/releases/tag/dataset-guide-v1.0.0">Download all ten datasets, checksums and the offline Space</a> · <a href="datasets/#repeat_readings">Compare two occurrences of 01:00 in New York</a> · <a href="datasets/#triplets">Check Wen Chang against Life and Body</a></p>
 <nav aria-label="Dataset guides by language" class="dataset-languages">${datasetNavigation()}</nav>
 <h2 id="case-rows">Which rows support this chart?</h2>
 <p><a href="case-rows/#FPX-025-B">Follow FPX-025-B across ten Parquet tables</a>. Its Zi Wei palaces use FPX-001-A. Its Western houses use FPX-025-A. Resolve each alias list separately to find all 336 synthetic inputs.</p>
@@ -457,9 +460,18 @@ ${guideLinks(root,'md')}
 
 ## Synthetic test data by question
 
-Seven datasets contain 15 test tables. The 1,990,194 rows include 1,866,256 time intervals plus 123,938 rows in the original six datasets. Some tables repeat the same chart IDs. Use the specified release, case, configuration and settings. Do not infer predictive accuracy or population frequencies from this collection.
+Ten datasets contain 31 test tables. The 2,008,589 rows include 1,866,256 time intervals, 123,938 rows from the original six datasets and 18,395 rows across sixteen additional tables. Some tables repeat the same chart IDs. Use the specified release, case, configuration and settings. Do not infer predictive accuracy or population frequencies from this collection.
 
-- [All 15 tables, example rows, column names, release files, keys and SHA-256 digests](${root}datasets/catalog.json)
+- [Trace a request across the source tables](${root}datasets/#trace=FPX-025-A-2-swap-shared) The 336 chart sides link to 288 input IDs and 59 placement IDs. Four of the 48 original rollback observations differ from the reference month pillar.
+- [Source IDs and 1-based row references for all 4,032 calls, with digests](${root}datasets/case-traces.json)
+- [When can a BaZi hour branch exclude a Zi Wei placement?](${root}datasets/#mcp_checks) With Life in 丑, Body in 卯 and pillar 壬子, unconfirmed or different hour conventions keep ZW-01-01 and ZW-07-07. A shared convention rules out both. Compare [FPH-646](${root}datasets/#FPH-646), [FPH-074](${root}datasets/#FPH-074) and [FPH-360](${root}datasets/#FPH-360).
+- [Ten datasets and the offline viewer, with checksums](${project}/releases/tag/dataset-guide-v1.0.0)
+- [Score the 858 distinct tool requests and reconstruct all 4,032 source calls](${project}/tree/main/experiments/hour-policy)
+- [What changes when the local clock repeats a minute?](${root}datasets/#repeat_comparisons)
+- [How a time setting joins to a chart](${root}datasets/#clock_references)
+- [How to resolve two placements with Wen Chang](${root}datasets/#triplets)
+- [Earlier seven-dataset catalog](${project}/blob/repeated-time-v1.0.0/web/datasets/catalog.json)
+- [All 31 tables, example rows, column names, release files, keys and SHA-256 digests](${root}datasets/catalog.json)
 - [Which minutes match both clocks?](${root}datasets/#intervals) For 甲辰 丁卯 戊戌 庚申, at UTC+08:00 and 120° E with a 23:00 day boundary, both searches give 123 matching minutes. They have 112 in common and 134 in total after deduplication.
 - [Do equal durations mean equal minutes?](${root}pillar-index/#apart) Two 14-minute windows on 8 November 1921 have no shared civil minute. The 23:00 day boundary gives 497,270 keys with equal duration and 6,533 with identical minute sets at 120° east and UTC+08:00 from 1900 through 2099.
 - [Executed notebook and independent lookup checks](${project}/blob/main/notebooks/pillar-index/README.md)

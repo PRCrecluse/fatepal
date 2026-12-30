@@ -88,5 +88,101 @@
     "Một khoảng thời gian liên tục mà Tứ trụ của từng cách trong bốn cách tính đều giữ nguyên.",
     "Với 甲辰 丁卯 戊戌 庚申, cả giờ dân dụng và giờ Mặt Trời thực đều cho 123 phút khớp. Có 112 phút trùng nhau nên khi gộp lại và loại trùng, ta được 134 phút.",
     "Bảng gốc tính cả phút bắt đầu start và bỏ phút kết thúc stop. Ngày 20/03/2084, trụ giờ theo giờ dân dụng đổi lúc 17:00, còn theo giờ Mặt Trời thực thì vẫn khớp đến hết 17:07."
+  ],
+  "hours": [
+    "Khác giờ sinh thì Mệnh và Thân có thể cùng vị trí không?",
+    "Một cách an cung đã biết được đối chiếu với một chi giờ.",
+    "Nếu Mệnh tại Sửu và Thân tại Mão, giờ Sửu giữ lại ZW-01-01 còn giờ Mùi giữ lại ZW-07-07. Nếu biết Văn Xương tại Dậu thì loại được phương án sau.",
+    "Thiên can trong trụ giờ thử chỉ để minh họa. Phép thử chỉ xét chi giờ nên không xác minh được can ngày."
+  ],
+  "side_checks": [
+    "Đổi trụ giờ của hai lá số cho nhau thì sao?",
+    "Một bên của cặp lá số được thử với trụ giờ gốc và trụ giờ của bên kia.",
+    "Trong FPX-025, 01:04 trên đồng hồ thành 00:31:26 theo giờ Mặt Trời thực. Trụ giờ đổi từ Quý Sửu (癸丑) sang Nhâm Tý (壬子). Nếu dùng chung cách chia giờ, đổi hai trụ cho nhau thì cả hai đều không khớp.",
+    "Ô crossed trống nghĩa là không có cách an cung phù hợp với giả định đó. Hai lá số gốc vẫn có đầy đủ dữ liệu."
+  ],
+  "mcp_checks": [
+    "Khi nào có thể dùng trụ giờ Bát tự để loại một phương án Tử Vi?",
+    "Một bộ tham số riêng của công cụ so sánh và danh sách kết quả dự kiến.",
+    "Với Mệnh tại Sửu (丑), Thân tại Mão (卯) và trụ giờ Nhâm Tý (壬子), cả hai phương án đều được giữ lại nếu chưa rõ cách chia giờ (FPH-646) hoặc hai bên chia giờ khác nhau (FPH-074). Nếu giả định cùng cách chia giờ (FPH-360), cả hai đều không khớp.",
+    "Trong 4.032 lần gọi ban đầu có nhiều bộ tham số lặp lại. Khi đánh giá theo nhóm, giữ các dòng có cùng group trong một nhóm."
+  ],
+  "clock_settings": [
+    "Bát tự và Tử Vi có dùng cùng một giây không?",
+    "Một đầu vào cố định được tính theo một trong bốn cách xác định thời gian.",
+    "Với FPX-001-A và solar_23, Bát tự dùng 23:42:36, Tử Vi dùng 23:42:37. Cả hai đều là giờ Tý. Nếu chuyển mốc đổi ngày về nửa đêm thì trụ ngày thay đổi.",
+    "Hãy so sánh đến từng giây trước khi gom theo giờ. Cùng chi giờ vẫn có thể lệch nhau một giây."
+  ],
+  "clock_references": [
+    "Tìm thiết lập thời gian của từng bên trong một cặp bằng cách nào?",
+    "Một mã trường hợp được nối với mã đầu vào và thiết lập thời gian.",
+    "FPX-001-A và FPX-001-B có cùng mã đầu vào. A dùng civil_00, B dùng civil_23. Ghép với bảng thiết lập bằng cả input_id và profile.",
+    "Ô zone trống không có nghĩa là giờ UTC. Xem độ lệch so với UTC trong bảng thiết lập."
+  ],
+  "repeat_comparisons": [
+    "Khi đồng hồ lùi một giờ, cả ba lá số có thay đổi không?",
+    "So sánh hai lần xuất hiện của cùng một phút theo cùng một cách tính.",
+    "Với FPX-049, hai lần 01:00 theo đồng hồ cho cùng tứ trụ, cung Mệnh và vị trí Thân. Cung Mọc thay đổi. Cả bản giải thích tiếng Anh và tiếng Trung đều có 13 chương khác nhau.",
+    "Giá trị false trong cột so sánh cho biết hai bên giống nhau. Số chương thay đổi được tính riêng cho từng ngôn ngữ."
+  ],
+  "repeat_windows": [
+    "Những phút nào xuất hiện hai lần khi đồng hồ được chỉnh lùi?",
+    "Một khoảng thời gian lặp lại trong ngày và múi giờ cụ thể.",
+    "Tại New York ngày 7/11/2021, khoảng 01:00 đến 01:59 xuất hiện hai lần. Tại Auckland ngày 7/4/2024, đó là khoảng 02:00 đến 02:59. Mỗi khoảng có 60 phút.",
+    "Tính cả phút đầu và phút cuối. Dùng độ lệch UTC thực tế tại địa phương vào ngày đó."
+  ],
+  "repeat_readings": [
+    "Lá số dùng lần 01:00 thứ nhất hay thứ hai?",
+    "Một lần xuất hiện của giờ địa phương, thiết lập thời gian và kết quả lập lá số.",
+    "Trong FPX-049, lần 01:00 thứ nhất là 05:00 UTC với cung Mọc Sư Tử. Lần thứ hai là 06:00 UTC với cung Mọc Xử Nữ. Trụ giờ đều là Ất Sửu (乙丑).",
+    "Ghi rõ bên A hoặc B và giữ cả độ lệch UTC. Chỉ có giờ địa phương thì sẽ tìm thấy hai dòng."
+  ],
+  "repeat_reference": [
+    "Vì sao cùng giờ trên đồng hồ mà cung Mọc lại khác?",
+    "Giá trị tham chiếu được tính riêng cho một thời điểm.",
+    "Với hai lần 01:00 của FPX-049, kinh độ hoàng đạo của điểm Mọc xấp xỉ 146,54° và 158,35°. Hai giá trị nằm ở hai phía của ranh giới 150°.",
+    "Kiểm tra hai thời điểm UTC trước khi so sánh góc đã làm tròn. Giá trị tham chiếu và lá số được tính riêng."
+  ],
+  "placements": [
+    "Biết tháng an sao và chi giờ thì Văn Xương ở đâu?",
+    "Một trong 144 tổ hợp tháng và chi giờ dùng để an sao.",
+    "Tháng Giêng giờ Sửu có Văn Xương tại Dậu. Tháng Bảy giờ Mùi có Văn Xương tại Mão. Cả hai đều có cung Tài Bạch tại Dậu.",
+    "Xác định tháng an sao theo quy ước âm lịch của lá số. Chỉ biết tháng dương lịch thì chưa đủ."
+  ],
+  "life_body": [
+    "Chỉ biết vị trí Mệnh và Thân có xác định được giờ sinh không?",
+    "Một cặp địa chi theo thứ tự Mệnh rồi đến Thân.",
+    "Mệnh tại Sửu và Thân tại Mão cho hai khả năng. Đổi Thân sang Thìn thì không có tổ hợp nào phù hợp với quy tắc này.",
+    "Số 0 cho biết các dấu hiệu mâu thuẫn. Ô ứng viên trống cũng là một kết quả đối chiếu."
+  ],
+  "triplets": [
+    "Thêm vị trí Văn Xương thì còn phương án nào?",
+    "Một tổ hợp địa chi của Mệnh, Thân và Văn Xương.",
+    "Với Mệnh tại Sửu và Thân tại Mão, Văn Xương tại Dậu cho ZW-01-01, tại Mão cho ZW-07-07. Nếu ở Mùi thì cả hai đều bị loại.",
+    "Văn Xương là một sao. Cần phân biệt địa chi với tên cung nơi sao tọa thủ."
+  ],
+  "observation_pairs": [
+    "Hai trường nào phân biệt được cả 144 tổ hợp?",
+    "Một cặp dấu hiệu trên lá số và số phương án còn lại cho từng kết quả quan sát.",
+    "Mệnh và Huynh Đệ cho 12 mẫu, mỗi mẫu còn 12 phương án. Mệnh và Tả Phù cho 144 mẫu, mỗi mẫu chỉ có một phương án.",
+    "Số mẫu cho biết khả năng phân biệt trong mô hình. Con số này không cho biết tần suất trong thực tế."
+  ],
+  "minimal_triples": [
+    "Khi nào cần đủ ba dấu hiệu?",
+    "Bộ ba phân biệt được mọi tổ hợp và không thể bỏ bớt một trường nào.",
+    "Trong body, bodyIn và youbiIn, nếu chọn từng cặp sẽ lần lượt còn 2, 3 hoặc 4 phương án. Kết hợp cả ba chỉ còn một.",
+    "body là địa chi của Thân. bodyIn và youbiIn lần lượt là tên cung có Thân và cung có Hữu Bật."
+  ],
+  "palace_reference": [
+    "Cùng chi giờ mà tháng an sao vẫn có thể thay đổi không?",
+    "Một trường hợp có ngày cụ thể được nối với tổ hợp an sao.",
+    "Cả hai bên của FPX-009 đều là giờ Tý. Ngày dùng để lập lá số Tử Vi chuyển từ 10 sang 11/9/2007, khiến tháng an sao chuyển từ tháng Bảy sang tháng Tám.",
+    "Kiểm tra mốc đổi ngày trước khi đổi sang âm lịch. Trong ví dụ này giờ hiển thị trên đồng hồ giữ nguyên."
+  ],
+  "palace_charts": [
+    "Đổi tháng hay đổi giờ thì Văn Xương di chuyển?",
+    "Một cặp trường hợp gốc với hai mã an sao và các vị trí thay đổi.",
+    "FPX-009 đổi tháng nên Mệnh và Thân di chuyển, còn Văn Xương giữ nguyên. FPX-025 đổi giờ khiến cả ba cùng di chuyển.",
+    "a_ref và b_ref là số dòng bắt đầu từ 1 trong bảng tham chiếu có ngày. Trừ 1 khi dùng chỉ mục Python."
   ]
 }

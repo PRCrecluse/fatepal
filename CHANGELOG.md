@@ -1,5 +1,12 @@
 # Changelog
 
+## FatePal Data Guide 1.0.0
+
+- [Choose a table by question](https://prcrecluse.github.io/fatepal/datasets/) in twelve languages. The guide covers 31 test tables from ten datasets, with 63 selected records. The 2,008,589 rows include 1,866,256 time intervals and overlapping examples.
+- [Change the clock assumption](https://prcrecluse.github.io/fatepal/datasets/#mcp_checks). Trace 336 chart sides and 4,032 source calls to 858 distinct requests in [four collections](huggingface/catalog/TRACE.md). [Score a local tool](experiments/hour-policy/README.md) or reproduce the reference with Python.
+- [Download all ten datasets and the trilingual offline viewer](https://github.com/PRCrecluse/fatepal/releases/tag/dataset-guide-v1.0.0). Keep [the seven-collection manifest](huggingface/case-rows/catalog.json) for Case Rows and the original six-collection data in Late Zi. The original 15 Parquet tables are unchanged.
+- The [guide to repeated minutes](huggingface/catalog/REPEATED.md) documents differences in the month pillar for 480 of 5,280 readings. The fixed civil-time sample includes four affected sides out of 48.
+
 ## FatePal Repeated Birth Times 1.0.0
 
 - [Compare both occurrences of one minute](https://prcrecluse.github.io/fatepal/repeated-time/) in twelve editions. The guide connects 24 repeated intervals to the 39-chapter reader in English, Simplified Chinese and Traditional Chinese.

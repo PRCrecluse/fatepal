@@ -24,9 +24,11 @@ FatePal Chart Lab은 시간 설정을 하나씩 바꿔 가며 **사주팔자(四
 
 [이 도시 예시 실행](https://prcrecluse.github.io/fatepal/ko/local-tools/#region) · `node check.mjs --city busan` · [18개 예시 모두 검증](https://prcrecluse.github.io/fatepal/ko/local-tools/#start)
 
-**[21분 동안 두 검색 결과를 더하면 왜 41분이 될까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#pillar_reverse)** 시계가 한 시간 뒤로 돌아간 날에는 같은 시각이 두 번 나타납니다. 실제 행과 Python 예제로 두 검색이 겹치는 구간을 확인하세요. [데이터 세트 7개와 표 15개 살펴보기](https://prcrecluse.github.io/fatepal/ko/datasets/).
+**[21분 동안 두 검색 결과를 더하면 왜 41분이 될까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#pillar_reverse)** 시계가 한 시간 뒤로 돌아간 날에는 같은 시각이 두 번 나타납니다. 실제 행과 Python 예제로 두 검색이 겹치는 구간을 확인하세요. [데이터 세트 10개와 표 31개 살펴보기](https://prcrecluse.github.io/fatepal/ko/datasets/).
 
 [**명반 하나에서 원본 표 10개를 어떻게 찾나요?**](https://prcrecluse.github.io/fatepal/ko/case-rows/#FPX-025-B) FPX-025-B는 자미두수 표의 `FPX-001-A`와 하우스 표의 `FPX-025-A`를 참조합니다. 별칭을 따라 열 개 표의 행을 확인하세요.
+
+[**언제 사주의 시주로 자미두수 후보를 줄일 수 있나요?**](https://prcrecluse.github.io/fatepal/ko/datasets/#mcp_checks) 명궁이 丑, 신궁이 卯일 때 壬子 시주와 대조합니다. 시진의 경계를 모르거나([FPH-646](https://prcrecluse.github.io/fatepal/ko/datasets/#FPH-646)) 두 명반의 경계가 다르면([FPH-074](https://prcrecluse.github.io/fatepal/ko/datasets/#FPH-074)) 후보 두 개를 모두 남깁니다. 경계가 같다고 가정하면([FPH-360](https://prcrecluse.github.io/fatepal/ko/datasets/#FPH-360)) 둘 다 맞지 않습니다. [도구 요청으로 원래 명반 찾기](https://prcrecluse.github.io/fatepal/ko/datasets/#trace=FPX-025-A-2-swap-shared) · [요청 858건 채점](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-Clock-Scoring-1.0.0.zip) · [데이터셋 10종 모두 내려받기](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
 
 [**출생 시각이 두 번이라면 명반도 달라질까요?**](https://prcrecluse.github.io/fatepal/ko/repeated-time/#repeat=FPX-050-0130-solar_00) 시계를 24번 되돌리는 동안 1,320분이 두 번씩 나타났습니다. 현지 시계 기준으로는 두 시각의 시주가 항상 같았고 진태양시 기준으로는 624분에서 달랐습니다. 시각을 선택해 해당 장을 비교해 보세요. [방법과 자료](experiments/repeated-time/README.md) · [오프라인 자료](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
 

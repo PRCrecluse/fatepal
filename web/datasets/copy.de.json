@@ -88,5 +88,101 @@
     "Ein Zeitabschnitt, in dem die Vier Säulen bei jeder der vier Einstellungen jeweils gleich bleiben.",
     "Für 甲辰 丁卯 戊戌 庚申 ergeben die Suche nach Zonenzeit und die Suche nach wahrer Sonnenzeit jeweils 123 Minuten. Davon kommen 112 in beiden Ergebnissen vor. Zählt man sie nur einmal, bleiben 134 Minuten.",
     "Die Datei schließt start ein und stop aus. Am 20. März 2084 wechselt die Stundensäule nach Zonenzeit um 17:00 Uhr. Nach wahrer Sonnenzeit stimmt sie bis einschließlich 17:07 Uhr überein."
+  ],
+  "hours": [
+    "Können Lebens- und Körperpalast trotz anderer Stunde gleich bleiben?",
+    "Eine bekannte Belegung, geprüft mit einem von zwölf Stundenzweigen.",
+    "Bei Lebenspalast 丑 und Körperpalast 卯 ergibt der Zweig 丑 die Belegung ZW-01-01. Der Zweig 未 führt zu ZW-07-07. Wen Chang in 酉 schließt die zweite Möglichkeit aus.",
+    "Der Himmelsstamm der Testsäule dient als Beispiel. Die Prüfung wertet nur den Zweig aus und bestätigt keinen Tagesstamm."
+  ],
+  "side_checks": [
+    "Was passiert, wenn man die Stundensäulen vertauscht?",
+    "Eine Seite eines Vergleichspaars, geprüft mit der eigenen und der anderen Stundensäule.",
+    "Bei FPX-025 wird aus 01:04 Uhr nach der Korrektur auf wahre Sonnenzeit 00:31:26. Die Stundensäule wechselt von 癸丑 zu 壬子. Bei gleichen Zeitgrenzen passt nach dem Tausch keine der beiden Säulen.",
+    "Ein leeres Feld crossed zeigt, dass unter dieser Annahme keine Belegung passt. Beide Ausgangshoroskope liegen vor."
+  ],
+  "mcp_checks": [
+    "Wann kann die BaZi-Stundensäule eine Zi-Wei-Belegung ausschließen?",
+    "Ein eindeutiger Satz von Werkzeugargumenten mit den erwarteten Belegungen.",
+    "Lebenspalast in 丑, Körperpalast in 卯 und Stundensäule 壬子 ergeben zwei Möglichkeiten, wenn die Zeitgrenzen unbekannt (FPH-646) oder verschieden (FPH-074) sind. Bei gleichen Grenzen (FPH-360) passt keine der beiden.",
+    "Die 4.032 ursprünglichen Aufrufe enthalten Wiederholungen. Zeilen mit derselben group gehören bei der Auswertung zusammen."
+  ],
+  "clock_settings": [
+    "Verwenden BaZi und Zi Wei dieselbe Sekunde?",
+    "Eine feste Eingabe, berechnet mit einem von vier Zeitprofilen.",
+    "Für FPX-001-A mit solar_23 verwendet BaZi 23:42:36 und Zi Wei 23:42:37. Beide Zeiten liegen in der Doppelstunde 子. Ein Wechsel der Tagesgrenze auf Mitternacht verändert die Tagessäule.",
+    "Vergleichen Sie die Uhrzeiten sekundengenau, bevor Sie nach Stunden gruppieren. Derselbe Zweig kann einen Sekundenunterschied verdecken."
+  ],
+  "clock_references": [
+    "Wie finde ich das Zeitprofil einer Seite des Vergleichs?",
+    "Die Zuordnung einer Fallkennung zu einer Eingabe und einem Profil.",
+    "FPX-001-A und FPX-001-B haben dieselbe Eingabekennung. A nutzt civil_00, B nutzt civil_23. Verbinden Sie die Tabellen über input_id und profile gemeinsam.",
+    "Ein leeres Feld zone bedeutet nicht automatisch UTC. Lesen Sie den Zeitversatz aus der Profiltabelle ab."
+  ],
+  "repeat_comparisons": [
+    "Verändern sich beim Zurückstellen der Uhr alle drei Horoskope?",
+    "Zwei Vorkommen derselben Ortsminute mit demselben Profil im Vergleich.",
+    "Bei FPX-049 um 01:00 Uhr Ortszeit stimmen die vier Säulen sowie Lebens- und Körperpalast überein. Das Aszendentenzeichen wechselt. In der englischen und der chinesischen Fassung ändern sich je 13 Kapitel.",
+    "In den Vergleichsspalten bedeutet false, dass beide Werte übereinstimmen. Die Kapitelzahlen gelten jeweils für eine Sprache."
+  ],
+  "repeat_windows": [
+    "Welche Minuten kommen bei der Zeitumstellung zweimal vor?",
+    "Ein wiederholter Zeitraum für ein bestimmtes Datum und eine Zeitzone.",
+    "In New York wiederholten sich am 7. November 2021 die Minuten von 01:00 bis 01:59 Uhr. In Auckland war es am 7. April 2024 der Zeitraum von 02:00 bis 02:59 Uhr. Beide umfassen 60 Minuten.",
+    "Anfangs- und Endminute zählen mit. Verwenden Sie den damals am jeweiligen Ort gültigen UTC-Versatz."
+  ],
+  "repeat_readings": [
+    "Welche der beiden Uhrzeiten 01:00 wurde verwendet?",
+    "Ein Vorkommen der Ortszeit mit Zeitprofil und Horoskopdaten.",
+    "Bei FPX-049 entspricht die erste Anzeige von 01:00 Uhr dem Zeitpunkt 05:00 UTC mit Aszendent Löwe. Die zweite entspricht 06:00 UTC mit Aszendent Jungfrau. Beide Stundensäulen lauten 乙丑.",
+    "Unterscheiden Sie die Vorkommen mit A und B und behalten Sie den UTC-Versatz bei. Zur Ortszeit allein passen zwei Zeilen."
+  ],
+  "repeat_reference": [
+    "Warum wechselt der Aszendent bei gleicher Uhrzeit das Zeichen?",
+    "Eine separate Referenzrechnung für einen der beiden Zeitpunkte.",
+    "Die ekliptikale Länge des Aszendenten liegt bei FPX-049 um 01:00 Uhr einmal bei rund 146,54° und einmal bei 158,35°. Dazwischen verläuft bei 150° die Zeichengrenze.",
+    "Prüfen Sie zuerst beide UTC-Zeitpunkte und dann die gerundeten Winkel. Referenzwerte und Horoskop werden getrennt berechnet."
+  ],
+  "placements": [
+    "Wo steht Wen Chang bei gegebenem Monat und Stundenzweig?",
+    "Eine von 144 Kombinationen aus Berechnungsmonat und Stundenzweig.",
+    "Im ersten Monat zur Stunde 丑 steht Wen Chang in 酉. Im siebten Monat zur Stunde 未 steht er in 卯. Der Vermögenspalast liegt beide Male in 酉.",
+    "Bestimmen Sie den Monat nach der Mondkalenderregel des Horoskops. Die Nummer des gregorianischen Monats reicht dafür nicht aus."
+  ],
+  "life_body": [
+    "Lässt sich die Stunde aus Lebens- und Körperpalast ablesen?",
+    "Die Zweige von Lebenspalast und Körperpalast in dieser Reihenfolge.",
+    "Lebenspalast 丑 und Körperpalast 卯 ergeben zwei Möglichkeiten. Setzt man den Körperpalast auf 辰, passt in diesem Modell keine Belegung.",
+    "Die Anzahl null weist auf widersprüchliche Angaben hin. Leere Kandidatenfelder sind in diesem Fall ein gültiges Ergebnis."
+  ],
+  "triplets": [
+    "Welche Belegung bleibt mit der Position von Wen Chang übrig?",
+    "Eine Kombination der Zweige von Lebenspalast, Körperpalast und Wen Chang.",
+    "Bei Lebenspalast 丑 und Körperpalast 卯 führt Wen Chang in 酉 zu ZW-01-01 und in 卯 zu ZW-07-07. In 未 scheiden beide aus.",
+    "Wen Chang ist ein Stern. Unterscheiden Sie den Zweig seiner Position vom Namen des Palasts, in dem er steht."
+  ],
+  "observation_pairs": [
+    "Welche zwei Merkmale unterscheiden alle 144 Belegungen?",
+    "Zwei sichtbare Merkmale und die Zahl der Kandidaten je Beobachtung.",
+    "Lebens- und Geschwisterpalast ergeben zwölf Muster mit je zwölf Kandidaten. Lebenspalast und Zuo Fu ergeben 144 Muster mit je einem Kandidaten.",
+    "Die Zahl der Muster misst die Trennschärfe innerhalb dieses Modells. Sie erlaubt keine Aussage über die Häufigkeit im Alltag."
+  ],
+  "minimal_triples": [
+    "Wann braucht man alle drei Angaben?",
+    "Drei Merkmale, die nur zusammen alle Belegungen unterscheiden.",
+    "Wählt man zwei der Felder body, bodyIn und youbiIn, bleiben je nach Paar 2, 3 oder 4 Kandidaten. Alle drei zusammen ergeben einen einzigen.",
+    "body bezeichnet einen Zweig. bodyIn und youbiIn nennen die Paläste, in denen der Körperpalast bzw. You Bi liegt."
+  ],
+  "palace_reference": [
+    "Kann sich der Monat ändern, obwohl der Stundenzweig gleich bleibt?",
+    "Ein datiertes Beispiel mit der zugehörigen Belegung.",
+    "Beide Seiten von FPX-009 verwenden die Stunde 子. Das Datum für Zi Wei wechselt vom 10. auf den 11. September 2007. Der Monat für die Sternpositionen wechselt von 7 auf 8.",
+    "Prüfen Sie vor der Umrechnung in den Mondkalender die Tagesgrenze. Die angezeigte Uhrzeit bleibt in diesem Fall gleich."
+  ],
+  "palace_charts": [
+    "Bei welcher Änderung verschiebt sich Wen Chang?",
+    "Ein Vergleichspaar mit beiden Belegungskennungen und den veränderten Positionen.",
+    "Bei FPX-009 wechselt der Monat. Lebens- und Körperpalast verschieben sich, Wen Chang bleibt stehen. Bei FPX-025 ändert sich die Stunde und alle drei Positionen verschieben sich.",
+    "a_ref und b_ref zählen die Zeilen der datierten Referenztabelle ab 1. Ziehen Sie für den Python-Index 1 ab."
   ]
 }

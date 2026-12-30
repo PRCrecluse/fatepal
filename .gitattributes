@@ -27,3 +27,7 @@ experiments/window/observations.csv linguist-generated
 experiments/repeated-time/data/*.csv linguist-generated
 experiments/repeated-time/data/*.jsonl linguist-generated
 experiments/repeated-time/data/*.json linguist-generated
+
+experiments/hour-policy/mcp_checks.jsonl linguist-generated
+huggingface/case-rows/catalog.json linguist-generated
+web/datasets/case-traces.json linguist-generated

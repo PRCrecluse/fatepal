@@ -96,10 +96,10 @@ def validate_intervals(table, indices):
         raise ValueError("Counting a matching row twice would overstate coverage")
 
 
-def table_info(archive, folder, name):
-    collection, topic, tool, key, indices, extra = TABLES[name]
-    default = collection in ("pairs", "checks")
-    filename = ("test" if default else name) + ".parquet"
+def table_info(archive, folder, name, spec=None):
+    collection, topic, tool, key, indices, extra = spec or TABLES[name]
+    config = "default" if name in ("pairs", "checks") else CONFIG.get(name, name)
+    filename = ("test" if config == "default" else config) + ".parquet"
     data = archive.read(f"{folder}/{filename}")
     table = parquet.read_table(BytesIO(data), use_threads=False)
     ids = key.split()
@@ -114,9 +114,103 @@ def table_info(archive, folder, name):
     for index in indices:
         row = table.slice(index, 1).to_pylist()[0]
         samples.append({"index": index, "fields": {k: field(row, k) for k in columns}})
-    return dict(collection=collection, topic=topic, tool=tool, key=ids, config="default" if default else name,
+    return dict(collection=collection, topic=topic, tool=tool, key=ids, config=config,
                 file=filename, sha256=sha256(data).hexdigest(), rows=len(table),
                 columns=table.column_names, samples=samples)
+
+
+TAG = "dataset-guide-v1.0.0"
+BUNDLE = "FatePal-HuggingFace-10-Datasets-and-Space.zip"
+DIGEST = "d81a90a91d3d6c9ea8cbf759fcd03302d62f367d55b44af319a4dd8cd53a8827"
+SNAPSHOT = "2ad6f5e11200a3f8ba6658b2a83ed127d7487d3a0463508670084a8fa729eef9"
+CURRENT = {
+    "pairs": ("fatepal-chart-pairs", "1.2.0", "HOURS.md"),
+    "clocks": ("fatepal-mcp-clock-settings", "1.1.0", "CLOCKS.md"),
+    "repeat": ("fatepal-repeated-birth-times", "1.0.0", "REPEATED.md"),
+    "palace": ("fatepal-ziwei-palaces", "1.1.0", "PALACES.md"),
+}
+# The page ID is stable and unique across this guide. The physical config is scoped to a dataset.
+MORE = {
+    "hours": ("pairs", "time", "mcp-hours", "id", [13, 19, 14],
+              "life body wenchang probePillar result selected withWenchang"),
+    "side_checks": ("pairs", "time", "mcp-hours", "id", [48, 49],
+                    "baziClock ziweiClock hourPillar crossPillar aligned crossed"),
+    "mcp_checks": ("pairs", "settings", "mcp-hours", "id", [645, 73, 359],
+                   "basis life body hour_pillar prior_count matches status group frequency"),
+    "clock_settings": ("clocks", "settings", "devkit", "input_id profile", [0, 1, 2, 3],
+                       "example bazi_clock ziwei_clock pillars life body"),
+    "clock_references": ("clocks", "settings", "devkit", "case", [0, 1], "input_id profile zone"),
+    "repeat_comparisons": ("repeat", "time", "repeated-time", "id time profile", [0, 1],
+                           "pillars life body rising zh_text en_text"),
+    "repeat_windows": ("repeat", "time", "repeated-time", "id", [0, 23],
+                       "zone date first last minutes earlier_offset later_offset"),
+    "repeat_readings": ("repeat", "sky", "repeated-time", "id time profile side", [0, 1],
+                        "offset utc rising pillars"),
+    "repeat_reference": ("repeat", "sky", "repeated-time", "id time side", [0, 1],
+                         "utc solar_clock asc_deg rising"),
+    "placements": ("palace", "ziwei", "ziwei-palaces", "id", [1, 79], "month hour life body wenchang wealth"),
+    "life_body": ("palace", "ziwei", "ziwei-palaces", "life body", [15, 16],
+                  "count first second firstWenchang secondWenchang"),
+    "triplets": ("palace", "ziwei", "ziwei-palaces", "life body wenchang", [189, 183, 187], "status id"),
+    "observation_pairs": ("palace", "ziwei", "ziwei-palaces", "a b", [0, 12], "patterns remaining"),
+    "minimal_triples": ("palace", "ziwei", "ziwei-palaces", "a b c", [0], "ab ac bc abc"),
+    "palace_reference": ("palace", "ziwei", "mcp-hours", "sample", [448, 449],
+                         "id placementDate month hour life body wenchang"),
+    "palace_charts": ("palace", "ziwei", "mcp-hours", "case", [8, 24],
+                      "a_ref b_ref a_id b_id change life_changed body_changed wenchang_changed"),
+}
+CONFIG = {key: key.split("_", 1)[1] for key in MORE if key.startswith(("clock_", "repeat_", "palace_"))}
+CONFIG["palace_charts"] = "chart_pairs"
+
+
+def encode(data):
+    return (json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
+
+
+def update(archives, datasets, tables):
+    prior = encode(dict(split="test", datasets=datasets, tables=tables))
+    if sha256(prior).hexdigest() != SNAPSHOT:
+        raise ValueError("The 7-collection snapshot changed")
+    history = {"catalog": REPO + "/blob/repeated-time-v1.0.0/web/datasets/catalog.json",
+               "sha256": SNAPSHOT, "pairs": datasets["pairs"]}
+    raw = (archives / BUNDLE).read_bytes()
+    if sha256(raw).hexdigest() != DIGEST:
+        raise ValueError("Unexpected ten-dataset archive digest")
+    with ZipFile(BytesIO(raw)) as archive:
+        names = archive.namelist()
+        if len(names) != len(set(names)) or len(names) != 167 or archive.testzip() is not None:
+            raise ValueError("Unexpected ZIP inventory or CRC")
+        for code, (folder, version, guide) in CURRENT.items():
+            lines = archive.read(folder + "/README.md").decode().splitlines()
+            title, = (v[13:] for v in lines if v.startswith("pretty_name: "))
+            license_id = "mit" if code == "palace" else "cc-by-4.0"
+            if not title.startswith("FatePal ") or f"license: {license_id}" not in lines:
+                raise ValueError("Unrecognized dataset card")
+            datasets[code] = dict(name=title, version=version, folder=folder, license=license_id,
+                                  tag=TAG, url=f"{REPO}/releases/download/{TAG}/{BUNDLE}",
+                                  sha256=DIGEST, bytes=len(raw),
+                                  guide=f"{REPO}/blob/{TAG}/huggingface/catalog/{guide}",
+                                  source=f"{REPO}/tree/{TAG}/huggingface/catalog")
+        for name, spec in MORE.items():
+            tables[name] = table_info(archive, datasets[spec[0]]["folder"], name, spec)
+        # Check the original 15 tables and all additions against the independently generated Space guide.
+        guide = json.loads(archive.read("fatepal-chart-lab/catalog.json"))
+        lookup = {(r["dataset"], r["config"]): r for r in guide["tables"]}
+        files = set()
+        for name, table in tables.items():
+            ds = datasets[table["collection"]]
+            src = lookup.pop((ds["folder"], table["config"]))
+            path = ds["folder"] + "/" + table["file"]
+            files.add(path)
+            if (any(src[k] != table[k] for k in ("file", "sha256", "rows", "columns"))
+                    or sha256(archive.read(path)).hexdigest() != table["sha256"]
+                    or src["license"] != ds["license"]):
+                raise ValueError("Expected an identical Parquet table in both archives: " + name)
+        if lookup or {k for k in names if k.endswith(".parquet")} != files:
+            raise ValueError("Incomplete coverage of the release")
+    if len(datasets) != 10 or len(tables) != 31 or sum(t["rows"] for t in tables.values()) != 2008589:
+        raise ValueError("Unexpected row inventory")
+    return encode(dict(split="test", datasets=datasets, tables=tables, previous=history))
 
 
 def derive(archives):
@@ -149,8 +243,7 @@ def derive(archives):
             )
     if list(tables) != list(TABLES) or sum(t["rows"] for t in tables.values()) != 1990194:
         raise ValueError("Unexpected table or row inventory")
-    return (json.dumps(dict(split="test", datasets=datasets, tables=tables), ensure_ascii=False,
-                       allow_nan=False, indent=2) + "\n").encode()
+    return update(archives, datasets, tables)
 
 
 def main():
@@ -163,7 +256,7 @@ def main():
         CATALOG.write_bytes(output)
     elif CATALOG.read_bytes() != output:
         raise SystemExit("catalog.json differs from the release files")
-    print(f"7 datasets, 15 tables with unique lookup keys, 1,990,194 rows. catalog.json SHA-256 {sha256(output).hexdigest()}")
+    print(f"10 datasets, 31 tables with unique lookup keys, 2,008,589 rows. catalog.json SHA-256 {sha256(output).hexdigest()}")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,14 @@
 # Build FatePal for Hugging Face
 
+[Download the ten datasets and offline Space](https://github.com/PRCrecluse/fatepal/releases/tag/dataset-guide-v1.0.0) · [See the 31 tables](catalog/README.md) · [Compare three hour conventions](https://prcrecluse.github.io/fatepal/datasets/#mcp_checks) · [Follow a request to its source](catalog/TRACE.md)
+
+Open `fatepal-chart-lab/index.html` from the combined archive to explore synthetic cases in English, Simplified Chinese or Traditional Chinese. All ten dataset folders include a card and checksums. The [12-language guide](https://prcrecluse.github.io/fatepal/datasets/) and [cross-table JSON](https://prcrecluse.github.io/fatepal/datasets/case-traces.json) cover the same source files. Start with [how to verify the archive](catalog/README.md#rebuild-the-catalog) for the consolidated release. The original two-dataset builder below remains available for the earlier package.
+
 [Compare two occurrences of a birth minute](repeated-time/README.md). The separate [Repeated Birth Times card](../experiments/repeated-time/data/README.md) has four configurations. They store 10,584 rows describing 1,320 repeated minutes. The local bundle includes the original inputs, computed fields and independent reference. The existing catalog counts below refer to their respective releases.
 
 [Follow one input across ten source tables](case-rows/README.md). The two chart tables choose different representatives for 239 of the 336 inputs. The [offline reader](https://github.com/PRCrecluse/fatepal/releases/tag/case-rows-v1.0.0) traces both lists of aliases back to fixed Parquet offsets.
 
-Find a table by question in the [twelve-language guide](https://prcrecluse.github.io/fatepal/datasets/) or use the [table index](catalog/README.md). It covers seven collections with 1,990,194 rows in 15 test tables. Each example includes a record key and runnable Python code for an extracted Parquet file.
+Find a table by question in the [twelve-language guide](https://prcrecluse.github.io/fatepal/datasets/) or use the [table index](catalog/README.md). It covers ten collections with 2,008,589 rows in 31 test tables. Each example includes a record key and runnable Python code for an extracted Parquet file.
 
 The seventh collection, [FatePal Pillar Index](pillar-index/README.md), covers 1900–2099 at 120° E. It contains one additional test table of 1,866,256 intervals. [Search a four-pair string](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) or [look up an interval in Python](pillar-index/find.py). The original six collections retain their existing 14 tables.
 

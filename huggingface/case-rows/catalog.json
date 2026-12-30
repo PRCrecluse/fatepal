@@ -1,0 +1,995 @@
+{
+  "split": "test",
+  "datasets": {
+    "pairs": {
+      "name": "FatePal Chart Pairs",
+      "version": "1.0.0",
+      "folder": "fatepal-chart-pairs",
+      "license": "cc-by-4.0",
+      "tag": "v1.5.0",
+      "url": "https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-HuggingFace.zip",
+      "sha256": "79ec0521a9775684b96808d72e43637c6577b60f5a3678ec0c2d944d86a28669",
+      "bytes": 3147241,
+      "guide": "https://github.com/PRCrecluse/fatepal/blob/v1.5.0/huggingface/cards/fatepal-chart-pairs.md.in",
+      "source": "https://github.com/PRCrecluse/fatepal/tree/v1.5.0/huggingface"
+    },
+    "checks": {
+      "name": "FatePal Four Pillars Checks",
+      "version": "1.0.0",
+      "folder": "fatepal-four-pillars-checks",
+      "license": "mit",
+      "tag": "v1.5.0",
+      "url": "https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-HuggingFace.zip",
+      "sha256": "79ec0521a9775684b96808d72e43637c6577b60f5a3678ec0c2d944d86a28669",
+      "bytes": 3147241,
+      "guide": "https://github.com/PRCrecluse/fatepal/blob/v1.5.0/huggingface/cards/fatepal-four-pillars-checks.md.in",
+      "source": "https://github.com/PRCrecluse/fatepal/tree/v1.5.0/huggingface"
+    },
+    "windows": {
+      "name": "FatePal Birth Time Windows",
+      "version": "1.0.0",
+      "folder": "fatepal-birth-time-windows",
+      "license": "cc-by-4.0",
+      "tag": "v1.5.0",
+      "url": "https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Birth-Time-Windows.zip",
+      "sha256": "a21f4aa55ce0dd7abe89c5ea7ec9344f22c7caf67e0c8c26bc57079867aed2ab",
+      "bytes": 923737,
+      "guide": "https://github.com/PRCrecluse/fatepal/blob/v1.5.0/huggingface/windows/fields.md.in",
+      "source": "https://github.com/PRCrecluse/fatepal/tree/v1.5.0/huggingface"
+    },
+    "rules": {
+      "name": "FatePal Rule Evidence",
+      "version": "v1.5.0",
+      "folder": "fatepal-rule-evidence",
+      "license": "cc-by-4.0",
+      "tag": "v1.5.0",
+      "url": "https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-Rule-Evidence.zip",
+      "sha256": "9290cdb2321cc654b27e20a1e485e9806e69af76bcc9870156e4c4000d141640",
+      "bytes": 12531063,
+      "guide": "https://github.com/PRCrecluse/fatepal/blob/v1.5.0/huggingface/rule-evidence/FIELDS.md",
+      "source": "https://github.com/PRCrecluse/fatepal/tree/v1.5.0/huggingface"
+    },
+    "studies": {
+      "name": "FatePal Chart Studies",
+      "version": "reports-v1.0.0",
+      "folder": "fatepal-chart-studies",
+      "license": "cc-by-4.0",
+      "tag": "reports-v1.0.0",
+      "url": "https://github.com/PRCrecluse/fatepal/releases/download/reports-v1.0.0/FatePal-Chart-Studies.zip",
+      "sha256": "fcc9b5263932eaec1fc22901eb5a36511ca3973ecda41978a76bc0291aab315b",
+      "bytes": 2730687,
+      "guide": "https://github.com/PRCrecluse/fatepal/blob/reports-v1.0.0/huggingface/studies/FIELDS.md",
+      "source": "https://github.com/PRCrecluse/fatepal/tree/reports-v1.0.0/huggingface"
+    },
+    "timing": {
+      "name": "FatePal Timing",
+      "version": "1.0.0",
+      "folder": "fatepal-timing",
+      "license": "cc-by-4.0",
+      "tag": "timing-data-v1.0.0",
+      "url": "https://github.com/PRCrecluse/fatepal/releases/download/timing-data-v1.0.0/FatePal-Timing.zip",
+      "sha256": "f0680174e0b38f2bfcfe59cdc4c435edc369b92a8ff0c5adf6be48c758d28684",
+      "bytes": 43827926,
+      "guide": "https://github.com/PRCrecluse/fatepal/blob/timing-data-v1.0.0/huggingface/timing/FIELDS.md",
+      "source": "https://github.com/PRCrecluse/fatepal/tree/timing-data-v1.0.0/huggingface"
+    },
+    "index": {
+      "name": "FatePal Pillar Index",
+      "version": "1.0.0",
+      "folder": "fatepal-pillar-index",
+      "license": "cc-by-4.0",
+      "tag": "pillar-index-v1.0.0",
+      "url": "https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip",
+      "sha256": "2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467",
+      "bytes": 20773058,
+      "guide": "https://github.com/PRCrecluse/fatepal/blob/pillar-index-v1.0.0/huggingface/pillar-index/FIELDS.md",
+      "source": "https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/huggingface"
+    }
+  },
+  "tables": {
+    "pairs": {
+      "collection": "pairs",
+      "topic": "settings",
+      "tool": "compare",
+      "key": [
+        "id"
+      ],
+      "config": "default",
+      "file": "test.parquet",
+      "sha256": "3806248de9c9e48d10a5fe0d3d9f7309b5751c7500e4346aa7e6aadcbd0a9679",
+      "rows": 168,
+      "columns": [
+        "id",
+        "topic",
+        "a",
+        "b",
+        "zone",
+        "guide",
+        "version",
+        "changedInputs",
+        "left",
+        "right",
+        "changed",
+        "stable"
+      ],
+      "samples": [
+        {
+          "index": 0,
+          "fields": {
+            "id": "FPX-001",
+            "a.time": "23:55",
+            "changedInputs": [
+              "midnight"
+            ],
+            "left.day": "癸亥",
+            "right.day": "甲子",
+            "left.ziweiDate": "2024-02-29",
+            "right.ziweiDate": "2024-03-01"
+          }
+        }
+      ]
+    },
+    "checks": {
+      "collection": "checks",
+      "topic": "bazi",
+      "tool": "data/four-pillars",
+      "key": [
+        "id"
+      ],
+      "config": "default",
+      "file": "test.parquet",
+      "sha256": "2c140bb7427b9d41c79316d2f1c57c6c268cab6649c114fb962595928a1d4c0d",
+      "rows": 48,
+      "columns": [
+        "id",
+        "synthetic",
+        "category",
+        "title",
+        "input",
+        "pillars",
+        "ok",
+        "exit_code",
+        "failed",
+        "skipped",
+        "expected_month",
+        "expected_hour",
+        "note"
+      ],
+      "samples": [
+        {
+          "index": 12,
+          "fields": {
+            "id": "FP-013",
+            "input": "壬午 庚戌 壬申",
+            "ok": false,
+            "failed": [
+              "format"
+            ],
+            "skipped": [],
+            "expected_month": null,
+            "expected_hour": null
+          }
+        }
+      ]
+    },
+    "windows": {
+      "collection": "windows",
+      "topic": "time",
+      "tool": "birth-time",
+      "key": [
+        "id"
+      ],
+      "config": "windows",
+      "file": "windows.parquet",
+      "sha256": "bc917719be998d408cb057ebd9f171f3938e6562129b5125385b6cf3d4aef51b",
+      "rows": 17,
+      "columns": [
+        "id",
+        "version",
+        "input",
+        "clock",
+        "stats",
+        "segments",
+        "chapters",
+        "values"
+      ],
+      "samples": [
+        {
+          "index": 2,
+          "fields": {
+            "id": "FPW-003",
+            "input.date": "2021-11-07",
+            "input.zone": "America/New_York",
+            "input.from": "01:20",
+            "input.to": "01:40",
+            "clock.wallMinutes": 21,
+            "stats.observations": 42
+          }
+        }
+      ]
+    },
+    "observations": {
+      "collection": "windows",
+      "topic": "time",
+      "tool": "birth-time",
+      "key": [
+        "case",
+        "row"
+      ],
+      "config": "observations",
+      "file": "observations.parquet",
+      "sha256": "d6f4722a1d761e41fb1d282821ecd6da2e2f38245282bc910bee4e1f323dfad5",
+      "rows": 1841,
+      "columns": [
+        "case",
+        "row",
+        "local",
+        "offset",
+        "utc",
+        "occurrence",
+        "candidates",
+        "year",
+        "month",
+        "day",
+        "hour",
+        "ziweiDate",
+        "lifeBranch",
+        "lifeStars",
+        "bodyBranch",
+        "ascendantSign",
+        "mcSign",
+        "sunSign",
+        "moonSign",
+        "ascendant",
+        "midheaven",
+        "sun",
+        "moon",
+        "baziClock",
+        "ziweiClock",
+        "clockDeltaSeconds",
+        "daySplit",
+        "hourSplit",
+        "termDifferences",
+        "instantYear",
+        "instantMonth",
+        "onsetStatus",
+        "onsetReason",
+        "cycleStart",
+        "cycleDirection",
+        "firstCycle"
+      ],
+      "samples": [
+        {
+          "index": 72,
+          "fields": {
+            "case": "FPW-003",
+            "row": 10,
+            "local": "2021-11-07T01:30",
+            "offset": "-04:00",
+            "utc": "2021-11-07T05:30:00Z",
+            "occurrence": 1,
+            "candidates": 2
+          }
+        },
+        {
+          "index": 93,
+          "fields": {
+            "case": "FPW-003",
+            "row": 31,
+            "local": "2021-11-07T01:30",
+            "offset": "-05:00",
+            "utc": "2021-11-07T06:30:00Z",
+            "occurrence": 2,
+            "candidates": 2
+          }
+        }
+      ]
+    },
+    "inputs": {
+      "collection": "rules",
+      "topic": "time",
+      "tool": "compare",
+      "key": [
+        "id",
+        "side"
+      ],
+      "config": "inputs",
+      "file": "inputs.parquet",
+      "sha256": "aa9331a0b837d7773029d90d643a0d1127d09f1064abef068deaad05a5b1618c",
+      "rows": 336,
+      "columns": [
+        "id",
+        "side",
+        "topic",
+        "changed_input",
+        "date",
+        "time",
+        "gender",
+        "longitude",
+        "latitude",
+        "offset",
+        "zone",
+        "fold",
+        "solar",
+        "midnight",
+        "instant",
+        "bazi_clock",
+        "ziwei_clock",
+        "ziwei_date",
+        "clock_delta_seconds",
+        "four_pillars",
+        "instant_pillars",
+        "term_differences",
+        "onset_status",
+        "onset_reason",
+        "onset_fallback",
+        "source_resource",
+        "input_pointer",
+        "case_url"
+      ],
+      "samples": [
+        {
+          "index": 96,
+          "fields": {
+            "id": "FPX-049",
+            "side": "a",
+            "instant": "2021-11-07T05:30:00.000Z",
+            "four_pillars": "辛丑 戊戌 己未 乙丑",
+            "instant_pillars": "辛丑 己亥 己未 乙丑",
+            "onset_status": "UNAVAILABLE",
+            "onset_reason": "PILLAR_TERM_BOUNDARY_MISMATCH"
+          }
+        },
+        {
+          "index": 97,
+          "fields": {
+            "id": "FPX-049",
+            "side": "b",
+            "instant": "2021-11-07T06:30:00.000Z",
+            "four_pillars": "辛丑 戊戌 己未 乙丑",
+            "instant_pillars": "辛丑 己亥 己未 乙丑",
+            "onset_status": "UNAVAILABLE",
+            "onset_reason": "PILLAR_TERM_BOUNDARY_MISMATCH"
+          }
+        }
+      ]
+    },
+    "rules": {
+      "collection": "rules",
+      "topic": "rules",
+      "tool": "patterns",
+      "key": [
+        "system",
+        "rule"
+      ],
+      "config": "rules",
+      "file": "rules.parquet",
+      "sha256": "7689c1d5421e56f4f5d689fec5b084784c34ed73463a9f876b568ee6547628fe",
+      "rows": 147,
+      "columns": [
+        "system",
+        "rule",
+        "name",
+        "group",
+        "aliases",
+        "english",
+        "positive_sides",
+        "negative_sides",
+        "unresolved_sides",
+        "changed_pairs",
+        "observed_statuses",
+        "description",
+        "engine_source"
+      ],
+      "samples": [
+        {
+          "index": 0,
+          "fields": {
+            "system": "bazi",
+            "rule": "officer",
+            "name": "正官格",
+            "positive_sides": 12,
+            "negative_sides": 320,
+            "unresolved_sides": 4
+          }
+        }
+      ]
+    },
+    "evaluations": {
+      "collection": "rules",
+      "topic": "rules",
+      "tool": "patterns",
+      "key": [
+        "id",
+        "side",
+        "system",
+        "rule"
+      ],
+      "config": "evaluations",
+      "file": "evaluations.parquet",
+      "sha256": "cabf42d37f626b44c61e96b2289784667e69baded66d8939e88adb13b8c4727f",
+      "rows": 49392,
+      "columns": [
+        "id",
+        "side",
+        "system",
+        "rule",
+        "name",
+        "status",
+        "outcome",
+        "basis",
+        "field_count",
+        "status_changed",
+        "other_status",
+        "is_witness",
+        "topic",
+        "date",
+        "time",
+        "offset",
+        "solar",
+        "midnight",
+        "instant",
+        "timing_warning",
+        "instance_count",
+        "has_closest",
+        "fields",
+        "scope",
+        "root_document",
+        "root_sha256",
+        "replay",
+        "result_json"
+      ],
+      "samples": [
+        {
+          "index": 7,
+          "fields": {
+            "id": "FPX-001",
+            "side": "a",
+            "system": "bazi",
+            "rule": "hurting",
+            "name": "傷官格",
+            "status": "match",
+            "other_status": "outside",
+            "status_changed": true
+          }
+        },
+        {
+          "index": 154,
+          "fields": {
+            "id": "FPX-001",
+            "side": "b",
+            "system": "bazi",
+            "rule": "hurting",
+            "name": "傷官格",
+            "status": "outside",
+            "other_status": "match",
+            "status_changed": true
+          }
+        }
+      ]
+    },
+    "pillar_reverse": {
+      "collection": "studies",
+      "topic": "bazi",
+      "tool": "reverse-bazi",
+      "key": [
+        "id"
+      ],
+      "config": "pillar_reverse",
+      "file": "pillar_reverse.parquet",
+      "sha256": "bc1046e44fb243e7b9679b88b6fba19206b9e3d5e23b0e2f37c45c83afca8ddd",
+      "rows": 73,
+      "columns": [
+        "id",
+        "source",
+        "window_id",
+        "query_json",
+        "status",
+        "error_code",
+        "cli_exit",
+        "target",
+        "solar",
+        "midnight",
+        "wall_minutes",
+        "gap_minutes",
+        "fold_minutes",
+        "instants",
+        "checked",
+        "unsupported",
+        "matching_minutes",
+        "matching_instants",
+        "probe_status",
+        "probe_candidates",
+        "segments",
+        "anomalies"
+      ],
+      "samples": [
+        {
+          "index": 15,
+          "fields": {
+            "id": "FPW-004.1",
+            "target": "辛丑 戊戌 己未 甲子",
+            "wall_minutes": 21,
+            "instants": 42,
+            "matching_minutes": 20,
+            "matching_instants": 20
+          }
+        },
+        {
+          "index": 16,
+          "fields": {
+            "id": "FPW-004.2",
+            "target": "辛丑 戊戌 己未 乙丑",
+            "wall_minutes": 21,
+            "instants": 42,
+            "matching_minutes": 21,
+            "matching_instants": 22
+          }
+        }
+      ]
+    },
+    "ziwei_borrowing": {
+      "collection": "studies",
+      "topic": "ziwei",
+      "tool": "palaces",
+      "key": [
+        "chart_id",
+        "palace_index"
+      ],
+      "config": "ziwei_borrowing",
+      "file": "ziwei_borrowing.parquet",
+      "sha256": "4cd41e85b9869e7ef93d3b12046757aa7d7d6fc27ffb0cd1f7762018903bd02c",
+      "rows": 1500,
+      "columns": [
+        "chart_id",
+        "aliases",
+        "chart_sha256",
+        "palace_index",
+        "palace",
+        "native_name",
+        "stem",
+        "branch",
+        "is_life",
+        "is_body",
+        "empty",
+        "trines",
+        "opposite",
+        "major_stars",
+        "minor_stars",
+        "auxiliary_stars",
+        "local_change_refs",
+        "chapter",
+        "chapter_id",
+        "rule",
+        "mode",
+        "source_index",
+        "source_pointer",
+        "source_names"
+      ],
+      "samples": [
+        {
+          "index": 46,
+          "fields": {
+            "chart_id": "FPX-002-B",
+            "palace_index": 10,
+            "palace": "Partnership",
+            "native_name": "夫妻",
+            "empty": true,
+            "source_index": 4,
+            "source_names": [
+              "天同",
+              "太陰"
+            ],
+            "local_change_refs": []
+          }
+        },
+        {
+          "index": 471,
+          "fields": {
+            "chart_id": "FPX-020-B",
+            "palace_index": 3,
+            "palace": "Partnership",
+            "native_name": "夫妻",
+            "empty": true,
+            "source_index": 9,
+            "source_names": [
+              "廉貞",
+              "貪狼"
+            ],
+            "local_change_refs": [
+              "/palaces/3/minorStars/0/transformation"
+            ]
+          }
+        }
+      ]
+    },
+    "house_placements": {
+      "collection": "studies",
+      "topic": "sky",
+      "tool": "houses",
+      "key": [
+        "chart_id",
+        "body"
+      ],
+      "config": "house_placements",
+      "file": "house_placements.parquet",
+      "sha256": "a4b5769ffb96b3f0afcf6a8ad3ab46f85729998de67feca11e35c3f906ad5d91",
+      "rows": 2880,
+      "columns": [
+        "chart_id",
+        "aliases",
+        "utc",
+        "latitude",
+        "longitude",
+        "body",
+        "body_index",
+        "changed",
+        "asc_deg",
+        "body_deg",
+        "whole_house",
+        "equal_house",
+        "whole_margin_deg",
+        "equal_margin_deg",
+        "reference_asc_deg",
+        "reference_body_deg"
+      ],
+      "samples": [
+        {
+          "index": 526,
+          "fields": {
+            "chart_id": "FPX-051-A",
+            "body": "Saturn",
+            "asc_deg": 150.51489059931964,
+            "body_deg": 330.51340970589524,
+            "whole_house": 7,
+            "equal_house": 6
+          }
+        }
+      ]
+    },
+    "endpoints": {
+      "collection": "timing",
+      "topic": "bazi",
+      "tool": "luck-cycle",
+      "key": [
+        "endpoint_id"
+      ],
+      "config": "endpoints",
+      "file": "endpoints.parquet",
+      "sha256": "efda68c553ce91f5dd04630c42b915bb10d03c76a84acabbc3f3f44a06192624",
+      "rows": 336,
+      "columns": [
+        "endpoint_id",
+        "pair_id",
+        "side",
+        "topic",
+        "birth_date",
+        "birth_time",
+        "offset_min",
+        "zone",
+        "gender",
+        "longitude",
+        "latitude",
+        "solar",
+        "midnight",
+        "birth_utc",
+        "fold_occurrence",
+        "candidate_offsets_min",
+        "pillar_clock",
+        "pillars",
+        "seconds_calculated",
+        "distinct_onsets",
+        "runs",
+        "cycle_status",
+        "cycle_reason",
+        "first_onset",
+        "cycle_table",
+        "annual_pair",
+        "cycle_phase",
+        "cycle_index",
+        "active_cycle",
+        "year_cycle_index",
+        "year_label_matches",
+        "cycle_basis",
+        "branch_ids",
+        "ziwei_clock",
+        "placement_date",
+        "lunar_year",
+        "lunar_month",
+        "lunar_day",
+        "leap",
+        "hour_index",
+        "nominal_age",
+        "ziwei",
+        "natal",
+        "in_orb_count"
+      ],
+      "samples": [
+        {
+          "index": 204,
+          "fields": {
+            "endpoint_id": "FPX-103-A",
+            "first_onset": "2015-09-05 16:22:00",
+            "cycle_phase": "ACTIVE",
+            "year_cycle_index": 2,
+            "cycle_index": 1,
+            "active_cycle": "甲申"
+          }
+        }
+      ]
+    },
+    "birth_seconds": {
+      "collection": "timing",
+      "topic": "time",
+      "tool": "birth-seconds",
+      "key": [
+        "endpoint_id",
+        "second"
+      ],
+      "config": "birth_seconds",
+      "file": "birth_seconds.parquet",
+      "sha256": "949dc0d0489c5b0fbe1616c156cc2db89cba6170491e291ab225a4702e6ce3b1",
+      "rows": 20160,
+      "columns": [
+        "endpoint_id",
+        "pair_id",
+        "side",
+        "second",
+        "run_index",
+        "local",
+        "utc",
+        "pillar_clock",
+        "pillars",
+        "status",
+        "reason",
+        "jie",
+        "jie_utc",
+        "interval_seconds",
+        "remainder_seconds",
+        "forward",
+        "years",
+        "months",
+        "days",
+        "hours",
+        "onset",
+        "first_cycle",
+        "engine_start_age"
+      ],
+      "samples": [
+        {
+          "index": 130,
+          "fields": {
+            "endpoint_id": "FPX-002-A",
+            "second": 10,
+            "interval_seconds": 401670,
+            "remainder_seconds": 0,
+            "onset": "2001-09-15 20:08:10"
+          }
+        },
+        {
+          "index": 131,
+          "fields": {
+            "endpoint_id": "FPX-002-A",
+            "second": 11,
+            "interval_seconds": 401669,
+            "remainder_seconds": 29,
+            "onset": "2001-09-15 19:08:11"
+          }
+        }
+      ]
+    },
+    "ziwei_layers": {
+      "collection": "timing",
+      "topic": "ziwei",
+      "tool": "ziwei-timing",
+      "key": [
+        "endpoint_id",
+        "layer",
+        "mark"
+      ],
+      "config": "ziwei_layers",
+      "file": "ziwei_layers.parquet",
+      "sha256": "a85795aebdea695a8a7227d31d74f4d059a582fc2cc20266e1a5a0ce09e56180",
+      "rows": 6720,
+      "columns": [
+        "endpoint_id",
+        "pair_id",
+        "side",
+        "target_date",
+        "nominal_age",
+        "layer",
+        "state",
+        "layer_pair",
+        "seat_index",
+        "seat_name",
+        "seat_branch",
+        "seat_ref",
+        "proof_json",
+        "mark",
+        "star",
+        "star_key",
+        "star_index",
+        "natal_palace",
+        "layer_palace",
+        "natal_mark",
+        "star_ref",
+        "natal_mark_ref",
+        "rule_ref"
+      ],
+      "samples": [
+        {
+          "index": 41,
+          "fields": {
+            "endpoint_id": "FPX-002-A",
+            "layer": "natal",
+            "mark": "權",
+            "target_date": "2025-08-09",
+            "star": "武曲",
+            "natal_palace": "命宮",
+            "layer_palace": "命宮"
+          }
+        },
+        {
+          "index": 58,
+          "fields": {
+            "endpoint_id": "FPX-002-A",
+            "layer": "monthly",
+            "mark": "科",
+            "target_date": "2025-08-09",
+            "star": "武曲",
+            "natal_palace": "命宮",
+            "layer_palace": "田宅"
+          }
+        }
+      ]
+    },
+    "transit_aspects": {
+      "collection": "timing",
+      "topic": "sky",
+      "tool": "transit-aspects",
+      "key": [
+        "endpoint_id",
+        "transit",
+        "natal"
+      ],
+      "config": "transit_aspects",
+      "file": "transit_aspects.parquet",
+      "sha256": "439fd5df15c9fc5b3d3b2734be22b47616302f8634f5e7ac4a25e4ff74b8a748",
+      "rows": 40320,
+      "columns": [
+        "endpoint_id",
+        "pair_id",
+        "side",
+        "row_index",
+        "target_utc",
+        "transit",
+        "natal",
+        "aspect",
+        "angle_deg",
+        "transit_deg",
+        "natal_deg",
+        "separation_deg",
+        "signed_error_deg",
+        "deviation_deg",
+        "margin_deg",
+        "in_orb",
+        "nearest_tie",
+        "motion",
+        "speed_deg_day",
+        "orb_rate_deg_day",
+        "trend",
+        "phase",
+        "refs"
+      ],
+      "samples": [
+        {
+          "index": 19589,
+          "fields": {
+            "endpoint_id": "FPX-082-B",
+            "transit": "Venus",
+            "natal": "Saturn",
+            "aspect": "sextile",
+            "deviation_deg": 5.999993658385904,
+            "in_orb": true,
+            "phase": "applying"
+          }
+        },
+        {
+          "index": 7943,
+          "fields": {
+            "endpoint_id": "FPX-034-A",
+            "transit": "Venus",
+            "natal": "Saturn",
+            "aspect": "sextile",
+            "deviation_deg": 6.000308333624105,
+            "in_orb": false,
+            "phase": null
+          }
+        }
+      ]
+    },
+    "intervals": {
+      "collection": "index",
+      "topic": "bazi",
+      "tool": "pillar-index",
+      "key": [
+        "start"
+      ],
+      "config": "intervals",
+      "file": "intervals.parquet",
+      "sha256": "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2",
+      "rows": 1866256,
+      "columns": [
+        "start",
+        "stop",
+        "minutes",
+        "solar_23",
+        "solar_00",
+        "civil_23",
+        "civil_00"
+      ],
+      "samples": [
+        {
+          "index": 1159605,
+          "fields": {
+            "start": "2024-04-04T15:00",
+            "stop": "2024-04-04T15:03",
+            "minutes": 3,
+            "civil_23": "甲辰 丁卯 戊戌 庚申",
+            "solar_23": "甲辰 丁卯 戊戌 己未",
+            "civil_00": "甲辰 丁卯 戊戌 庚申",
+            "solar_00": "甲辰 丁卯 戊戌 己未"
+          }
+        },
+        {
+          "index": 1159606,
+          "fields": {
+            "start": "2024-04-04T15:03",
+            "stop": "2024-04-04T15:06",
+            "minutes": 3,
+            "civil_23": "甲辰 戊辰 戊戌 庚申",
+            "solar_23": "甲辰 丁卯 戊戌 庚申",
+            "civil_00": "甲辰 戊辰 戊戌 庚申",
+            "solar_00": "甲辰 丁卯 戊戌 庚申"
+          }
+        },
+        {
+          "index": 1719052,
+          "fields": {
+            "start": "2084-03-20T15:00",
+            "stop": "2084-03-20T15:08",
+            "minutes": 8,
+            "civil_23": "甲辰 丁卯 戊戌 庚申",
+            "solar_23": "甲辰 丁卯 戊戌 己未",
+            "civil_00": "甲辰 丁卯 戊戌 庚申",
+            "solar_00": "甲辰 丁卯 戊戌 己未"
+          }
+        },
+        {
+          "index": 1719053,
+          "fields": {
+            "start": "2084-03-20T15:08",
+            "stop": "2084-03-20T17:00",
+            "minutes": 112,
+            "civil_23": "甲辰 丁卯 戊戌 庚申",
+            "solar_23": "甲辰 丁卯 戊戌 庚申",
+            "civil_00": "甲辰 丁卯 戊戌 庚申",
+            "solar_00": "甲辰 丁卯 戊戌 庚申"
+          }
+        },
+        {
+          "index": 1719054,
+          "fields": {
+            "start": "2084-03-20T17:00",
+            "stop": "2084-03-20T17:08",
+            "minutes": 8,
+            "civil_23": "甲辰 丁卯 戊戌 辛酉",
+            "solar_23": "甲辰 丁卯 戊戌 庚申",
+            "civil_00": "甲辰 丁卯 戊戌 辛酉",
+            "solar_00": "甲辰 丁卯 戊戌 庚申"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -88,5 +88,101 @@
     "Un intervalle continu durant lequel les Quatre Piliers restent constants pour chacun des quatre réglages.",
     "Pour 甲辰 丁卯 戊戌 庚申, la recherche en heure civile et celle en heure solaire vraie donnent chacune 123 minutes. Elles ont 112 minutes en commun. On obtient donc 134 minutes distinctes.",
     "Dans le fichier, la minute de début start est incluse et celle de fin stop est exclue. Le 20 mars 2084, le pilier de l’heure change à 17 h en heure civile. En heure solaire vraie, il correspond encore à 17 h 07."
+  ],
+  "hours": [
+    "La Vie et le Corps peuvent-ils rester au même endroit si l’heure change ?",
+    "Une configuration connue confrontée à l’une des douze branches horaires.",
+    "Avec la Vie en 丑 et le Corps en 卯, la branche 丑 donne ZW-01-01 et la branche 未 donne ZW-07-07. Si Wen Chang est en 酉, la seconde possibilité est exclue.",
+    "Le tronc céleste du pilier de test sert d’exemple. Le contrôle porte sur la branche et ne valide pas le tronc du jour."
+  ],
+  "side_checks": [
+    "Que se passe-t-il si l’on échange les piliers horaires des deux thèmes ?",
+    "Un thème de la paire, testé avec son propre pilier horaire puis avec celui de l’autre.",
+    "Dans FPX-025, 01:04 à l’horloge devient 00:31:26 en temps solaire vrai. Le pilier passe de 癸丑 à 壬子. Si les limites sont identiques, aucun des deux piliers ne convient après l’échange.",
+    "Un champ crossed vide indique qu’aucune configuration ne répond à l’hypothèse. Les deux thèmes d’origine restent disponibles."
+  ],
+  "mcp_checks": [
+    "Quand le pilier horaire du BaZi permet-il d’écarter une configuration du Zi Wei ?",
+    "Un jeu distinct d’arguments de l’outil de comparaison et les résultats attendus.",
+    "Avec le palais de la Vie en 丑, celui du Corps en 卯 et le pilier horaire 壬子, on garde les deux possibilités si les limites horaires sont inconnues (FPH-646) ou différentes (FPH-074). Si elles coïncident (FPH-360), aucune ne convient.",
+    "Les 4 032 appels initiaux contiennent des répétitions. Pour l’évaluation par groupe, gardez ensemble les lignes portant la même valeur de group."
+  ],
+  "clock_settings": [
+    "Le BaZi et le Zi Wei utilisent-ils la même seconde ?",
+    "Une entrée fixe calculée selon l’un des quatre réglages horaires.",
+    "Pour FPX-001-A avec solar_23, le BaZi utilise 23:42:36 et le Zi Wei 23:42:37. Les deux instants relèvent de l’heure 子. Reporter le changement de jour à minuit modifie le pilier du jour.",
+    "Comparez les heures à la seconde près avant de les regrouper. Une même branche peut masquer une seconde d’écart."
+  ],
+  "clock_references": [
+    "Comment retrouver les réglages d’un thème de la paire ?",
+    "Le lien entre un cas, son identifiant d’entrée et son profil horaire.",
+    "FPX-001-A et FPX-001-B ont le même identifiant d’entrée. A utilise civil_00 et B utilise civil_23. Pour joindre la table des réglages, utilisez à la fois input_id et profile.",
+    "Un champ zone vide n’implique pas une heure UTC. Consultez le décalage indiqué dans la table des réglages."
+  ],
+  "repeat_comparisons": [
+    "Les trois thèmes changent-ils quand on recule l’horloge ?",
+    "Comparaison de deux occurrences de la même minute locale pour un même réglage.",
+    "Dans FPX-049, à 01:00 en heure civile, les Quatre Piliers et les palais de la Vie et du Corps coïncident. Le signe ascendant change. En anglais comme en chinois, 13 chapitres changent.",
+    "Dans les colonnes d’écart, false indique deux valeurs identiques. Le nombre de chapitres dépend de la langue."
+  ],
+  "repeat_windows": [
+    "Quelles minutes reviennent deux fois au changement d’heure ?",
+    "Un intervalle répété à une date donnée dans un fuseau horaire.",
+    "À New York, le 7 novembre 2021, les minutes de 01:00 à 01:59 se répètent. À Auckland, le 7 avril 2024, il s’agit des minutes de 02:00 à 02:59. Chaque intervalle compte 60 minutes.",
+    "Les deux bornes sont incluses. Utilisez le décalage UTC en vigueur sur place à cette date."
+  ],
+  "repeat_readings": [
+    "Quelle occurrence de 01:00 a servi à calculer le thème ?",
+    "Une occurrence de l’heure locale, le réglage retenu et le résultat du calcul.",
+    "Dans FPX-049, la première occurrence de 01:00 correspond à 05:00 UTC, avec un ascendant Lion. La seconde correspond à 06:00 UTC, avec un ascendant Vierge. Le pilier horaire reste 乙丑.",
+    "Distinguez les occurrences A et B et conservez le décalage UTC. L’heure locale seule renvoie à deux lignes."
+  ],
+  "repeat_reference": [
+    "Pourquoi l’ascendant change-t-il de signe si l’horloge indique la même heure ?",
+    "Un calcul de référence effectué séparément pour une occurrence.",
+    "Pour les deux occurrences de 01:00 dans FPX-049, la longitude écliptique de l’ascendant vaut environ 146,54° et 158,35°. Ces valeurs encadrent la limite de signe à 150°.",
+    "Vérifiez les deux instants UTC avant d’interpréter les angles arrondis. Les valeurs de référence et le thème sont calculés séparément."
+  ],
+  "placements": [
+    "Où se trouve Wen Chang pour un mois et une branche horaire donnés ?",
+    "L’une des 144 combinaisons de mois et de branche horaire pour placer les étoiles.",
+    "Au premier mois, à l’heure 丑, Wen Chang est en 酉. Au septième mois, à l’heure 未, l’étoile est en 卯. Le palais de la Richesse reste en 酉 dans les deux cas.",
+    "Déterminez le mois selon la convention lunaire du thème. Le seul numéro du mois grégorien ne suffit pas."
+  ],
+  "life_body": [
+    "Les palais de la Vie et du Corps suffisent-ils à trouver l’heure ?",
+    "Les branches des palais dans l’ordre Vie puis Corps.",
+    "La Vie en 丑 et le Corps en 卯 laissent deux possibilités. Si le Corps passe en 辰, aucune configuration ne convient dans ce modèle.",
+    "Un total de zéro signale des indices incompatibles. Les champs de candidats vides sont alors un résultat à part entière."
+  ],
+  "triplets": [
+    "Quelle possibilité reste-t-il après ajout de Wen Chang ?",
+    "Une combinaison des branches de la Vie, du Corps et de Wen Chang.",
+    "Avec la Vie en 丑 et le Corps en 卯, Wen Chang en 酉 désigne ZW-01-01 et en 卯 désigne ZW-07-07. En 未, les deux possibilités sont exclues.",
+    "Wen Chang est une étoile. Distinguez la branche de sa position du nom du palais qui l’abrite."
+  ],
+  "observation_pairs": [
+    "Quels sont les deux champs qui distinguent les 144 configurations ?",
+    "Deux champs observables et le nombre de possibilités par observation.",
+    "Les palais de la Vie et de la Fratrie donnent 12 motifs avec 12 possibilités chacun. Le palais de la Vie et Zuo Fu donnent 144 motifs avec une seule possibilité chacun.",
+    "Le nombre de motifs mesure la capacité à distinguer les cas dans ce modèle. Il ne renseigne pas sur leur fréquence réelle."
+  ],
+  "minimal_triples": [
+    "Quand les trois indices sont-ils nécessaires ?",
+    "Trois champs dont aucun ne peut être retiré si l’on veut distinguer toutes les configurations.",
+    "En prenant deux des champs body, bodyIn et youbiIn, il reste 2, 3 ou 4 possibilités selon la paire. Avec les trois, il n’en reste qu’une.",
+    "body indique une branche. bodyIn et youbiIn donnent le nom du palais où se trouvent respectivement le Corps et You Bi."
+  ],
+  "palace_reference": [
+    "Le mois de placement peut-il changer à branche horaire constante ?",
+    "Un exemple daté relié à la configuration correspondante.",
+    "Les deux thèmes de FPX-009 utilisent l’heure 子. La date retenue pour le Zi Wei passe du 10 au 11 septembre 2007 et le mois de placement passe de 7 à 8.",
+    "Vérifiez l’heure du changement de jour avant de convertir la date en calendrier lunaire. L’horloge indique la même heure dans les deux cas."
+  ],
+  "palace_charts": [
+    "Quel changement déplace Wen Chang ?",
+    "Une paire de cas avec les identifiants des deux configurations et les positions modifiées.",
+    "Dans FPX-009, le changement de mois déplace la Vie et le Corps, tandis que Wen Chang reste en place. Dans FPX-025, le changement d’heure déplace les trois.",
+    "a_ref et b_ref désignent les numéros de ligne à partir de 1 dans la table de référence datée. Retirez 1 pour obtenir l’indice Python."
   ]
 }

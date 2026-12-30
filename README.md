@@ -42,9 +42,11 @@ On 1 December 2002, one chart is still before onset and the other is in 癸未. 
 
 [**How do I trace a chart to its source rows?**](https://prcrecluse.github.io/fatepal/case-rows/#FPX-025-B) FPX-025-B uses `FPX-001-A` for Zi Wei and `FPX-025-A` for Western houses. Follow the aliases across ten Parquet tables or [verify the join with Python and SQLite](huggingface/case-rows/README.md).
 
+[**When may an hour pillar rule out a Zi Wei placement?**](https://prcrecluse.github.io/fatepal/datasets/#mcp_checks) Take Life at 丑, Body at 卯 and the pillar 壬子. Unknown hour boundaries ([FPH-646](https://prcrecluse.github.io/fatepal/datasets/#FPH-646)) or different ones ([FPH-074](https://prcrecluse.github.io/fatepal/datasets/#FPH-074)) leave two placements. If both charts share boundaries ([FPH-360](https://prcrecluse.github.io/fatepal/datasets/#FPH-360)), neither placement fits. [Trace a tool request back to the chart](https://prcrecluse.github.io/fatepal/datasets/#trace=FPX-025-A-2-swap-shared) · [Score 858 requests](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-Clock-Scoring-1.0.0.zip) · [Download all ten datasets](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
 [**Does a repeated birth time change my chart?**](https://prcrecluse.github.io/fatepal/repeated-time/#repeat=FPX-050-0130-solar_00) Across 24 clock rollbacks, the two instants had different hour pillars in 0 of 1,320 local minutes on civil time and 624 on apparent solar time. Select a minute and open the corresponding chapters. [Method and data](experiments/repeated-time/README.md) · [Offline kit](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
 
-Can a one-second difference move the calculated onset by nearly an hour? Compare [seconds 10 and 11 of FPX-002-A](https://prcrecluse.github.io/fatepal/datasets/#birth_seconds). The guide links to the exact records and includes a Python check using Hugging Face Datasets. Its 15 tables come from seven datasets with different units.
+Can a one-second difference move the calculated onset by nearly an hour? Compare [seconds 10 and 11 of FPX-002-A](https://prcrecluse.github.io/fatepal/datasets/#birth_seconds). The guide links to the exact records and includes a Python check using Hugging Face Datasets. Its 31 tables come from ten datasets with different units.
 
 **[Both clocks find 123 minutes. How many match on both?](https://prcrecluse.github.io/fatepal/datasets/#intervals)** For 甲辰 丁卯 戊戌 庚申, civil time and apparent solar time each give 123 minutes. They share 112, so there are 134 distinct civil minutes across the two searches. 1900–2099 · 120° E · UTC+08:00 · Day starts at 23:00 · No daylight saving time.
 
@@ -263,6 +265,8 @@ Run `node src/cli.mjs relationship -` with [local JSON](docs/api.md#reproduce-a-
 
 ## Load with Hugging Face Datasets
 
+[Download all ten datasets and the static Space](https://github.com/PRCrecluse/fatepal/releases/tag/dataset-guide-v1.0.0) or [choose one of 31 Parquet tables](huggingface/catalog/README.md). The 2,008,589 rows include 1,866,256 time intervals and many calculations on the same synthetic inputs. Open `fatepal-chart-lab/index.html` locally to explore sample rows. The [hour notebook](huggingface/catalog/hour_checks.ipynb) shows why 4,032 tool calls reduce to 858 distinct inputs.
+
 [Query the two birth time tables in Python](docs/python-birth-windows.md). The reader verifies both local Parquet files and reconstructs the same records as the MCP tools. From this checkout with Python 3.12, try these commands.
 
 ```sh
@@ -273,7 +277,7 @@ python3 examples/load_birth_windows.py FPW-005 02:30
 
 The first query returns two UTC times and the second returns a clock gap. Add `--public` to use the verified [public copies](https://prcrecluse.github.io/fatepal/birth-time/#examples). Both paths work without a Hub account.
 
-[Build the two datasets and static Space locally](huggingface/README.md) from the current main branch. After building the app, run `python3 huggingface/build.py`. The package contains 20 files. The [offline verifier](huggingface/verify.py) checks every field of both test splits against JSONL.
+[Build the original two datasets and static Space locally](huggingface/README.md) from the current main branch. After building the app, run `python3 huggingface/build.py`. The package contains 20 files. The [offline verifier](huggingface/verify.py) checks every field of both test splits against JSONL.
 
 ![Changes per group of 24 comparisons. The day changes in all 24 rollover cases and the hour changes in 14 apparent solar time cases.](docs/assets/field-changes.png)
 

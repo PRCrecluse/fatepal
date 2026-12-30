@@ -88,5 +88,101 @@
     "Um intervalo contínuo em que os Quatro Pilares de cada uma das quatro configurações permanecem iguais.",
     "Para 甲辰 丁卯 戊戌 庚申, tanto a busca pela hora civil quanto a busca pela hora solar aparente retornam 123 minutos. Como 112 aparecem nas duas, há 134 minutos distintos ao todo.",
     "A tabela original inclui o minuto inicial start e exclui o minuto final stop. Em 20 de março de 2084, o pilar da hora muda às 17:00 pela hora civil. Pela hora solar aparente, ainda há correspondência até as 17:07."
+  ],
+  "hours": [
+    "É possível mudar a hora sem alterar os palácios da Vida e do Corpo?",
+    "Uma configuração conhecida testada com um dos 12 ramos da hora.",
+    "Com a Vida em 丑 e o Corpo em 卯, o ramo 丑 leva a ZW-01-01. Já 未 leva a ZW-07-07. Wen Chang em 酉 exclui a segunda opção.",
+    "O tronco celeste do pilar de teste é ilustrativo. A comparação verifica apenas o ramo e não confirma o tronco do dia."
+  ],
+  "side_checks": [
+    "O que acontece se trocarmos os pilares da hora entre os mapas?",
+    "Um lado do par testado com o próprio pilar da hora e com o do outro lado.",
+    "Em FPX-025, a correção para a hora solar aparente transforma 01:04 em 00:31:26. O pilar muda de 癸丑 para 壬子. Se os limites forem iguais, nenhum dos dois mapas aceita o pilar trocado.",
+    "Quando crossed está vazio, nenhuma configuração atende à hipótese. Os dois mapas originais continuam disponíveis."
+  ],
+  "mcp_checks": [
+    "Quando o pilar da hora no BaZi pode excluir uma opção no Zi Wei?",
+    "Um conjunto distinto de argumentos da ferramenta e as configurações esperadas.",
+    "Com o Palácio da Vida em 丑, o do Corpo em 卯 e o pilar da hora 壬子, as duas opções permanecem quando os limites são desconhecidos (FPH-646) ou diferentes (FPH-074). Se os limites forem iguais (FPH-360), nenhuma delas é compatível.",
+    "As 4.032 chamadas originais incluem argumentos repetidos. Ao avaliar por grupos, mantenha juntas as linhas com o mesmo valor de group."
+  ],
+  "clock_settings": [
+    "BaZi e Zi Wei usam o mesmo segundo?",
+    "Uma entrada fixa calculada com um dos quatro perfis de horário.",
+    "Para FPX-001-A no perfil solar_23, o BaZi usa 23:42:36 e o Zi Wei usa 23:42:37. Os dois horários ficam no ramo 子. Mudar a virada do dia para a meia-noite altera o pilar do dia.",
+    "Confira os horários até os segundos antes de agrupá-los. O mesmo ramo pode ocultar uma diferença de um segundo."
+  ],
+  "clock_references": [
+    "Como localizar o perfil de um dos mapas do par?",
+    "A ligação entre o código do caso, o identificador da entrada e o perfil de horário.",
+    "FPX-001-A e FPX-001-B têm o mesmo identificador de entrada. A usa civil_00 e B usa civil_23. Para cruzar com a tabela de perfis, use input_id e profile em conjunto.",
+    "Se zone estiver vazio, não presuma que o horário está em UTC. Consulte a diferença em relação ao UTC na tabela de perfis."
+  ],
+  "repeat_comparisons": [
+    "Os três mapas mudam quando o relógio atrasa uma hora?",
+    "Comparação de duas ocorrências do mesmo minuto local com o mesmo perfil.",
+    "Nas duas ocorrências de 01:00 em FPX-049, pela hora do relógio, os Quatro Pilares e os palácios da Vida e do Corpo coincidem. O signo ascendente muda. As versões em inglês e em chinês têm 13 capítulos alterados cada.",
+    "Nas colunas de diferença, false indica valores iguais. A contagem de capítulos é específica de cada idioma."
+  ],
+  "repeat_windows": [
+    "Quais minutos aparecem duas vezes quando o relógio é atrasado?",
+    "Um intervalo repetido em certa data e em determinado fuso horário.",
+    "Em Nova York, o período de 01:00 a 01:59 se repetiu em 7 de novembro de 2021. Em Auckland, o de 02:00 a 02:59 se repetiu em 7 de abril de 2024. São 60 minutos em cada caso.",
+    "A contagem inclui o primeiro e o último minuto. Use o fuso em vigor no local naquela data."
+  ],
+  "repeat_readings": [
+    "Qual das duas ocorrências de 01:00 entrou no cálculo?",
+    "Uma ocorrência do horário local, seu perfil e o resultado do mapa.",
+    "Em FPX-049, a primeira ocorrência de 01:00 corresponde a 05:00 UTC, com ascendente em Leão. A segunda corresponde a 06:00 UTC, com ascendente em Virgem. O pilar da hora é 乙丑 nas duas.",
+    "Identifique a ocorrência como A ou B e mantenha a diferença em relação ao UTC. Só o horário local leva a duas linhas."
+  ],
+  "repeat_reference": [
+    "Por que o ascendente muda de signo se o relógio marca a mesma hora?",
+    "Cálculo de referência feito separadamente para uma ocorrência.",
+    "Nas duas ocorrências de 01:00 em FPX-049, a longitude eclíptica do ascendente é de aproximadamente 146,54° e 158,35°. O limite entre os signos fica em 150°.",
+    "Confira os dois instantes em UTC antes de interpretar os ângulos arredondados. A referência e o mapa são calculados separadamente."
+  ],
+  "placements": [
+    "Onde fica Wen Chang para um mês e um ramo da hora específicos?",
+    "Uma das 144 combinações de mês e ramo da hora usadas para posicionar as estrelas.",
+    "No primeiro mês, na hora 丑, Wen Chang fica em 酉. No sétimo mês, na hora 未, fica em 卯. O Palácio da Riqueza fica em 酉 nos dois casos.",
+    "Determine o mês segundo a convenção lunar do mapa. Só o número do mês no calendário gregoriano não basta."
+  ],
+  "life_body": [
+    "Os palácios da Vida e do Corpo bastam para identificar a hora?",
+    "Um par de ramos na ordem Vida e Corpo.",
+    "Vida em 丑 e Corpo em 卯 deixam duas opções. Se o Corpo passar para 辰, nenhuma configuração será compatível com este modelo.",
+    "A contagem zero indica pistas conflitantes. Campos de candidatos vazios têm significado nesse resultado."
+  ],
+  "triplets": [
+    "Qual opção resta ao incluir a posição de Wen Chang?",
+    "Uma combinação dos ramos da Vida, do Corpo e de Wen Chang.",
+    "Com a Vida em 丑 e o Corpo em 卯, Wen Chang em 酉 indica ZW-01-01. Em 卯, indica ZW-07-07. Em 未, exclui as duas opções.",
+    "Wen Chang é uma estrela. Diferencie o ramo onde ela está do nome do palácio que a contém."
+  ],
+  "observation_pairs": [
+    "Quais dois campos distinguem as 144 configurações?",
+    "Dois campos observáveis e o número de candidatos por combinação de valores.",
+    "Os palácios da Vida e dos Irmãos geram 12 padrões com 12 candidatos cada. O Palácio da Vida e Zuo Fu geram 144 padrões com um candidato cada.",
+    "A quantidade de padrões mede a capacidade de distinguir casos neste modelo. Ela não mede a frequência na população."
+  ],
+  "minimal_triples": [
+    "Quando são necessárias as três pistas?",
+    "Um trio de campos que só distingue todas as configurações quando usado por inteiro.",
+    "Ao escolher dois entre body, bodyIn e youbiIn, restam 2, 3 ou 4 opções, conforme o par. Com os três campos, resta apenas uma.",
+    "body indica um ramo. bodyIn e youbiIn indicam os nomes dos palácios onde se encontram o Corpo e You Bi."
+  ],
+  "palace_reference": [
+    "O mês de posicionamento pode mudar sem alterar o ramo da hora?",
+    "Um exemplo com data ligado à configuração correspondente.",
+    "Os dois lados de FPX-009 usam a hora 子. A data usada pelo Zi Wei passa de 10 para 11 de setembro de 2007. O mês usado para posicionar as estrelas passa de 7 para 8.",
+    "Confira a hora da virada do dia antes da conversão para o calendário lunar. Neste par, o relógio marca a mesma hora."
+  ],
+  "palace_charts": [
+    "Qual mudança desloca Wen Chang?",
+    "Um par de casos com os dois códigos de configuração e as posições que mudaram.",
+    "Em FPX-009, a mudança do mês desloca a Vida e o Corpo, mas Wen Chang permanece no lugar. Em FPX-025, a mudança da hora desloca os três.",
+    "a_ref e b_ref indicam linhas contadas a partir de 1 na tabela de referência com datas. Subtraia 1 para obter o índice em Python."
   ]
 }

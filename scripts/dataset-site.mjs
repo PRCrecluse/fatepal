@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { tracePanel, traceData, traceMarkdown, rawTraces, initialTrace } from '../web/datasets/trace.mjs'
 import { rowEntry } from './case-rows-site.mjs'
 import { describeOverlap, drawOverlap, overlap, sourceRows } from '../web/datasets/overlap.mjs'
 import { indexLink, edition as clockText } from '../web/pillar-index/links.mjs'
@@ -13,6 +14,14 @@ import {
   total,
   repo,
   tag,
+  edition,
+  release,
+  pack,
+  policy,
+  policies,
+  scorer,
+  family,
+  prefix,
   locales,
   members,
   licenseURL,
@@ -61,15 +70,15 @@ const related = (list) =>
 
 function evidence(samples, L, links, code) {
   const fields = Object.keys(samples[0].fields)
-  const value = (v, changed) =>
-    `<td${changed ? ' class="diff"' : ''}><code>${esc(format(v))}</code></td>`
+  const value = (v, changed, i) =>
+    `<td${samples.length > 2 ? ' data-row="' + esc(L.row) + ' ' + num(samples[i].index + 1, code) + '"' : ''}${changed ? ' class="diff"' : ''}><code>${esc(format(v))}</code></td>`
   return `<div class="matrix"><table data-size="${samples.length}"><caption>${esc(L.selected)}</caption>
  <thead><tr><th scope="col">${esc(L.schema)}</th>${samples.map((s) => `<th scope="col">${links.explorer ? anchor(links.explorer + links.route(s.fields), L.row + ' ' + num(s.index + 1, code) + ' ↗') : esc(L.row) + ' ' + num(s.index + 1, code)}</th>`).join('')}</tr></thead>
  <tbody>${fields
    .map((f) => {
      const vs = samples.map((s) => s.fields[f])
-     const changed = vs.length > 1 && format(vs[0]) !== format(vs[1])
-     return `<tr><th scope="row"><code>${esc(f)}</code></th>${vs.map((v) => value(v, changed)).join('')}</tr>`
+     const changed = vs.some((v) => format(v) !== format(vs[0]))
+     return `<tr><th scope="row"><code>${esc(f)}</code></th>${vs.map((v, i) => value(v, changed, i)).join('')}</tr>`
    })
    .join('')}</tbody></table></div>`
 }
@@ -80,6 +89,58 @@ function compareLinks(site, code) {
     [indexLink(site, code)[0] + '#apart', t.clockQuestion[0]],
     [repo + '/blob/main/notebooks/pillar-index/README.md', t.clockSummary.method],
   ]
+}
+
+function hourLesson({ code, L }) {
+  const u = L.update
+  const placement = (id) => anchor(family('ziwei-palaces', code, id), id + ' ↗')
+  const choices = policies.map(({ basis }, i) =>
+    `<label><input type="radio" name="boundary" value="${basis}"${i ? '' : ' checked'}><span>${esc(u[basis])}</span></label>`,
+  )
+  const readings = policies.map(({ basis, id, matches }) => `<div id="${id}" data-basis="${basis}">
+ <div class="hour-result"><span>${esc(u[basis])} · <code>${id}</code></span><strong>${esc(u.kept)} · ${matches.length}</strong></div>
+ <div class="hour-matches">${matches.length ? matches.map(placement).join('') : esc(u.none)}</div>
+ <p>${esc(matches.length ? u.retain : u.exclude)}</p></div>`)
+  return `<section class="hour-lesson" aria-labelledby="hour-heading">
+ <h3 id="hour-heading" tabindex="-1">${esc(u.title)}</h3>
+ <p>${esc(u.clues)} · ${anchor(family('ziwei-palaces', code, 'pair'), '丑 + 卯 ↗')}</p>
+ <fieldset hidden><legend>${esc(u.boundaries)}</legend>
+ <div>${choices.join('')}</div></fieldset>
+ <div role="status" aria-live="polite" aria-atomic="true">${readings.join('\n')}</div>
+ <p class="note">${esc(u.errors)}</p>
+ <div class="ref">${anchor(scorer, u.score + ' · ZIP')}${anchor(policy, 'Python ↗')}</div>
+ </section>`
+}
+
+function companions(site, { code }, name) {
+  const other = (project, id) => [family(project, code, id), id]
+  const alternatives = {
+    repeat_windows: [[site + prefix(code) + 'repeated-time/#repeat=FPX-072-0253-solar_00', 'FPX-072 · 02:53']],
+    life_body: [other('ziwei-palaces', 'ZW-01-01'), other('ziwei-palaces', 'ZW-07-07')],
+    side_checks: [other('mcp', 'FPX-025-B')],
+    palace_charts: [other('mcp', 'FPX-025-A')],
+    placements: [other('ziwei-palaces', 'ZW-07-07')],
+    triplets: [other('ziwei-palaces', 'ZW-07-07')],
+  }
+  return alternatives[name] || []
+}
+
+function legacyLinks({ L }) {
+  const old = data.previous.pairs
+  return [[old.url, L.update.legacy + ' · ' + old.version], [old.guide, L.guide],
+    [old.source, L.source], [repo + '/releases/download/' + old.tag + '/SHA256SUMS', 'SHA256SUMS']]
+}
+
+function originalPairs(locale) {
+  const { L, code } = locale, old = data.previous.pairs
+  const [[url, label], guide, source, hashes] = legacyLinks(locale)
+  const mb = num(Math.round(old.bytes / 1e5) / 10, code)
+  return `<details data-legacy>
+    <summary>${esc(label)}</summary>
+    <div class="ref"><a href="${url}">${esc(L.offline)} <small>${mb} MB</small></a>
+    ${[guide, source].map(([href, title]) => anchor(href, title + ' ↗')).join('')}</div>
+    <div class="hash">${anchor(hashes[0], 'SHA256SUMS ↗')} ${anchor(url, url.split('/').at(-1))}${checksum(old)}</div>
+  </details>`
 }
 
 function article(site, locale, name) {
@@ -100,6 +161,7 @@ function article(site, locale, name) {
     [L.records, num(table.rows, code)],
   ]
   const id = ds.folder
+  const extraLinks = companions(site, locale, name)
   return `<article id="${name}" data-topic="${table.topic}" data-group="${id}" aria-labelledby="title-${name}">
  ${siblings[0] === name ? `<span id="${id}"></span>` : ''}
  <header class="article-head">
@@ -114,12 +176,15 @@ function article(site, locale, name) {
  </header>
  <div class="body">
  <h3>${esc(L.lookup)}</h3><p class="unit"><strong>${esc(L.unit)}</strong> · ${esc(unit)}</p>
+ ${name === 'mcp_checks' ? hourLesson(locale) + tracePanel(site, locale) : ''}
  ${name === 'intervals'
    ? drawOverlap(locale, site + 'datasets/overlap.json') + sourceRows(table.samples, locale)
    : evidence(table.samples, L, { ...links, route: (fields) => timingRoute(name, fields) }, code)}
  <aside class="pitfall"><strong>${esc(L.pitfall)}</strong><p>${esc(pitfall)}</p></aside>
  ${more ? `<p class="clock-example">${anchor(...more[0])}</p>` : links.explorer ? `<div class="sample-links"><strong>${esc(L.examples)}${extra}</strong>${table.samples.map((s) => anchor(links.explorer + timingRoute(name, s.fields), s.fields.endpoint_id + ' · ' + L.row + ' ' + num(s.index + 1, code) + ' ↗')).join('')}</div><p class="note">${esc(L.fixed)}</p>` : ''}
+ ${extraLinks.length ? `<div class="sample-links"><strong>${esc(L.examples)}</strong>${extraLinks.map(([u, id]) => anchor(u, id + ' ↗')).join('')}</div>` : ''}
  <h3>${esc(L.download)}</h3>
+ ${ds.url === pack ? `<p class="note">${esc(L.update.unpack)}</p>` : ''}
  <div class="dataset"><small>${esc(L.collections[group])}</small><strong>${esc(ds.name)}</strong><div><span>${esc(L.version)} ${ds.version}</span><span>${esc(L.license)} · ${anchor(licenseURL(ds), licenseName(ds))}</span></div></div>
  <dl class="facts">${pairs.map(([label, v]) => `<div><dt>${esc(label)}</dt><dd><code>${esc(v)}</code></dd></div>`).join('')}</dl>
  <dl class="file"><dt>${esc(L.file)}</dt><dd><code>${ds.folder}/${table.file}</code></dd><dt>${esc(L.key)}</dt><dd><code>${table.key.join(' + ')}</code></dd></dl>
@@ -130,9 +195,10 @@ function article(site, locale, name) {
  <div class="python"><div><span>Python · datasets</span><button hidden type="button" data-copy="code">${icon('copy')}${esc(L.copy)}</button></div><pre tabindex="0"><code>${esc(snippet(name))}</code></pre></div>
  <p class="note">${esc(L.check)}</p>
  <div class="hash">${anchor(links.checksum, 'SHA256SUMS ↗')} ${anchor(ds.url, ds.url.split('/').at(-1))}${checksum(ds)}</div>
+ ${name === 'pairs' ? originalPairs(locale) : ''}
  ${more ? `<p class="clock-example">${anchor(...more[1])}</p>` : other.length ? `<div class="other"><strong>${esc(L.related)}</strong>${related(other)}</div>` : ''}
  <a class="to-list" href="#browse" data-list>↑ ${esc(L.backList)}</a>
- </div></article>`
+ </div></article>`.replace(/^ +$/gm, '')
 }
 
 function finder({ code, L, C }) {
@@ -183,7 +249,12 @@ function html(site, locale) {
     url = site + dir
   const ld = compact(schema(site, locale)),
     css = read('style.css').trim(),
-    js = read('client.js').trim()
+    js = read('client.js').trim().replace('/* chart trace */', () => [
+      read('trace-core.mjs').replace(/^export /gm, ''),
+      'const traceData = ' + compact(traceData),
+      'const initialTrace = ' + compact(initialTrace),
+      read('trace-client.js'),
+    ].join('\n'))
   const policy =
     "default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src " +
     pin(css) +
@@ -233,6 +304,7 @@ ${headLink('x-default', site + locales[0].dir)}
 ${example ? ' <p class="scope">' + anchor(...example) + '</p>\n' : ''} <p class="scope">${esc(L.scope)}</p>
  <p class="scope" data-index-link>FatePal Pillar Index · ${anchor(...indexLink(site, code))} · <a href="#intervals" data-go="intervals">${esc(L.overlap.show)}</a></p>
  <p class="scope" data-source-rows>${anchor(...rowEntry(code))} · FPX-025-B</p>
+ <p class="scope" data-hour-link><a href="#mcp_checks" data-go="mcp_checks">${esc(L.update.title)}</a> · <a href="#trace">${esc(L.trace.title)}</a> · ${anchor(pack, L.update.all + ' · ZIP')} · ${anchor(scorer, L.update.score)}</p>
  <div class="work">
  ${finder(locale)}
  <section id="result" aria-label="${esc(L.lookup)}">
@@ -241,7 +313,7 @@ ${example ? ' <p class="scope">' + anchor(...example) + '</p>\n' : ''} <p class=
  </section>
  </div>
  <footer>
-  <section><h2>${esc(L.notes)}</h2><p>${esc(L.cite)}</p><p>${anchor(catalogURL, L.catalog + ' · JSON')} · ${anchor(previousCatalog, L.overlap.previous + ' · JSON')} · ${anchor(notice, 'NOTICE.md')} · ${anchor(url + 'index.md', L.markdown)}</p></section>
+  <section><h2>${esc(L.notes)}</h2><p>${esc(L.cite)}</p><p>${anchor(catalogURL, L.catalog + ' · JSON')} · ${anchor(data.previous.catalog, L.update.previous + ' · JSON')} · ${anchor(previousCatalog, L.overlap.previous + ' · JSON')} · ${anchor(release, edition)} · ${anchor(notice, 'NOTICE.md')} · ${anchor(url + 'index.md', L.markdown)}</p></section>
   <section><h2>${esc(L.join)}</h2><p>${esc(L.joinText)}</p><p>${anchor(repo, L.source + ' ↗')} · ${anchor(site, L.lab + ' ↗')} · ${anchor('#catalog', '↑ ' + L.jump)}</p></section>
  </footer>
 </main>
@@ -267,7 +339,7 @@ function markdown(site, locale) {
     '',
     L.intro,
     '',
-    line(link(L.nav, url), link(L.source, repo), link(L.catalog, catalogURL), link(L.overlap.previous, previousCatalog)),
+    line(link(L.nav, url), link(L.source, repo), link(L.catalog, catalogURL), link(L.update.previous, data.previous.catalog), link(L.overlap.previous, previousCatalog)),
     '',
     line(...locales.map((l) => link(l.L.language, site + l.dir + 'index.md'))),
     '',
@@ -279,6 +351,8 @@ function markdown(site, locale) {
     link(rowEntry(code)[1], rowEntry(code)[0]) + ' · FPX-025-B',
     '',
     'FatePal Pillar Index · ' + link(indexLabel, indexUrl) + ' · ' + link(L.overlap.show, url + '#intervals'),
+    '',
+    line(link(L.update.title, url + '#mcp_checks'), link(L.update.all + ' · ZIP', pack), link(edition, release)),
     '',
     '## ' + L.browse,
     '',
@@ -305,6 +379,9 @@ function markdown(site, locale) {
       'SHA-256 · ' + tick(ds.sha256),
       '',
     )
+    if (ds.url === pack) md.push(L.update.unpack, '')
+    if (group === 'pairs') md.push(line(...legacyLinks(locale).map(([u, label]) => link(label, u))), '',
+      'SHA-256 · ' + tick(data.previous.pairs.sha256), '')
     if (group === 'timing') md.push(L.fixed, '')
     for (const name of members(group)) {
       const t = data.tables[name],
@@ -321,6 +398,7 @@ function markdown(site, locale) {
           link(name, url + '#' + name),
           link(L.one + (links.toolLang === code ? '' : ' (EN)'), links.tool),
           links.notebook && link(L.workbook, links.notebook),
+          ...companions(site, locale, name).map(([u, id]) => link(id, u)),
         ),
         '',
         '- ' + L.file + ' · ' + tick(ds.folder + '/' + t.file),
@@ -334,6 +412,17 @@ function markdown(site, locale) {
         '- ' + L.schema + ' · ' + t.columns.map(tick).join(', '),
         '',
         ...(name === 'intervals' ? describeOverlap(locale, site + 'datasets/overlap.json') : []),
+        ...(name === 'mcp_checks' ? [
+          '#### ' + L.update.title, '',
+          L.update.clues + ' · ' + link('丑 + 卯', family('ziwei-palaces', code, 'pair')), '',
+          L.update.boundaries, '',
+          ...policies.map(({ basis, id, matches }) => '- ' + line(L.update[basis], link(tick(id), url + '#' + id),
+            L.update.kept + ' ' + matches.length, matches.length
+            ? matches.map((k) => link(k, family('ziwei-palaces', code, k))).join(', ') : L.update.none)),
+          '', L.update.retain, '', L.update.exclude, '', L.update.errors, '',
+          line(link(L.update.score + ' · ZIP', scorer), link('Python', policy)), '',
+          ...traceMarkdown(site, locale),
+        ] : []),
         L.selected,
         '',
       )
@@ -384,6 +473,7 @@ export function buildDatasetSite(out, site) {
   const root = join(out, 'datasets')
   mkdirSync(root, { recursive: true })
   writeFileSync(join(root, 'catalog.json'), read('catalog.json'))
+  writeFileSync(join(root, 'case-traces.json'), rawTraces)
   writeFileSync(join(root, 'overlap.json'), JSON.stringify(overlap(), null, 2) + '\n')
   return locales.map((locale) => {
     const folder = join(out, locale.dir)

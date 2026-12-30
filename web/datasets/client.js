@@ -21,8 +21,21 @@
       .toLowerCase()
       .replace(/[\u0300-\u036f]/g, '')
   const compactPillars = (text) => text.replace(/([\u3400-\u9fff])[ ,，、]+(?=[\u3400-\u9fff])/g, '$1')
-  const getPage = (key) => articles.find((a) => a.id === key || a.dataset.group === key)
+  const lesson = one('.hour-lesson')
+  const results = all('[data-basis]', lesson)
+  const policies = all('[name=boundary]', lesson)
+  const example = (key) => results.find((el) => el.id === key)
   const address = () => location.hash.slice(1)
+  /* chart trace */
+  const getPage = (key) =>
+    articles.find((a) => a.id === key || a.dataset.group === key) ||
+    ((example(key) || traceFor(key)) ? lesson.closest('article') : null)
+  function searchTrace() {
+    const key = search.value.trim().toUpperCase()
+    if (Object.hasOwn(traceData.cases, key)) return 'trace=' + key + '-2-swap-shared'
+    if (/^FPH-\d{3}$/.test(key) && findTrace.get(key)) return key
+    return ''
+  }
   const matches = new Map(
     articles.map((a) => [
       a,
@@ -31,7 +44,7 @@
           a.id,
           a.dataset.group,
           ...all(
-            '.overline,h2,.answer,.unit,.matrix,.pitfall,.dataset,.file,.fields,.facts,.overlap',
+            '.overline,h2,.answer,.unit,.matrix,.pitfall,.dataset,.file,.fields,.facts,.overlap,.hour-lesson',
             a,
           ).map((node) => node.innerText || node.textContent),
           ...all('code', one('.fields', a)).map((c) => c.textContent),
@@ -48,8 +61,42 @@
     shown = articles.slice(),
     timer
   const languageLinks = all('a[data-lang]')
+  function setBasis(record) {
+    for (const row of results) row.hidden = row !== record
+    for (const input of policies) input.checked = input.value === record.dataset.basis
+  }
+  function recordLink(id) {
+    const hash = id ? '#' + id : ''
+    if (location.hash === hash) return
+    try {
+      history.replaceState(null, '', location.pathname + location.search + hash)
+    } catch {
+      /* Read-only local file */
+    }
+  }
+  for (const input of policies)
+    input.addEventListener('change', () => {
+      if (!input.checked) return
+      const record = results.find((row) => row.dataset.basis === input.value)
+      setBasis(record)
+      panel.open = false
+      for (const link of languageLinks) link.hash = record.id
+      recordLink(record.id)
+    })
+  setBasis(example(address()) || results[0])
+  one('fieldset', lesson).hidden = false
   const focusResult = () => {
     if (!active || empty.hidden === false) return
+    if (active.contains(panel) && traceFor(address())) {
+      one('summary', panel).focus({ preventScroll: true })
+      panel.scrollIntoView({ block: 'start' })
+      return
+    }
+    if (example(address())?.closest('article') === active) {
+      one('#hour-heading', lesson).focus({ preventScroll: true })
+      lesson.scrollIntoView({ block: 'start' })
+      return
+    }
     one('h2', active).focus({ preventScroll: true })
     active.scrollIntoView({ block: 'start' })
   }
@@ -60,6 +107,13 @@
   }
   function select(target, write = false, focus = false) {
     active = target
+    if (write && active?.contains(panel) && searchTrace()) recordLink(searchTrace())
+    if (active?.contains(lesson)) {
+      setBasis(example(address()) || results[0])
+      const selected = traceFor(address())
+      panel.open = Boolean(selected)
+      if (selected) renderTrace(selected)
+    }
     empty.hidden = Boolean(active)
     articles.forEach((a) => {
       a.hidden = a !== active
@@ -79,27 +133,23 @@
     back.disabled = pos <= 0
     next.disabled = pos < 0 || pos === shown.length - 1
     one('#where').textContent = pos + 1 + ' / ' + shown.length
+    const record = active && example(address())
+    const preserve = record && active === record.closest('article')
+    const traceActive = active?.contains(panel) && traceFor(address())
+    const id = traceActive ? address() : preserve ? record.id : active?.id || ''
     languageLinks.forEach((a) => {
-      a.hash = active ? active.id : ''
+      a.hash = id
     })
-    if (write) {
-      const hash = active ? '#' + active.id : ''
-      if (location.hash !== hash) {
-        try {
-          history.replaceState(null, '', location.pathname + location.search + hash)
-        } catch {
-          /* Read-only local file */
-        }
-      }
-    }
+    if (write) recordLink(id)
     if (focus) focusResult()
   }
   function filter(write = true, preferred = null) {
     const terms = compactPillars(letters(search.value.trim())).split(/\s+/).filter(Boolean)
+    const fixed = searchTrace()
     shown = articles.filter(
       (a) =>
         (topic === 'all' || topic === a.dataset.topic) &&
-        terms.every((word) => matches.get(a).includes(word)),
+        ((fixed && a.contains(panel)) || terms.every((word) => matches.get(a).includes(word))),
     )
     one('#shown').textContent = String(shown.length)
     filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === topic)))
@@ -167,8 +217,11 @@
   }
   async function copy(button) {
     const page = button.closest('article')
+    const id = page.contains(panel) && (panel.open || button.dataset.copy === 'trace')
+      ? toTrace()
+      : page.contains(lesson) ? example(address())?.id || page.id : page.id
     const value =
-      button.dataset.copy === 'url' ? canonical + '#' + page.id : one('pre code', page).textContent
+      button.dataset.copy === 'code' ? one('pre code', page).textContent : canonical + '#' + id
     try {
       await navigator.clipboard.writeText(value)
       clearTimeout(timer)
@@ -223,5 +276,6 @@
   }
   document.fonts?.ready.then(keepChoiceVisible)
   window.addEventListener('resize', keepChoiceVisible)
-  if (getPage(address())) requestAnimationFrame(() => active.scrollIntoView({ block: 'start' }))
+  if (getPage(address()))
+    requestAnimationFrame(() => (traceFor(address()) ? panel : example(address()) ? lesson : active)?.scrollIntoView({ block: 'start' }))
 })()

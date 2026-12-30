@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { locales, prefix, englishOrChinese, read as datasetFile } from '../web/datasets/model.mjs'
+import { locales, prefix, englishOrChinese, data as datasetGuide } from '../web/datasets/model.mjs'
 import { languages, words as palaceWords } from '../web/palace-lab/copy.mjs'
 import { labels } from '../web/palace-lab/model.mjs'
 import { locales as houseCodes, words as houseWords } from '../web/house-lab/copy.mjs'
@@ -13,7 +13,22 @@ const read = name => readFileSync(new URL('../web/case-rows/' + name, import.met
 const raw = read('index.json')
 const index = JSON.parse(raw)
 const hash = (data, format = 'hex') => createHash('sha256').update(data).digest(format)
-if (index.catalog_sha256 !== hash(datasetFile('catalog.json'))) throw Error('Case rows need the original catalog')
+// Case Rows 1.0 refers to the original seven-dataset archive manifests. Its
+// published ZIP includes even the unused guide descriptions in the reader.
+const frozenCatalog = readFileSync(new URL('../huggingface/case-rows/catalog.json', import.meta.url), 'utf8')
+const pinnedDescriptions = JSON.parse(read('descriptions.json'))
+if (index.catalog_sha256 !== hash(frozenCatalog) || datasetGuide.previous.sha256 !== index.catalog_sha256)
+  throw Error('Case rows need the original catalog')
+const pinned = JSON.parse(frozenCatalog)
+for (const [name, table] of Object.entries(pinned.tables)) {
+  if (JSON.stringify(table) !== JSON.stringify(datasetGuide.tables[name]))
+    throw Error('Original table changed: ' + name)
+}
+function pinnedLabels(code, labels) {
+  const { update, trace, ...retained } = labels
+  const collections = Object.fromEntries(Object.keys(pinned.datasets).map(k => [k, labels.collections[k]]))
+  return { ...retained, description: pinnedDescriptions[code], collections }
+}
 const names = {
   命宮: 'Life', 父母: 'Parents', 福德: 'Inner life', 田宅: 'Home', 官祿: 'Career', 僕役: 'Friends',
   遷移: 'Travel', 疾厄: 'Health', 財帛: 'Wealth', 子女: 'Children', 夫妻: 'Partnership', 兄弟: 'Siblings',
@@ -48,7 +63,7 @@ export const editions = locales.map(({code, L, C}) => {
     names: Object.fromEntries(Object.entries(names).map(([name, english]) => [name, f.palace({name, english})])),
     starsByName: Object.fromEntries([...principals].map(n => [n, f.star(n)])),
     units: Object.fromEntries(index.order.map(t => [t, C[t][1]])),
-    labels: L, inputLabel: w.data, civil: w.civil, solar: w.solar, bodyNames, code, directory: address + prefix(code) + 'datasets/',
+    labels: pinnedLabels(code, L), inputLabel: w.data, civil: w.civil, solar: w.solar, bodyNames, code, directory: address + prefix(code) + 'datasets/',
     lab: englishOrChinese(code), page: url(code), dir: dir(code),
   }
   return { ...loc, ...extra }
@@ -285,7 +300,7 @@ export function buildRows(out) {
 
 export function kit() {
   const files = {
-    'index.json': raw, 'catalog.json': datasetFile('catalog.json'), 'rows.csv': csv(),
+    'index.json': raw, 'catalog.json': frozenCatalog, 'rows.csv': csv(),
     'attach.html': supplement(), 'LICENSE': readFileSync(new URL('../LICENSE',import.meta.url),'utf8'),
     'FPX-025-B.json': JSON.stringify(citation(index,start),null,2) + '\n',
   }

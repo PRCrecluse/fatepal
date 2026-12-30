@@ -9,6 +9,12 @@ export const groups = Object.keys(data.datasets)
 export const total = keys.reduce((n, name) => n + data.tables[name].rows, 0)
 export const repo = 'https://github.com/PRCrecluse/fatepal'
 export const tag = 'timing-data-v1.0.0'
+export const edition = data.datasets.pairs.tag
+export const pack = data.datasets.pairs.url
+export const release = repo + '/releases/tag/' + edition
+export const scorer = repo + '/releases/download/' + edition + '/FatePal-Clock-Scoring-1.0.0.zip'
+export const policy = repo + '/tree/' + edition + '/experiments/hour-policy'
+export const policies = data.tables.mcp_checks.samples.map(({ fields }) => fields)
 export const languages = [
   'en',
   'zh-CN',
@@ -38,7 +44,7 @@ export const licenseURL = (ds) =>
 export const licenseName = (ds) => (ds.license === 'mit' ? 'MIT' : 'CC BY 4.0')
 export const englishOrChinese = (code) => (languages.slice(0, 3).includes(code) ? code : 'en')
 export const toolLanguage = (code, table) =>
-  ['reverse-bazi', 'houses', 'palaces', 'pillar-index'].includes(table.tool) ? code : englishOrChinese(code)
+  ['reverse-bazi', 'houses', 'palaces', 'pillar-index', 'mcp-hours', 'repeated-time', 'ziwei-palaces'].includes(table.tool) ? code : englishOrChinese(code)
 export const timingRoute = (name, fields) => {
   const id = fields.endpoint_id
   switch (name) {
@@ -60,6 +66,21 @@ export const timingRoute = (name, fields) => {
       throw Error('Unknown timing configuration')
   }
 }
+export const family = (project, code, sample) =>
+  'https://prcrecluse.github.io/fatepal-' + project + '/' + prefix(code) + '#' + sample
+function example(site, lang, name, table) {
+  if (table.tool === 'mcp-hours')
+    return family('mcp', lang, name.startsWith('palace_') ? 'FPX-009-A' : 'FPX-025-A')
+  if (table.tool === 'devkit') return family('devkit', lang, 'FPX-001-A')
+  if (table.tool === 'ziwei-palaces') {
+    const id = { placements: 'ZW-01-01', triplets: 'resolved', minimal_triples: 'triple' }[name]
+    return family('ziwei-palaces', lang, id || 'pair')
+  }
+  const folder = site + prefix(lang) + table.tool + '/'
+  if (name === 'intervals') return folder + '#qingming'
+  if (table.tool === 'repeated-time') return folder + '#repeat=FPX-049-0100-civil_00'
+  return folder
+}
 export function resources(site, code, name) {
   const table = data.tables[name],
     ds = data.datasets[table.collection]
@@ -72,10 +93,12 @@ export function resources(site, code, name) {
   }[table.collection]
   const lessonRef = table.collection === 'index' ? 'main' : tag
   return {
-    tool: site + prefix(lang) + table.tool + '/' + (name === 'intervals' ? '#qingming' : ''),
+    tool: example(site, lang, name, table),
     toolLang: lang,
     explorer: table.collection === 'timing' ? site + prefix(lang) + 'timing-data/#' : null,
-    notebook: notebook ? repo + '/blob/' + lessonRef + '/notebooks/' + notebook + '.ipynb' : null,
+    notebook: table.tool === 'mcp-hours' && table.collection === 'pairs'
+      ? repo + '/blob/' + edition + '/huggingface/catalog/hour_checks.ipynb'
+      : notebook ? repo + '/blob/' + lessonRef + '/notebooks/' + notebook + '.ipynb' : null,
     checksum: repo + '/releases/download/' + ds.tag + '/SHA256SUMS',
   }
 }
@@ -144,6 +167,9 @@ export function schema(site, locale) {
     name: L.title,
     inLanguage: code,
     description: L.description,
+    version: edition,
+    isAccessibleForFree: true,
+    citation: release,
     publisher: { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' },
     hasPart: {
       '@type': 'DigitalDocument',
@@ -180,6 +206,7 @@ export function schema(site, locale) {
           '@type': 'DataDownload',
           name: ds.url.split('/').at(-1),
           contentUrl: ds.url,
+          identifier: { '@type': 'PropertyValue', propertyID: 'SHA-256', value: ds.sha256 },
           encodingFormat: 'application/zip',
           contentSize: ds.bytes + ' bytes',
         },

@@ -38,9 +38,11 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [**如何從命盤查回十張原始資料表？**](https://prcrecluse.github.io/fatepal/zh-tw/case-rows/#FPX-025-B) FPX-025-B 在紫微宮位表對應 `FPX-001-A`，在西洋占星宮位表對應 `FPX-025-A`。可下載十張表的列號，用 [Python 和 SQLite 分別核對](huggingface/case-rows/README.md)。
 
+[**何時可以用八字時柱排除紫微命盤的候選組合？**](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#mcp_checks) 命宮在丑、身宮在卯，以壬子時核對。時辰分界尚未確認（[FPH-646](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#FPH-646)）或兩者不同（[FPH-074](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#FPH-074)），兩組都保留。假設分界相同（[FPH-360](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#FPH-360)），兩組都不符。 [從工具請求查回原始命盤](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#trace=FPX-025-A-2-swap-shared) · [核對 858 筆工具請求](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-Clock-Scoring-1.0.0.zip) · [下載全部十組資料集](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
 [**出生時間碰上時鐘回撥，命盤會變嗎？**](https://prcrecluse.github.io/fatepal/zh-tw/repeated-time/#repeat=FPX-050-0130-solar_00) 24 次時鐘回撥共有 1,320 個重複分鐘。採鐘錶時間，兩次的時柱都一樣。改採真太陽時，有 624 個分鐘的兩次時柱不同。選定時間後，可逐章比對。 [方法與資料](experiments/repeated-time/README.md) · [離線版](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
 
-晚一秒出生，為什麼起運時間反而提早將近一小時？[比對 FPX-002-A 的第 10 秒和第 11 秒](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#birth_seconds)，再用 Hugging Face Datasets 核對原始紀錄。指南收錄七份資料集的 15 張測試表，每張都附上可執行的 Python 範例。
+晚一秒出生，為什麼起運時間反而提早將近一小時？[比對 FPX-002-A 的第 10 秒和第 11 秒](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#birth_seconds)，再用 Hugging Face Datasets 核對原始紀錄。指南收錄十組資料集的 31 張測試表，每張都附上可執行的 Python 範例。
 
 **[兩種計時方式各查到 123 分鐘，有幾分鐘重疊？](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#intervals)** 反查甲辰 丁卯 戊戌 庚申，按鐘錶時間和真太陽時各找到 123 分鐘。其中有 112 分鐘重疊，扣掉重複的部分後，共有 134 分鐘符合。 1900–2099 年 · 東經 120° · UTC+08:00 · 23 點換日 · 不計日光節約時間。
 

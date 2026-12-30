@@ -1572,3 +1572,229 @@ footer h2 {
   footer h2 { font-size: 11pt }
   footer p, .note { margin-top: 4pt; font-size: 9pt }
 }
+
+/* The example still shows the three source records without JavaScript. */
+.hour-lesson {
+  border: 1px solid #c2d8cd;
+  border-radius: 15px;
+  background: #f0f6f1;
+  margin: 22px 0;
+  padding: clamp(14px, 3vw, 24px);
+  color: var(--green);
+}
+.hour-lesson h3 { margin: 0 0 9px; line-height: 1.35 }
+.hour-lesson p { margin: 6px 0; font-size: .96rem }
+.hour-lesson fieldset { margin: 16px 0; border: 0; padding: 0; min-width: 0 }
+.hour-lesson legend { padding: 0; font-size: .9rem; font-weight: 650; margin: 0 0 8px }
+.hour-lesson fieldset > div,
+.hour-result, .hour-matches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hour-lesson label {
+  cursor: pointer;
+  position: relative;
+  flex: 1 0 108px;
+  font-size: .94rem;
+}
+.hour-lesson input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px }
+.hour-lesson label span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  line-height: 1.35;
+  padding: 9px;
+  font-weight: 600;
+  border: 1px solid #adcabe;
+  background: var(--card);
+  border-radius: 9px;
+  text-align: center;
+}
+.hour-lesson label:hover span { border-color: var(--green) }
+.hour-lesson input:checked + span { background: var(--green); color: white; border-color: var(--green) }
+.hour-lesson input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px }
+.hour-lesson [data-basis] {
+  margin: 10px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  padding: 13px 16px;
+}
+.hour-result { justify-content: space-between; font-size: .92rem }
+.hour-result code { font-size: .84rem }
+.hour-matches { gap: 5px 18px; margin: 9px 0; color: var(--accent); font-weight: 600 }
+.hour-matches a { font: 600 .94rem/2 var(--mono) }
+.hour-lesson .note { font-size: .88rem }
+.hour-lesson .ref { margin-top: 11px }
+[data-legacy] { border-top: 1px solid var(--line); padding-top: 12px }
+
+.matrix:has([data-row]) { container-type: inline-size }
+.matrix table:is([data-size='3'],[data-size='4']) :is(th,td) {
+  padding: 9px 8px;
+  font-size: .88rem;
+}
+.matrix table:is([data-size='3'],[data-size='4']) th:first-child { width: 22% }
+@container (max-width: 610px) {
+  .matrix table:is([data-size='3'],[data-size='4']) { display: block }
+  .matrix table:has([data-row]) tr { display: block }
+  .matrix table:has([data-row]) thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .matrix table:has([data-row]) tbody { display: block }
+  .matrix table:has([data-row]) tr th:first-child,
+  .matrix table:has([data-row]) caption {
+    display: block;
+    width: 100%;
+    padding: 8px 11px;
+  }
+  .matrix table:has([data-row]) tr th:first-child { background: var(--tint) }
+  .matrix table:has([data-row]) tr td[data-row] {
+    display: grid;
+    grid-template-columns: 30% minmax(0,1fr);
+    gap: 10px;
+    padding: 7px 11px;
+    border-left: none;
+    border-bottom: none;
+    font-size: .91rem;
+  }
+  .matrix td[data-row]::before { content: attr(data-row); color: var(--soft); font-size: .82rem }
+}
+@media(max-width: 470px) {
+  .hour-result { display: grid; gap: 3px }
+  .hour-lesson label { flex-basis: 100% }
+}
+@media print {
+  .hour-lesson fieldset, [data-hour-link] { display: none }
+  .hour-lesson { break-inside: avoid; padding: 6pt; margin: 6pt 0 }
+  .hour-result, .hour-matches { margin: 2pt 0 }
+  .hour-lesson [data-basis] { display: block !important; padding: 3pt 6pt; margin: 3pt 0 }
+  .hour-lesson p, .hour-matches a { font-size: 9.5pt; line-height: 1.32 }
+}
+
+.body details.trace-panel {
+  border: 1px solid #bacdc1;
+  border-radius: 13px;
+  padding-inline: clamp(12px, 2vw, 19px);
+  background: #f7f9f5;
+  margin: 20px 0;
+}
+.body .trace-panel > summary {
+  font-size: 1.04rem;
+  line-height: 1.4;
+  padding: 15px 0;
+  font-weight: 670;
+  color: var(--green);
+}
+.trace-panel > summary span {
+  display: inline-block;
+  color: var(--accent);
+  font: 600 .86rem var(--mono);
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.trace-panel .ref { padding: 0 0 15px }
+.trace-panel p { margin: 0; font-size: .94rem }
+.trace-picks { margin: 12px 0; display: flex; gap: 7px; flex-wrap: wrap }
+.trace-picks a, .trace-panel button {
+  border: 1px solid #b8cfc3;
+  border-radius: 9px;
+  padding: 10px 12px;
+  min-height: 41px;
+  font: 600 .86rem/1.4 var(--mono);
+  color: var(--green);
+  text-decoration: none;
+}
+.trace-picks a[aria-current], .trace-picks a:hover { background: var(--tint); border-color: #317664 }
+.trace-panel button { background: var(--green); color: white; font: inherit; font-weight: 600 }
+.trace-panel button:hover { background: #235e50 }
+.trace-set, .trace-result dl, .trace-verdict {
+  display: grid;
+  gap: 12px 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.trace-set label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: .9rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--soft);
+  gap: 6px;
+}
+.trace-set select {
+  min-width: 0;
+  border: 1px solid #b6cec1;
+  background-color: var(--card);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 1rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px;
+  color: var(--green);
+  cursor: pointer;
+}
+.trace-result {
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 17px 0;
+}
+.trace-result .hour-result { font-weight: 700; font-size: 1.05rem }
+.trace-result .hour-result code { font-size: .95rem; color: var(--green) }
+.trace-result dl { margin: 14px 0 }
+.trace-result dt, .trace-verdict span { font-size: .88rem; color: var(--soft) }
+.trace-result dd { margin: 0; color: var(--ink); font: 500 .95rem/1.6 var(--mono) }
+.trace-result [data-fact=clues], .trace-result [data-fact=pillar] { font: 700 1.18rem/1.55 var(--serif) }
+.trace-result .trace-rule {
+  color: var(--green);
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+}
+.trace-verdict {
+  margin: 14px 0;
+  padding: 9px 13px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+.trace-verdict > div { display:flex; flex-direction:column; justify-content:space-between; gap: 6px }
+.trace-verdict [data-fact] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 13px;
+  color: var(--accent);
+  font-size: .91rem;
+  font-weight: 600;
+}
+.trace-verdict [data-fact=count] { display: inline; color: var(--ink) }
+.trace-verdict a { font: 600 .9rem/1.9 var(--mono) }
+.trace-ref code, .trace-panel [data-fact=instant] { font-size: .86rem }
+.trace-panel [data-fact=repeat] { margin-top: 8px }
+.trace-panel .pitfall { margin-top: 8px }
+.trace-source { padding: 7px 0 13px }
+.trace-source summary { padding: 5px 0 }
+.trace-source dl { display:grid; grid-template-columns:minmax(0,1fr) auto; gap: 0; font: .88rem/1.6 var(--mono) }
+.trace-source :is(dt,dd) { padding: 7px; border-bottom: 1px solid var(--line); margin: 0 }
+@media(max-width: 640px), (min-width: 821px) and (max-width: 1010px) {
+  .trace-set, .trace-result dl, .trace-verdict { grid-template-columns: minmax(0,1fr) }
+  .trace-result { padding: 12px }
+  .trace-result dl { row-gap: 7px }
+  .trace-picks a { padding-inline: 7px; font-size: .8rem }
+  .trace-verdict > div { gap: 1px }
+}
+@media print {
+  .trace-panel:not([open]), .trace-panel button, .trace-picks, .trace-set { display: none }
+  .trace-result { padding: 7pt; margin: 0; break-inside: avoid }
+  .trace-panel[open] { break-before: page }
+}

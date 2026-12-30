@@ -88,5 +88,101 @@
     "One continuous interval with unchanged Four Pillars under all four settings.",
     "For 甲辰 丁卯 戊戌 庚申, civil time and apparent solar time each give 123 minutes. They share 112, so there are 134 distinct civil minutes across the two searches.",
     "Include start and exclude stop. At 17:00 on 20 March 2084 the civil hour pillar changes, but the solar match lasts through 17:07."
+  ],
+  "hours": [
+    "Can another hour fit the same Life and Body positions?",
+    "One known placement tested against one of 12 hour branches.",
+    "For Life at 丑 and Body at 卯, the branch 丑 retains ZW-01-01. The branch 未 instead selects ZW-07-07. Adding Wen Chang at 酉 rules out that alternative.",
+    "The stem in each probe is illustrative. The test checks the branch. It cannot verify the day stem."
+  ],
+  "side_checks": [
+    "What happens if I swap the hour pillars between the two charts?",
+    "One side of a chart pair with two proposed hour pillars.",
+    "Solar correction moves FPX-025 from 01:04 to 00:31:26. The hour changes from 癸丑 to 壬子. If we assume the same boundaries, neither chart accepts the other hour.",
+    "A blank crossed value means that the proposed branch fits no placement under that assumption. Both source charts still exist."
+  ],
+  "mcp_checks": [
+    "When may an hour pillar rule out a Zi Wei placement?",
+    "One distinct set of arguments for the comparison tool, with its expected placements.",
+    "Take Life at 丑, Body at 卯 and the pillar 壬子. Unknown hour boundaries (FPH-646) or different ones (FPH-074) leave two placements. If both charts share boundaries (FPH-360), neither placement fits.",
+    "Keep all entries from the same group together. The 4,032 original calls include repeated arguments."
+  ],
+  "clock_settings": [
+    "Do BaZi and Zi Wei always use the same second?",
+    "A fixed input calculated under one of four clock profiles.",
+    "For FPX-001-A, solar_23 gives 23:42:36 in BaZi and 23:42:37 in Zi Wei. Both remain in the 子 hour. Changing the day boundary changes the day pillar.",
+    "Compare the full clocks before grouping by hour. The same hour branch can mask a difference in seconds."
+  ],
+  "clock_references": [
+    "How do I find the settings for one side of a pair?",
+    "A case ID mapped to an input and clock profile.",
+    "FPX-001-A and FPX-001-B share the same input ID. A uses civil_00 and B uses civil_23. Join the settings table on both input_id and profile.",
+    "An empty zone field does not imply UTC. Read the numeric offset from the settings."
+  ],
+  "repeat_comparisons": [
+    "Does a repeated hour change all three charts?",
+    "Two occurrences of one local minute under one profile.",
+    "For FPX-049 at 01:00 on the civil clock, the Four Pillars, Life and Body agree. The rising sign changes. In both English and Chinese, 13 chapters change.",
+    "The columns mark differences. A false value means the two values agree. Chapter counts refer to the selected language."
+  ],
+  "repeat_windows": [
+    "Which local minutes occur twice when clocks go back?",
+    "A repeated interval for one date and time zone.",
+    "New York repeats 01:00 through 01:59 on 7 November 2021. Auckland repeats 02:00 through 02:59 on 7 April 2024. Each window contains 60 minute labels.",
+    "Both endpoints are included. These windows use historical offsets for the stated date."
+  ],
+  "repeat_readings": [
+    "Which 01:00 did the chart use?",
+    "One occurrence, clock profile and recorded chart result.",
+    "In FPX-049, the first 01:00 is 05:00 UTC and has Leo rising. The second is 06:00 UTC and has Virgo rising. Both show 乙丑 for the hour.",
+    "Identify the occurrence with side A or B and keep the UTC offset. The local time alone identifies two rows."
+  ],
+  "repeat_reference": [
+    "Why does the rising sign change if the clock reads the same time?",
+    "An independent reference calculation for one occurrence.",
+    "The two 01:00 readings in FPX-049 correspond to ascendant longitudes of about 146.54° and 158.35°. They fall on opposite sides of the 150° sign boundary.",
+    "Compare the two UTC instants before interpreting the rounded angles. The reference and chart results use separate calculations."
+  ],
+  "placements": [
+    "Where is Wen Chang for a given month and hour?",
+    "One placement month and hour branch in the 144-row model.",
+    "Month 1 at 丑 puts Wen Chang at 酉. Month 7 at 未 puts it at 卯. Both have the Wealth palace at 酉.",
+    "Use the placement month after applying the chart’s lunar convention. A civil month number alone is insufficient."
+  ],
+  "life_body": [
+    "Can Life and Body identify the hour?",
+    "One ordered pair of Life and Body branch positions.",
+    "Life at 丑 and Body at 卯 leave two possibilities. Change Body to 辰 and no placement fits this model.",
+    "A count of zero signals conflicting clues. Empty candidate fields have a different meaning from missing source data."
+  ],
+  "triplets": [
+    "Which placement survives a Wen Chang clue?",
+    "One Life, Body and Wen Chang combination.",
+    "With Life at 丑 and Body at 卯, Wen Chang at 酉 selects ZW-01-01. At 卯 it selects ZW-07-07. At 未 neither survives.",
+    "Wen Chang is a star. Its branch position differs from the name of the palace containing it."
+  ],
+  "observation_pairs": [
+    "Which two chart fields can distinguish all 144 placements?",
+    "A pair of observable fields and the number of placements left per reading.",
+    "Life and Siblings give 12 patterns with 12 candidates each. Life and Zuo Fu produce 144 patterns with one candidate each.",
+    "The number of distinct patterns measures separation within this model. It says nothing about how common a pattern is."
+  ],
+  "minimal_triples": [
+    "When are all three clues necessary?",
+    "A minimal set of three fields that distinguishes all placements.",
+    "For body, bodyIn and youbiIn, the three possible pairs leave 2, 3 or 4 candidates. All three together leave one.",
+    "body is a branch. bodyIn and youbiIn are palace names. Check how the source labels each clue."
+  ],
+  "palace_reference": [
+    "Can the placement month change while the hour stays the same?",
+    "A dated example joined to its placement row.",
+    "Both sides of FPX-009 use the 子 hour. The placement date moves from 10 to 11 September 2007, and the placement month advances from 7 to 8.",
+    "Check the day boundary before converting to a lunar month. The time printed on the clock stays the same in this pair."
+  ],
+  "palace_charts": [
+    "Which changes move Wen Chang?",
+    "One source pair with both placement IDs and the fields that changed.",
+    "FPX-009 changes the month and moves Life and Body, while Wen Chang stays put. FPX-025 changes the hour and moves all three.",
+    "a_ref and b_ref are one-based positions in the dated reference table. Subtract one for a Python index."
   ]
 }
