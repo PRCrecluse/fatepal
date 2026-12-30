@@ -1,0 +1,192 @@
+{
+  "name": "Ora di nascita e ritorno all’ora solare",
+  "title": "E se l’orologio avesse segnato due volte la mia ora di nascita?",
+  "lead": "Quando si spostano indietro le lancette, la stessa ora locale può indicare due istanti. Confronta i Quattro Pilastri, il Palazzo della Vita nello Zi Wei e l’ascendente. Poi verifica cosa cambia nel testo e nei riferimenti dei 39 capitoli.",
+  "link": "Se l’ora di nascita si ripete, cambia il tema natale?",
+  "preset": [
+    "New York · Due volte l’01:30",
+    "Berlino · Un minuto dopo",
+    "Lord Howe · Mezz’ora",
+    "New York · Inizio dell’inverno"
+  ],
+  "cities": [
+    "New York",
+    "Los Angeles",
+    "Londra",
+    "Berlino",
+    "Isola di Lord Howe",
+    "Auckland"
+  ],
+  "signs": [
+    "Leone",
+    "Vergine",
+    "Acquario",
+    "Pesci"
+  ],
+  "inputs": [
+    "Luogo",
+    "Anno",
+    "Ora locale",
+    "Ora usata per il calcolo",
+    "Ora civile",
+    "Tempo solare vero",
+    "Minuto precedente",
+    "Minuto successivo"
+  ],
+  "action": [
+    "Copia link",
+    "Copiato",
+    "Scarica JSON",
+    "Leggi le due versioni",
+    "Confronta i resoconti",
+    "Vedi la coppia originale",
+    "Apri l’esempio",
+    "Scegli la lingua"
+  ],
+  "labels": [
+    "Prima volta",
+    "Seconda volta",
+    "minuti di distanza",
+    "Scarto da UTC",
+    "Ora locale",
+    "Uguale",
+    "Diverso"
+  ],
+  "fields": [
+    "Istante UTC",
+    "Ora per il BaZi",
+    "Ora per lo Zi Wei",
+    "Quattro Pilastri",
+    "Ramo del Palazzo della Vita",
+    "Ramo del Palazzo del Corpo",
+    "Longitudine dell’ascendente",
+    "Segno ascendente",
+    "Longitudine del Medio Cielo",
+    "Data per lo Zi Wei"
+  ],
+  "matrix": [
+    "Nell’intervallo ripetuto",
+    "Pilastro dell’ora diverso",
+    "Segno ascendente diverso",
+    "Scegli un capitolo",
+    "Testo cambiato",
+    "Riferimenti cambiati",
+    "Cambiano solo i riferimenti"
+  ],
+  "languages": [
+    "Note in inglese",
+    "Originale in cinese"
+  ],
+  "status": [
+    "Nessuna modifica",
+    "Testo e riferimenti",
+    "Solo riferimenti",
+    "Solo testo"
+  ],
+  "systems": [
+    "BaZi",
+    "Zi Wei Dou Shu",
+    "Astrologia occidentale"
+  ],
+  "chapterA": [
+    "Decisioni",
+    "Lavoro",
+    "Denaro",
+    "Relazioni",
+    "Famiglia",
+    "Divisione dei compiti",
+    "Apprendimento",
+    "Espressione",
+    "Abitazione",
+    "Cambiamenti",
+    "Riposo",
+    "Trasmettere conoscenze",
+    "Direzione"
+  ],
+  "chapterB": [
+    "Vita",
+    "Fratelli e sorelle",
+    "Coppia",
+    "Figli",
+    "Patrimonio",
+    "Salute",
+    "Viaggi",
+    "Amicizie",
+    "Carriera",
+    "Casa",
+    "Vita interiore",
+    "Genitori",
+    "Vita e Corpo"
+  ],
+  "chapterC": [
+    "Sole",
+    "Luna",
+    "Mercurio",
+    "Venere",
+    "Marte",
+    "Giove",
+    "Saturno",
+    "Urano",
+    "Nettuno",
+    "Plutone",
+    "Ascendente",
+    "Medio Cielo",
+    "Aspetto con lo scarto minore"
+  ],
+  "explain": "Un riferimento cambia se varia il percorso di un campo, l’ordine dei campi o un valore citato. Il confronto del testo comprende titoli e numeri. Apri un capitolo per leggere le due versioni affiancate.",
+  "rule": "La scelta dell’ora vale per il BaZi e lo Zi Wei. L’astrologia occidentale usa il rispettivo istante UTC. Con entrambe le impostazioni il giorno inizia a mezzanotte.",
+  "caution": "Controlla il pilastro del mese. La tabella del calendario locale del programma indica 戊戌. In entrambi gli istanti UTC la longitudine del Sole aveva già superato i 225°. Se si fa iniziare il mese al momento preciso del passaggio, il pilastro è 己亥. Specifica la convenzione usata.",
+  "all": "24 cambi d’ora, minuto per minuto",
+  "totals": [
+    "Minuti ripetuti",
+    "Pilastro dell’ora diverso con l’ora civile",
+    "Pilastro dell’ora diverso con il tempo solare vero",
+    "Segno ascendente diverso",
+    "Longitudine dell’ascendente diversa"
+  ],
+  "table": [
+    "Luogo e data",
+    "Intervallo ripetuto",
+    "Minuti",
+    "Pilastro diverso con il tempo solare vero",
+    "Segno ascendente diverso",
+    "Esempio"
+  ],
+  "q1": "Come si distingue l’ora indicata nel documento di nascita?",
+  "a1": "A New York il 6 novembre 2022, l’01:30 con UTC−04:00 corrisponde alle 05:30 UTC. Con UTC−05:00 corrisponde alle 06:30 UTC. Cerca nel documento originale lo scarto da UTC o un’indicazione sull’ora legale. In mancanza di riscontri, conserva le due possibilità. La lettura del tema non permette di stabilire l’ora reale.",
+  "q2": "Basta un minuto per cambiare il confronto?",
+  "a2": "A Berlino, il 31 ottobre 2021, entrambe le occorrenze delle 02:49 ricadono nella stessa fascia di due ore secondo il tempo solare vero. Alle 02:50, il BaZi usa le 02:00:02 e le 03:00:02, con i pilastri 辛丑 e 壬寅. Nell’esempio del 2022 la prima differenza compare alle 02:51.",
+  "q3": "Le lancette tornano sempre indietro di un’ora intera?",
+  "a3": "Sull’isola di Lord Howe, il 4 aprile 2021, l’orologio ha segnato due volte l’01:45. In UTC erano le 14:45 e le 15:15 del giorno prima. Con l’ora civile i Quattro Pilastri coincidono. L’ascendente si sposta da 311,1389° a 317,4312° e resta in Acquario.",
+  "q4": "Perché il numero di capitoli cambiati dipende dal tipo di confronto?",
+  "a4": "Nell’esempio di New York del 2022 all’01:30, con il tempo solare vero, il testo cinese cambia in 26 capitoli e i riferimenti in 29. Per le note in inglese i valori sono 36 e 39. Le due versioni citano campi diversi. Anche una sola cifra diversa conta come modifica del testo, pur lasciando invariato il consiglio.",
+  "scope": "Sono esempi fittizi in sei fusi orari dal 2021 al 2024, calcolati al secondo zero di ogni minuto. Non permettono di ricavare un’ora di nascita reale né di verificare una previsione. La coppia originale conserva il minuto scelto inizialmente. Gli altri minuti dell’intervallo sono stati ricalcolati.",
+  "method": "Con zoneinfo di Python abbiamo convertito 34.560 minuti locali in UTC e poi di nuovo in ora locale. I 1.320 minuti ripetuti danno 2.640 possibilità e 2.040 istanti UTC distinti. Il controllo indipendente con Skyfield ha rilevato un pilastro del mese diverso in 480 delle 5.280 righe, tutte relative a New York e Los Angeles nel 2021.",
+  "download": [
+    "Metodo e dati",
+    "Codice sorgente",
+    "Pacchetto offline",
+    "Confronti per minuto",
+    "Singoli temi",
+    "Calcolo di verifica",
+    "Markdown"
+  ],
+  "version": [
+    "Lingua",
+    "Periodo",
+    "Esempio originale"
+  ],
+  "readme": "In 24 cambi d’ora si sono ripetuti 1.320 minuti. Con l’ora civile il pilastro dell’ora coincide in ogni coppia. Con il tempo solare vero cambia in 624 minuti. Scegli un minuto per leggere i capitoli corrispondenti.",
+  "practical": [
+    "Il link non indica un minuto dello studio. Viene mostrato l’esempio di New York del 2022.",
+    "Verifica i dati originali",
+    "Dati di prova",
+    "Femminile",
+    "Maschile",
+    "Nella stessa coppia varia solo lo scarto da UTC. Tra coppie possono cambiare anche la data, il luogo e il sesso indicato.",
+    "Dati del tema"
+  ],
+  "q5": "Può cambiare il segno ascendente se il pilastro dell’ora resta uguale?",
+  "a5": "In 10 dei 1.320 minuti ripetuti, il pilastro dell’ora calcolato con il tempo solare vero coincide ma cambia il segno ascendente. Ad Auckland, il 7 aprile 2024 alle 02:53, il pilastro è 己丑 in entrambi i casi. Gli ascendenti si trovano a 317,8868° in Acquario e a 330,0458° in Pesci. Un minuto prima sono entrambi in Acquario.",
+  "hour": "Pilastro dell’ora"
+}

@@ -78,6 +78,12 @@ export async function buildReader(out, root) {
       dir = out + endings[i]
     mkdirSync(dir, { recursive: true })
     const save = (file, data) => writeFileSync(dir + file, data)
+    const repeatURL = root + ['', 'zh-cn/', 'zh-tw/'][i] + 'repeated-time/'
+    const repeatText = [
+      'Compare both occurrences of a birth minute across 24 clock rollbacks',
+      '出生时间遇到夏令时回拨，按分钟对照 24 次回拨记录',
+      '出生時間遇到日光節約時間結束，逐分鐘比對 24 次時鐘回撥紀錄',
+    ][i]
     const langNav = urls
       .map((u, j) =>
         i === j
@@ -144,6 +150,7 @@ export async function buildReader(out, root) {
  <aside class="preview"><small>${t.sample}　·　UTC+08</small>
  <div class="line"><div><b>03:02:00</b><span>丁巳　壬寅</span></div><div class="arrow" aria-hidden="true">→</div><div><b>02:55:27</b><span>丁巳　辛丑</span></div></div>
  <p>${t.answer}</p></aside></div>
+ <p class="muted"><a id="repeat-guide" href="${repeatURL}">${repeatText} ↗</a></p>
  <noscript><p class="hint">${t.fallback}</p></noscript>
  <div id="app"></div>${worked}
  <details id="licenses"><summary>${t.credits} · MIT / CC BY 4.0</summary><pre>${esc(notes)}</pre></details>
@@ -162,6 +169,7 @@ export async function buildReader(out, root) {
         t.or,
         t.privacy,
         t.zoneHelp,
+        '[' + repeatText + '](' + repeatURL + ')',
         '```sh\n' + method + '\n```',
         '[' + t.title + '](' + url + ') · [JSON](' + inputs + ') · [' + t.guide + '](' + docs + ')',
         t.limits,

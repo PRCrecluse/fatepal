@@ -1,0 +1,59 @@
+{
+  "totals": {
+    "civil_angle": 1320,
+    "civil_any_difference": 240,
+    "civil_body": 0,
+    "civil_life": 0,
+    "civil_meridian": 1320,
+    "civil_pillars": 0,
+    "civil_placement": 0,
+    "civil_reference_month": 240,
+    "civil_rising": 389,
+    "solar_angle": 1320,
+    "solar_any_difference": 240,
+    "solar_body": 624,
+    "solar_life": 624,
+    "solar_meridian": 1320,
+    "solar_pillars": 624,
+    "solar_placement": 0,
+    "solar_reference_month": 240,
+    "solar_rising": 389
+  },
+  "max_absolute": {
+    "asc_arcseconds": 2.20176,
+    "bazi_seconds": 2.887,
+    "mc_arcseconds": 2.77452,
+    "ziwei_seconds": 3.123
+  },
+  "clocks": 5280,
+  "candidates": 2640,
+  "chapter_languages": 205920,
+  "source": {
+    "packages": {
+      "skyfield": "1.55",
+      "skyfield-data": "7.0.0",
+      "jplephem": "2.24",
+      "sgp4": "2.27",
+      "numpy": "2.5.5",
+      "tzdata": "2026.6"
+    },
+    "pairs_sha256": "a53318b5febfc01f37f97406bf299eb55457762cf7c7b1a2d6975d7fececacb5",
+    "ephemeris_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+    "winter_2021_utc": "2021-11-07T04:58:46Z",
+    "local_minutes_scanned": 34560,
+    "repeated_minutes": 1320,
+    "distinct_utc": 2040,
+    "candidates": 2640
+  },
+  "table_hashes": {
+    "comparisons.csv": "5c1a5e0ad83bcf5871fccf4b27508372116346caf47e7d12b069e5f0981fb142",
+    "comparisons.jsonl": "aef075be6c03099b61ea7d5d25d8e0f9af71cefcb6dabe68c99499f3778aaf05",
+    "readings.csv": "56f4eb64a409443856615a2d6c9cf6c3516699c799bfe1e9249a8631f3730a28",
+    "readings.jsonl": "08a1c9db237485f11e7ab0979956146d7e8ac0bc6048a2d32021a663e68b40b6",
+    "reference.csv": "151911a31c7ffdb43a9eb06d761dad56c3f394b102335e598c80944bb7261684",
+    "source.json": "83e17aaad93198cb39718faabf4be7586eba5efaada0633d26062ef43760b2eb",
+    "summary.json": "636a53818b488f6d6f7deb25f57c1588818be2f65d18e56acd204e69c7562e12",
+    "windows.csv": "4426f1e4e07af23190802cdb53bae53ebe731e84040fa77308e167d760ad527a",
+    "windows.jsonl": "6ea387a23a1181e34773f9ea5b187b97be8e569d2ed4f00e71b8b8466176b2ca"
+  }
+}

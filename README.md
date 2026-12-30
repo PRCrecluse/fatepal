@@ -42,6 +42,8 @@ On 1 December 2002, one chart is still before onset and the other is in 癸未. 
 
 [**How do I trace a chart to its source rows?**](https://prcrecluse.github.io/fatepal/case-rows/#FPX-025-B) FPX-025-B uses `FPX-001-A` for Zi Wei and `FPX-025-A` for Western houses. Follow the aliases across ten Parquet tables or [verify the join with Python and SQLite](huggingface/case-rows/README.md).
 
+[**Does a repeated birth time change my chart?**](https://prcrecluse.github.io/fatepal/repeated-time/#repeat=FPX-050-0130-solar_00) Across 24 clock rollbacks, the two instants had different hour pillars in 0 of 1,320 local minutes on civil time and 624 on apparent solar time. Select a minute and open the corresponding chapters. [Method and data](experiments/repeated-time/README.md) · [Offline kit](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 Can a one-second difference move the calculated onset by nearly an hour? Compare [seconds 10 and 11 of FPX-002-A](https://prcrecluse.github.io/fatepal/datasets/#birth_seconds). The guide links to the exact records and includes a Python check using Hugging Face Datasets. Its 15 tables come from seven datasets with different units.
 
 **[Both clocks find 123 minutes. How many match on both?](https://prcrecluse.github.io/fatepal/datasets/#intervals)** For 甲辰 丁卯 戊戌 庚申, civil time and apparent solar time each give 123 minutes. They share 112, so there are 134 distinct civil minutes across the two searches. 1900–2099 · 120° E · UTC+08:00 · Day starts at 23:00 · No daylight saving time.

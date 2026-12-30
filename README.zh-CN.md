@@ -38,6 +38,8 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 [**怎样从一张命盘查回十张原表？**](https://prcrecluse.github.io/fatepal/zh-cn/case-rows/#FPX-025-B) FPX-025-B 在紫微宫位表对应 `FPX-001-A`，在西洋宫位表对应 `FPX-025-A`。可下载十张表的行号，用 [Python 和 SQLite 独立复核](huggingface/case-rows/README.md)。
 
+[**出生时间遇到时钟回拨，命盘会变吗？**](https://prcrecluse.github.io/fatepal/zh-cn/repeated-time/#repeat=FPX-050-0130-solar_00) 24 次回拨共有 1,320 个重复分钟。按钟表时间，两次排出的时柱都相同。改用真太阳时，有 624 个分钟的两次时柱不同。可选择具体时刻，逐章对读。 [方法与数据](experiments/repeated-time/README.md) · [离线包](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 出生时间晚一秒，为什么起运时间反而提前将近一小时？[对照 FPX-002-A 的第 10 秒和第 11 秒](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#birth_seconds)，再用 Hugging Face Datasets 核对原表。指南收录七份数据集的 15 张测试表，每张都附了可运行的 Python 示例。
 
 **[两种计时各查到 123 分钟，有多少分钟重合？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#intervals)** 反查甲辰 丁卯 戊戌 庚申，按钟表时间和真太阳时各找到 123 分钟。其中有 112 分钟重合，合并去重后共有 134 分钟。 1900–2099 年 · 东经 120° · UTC+08:00 · 23 点换日 · 不计夏令时。

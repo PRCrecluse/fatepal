@@ -1,0 +1,192 @@
+{
+  "name": "Geburtszeit bei der Zeitumstellung",
+  "title": "Was gilt, wenn meine Geburtszeit zweimal vorkam?",
+  "lead": "Bei der Umstellung auf die Winterzeit kann eine Uhrzeit zwei Zeitpunkte bezeichnen. Vergleichen Sie die vier Säulen im BaZi, den Lebenspalast im Zi Wei und den Aszendenten. Prüfen Sie dann, welche der 39 Kapitel sich im Wortlaut oder in ihren Belegen unterscheiden.",
+  "link": "Ändert eine doppelte Geburtszeit mein Horoskop?",
+  "preset": [
+    "New York · Zweimal 01:30 Uhr",
+    "Berlin · Eine Minute später",
+    "Lord Howe · Eine halbe Stunde",
+    "New York · Winterbeginn"
+  ],
+  "cities": [
+    "New York",
+    "Los Angeles",
+    "London",
+    "Berlin",
+    "Lord-Howe-Insel",
+    "Auckland"
+  ],
+  "signs": [
+    "Löwe",
+    "Jungfrau",
+    "Wassermann",
+    "Fische"
+  ],
+  "inputs": [
+    "Ort",
+    "Jahr",
+    "Ortszeit",
+    "Zeitbasis",
+    "Gesetzliche Zeit",
+    "Wahre Sonnenzeit",
+    "Eine Minute zurück",
+    "Eine Minute weiter"
+  ],
+  "action": [
+    "Link kopieren",
+    "Kopiert",
+    "JSON laden",
+    "Beide Fassungen lesen",
+    "Berichte vergleichen",
+    "Ursprungspaar ansehen",
+    "Beispiel öffnen",
+    "Sprache wählen"
+  ],
+  "labels": [
+    "Früher",
+    "Später",
+    "Minuten Abstand",
+    "UTC-Abstand",
+    "Ortszeit",
+    "Gleich",
+    "Verschieden"
+  ],
+  "fields": [
+    "Zeitpunkt in UTC",
+    "Zeit für BaZi",
+    "Zeit für Zi Wei",
+    "Vier Säulen",
+    "Erdzweig des Lebenspalasts",
+    "Erdzweig des Körperpalasts",
+    "Länge des Aszendenten",
+    "Zeichen am Aszendenten",
+    "Länge des Medium coeli",
+    "Datum für Zi Wei"
+  ],
+  "matrix": [
+    "Im wiederholten Zeitraum",
+    "Andere Stundensäule",
+    "Anderes Zeichen am Aszendenten",
+    "Kapitel auswählen",
+    "Geänderter Wortlaut",
+    "Geänderte Belege",
+    "Nur Belege geändert"
+  ],
+  "languages": [
+    "Englische Erläuterung",
+    "Chinesischer Originaltext"
+  ],
+  "status": [
+    "Unverändert",
+    "Wortlaut und Belege",
+    "Nur Belege",
+    "Nur Wortlaut"
+  ],
+  "systems": [
+    "BaZi",
+    "Zi Wei Dou Shu",
+    "Westliche Astrologie"
+  ],
+  "chapterA": [
+    "Entscheidungen",
+    "Beruf",
+    "Geld",
+    "Beziehungen",
+    "Familie",
+    "Aufgabenteilung",
+    "Lernen",
+    "Ausdruck",
+    "Wohnumfeld",
+    "Wandel",
+    "Erholung",
+    "Wissen weitergeben",
+    "Orientierung"
+  ],
+  "chapterB": [
+    "Leben",
+    "Geschwister",
+    "Partnerschaft",
+    "Kinder",
+    "Vermögen",
+    "Gesundheit",
+    "Reisen",
+    "Freunde",
+    "Laufbahn",
+    "Zuhause",
+    "Innenleben",
+    "Eltern",
+    "Leben und Körper"
+  ],
+  "chapterC": [
+    "Sonne",
+    "Mond",
+    "Merkur",
+    "Venus",
+    "Mars",
+    "Jupiter",
+    "Saturn",
+    "Uranus",
+    "Neptun",
+    "Pluto",
+    "Aszendent",
+    "Medium coeli",
+    "Aspekt mit dem kleinsten Orbis"
+  ],
+  "explain": "Die Belege gelten als geändert, sobald sich der Pfad zu einem Feld, die Reihenfolge der Felder oder ein Wert ändert. Beim Wortlaut zählen auch Titel und Zahlen. Öffnen Sie ein Kapitel und lesen Sie beide Fassungen nebeneinander.",
+  "rule": "Die Zeitbasis gilt für BaZi und Zi Wei. Die westliche Berechnung verwendet den jeweiligen UTC-Zeitpunkt. Bei beiden Einstellungen beginnt der Tag um Mitternacht.",
+  "caution": "Prüfen Sie die Monatssäule gesondert. Die lokale Kalendertabelle der Software liefert 戊戌. Zu beiden UTC-Zeitpunkten hatte die Sonne bereits 225° ekliptikaler Länge überschritten. Nimmt man den exakten Übergang, ergibt sich 己亥. Geben Sie die verwendete Regel für den Monatswechsel an.",
+  "all": "24 Zeitumstellungen im Minutenvergleich",
+  "totals": [
+    "Doppelte Minuten",
+    "Andere Stundensäule nach gesetzlicher Zeit",
+    "Andere Stundensäule nach wahrer Sonnenzeit",
+    "Anderes Zeichen am Aszendenten",
+    "Andere Länge des Aszendenten"
+  ],
+  "table": [
+    "Ort und Datum",
+    "Doppelte Ortszeit",
+    "Minuten",
+    "Andere Stundensäule bei Sonnenzeit",
+    "Zeichenwechsel am Aszendenten",
+    "Beispiel"
+  ],
+  "q1": "Welche der beiden Uhrzeiten steht in der Geburtsurkunde?",
+  "a1": "Am 6. November 2022 entsprach 01:30 Uhr in New York bei UTC−04:00 dem Zeitpunkt 05:30 UTC und bei UTC−05:00 dem Zeitpunkt 06:30 UTC. Suchen Sie im Originalbeleg nach dem UTC-Abstand oder einem Hinweis auf die Sommerzeit. Fehlen beide Angaben, behalten Sie beide Möglichkeiten bei. Aus einer Deutung lässt sich die Geburtszeit nicht bestimmen.",
+  "q2": "Kann eine Minute das Ergebnis verändern?",
+  "a2": "Am 31. Oktober 2021 fielen in Berlin beide Vorkommen von 02:49 Uhr nach wahrer Sonnenzeit in dieselbe Doppelstunde. Um 02:50 Uhr lauten die BaZi-Zeiten 02:00:02 und 03:00:02. Die Stundensäulen sind 辛丑 und 壬寅. Im Beispiel von 2022 tritt der erste Unterschied um 02:51 Uhr auf.",
+  "q3": "Wird die Uhr immer um eine volle Stunde zurückgestellt?",
+  "a3": "Auf der Lord-Howe-Insel entsprach 01:45 Uhr am 4. April 2021 den beiden UTC-Zeiten 14:45 und 15:15 am Vortag. Die vier Säulen nach gesetzlicher Zeit stimmen überein. Der Aszendent wandert von 311,1389° auf 317,4312° und bleibt im Wassermann.",
+  "q4": "Warum ändern sich Text und Belege unterschiedlich oft?",
+  "a4": "Im New Yorker Beispiel von 2022 um 01:30 Uhr ändern sich bei wahrer Sonnenzeit im chinesischen Text 26 Kapitel im Wortlaut und 29 bei den Belegen. Für die englische Fassung sind es 36 und 39. Die Texte greifen auf unterschiedliche Felder zurück. Eine geänderte Zahl zählt bereits als Textänderung, auch wenn der Rat gleich bleibt.",
+  "scope": "Die Beispiele verwenden erfundene Daten aus sechs Zeitzonen von 2021 bis 2024, jeweils zur Sekunde null. Sie können weder eine echte Geburtszeit bestimmen noch eine Vorhersage bestätigen. Das Ursprungspaar zeigt die zuerst gewählte Minute. Die übrigen Minuten im Intervall wurden neu berechnet.",
+  "method": "Mit Python zoneinfo haben wir 34.560 Ortsminuten in UTC und zurück umgerechnet. Dabei ergaben sich 1.320 doppelte Minuten mit 2.640 Kandidaten und 2.040 verschiedenen UTC-Zeitpunkten. Bei der unabhängigen Prüfung mit Skyfield wich die Monatssäule in 480 von 5.280 Zeilen ab. Alle betrafen New York und Los Angeles im Jahr 2021.",
+  "download": [
+    "Methode und Daten",
+    "Quellcode",
+    "Offlinepaket",
+    "Minutenvergleiche",
+    "Einzelne Horoskope",
+    "Kontrollrechnung",
+    "Markdown"
+  ],
+  "version": [
+    "Sprache",
+    "Jahre",
+    "Ursprungsbeispiel"
+  ],
+  "readme": "Bei 24 Zeitumstellungen kamen 1.320 Ortsminuten zweimal vor. Nach gesetzlicher Zeit stimmten die Stundensäulen immer überein. Nach wahrer Sonnenzeit unterschieden sie sich bei 624 Minuten. Wählen Sie eine Minute und vergleichen Sie die zugehörigen Kapitel.",
+  "practical": [
+    "Dieser Link bezeichnet keine untersuchte Minute. Angezeigt wird das Beispiel New York 2022.",
+    "Eingaben nachprüfen",
+    "Testeingaben",
+    "Weiblich",
+    "Männlich",
+    "Innerhalb eines Paars ändert sich nur der UTC-Abstand. Zwischen Paaren können auch Datum, Ort und die Angabe zum Geschlecht variieren.",
+    "Horoskopdaten"
+  ],
+  "q5": "Kann das Zeichen am Aszendenten wechseln, obwohl die Stundensäule gleich bleibt?",
+  "a5": "In 10 der 1.320 doppelten Minuten ist die Stundensäule nach wahrer Sonnenzeit gleich, das Zeichen am Aszendenten aber verschieden. In Auckland am 7. April 2024 um 02:53 Uhr ergibt sich zweimal 己丑. Die Aszendenten liegen bei 317,8868° im Wassermann und 330,0458° in den Fischen. Eine Minute früher liegen beide im Wassermann.",
+  "hour": "Stundensäule"
+}

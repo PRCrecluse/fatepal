@@ -1,3 +1,4 @@
+import { pairFromRepeat } from '../repeated-time/link.mjs'
 import { readingScript } from '../reading-script.mjs'
 import { readingComparison } from '../../src/reading-comparison.mjs'
 import { resolveZone } from '../../src/index.mjs'
@@ -148,7 +149,7 @@ function save() {
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 15000)
 }
-function compare(focus = false) {
+function compare(focus = false, chapter = null) {
   clearResult('')
   let a, b
   try {
@@ -178,7 +179,7 @@ function compare(focus = false) {
       source === 'sample'
         ? value.chapters.findIndex((c) => c.system === 'bazi' && c.id === 'love')
         : value.chapters.findIndex((c) => c[lang].kind !== 'unchanged')
-    filter(first)
+    filter(Number.isInteger(chapter) ? chapter : first)
     byId('filter').onchange = () => filter(current)
     byId('pick').onchange = (e) => choose(Number(e.currentTarget.value))
     byId('prev').onclick = () => move(-1)
@@ -193,13 +194,16 @@ function compare(focus = false) {
     fail(t.error)
   }
 }
+let repeated
 function reset(sample) {
   const pair = cases.find((c) => c.id === sample)
-  const data = pair || seed
-  byId('sample').value = source = pair?.id || 'sample'
+  const special = sample === 'repeat' && repeated
+  const data = special || pair || seed
+  byId('sample').value = special ? 'repeat' : pair?.id || 'sample'
+  source = special ? byId('sample').selectedOptions[0].textContent : pair?.id || 'sample'
   assign('left', { ...data.a, zone: data.zone })
   assign('right', { ...data.b, zone: data.zone })
-  compare(false)
+  compare(false, special ? special.chapter : null)
 }
 function boot() {
   if (!locales.includes(locale)) return
@@ -233,9 +237,47 @@ function boot() {
     byId('left-date').focus()
     byId('editor').scrollIntoView({ block: 'start' })
   }
-  // No user data, query parameters, third-party requests or browser storage.
-  const id = /^#(FPX-\d{3})$/.exec(location.hash)?.[1]
-  reset(id)
+  openLink()
+  window.addEventListener('hashchange', () => {
+    if (/^#(?:repeat=|FPX-)/.test(location.hash)) openLink()
+  })
   if (location.protocol === 'file:') byId('offline').hidden = true
+}
+function openLink() {
+  // No user data, query parameters, third-party requests or browser storage.
+  byId('sample').querySelector('[value="repeat"]')?.remove()
+  repeated = null
+  const targets = document.querySelectorAll('header .nav a[hreflang], #repeat-guide')
+  for (const link of targets) link.hash = ''
+  const id = /^#(FPX-\d{3})$/.exec(location.hash)?.[1]
+  if (location.hash.startsWith('#repeat=')) {
+    repeated = pairFromRepeat(location.hash)
+    if (repeated) {
+      const clock = {
+        en: ['Civil clock', 'Apparent solar time'],
+        'zh-CN': ['钟表时间', '真太阳时'],
+        'zh-TW': ['鐘錶時間', '真太陽時'],
+      }[locale][Number(repeated.a.solar)]
+      const label = [repeated.id, repeated.a.date, repeated.time, clock].join(' · ')
+      byId('sample').add(new Option(label, 'repeat'))
+      for (const link of targets) {
+        link.hash = location.hash
+      }
+      reset('repeat')
+      const target = Number.isInteger(repeated.chapter) ? byId('topic') : byId('results')
+      if (result && target) {
+        requestAnimationFrame(() => {
+          target.focus({ preventScroll: true })
+          target.scrollIntoView({ block: 'start' })
+        })
+      }
+    } else {
+      fail({
+        en:'This link does not select a verified repeated minute. Choose a sample or enter two times.',
+        'zh-CN':'这个链接没有对应的回拨分钟。请选一组样例，或在下方输入两个时间。',
+        'zh-TW':'連結未指定有效的回撥時間。請選擇一組範例，或在下方輸入兩個時間。',
+      }[locale])
+    }
+  } else reset(id)
 }
 boot()

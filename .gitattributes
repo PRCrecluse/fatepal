@@ -23,3 +23,7 @@ experiments/ziwei/summary.json linguist-generated
 experiments/window/summary.json linguist-generated
 experiments/window/changes.jsonl linguist-generated
 experiments/window/observations.csv linguist-generated
+
+experiments/repeated-time/data/*.csv linguist-generated
+experiments/repeated-time/data/*.jsonl linguist-generated
+experiments/repeated-time/data/*.json linguist-generated

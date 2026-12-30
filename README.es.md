@@ -69,6 +69,8 @@ El resultado también indica `gap`. En esta [consulta de datos publicados](src/b
 
 [**¿Cómo encontrar una carta en las diez tablas de origen?**](https://prcrecluse.github.io/fatepal/es/case-rows/#FPX-025-B) Para FPX-025-B, los palacios remiten a `FPX-001-A` y las casas a `FPX-025-A`. Cada lista de alias lleva a las filas que debes citar.
 
+[**¿Cambia mi carta si la hora de nacimiento se repite?**](https://prcrecluse.github.io/fatepal/es/repeated-time/#repeat=FPX-050-0130-solar_00) En 24 cambios de hora se repitieron 1.320 minutos. Con hora civil, el pilar de la hora coincidió en todos los pares. Con hora solar aparente hubo diferencias en 624 minutos. Elige un minuto para comparar los capítulos correspondientes. [Método y datos](experiments/repeated-time/README.md) · [Paquete sin conexión](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 **[Si cada búsqueda da 123 minutos, ¿cuántos coinciden?](https://prcrecluse.github.io/fatepal/es/datasets/#intervals)** Para 甲辰 丁卯 戊戌 庚申, tanto la búsqueda por hora civil como la de hora solar aparente dan 123 minutos. Hay 112 minutos en común, así que al eliminar los duplicados quedan 134 minutos distintos. 1900–2099 · 120° E · UTC+08:00 · Cambio de día a las 23:00 · Sin horario de verano.
 
 ## ¿Qué pasa si intento calcular la carta de las 01:30 con el servidor MCP local?

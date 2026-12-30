@@ -1,0 +1,192 @@
+{
+  "name": "Giờ sinh khi đồng hồ lùi lại",
+  "title": "Nếu 1 giờ 30 sáng xuất hiện hai lần, nên lập lá số theo giờ nào?",
+  "lead": "Khi kết thúc giờ mùa hè, cùng một giờ và phút trên đồng hồ có thể chỉ hai thời điểm khác nhau. Hãy đối chiếu Tứ trụ, cung Mệnh trong Tử Vi và điểm Mọc trong chiêm tinh phương Tây, rồi xem phần nào thay đổi trong 39 chương luận giải.",
+  "link": "Giờ sinh lặp lại có làm thay đổi lá số?",
+  "preset": [
+    "New York · Hai lần 01:30",
+    "Berlin · Chênh một phút",
+    "Đảo Lord Howe · Nửa giờ",
+    "New York · Tiết Lập Đông"
+  ],
+  "cities": [
+    "New York",
+    "Los Angeles",
+    "Luân Đôn",
+    "Berlin",
+    "Đảo Lord Howe",
+    "Auckland"
+  ],
+  "signs": [
+    "Sư Tử",
+    "Xử Nữ",
+    "Bảo Bình",
+    "Song Ngư"
+  ],
+  "inputs": [
+    "Địa điểm",
+    "Năm",
+    "Giờ địa phương",
+    "Giờ dùng để lập lá số",
+    "Giờ đồng hồ",
+    "Giờ Mặt Trời thực",
+    "Lùi một phút",
+    "Tiến một phút"
+  ],
+  "action": [
+    "Sao chép liên kết",
+    "Đã sao chép",
+    "Tải JSON",
+    "Đọc hai bản của chương này",
+    "So sánh hai báo cáo",
+    "Xem cặp gốc",
+    "Mở ví dụ",
+    "Chọn ngôn ngữ"
+  ],
+  "labels": [
+    "Lần đầu",
+    "Lần sau",
+    "phút",
+    "Độ lệch UTC",
+    "Giờ địa phương",
+    "Giống nhau",
+    "Khác nhau"
+  ],
+  "fields": [
+    "Thời điểm UTC",
+    "Giờ lập Bát tự",
+    "Giờ lập Tử Vi",
+    "Tứ trụ",
+    "Địa chi cung Mệnh",
+    "Địa chi cung Thân",
+    "Kinh độ điểm Mọc",
+    "Cung Mọc",
+    "Kinh độ Thiên Đỉnh",
+    "Ngày an sao Tử Vi"
+  ],
+  "matrix": [
+    "Trong khoảng giờ lặp lại",
+    "Trụ giờ khác nhau",
+    "Cung Mọc khác nhau",
+    "Chọn chương để so sánh",
+    "Đổi lời luận",
+    "Đổi căn cứ",
+    "Chỉ đổi căn cứ"
+  ],
+  "languages": [
+    "Chú giải tiếng Anh",
+    "Bản gốc tiếng Trung"
+  ],
+  "status": [
+    "Không đổi",
+    "Cả lời luận và căn cứ",
+    "Chỉ căn cứ",
+    "Chỉ lời luận"
+  ],
+  "systems": [
+    "Bát tự",
+    "Tử Vi Đẩu Số",
+    "Chiêm tinh phương Tây"
+  ],
+  "chapterA": [
+    "Quyết định",
+    "Công việc",
+    "Tiền bạc",
+    "Tình cảm",
+    "Gia đình",
+    "Phân công",
+    "Học tập",
+    "Diễn đạt",
+    "Nơi ở",
+    "Thích nghi",
+    "Nghỉ ngơi",
+    "Truyền kinh nghiệm",
+    "Định hướng"
+  ],
+  "chapterB": [
+    "Mệnh",
+    "Huynh Đệ",
+    "Phu Thê",
+    "Tử Tức",
+    "Tài Bạch",
+    "Tật Ách",
+    "Thiên Di",
+    "Nô Bộc",
+    "Quan Lộc",
+    "Điền Trạch",
+    "Phúc Đức",
+    "Phụ Mẫu",
+    "Mệnh và Thân"
+  ],
+  "chapterC": [
+    "Mặt Trời",
+    "Mặt Trăng",
+    "Sao Thủy",
+    "Sao Kim",
+    "Sao Hỏa",
+    "Sao Mộc",
+    "Sao Thổ",
+    "Sao Thiên Vương",
+    "Sao Hải Vương",
+    "Sao Diêm Vương",
+    "Điểm Mọc",
+    "Thiên Đỉnh",
+    "Góc có sai số nhỏ nhất"
+  ],
+  "explain": "Căn cứ được tính là thay đổi nếu đường dẫn đến trường dữ liệu, thứ tự trích dẫn hoặc giá trị khác đi. Khi so sánh lời luận, hệ thống tính cả tiêu đề và con số. Chọn một chương để đọc hai bản cạnh nhau.",
+  "rule": "Cách chọn giờ áp dụng cho Bát tự và Tử Vi. Chiêm tinh phương Tây dùng từng thời điểm UTC. Cả hai cách tính đều lấy nửa đêm làm mốc sang ngày.",
+  "caution": "Cần kiểm tra riêng trụ tháng. Theo lịch địa phương của phần mềm, trụ tháng là Mậu Tuất (戊戌). Nếu xét đúng thời điểm, kinh độ Mặt Trời đã qua 225° ở cả hai lần, nên trụ tháng là Kỷ Hợi (己亥). Hãy ghi rõ quy tắc đổi tháng.",
+  "all": "Đối chiếu từng phút trong 24 lần lùi đồng hồ",
+  "totals": [
+    "Số phút xuất hiện hai lần",
+    "Khác trụ giờ theo đồng hồ",
+    "Khác trụ giờ theo giờ Mặt Trời thực",
+    "Khác cung Mọc",
+    "Khác kinh độ điểm Mọc"
+  ],
+  "table": [
+    "Địa điểm và ngày",
+    "Khoảng giờ lặp",
+    "Số phút",
+    "Khác trụ giờ theo Mặt Trời",
+    "Khác cung Mọc",
+    "Ví dụ"
+  ],
+  "q1": "Làm sao biết giờ sinh là lần thứ nhất hay lần thứ hai?",
+  "a1": "Tại New York ngày 6 tháng 11 năm 2022, 01:30 theo UTC−04:00 là 05:30 UTC. Theo UTC−05:00, đó là 06:30 UTC. Hãy tìm độ lệch UTC hoặc ghi chú về giờ mùa hè trong hồ sơ gốc. Nếu không có, nên giữ cả hai khả năng. Lời luận không thể xác định giờ sinh thật.",
+  "q2": "Chỉ một phút có làm thay đổi kết quả so sánh?",
+  "a2": "Tại Berlin ngày 31 tháng 10 năm 2021, cả hai lần 02:49 đều thuộc giờ Sửu khi quy đổi sang giờ Mặt Trời thực. Đến 02:50, giờ lập Bát tự là 02:00:02 và 03:00:02, tương ứng Tân Sửu (辛丑) và Nhâm Dần (壬寅). Trong ví dụ năm 2022, hai trụ giờ bắt đầu khác nhau lúc 02:51.",
+  "q3": "Lúc nào đồng hồ cũng lùi đúng một giờ sao?",
+  "a3": "Trên đảo Lord Howe, hai lần 01:45 ngày 4 tháng 4 năm 2021 ứng với 14:45 và 15:15 UTC ngày hôm trước, cách nhau nửa giờ. Lập theo đồng hồ thì Tứ trụ giống nhau. Điểm Mọc dịch từ 311,1389° đến 317,4312° nhưng vẫn thuộc Bảo Bình.",
+  "q4": "Vì sao số chương đổi lời luận khác số chương đổi căn cứ?",
+  "a4": "Với ví dụ New York năm 2022 lúc 01:30 theo giờ Mặt Trời thực, bản tiếng Trung có 26 chương đổi lời luận và 29 chương đổi căn cứ. Bản tiếng Anh lần lượt có 36 và 39 chương. Hai bản trích dẫn các trường khác nhau. Đôi khi chỉ một con số thay đổi mà lời khuyên vẫn như cũ.",
+  "scope": "Đây là các ví dụ giả lập tại sáu múi giờ từ 2021 đến 2024, lấy ở giây 0 của từng phút. Kết quả không xác định được giờ sinh thực tế hay kiểm chứng dự đoán. Cặp gốc giữ phút đã chọn ban đầu. Các phút khác trong cùng khoảng được tính lại cho lần thử này.",
+  "method": "Dùng zoneinfo của Python để đổi 34.560 phút địa phương sang UTC rồi đổi ngược lại, chúng tôi tìm thấy 1.320 phút lặp. 2.640 trường hợp tương ứng với 2.040 thời điểm UTC riêng biệt. Khi tính độc lập bằng Skyfield, trụ tháng khác ở 480 trong 5.280 dòng, đều tại New York và Los Angeles năm 2021.",
+  "download": [
+    "Phương pháp và dữ liệu",
+    "Mã nguồn",
+    "Bộ ngoại tuyến",
+    "So sánh từng phút",
+    "Từng lá số",
+    "Đối chiếu độc lập",
+    "Markdown"
+  ],
+  "version": [
+    "Ngôn ngữ",
+    "Khoảng năm",
+    "Ví dụ gốc"
+  ],
+  "readme": "Trong 24 lần lùi đồng hồ, 1.320 phút xuất hiện hai lần. Theo giờ đồng hồ, trụ giờ của hai lần luôn giống nhau. Theo giờ Mặt Trời thực, có 624 phút cho hai trụ giờ khác nhau. Chọn một phút để đọc từng chương tương ứng.",
+  "practical": [
+    "Thời điểm trong liên kết nằm ngoài phạm vi thử nghiệm. Đang hiển thị ví dụ New York năm 2022.",
+    "Kiểm tra dữ liệu gốc",
+    "Dữ liệu giả lập",
+    "Nữ",
+    "Nam",
+    "Trong một cặp chỉ có độ lệch UTC thay đổi. Giữa các cặp, ngày, địa điểm và giới tính giả lập có thể khác nhau.",
+    "Dữ liệu lá số"
+  ],
+  "q5": "Trụ giờ giống nhau thì cung Mọc có thể khác nhau không?",
+  "a5": "Trong 1.320 phút lặp, có 10 phút mà trụ giờ theo giờ Mặt Trời thực giống nhau nhưng cung Mọc khác nhau. Tại Auckland lúc 02:53 ngày 7 tháng 4 năm 2024, cả hai đều là Kỷ Sửu (己丑). Điểm Mọc lần lượt ở 317,8868° trong Bảo Bình và 330,0458° trong Song Ngư. Lùi một phút, cả hai cùng ở Bảo Bình.",
+  "hour": "Trụ giờ"
+}

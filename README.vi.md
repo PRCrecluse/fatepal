@@ -24,6 +24,8 @@ Các số đo là kinh độ hoàng đạo, tính từ 0° Bạch Dương. Đi�
 
 [**Từ một lá số, làm sao tra lại mười bảng gốc?**](https://prcrecluse.github.io/fatepal/vi/case-rows/#FPX-025-B) FPX-025-B dùng `FPX-001-A` trong bảng cung Tử vi và `FPX-025-A` trong bảng nhà. Tra từng danh sách bí danh để tìm đúng dòng.
 
+[**Giờ sinh lặp lại có làm thay đổi lá số?**](https://prcrecluse.github.io/fatepal/vi/repeated-time/#repeat=FPX-050-0130-solar_00) Trong 24 lần lùi đồng hồ, 1.320 phút xuất hiện hai lần. Theo giờ đồng hồ, trụ giờ của hai lần luôn giống nhau. Theo giờ Mặt Trời thực, có 624 phút cho hai trụ giờ khác nhau. Chọn một phút để đọc từng chương tương ứng. [Phương pháp và dữ liệu](experiments/repeated-time/README.md) · [Bộ ngoại tuyến](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 **[Mỗi cách tính đều cho 123 phút. Có bao nhiêu phút trùng nhau?](https://prcrecluse.github.io/fatepal/vi/datasets/#intervals)** Với 甲辰 丁卯 戊戌 庚申, cả giờ dân dụng và giờ Mặt Trời thực đều cho 123 phút khớp. Có 112 phút trùng nhau nên khi gộp lại và loại trùng, ta được 134 phút. 1900–2099 · 120° Đông · UTC+08:00 · Đổi ngày lúc 23:00 · Không áp dụng giờ mùa hè.
 
 ## Tìm hai lần chuyển cung trong kết quả

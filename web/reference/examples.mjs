@@ -91,6 +91,19 @@ export const examples = [
       '固定鐘錶時間、時差和緯度，從東經 111° 移到 126°，天頂黃經從 149.1038° 變成 165.0474°。地方恆星角和黃經採用的參考平面不同，太陽與月亮的地心黃經則相同。',
     ],
   ],
+  [
+    'FPX-065',
+    [
+      'Can the two occurrences of a birth time be only 30 minutes apart?',
+      '同一个出生时间，为什么两次只差半小时？',
+      '同一個出生時間，兩次怎麼只差半小時？',
+    ],
+    [
+      'On Lord Howe Island, 01:45 on 4 April 2021 occurred at 14:45 and 15:15 UTC on the previous day. The offsets were +11:00 and +10:30. Both civil-time charts give 辛丑 as the hour pillar. The Ascendant moves from 311.1389° to 317.4312° within Aquarius. Keep both instants if the record gives no offset.',
+      '2021 年 4 月 4 日，豪勋爵岛的 01:45 先后对应 UTC+11:00 和 UTC+10:30。换成世界时，是前一天的 14:45 和 15:15。按钟表时间排盘，时柱都是辛丑。上升点黄经从 311.1389° 移到 317.4312°，仍在水瓶座。原始记录若没写时差，请同时保留这两种可能。',
+      '2021 年 4 月 4 日，豪勳爵島兩次出現凌晨 1 點 45 分。當地時差先後為 UTC+11:00、UTC+10:30，換算成世界時，分別是前一天的 14:45、15:15。依鐘錶時間排盤，時柱同為辛丑。上升點黃經從 311.1389° 移至 317.4312°，都在水瓶座。若原始紀錄沒註明時差，請保留兩個可能的時間點。',
+    ],
+  ],
 ]
 export const checkExamples = [
   [

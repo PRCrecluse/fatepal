@@ -1,0 +1,192 @@
+{
+  "name": "Repeated birth times",
+  "title": "What if my birth time happened twice?",
+  "lead": "When the clocks go back, one local minute can identify two instants. Compare the Four Pillars, Zi Wei palaces and Western angles, then see which of 39 chapters would read differently.",
+  "link": "Does a repeated birth time change my chart?",
+  "preset": [
+    "New York · Two 01:30s",
+    "Berlin · One minute later",
+    "Lord Howe · Half an hour",
+    "New York · Solar term"
+  ],
+  "cities": [
+    "New York",
+    "Los Angeles",
+    "London",
+    "Berlin",
+    "Lord Howe Island",
+    "Auckland"
+  ],
+  "signs": [
+    "Leo",
+    "Virgo",
+    "Aquarius",
+    "Pisces"
+  ],
+  "inputs": [
+    "Location",
+    "Year",
+    "Local minute",
+    "Calculation clock",
+    "Civil time",
+    "Apparent solar time",
+    "Previous minute",
+    "Next minute"
+  ],
+  "action": [
+    "Copy link",
+    "Copied",
+    "Download JSON",
+    "Read both chapters",
+    "Compare both reports",
+    "See original pair",
+    "Open example",
+    "Choose language"
+  ],
+  "labels": [
+    "Earlier",
+    "Later",
+    "minutes apart",
+    "Offset",
+    "Local time",
+    "Same",
+    "Different"
+  ],
+  "fields": [
+    "UTC instant",
+    "BaZi clock",
+    "Zi Wei clock",
+    "Four Pillars",
+    "Life branch",
+    "Body branch",
+    "Ascendant",
+    "Rising sign",
+    "Midheaven",
+    "Zi Wei date"
+  ],
+  "matrix": [
+    "Across this repeated interval",
+    "Hour pillar differs",
+    "Rising sign differs",
+    "Pick a chapter",
+    "Text changes",
+    "Citations change",
+    "Only citations change"
+  ],
+  "languages": [
+    "English notes",
+    "Chinese reading"
+  ],
+  "status": [
+    "No change",
+    "Text and citations",
+    "Citations only",
+    "Text only"
+  ],
+  "systems": [
+    "BaZi",
+    "Zi Wei",
+    "Western"
+  ],
+  "chapterA": [
+    "Decisions",
+    "Work",
+    "Exchange",
+    "Relationships",
+    "Family",
+    "Shared tasks",
+    "Learning",
+    "Expression",
+    "Home",
+    "Change",
+    "Rest",
+    "Passing on skills",
+    "Direction"
+  ],
+  "chapterB": [
+    "Life",
+    "Siblings",
+    "Partnership",
+    "Children",
+    "Wealth",
+    "Health",
+    "Travel",
+    "Friends",
+    "Career",
+    "Home",
+    "Inner life",
+    "Parents",
+    "Life and Body"
+  ],
+  "chapterC": [
+    "Sun",
+    "Moon",
+    "Mercury",
+    "Venus",
+    "Mars",
+    "Jupiter",
+    "Saturn",
+    "Uranus",
+    "Neptune",
+    "Pluto",
+    "Ascendant",
+    "Midheaven",
+    "Closest aspect"
+  ],
+  "explain": "A citation changes when a field path, its order or a cited value changes. Wording includes titles and numbers. Compare the same chapter in both columns before interpreting the counts.",
+  "rule": "The clock setting affects the two Chinese charts. The Western calculation uses the UTC instant. Both tests use midnight as the day boundary.",
+  "caution": "Check the month pillar. The chart’s local calendar gives 戊戌. At both UTC instants the Sun had already passed 225°, which gives 己亥 under the instant-based convention. Keep the two rules separate.",
+  "all": "24 clock rollbacks, minute by minute",
+  "totals": [
+    "Repeated minutes",
+    "Different hour pillars on civil time",
+    "Different hour pillars on solar time",
+    "Different rising signs",
+    "Different Ascendant angles"
+  ],
+  "table": [
+    "Place and date",
+    "Local interval",
+    "Minutes",
+    "Hour · solar",
+    "Rising sign",
+    "Example"
+  ],
+  "q1": "How do I choose between the two times?",
+  "a1": "In New York on 6 November 2022, 01:30 at UTC−04:00 is 05:30 UTC. At UTC−05:00 it is 06:30 UTC. Look for an offset or a note about the clock change in the original record. If neither is available, keep both. The readings cannot establish which birth time was recorded.",
+  "q2": "Can one minute change the comparison?",
+  "a2": "In Berlin on 31 October 2021 the two solar clocks for 02:49 fall in the same double hour. At 02:50 they read 02:00:02 and 03:00:02 for BaZi. The hour pillars are now 辛丑 and 壬寅. In the 2022 example the first split comes at 02:51.",
+  "q3": "Is a rollback always a full hour?",
+  "a3": "On Lord Howe Island, 01:45 on 4 April 2021 occurred at 14:45 and 15:15 UTC on 3 April. Both civil charts have the same Four Pillars. The Ascendant moves from 311.1389° to 317.4312°, still in Aquarius.",
+  "q4": "Why do the notes and citations change at different rates?",
+  "a4": "At 01:30 in the New York 2022 solar example, 26 Chinese chapters change wording and 29 change citations. The English version has 36 and 39. The two texts cite different fields. A changed number can count as new wording without changing the advice.",
+  "scope": "These are synthetic tests, sampled at second zero in six zones from 2021 to 2024. A pair of outputs cannot establish a real birth time or the validity of a prediction. Select an example to open the original charts. Other times in the same interval are recalculations.",
+  "method": "Python zoneinfo checked both folds on 34,560 local minutes. The 1,320 repeated minutes give 2,640 candidates and 2,040 distinct UTC instants. An independent Skyfield check found a month-pillar difference in 480 of 5,280 rows, all in the New York and Los Angeles 2021 examples.",
+  "download": [
+    "Method and data",
+    "Source",
+    "Offline kit",
+    "Comparison rows",
+    "Individual charts",
+    "Reference calculation",
+    "Markdown"
+  ],
+  "version": [
+    "Language",
+    "Year range",
+    "Original example"
+  ],
+  "readme": "Across 24 clock rollbacks, the two instants had different hour pillars in 0 of 1,320 local minutes on civil time and 624 on apparent solar time. Select a minute and open the corresponding chapters.",
+  "practical": [
+    "That link does not identify a minute in this study. Showing the New York 2022 example.",
+    "Check the original inputs",
+    "Test inputs",
+    "Female",
+    "Male",
+    "Within one pair only the UTC offset changes. Dates, locations and the example’s sex setting can differ across pairs.",
+    "Read the chart data"
+  ],
+  "q5": "Can the rising sign change while the hour pillar stays the same?",
+  "a5": "In 10 of the 1,320 repeated minutes the two rising signs differ but the solar hour pillars agree. In Auckland at 02:53 on 7 April 2024, both yield 己丑. The Ascendants are 317.8868° in Aquarius and 330.0458° in Pisces. Go back one minute and both are in Aquarius.",
+  "hour": "Hour pillar"
+}

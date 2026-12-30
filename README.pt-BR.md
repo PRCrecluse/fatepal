@@ -53,6 +53,8 @@ Confira se `changedInputs` contém apenas `offset`. O BaZi usa a mesma hora civi
 
 [**Como encontrar um mapa nas dez tabelas de origem?**](https://prcrecluse.github.io/fatepal/pt-br/case-rows/#FPX-025-B) Em FPX-025-B, os palácios remetem a `FPX-001-A` e as casas a `FPX-025-A`. Consulte a lista de apelidos de cada tabela para localizar as linhas.
 
+[**Nascer em uma hora que se repete muda meu mapa?**](https://prcrecluse.github.io/fatepal/pt-br/repeated-time/#repeat=FPX-050-0130-solar_00) Em 24 atrasos do relógio, 1.320 minutos se repetiram. Pela hora civil, o pilar da hora coincidiu em todos eles. Pela hora solar aparente, houve diferença em 624 minutos. Escolha um minuto para ler os capítulos correspondentes. [Método e dados](experiments/repeated-time/README.md) · [Pacote offline](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 **[Cada busca encontra 123 minutos. Quantos aparecem nas duas?](https://prcrecluse.github.io/fatepal/pt-br/datasets/#intervals)** Para 甲辰 丁卯 戊戌 庚申, tanto a busca pela hora civil quanto a busca pela hora solar aparente retornam 123 minutos. Como 112 aparecem nas duas, há 134 minutos distintos ao todo. 1900–2099 · 120° L · UTC+08:00 · Mudança de dia às 23:00 · Sem horário de verão.
 
 ## Como conferir as duas ocorrências das 23h30 pelo MCP local?

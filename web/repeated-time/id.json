@@ -1,0 +1,192 @@
+{
+  "name": "Jam lahir saat jam dimundurkan",
+  "title": "Bagaimana jika pukul 01.30 terjadi dua kali pada hari kelahiran saya?",
+  "lead": "Saat waktu musim panas berakhir, satu menit pada jam setempat bisa merujuk ke dua waktu yang berbeda. Bandingkan Empat Pilar, Istana Kehidupan dalam Zi Wei dan asenden dalam astrologi Barat. Lalu lihat apa yang berubah dalam 39 bab penafsiran.",
+  "link": "Apakah jam lahir yang berulang mengubah bagan?",
+  "preset": [
+    "New York · Dua kali 01.30",
+    "Berlin · Selisih satu menit",
+    "Pulau Lord Howe · Setengah jam",
+    "New York · Awal musim dingin"
+  ],
+  "cities": [
+    "New York",
+    "Los Angeles",
+    "London",
+    "Berlin",
+    "Pulau Lord Howe",
+    "Auckland"
+  ],
+  "signs": [
+    "Leo",
+    "Virgo",
+    "Akuarius",
+    "Pises"
+  ],
+  "inputs": [
+    "Lokasi",
+    "Tahun",
+    "Waktu setempat",
+    "Dasar perhitungan",
+    "Jam setempat",
+    "Waktu Matahari sejati",
+    "Mundur satu menit",
+    "Maju satu menit"
+  ],
+  "action": [
+    "Salin tautan",
+    "Tersalin",
+    "Unduh JSON",
+    "Baca kedua versi bab ini",
+    "Bandingkan dua laporan",
+    "Lihat pasangan asli",
+    "Buka contoh",
+    "Pilih bahasa"
+  ],
+  "labels": [
+    "Pertama",
+    "Kedua",
+    "menit",
+    "Selisih dari UTC",
+    "Waktu setempat",
+    "Sama",
+    "Berbeda"
+  ],
+  "fields": [
+    "Waktu UTC",
+    "Waktu BaZi",
+    "Waktu Zi Wei",
+    "Empat Pilar",
+    "Cabang Istana Kehidupan",
+    "Cabang Istana Tubuh",
+    "Bujur asenden",
+    "Zodiak asenden",
+    "Bujur Medium Coeli",
+    "Tanggal penempatan Zi Wei"
+  ],
+  "matrix": [
+    "Sepanjang rentang yang berulang",
+    "Pilar jam berbeda",
+    "Zodiak asenden berbeda",
+    "Pilih bab",
+    "Teks berubah",
+    "Rujukan berubah",
+    "Hanya rujukan berubah"
+  ],
+  "languages": [
+    "Catatan bahasa Inggris",
+    "Teks asli bahasa Mandarin"
+  ],
+  "status": [
+    "Tidak berubah",
+    "Teks dan rujukan",
+    "Hanya rujukan",
+    "Hanya teks"
+  ],
+  "systems": [
+    "BaZi",
+    "Zi Wei Dou Shu",
+    "Astrologi Barat"
+  ],
+  "chapterA": [
+    "Keputusan",
+    "Pekerjaan",
+    "Keuangan",
+    "Hubungan",
+    "Keluarga",
+    "Pembagian tugas",
+    "Belajar",
+    "Ekspresi",
+    "Tempat tinggal",
+    "Adaptasi",
+    "Istirahat",
+    "Berbagi pengalaman",
+    "Arah"
+  ],
+  "chapterB": [
+    "Kehidupan",
+    "Saudara",
+    "Pasangan",
+    "Anak",
+    "Kekayaan",
+    "Kesehatan",
+    "Perjalanan",
+    "Teman",
+    "Karier",
+    "Rumah",
+    "Batin",
+    "Orang tua",
+    "Kehidupan dan Tubuh"
+  ],
+  "chapterC": [
+    "Matahari",
+    "Bulan",
+    "Merkurius",
+    "Venus",
+    "Mars",
+    "Jupiter",
+    "Saturnus",
+    "Uranus",
+    "Neptunus",
+    "Pluto",
+    "Asenden",
+    "Medium Coeli",
+    "Aspek dengan selisih sudut terkecil"
+  ],
+  "explain": "Rujukan dianggap berubah bila jalur ke kolom data, urutannya, atau nilainya berbeda. Perbandingan teks juga mencakup judul dan angka. Buka satu bab untuk memeriksa kedua versi.",
+  "rule": "Pilihan waktu berlaku untuk BaZi dan Zi Wei. Astrologi Barat memakai waktu UTC masing-masing. Pada kedua pengaturan, hari berganti pada tengah malam.",
+  "caution": "Periksa pilar bulan. Kalender lokal yang dipakai program menghasilkan 戊戌. Pada kedua waktu UTC, bujur Matahari sudah melewati 225°. Jika memakai saat tepatnya peralihan musim, pilar bulan menjadi 己亥. Catat aturan pergantian bulan yang dipakai.",
+  "all": "Perbandingan per menit saat jam dimundurkan 24 kali",
+  "totals": [
+    "Menit yang terjadi dua kali",
+    "Pilar jam berbeda menurut jam setempat",
+    "Pilar jam berbeda menurut Matahari",
+    "Zodiak asenden berbeda",
+    "Bujur asenden berbeda"
+  ],
+  "table": [
+    "Lokasi dan tanggal",
+    "Rentang berulang",
+    "Menit",
+    "Pilar jam berbeda menurut Matahari",
+    "Zodiak asenden berbeda",
+    "Contoh"
+  ],
+  "q1": "Bagaimana menentukan waktu yang dimaksud dalam catatan kelahiran?",
+  "a1": "Di New York pada 6 November 2022, pukul 01.30 pada UTC−04:00 sama dengan 05.30 UTC. Pada UTC−05:00, waktu itu sama dengan 06.30 UTC. Periksa selisih UTC atau keterangan waktu musim panas di catatan asli. Bila tidak ada, simpan kedua kemungkinan. Tafsir bagan tidak bisa memastikan jam lahir.",
+  "q2": "Apakah satu menit bisa mengubah hasil perbandingan?",
+  "a2": "Di Berlin pada 31 Oktober 2021, kedua kejadian pukul 02.49 masih berada dalam periode dua jam yang sama menurut waktu Matahari sejati. Pada 02.50, waktu BaZi menjadi 02:00:02 dan 03:00:02 dengan pilar jam 辛丑 dan 壬寅. Dalam contoh tahun 2022 perbedaan pertama muncul pada 02.51.",
+  "q3": "Apakah jam selalu dimundurkan satu jam penuh?",
+  "a3": "Di Pulau Lord Howe, pukul 01.45 pada 4 April 2021 terjadi dua kali dengan selisih setengah jam. Waktu UTC yang sesuai adalah 14.45 dan 15.15 pada hari sebelumnya. Empat Pilar tetap sama menurut jam setempat. Asenden bergerak dari 311,1389° ke 317,4312° dan tetap di Akuarius.",
+  "q4": "Mengapa jumlah bab dengan perubahan teks dan rujukan berbeda?",
+  "a4": "Dalam contoh New York tahun 2022 pukul 01.30 dengan waktu Matahari sejati, teks Mandarin berubah di 26 bab dan rujukannya berubah di 29 bab. Untuk versi Inggris, angkanya 36 dan 39. Kedua versi merujuk ke kolom data yang berbeda. Perubahan angka saja sudah dihitung sebagai perubahan teks, meski sarannya tetap sama.",
+  "scope": "Contoh buatan ini mencakup enam zona waktu dari 2021 sampai 2024. Sampel diambil pada detik ke-0 setiap menit. Hasilnya tidak dapat menentukan waktu lahir seseorang atau menguji ketepatan ramalan. Pasangan asli menunjukkan menit yang dipilih sejak awal. Menit lain dalam rentang yang sama dihitung ulang.",
+  "method": "Dengan zoneinfo di Python, kami mengonversi 34.560 menit setempat ke UTC lalu kembali lagi. Ada 1.320 menit berulang yang menghasilkan 2.640 kandidat dan 2.040 waktu UTC unik. Pemeriksaan terpisah memakai Skyfield menemukan perbedaan pilar bulan pada 480 dari 5.280 baris, semuanya di New York dan Los Angeles tahun 2021.",
+  "download": [
+    "Metode dan data",
+    "Kode sumber",
+    "Paket luring",
+    "Perbandingan per menit",
+    "Bagan terpisah",
+    "Perhitungan pembanding",
+    "Markdown"
+  ],
+  "version": [
+    "Bahasa",
+    "Rentang tahun",
+    "Contoh asli"
+  ],
+  "readme": "Ada 1.320 menit berulang dalam 24 peristiwa saat jam dimundurkan. Pilar jam selalu sama menurut jam setempat. Jika memakai waktu Matahari sejati, pilar jam berbeda pada 624 menit. Pilih satu menit untuk membuka bab yang sesuai.",
+  "practical": [
+    "Tautan ini tidak mengarah ke menit yang diuji. Contoh New York tahun 2022 ditampilkan.",
+    "Periksa masukan asli",
+    "Masukan simulasi",
+    "Perempuan",
+    "Laki-laki",
+    "Dalam satu pasangan, hanya selisih dari UTC yang berubah. Tanggal, lokasi, dan jenis kelamin bisa berbeda antarpasangan.",
+    "Data bagan"
+  ],
+  "q5": "Bisakah zodiak asenden berbeda saat pilar jam sama?",
+  "a5": "Pada 10 dari 1.320 menit berulang, pilar jam menurut waktu Matahari sejati sama tetapi zodiak asenden berbeda. Di Auckland pada 7 April 2024 pukul 02.53, kedua pilar jam adalah 己丑. Asendennya 317,8868° di Akuarius dan 330,0458° di Pises. Mundur satu menit dan keduanya berada di Akuarius.",
+  "hour": "Pilar jam"
+}

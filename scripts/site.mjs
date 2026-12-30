@@ -12,6 +12,7 @@ import { buildTimingDataSite } from './timing-data-site.mjs'
 import { buildTimeReport } from './time-report-site.mjs'
 import { buildPillarIndex, indexLinks } from './pillar-index-site.mjs'
 import { buildLateZiSite } from './late-zi-site.mjs'
+import { buildRepeatedTime, repeatedNavigation, repeatedReferences } from './repeated-time-site.mjs'
 import { buildRows, navigation as rowNavigation, references as rowReferences, supplement } from './case-rows-site.mjs'
 import { buildDatasetSite, datasetNavigation, datasetReferences } from './dataset-site.mjs'
 import { buildDateStudySite } from './date-study-site.mjs'
@@ -50,6 +51,7 @@ paths.push(...await buildPillarIndex(out, root))
 paths.push(...await buildTimeReport(out, root))
 paths.push(...buildLocalGuides(out))
 paths.push(...buildRows(out))
+paths.push(...buildRepeatedTime(out))
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -210,6 +212,9 @@ ${guideNavigation()}
 <h2 id="case-rows">Which rows support this chart?</h2>
 <p><a href="case-rows/#FPX-025-B">Follow FPX-025-B across ten Parquet tables</a>. Its Zi Wei palaces use FPX-001-A. Its Western houses use FPX-025-A. Resolve each alias list separately to find all 336 synthetic inputs.</p>
 <nav aria-label="Source rows by language" class="dataset-languages">${rowNavigation()}</nav>
+<h2 id="repeated-time">What if my birth time happened twice?</h2>
+<p><a href="repeated-time/#repeat=FPX-050-0130-solar_00">Try both occurrences of 01:30 in New York</a>. In 24 clock rollbacks, the hour pillar differed in 0 of 1,320 repeated local minutes on civil time and 624 on apparent solar time. The rising sign differed in 389. Follow <a href="repeated-time/#repeat=FPX-065-0145-civil_00">a half-hour rollback on Lord Howe Island</a> or <a href="repeated-time/#repeat=FPX-049-0130-solar_00">a month-pillar disagreement near the November solar term</a>.</p>
+<nav aria-label="Repeated birth times by language" class="dataset-languages">${repeatedNavigation()}</nav>
 <nav aria-label="BaZi at midnight" class="timing-nav">
 <div lang="en"><a href="late-zi/">Why a BaZi chart can give a different Zi hour from a Four Pillars check</a> · 93 rows, 61 instants, one pillar string</div>
 <div lang="zh-CN"><a href="zh-cn/late-zi/">八字排盘与四柱校验，子时为什么会差一个天干？</a> · 对照零点前后的三分钟</div>
@@ -462,6 +467,17 @@ Seven datasets contain 15 test tables. The 1,990,194 rows include 1,866,256 time
 - [Civil and apparent solar intervals, with row numbers and counts](${root}datasets/overlap.json)
 
 ${datasetReferences(root)}
+
+## Birth times during a clock rollback
+
+[Compare one minute at two UTC offsets](${root}repeated-time/#repeat=FPX-050-0130-solar_00). Across 24 rollbacks in six zones, 1,320 local minutes each have two candidates. The hour pillar differs in 0 of these minutes on civil time and 624 on apparent solar time. The rising sign differs in 389. Both profiles use midnight as the day boundary. These counts describe synthetic tests.
+
+- [A 30-minute rollback on Lord Howe Island](${root}repeated-time/#repeat=FPX-065-0145-civil_00)
+- [One minute in Berlin takes the two solar clocks into different double hours](${root}repeated-time/#repeat=FPX-061-0250-solar_00)
+- [Chapter 5 in the New York example](${root}compare/#repeat=FPX-050-0130-solar_00-05)
+- [Why 480 of 5,280 month pillars differ under the instant-based convention](${project}/tree/repeated-time-v1.0.0/experiments/repeated-time)
+- [2,640 comparisons](${root}repeated-time/comparisons.csv) · [5,280 outputs](${root}repeated-time/readings.csv) · [independent reference](${root}repeated-time/reference.csv)
+${repeatedReferences()}
 
 ## How to cite individual charts
 

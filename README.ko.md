@@ -28,6 +28,8 @@ FatePal Chart Lab은 시간 설정을 하나씩 바꿔 가며 **사주팔자(四
 
 [**명반 하나에서 원본 표 10개를 어떻게 찾나요?**](https://prcrecluse.github.io/fatepal/ko/case-rows/#FPX-025-B) FPX-025-B는 자미두수 표의 `FPX-001-A`와 하우스 표의 `FPX-025-A`를 참조합니다. 별칭을 따라 열 개 표의 행을 확인하세요.
 
+[**출생 시각이 두 번이라면 명반도 달라질까요?**](https://prcrecluse.github.io/fatepal/ko/repeated-time/#repeat=FPX-050-0130-solar_00) 시계를 24번 되돌리는 동안 1,320분이 두 번씩 나타났습니다. 현지 시계 기준으로는 두 시각의 시주가 항상 같았고 진태양시 기준으로는 624분에서 달랐습니다. 시각을 선택해 해당 장을 비교해 보세요. [방법과 자료](experiments/repeated-time/README.md) · [오프라인 자료](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 **[두 방식으로 각각 123분을 찾았다면 몇 분이 겹칠까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#intervals)** 甲辰 丁卯 戊戌 庚申과 일치하는 시간은 표준시와 진태양시로 각각 123분입니다. 이 가운데 112분이 겹치므로 중복을 빼면 모두 134분입니다. 1900~2099년 · 동경 120도 · UTC+08:00 · 23시 기준 날짜 변경 · 서머타임 미적용.
 
 ## 직접 계산하기

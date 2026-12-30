@@ -1,5 +1,7 @@
 # Build FatePal for Hugging Face
 
+[Compare two occurrences of a birth minute](repeated-time/README.md). The separate [Repeated Birth Times card](../experiments/repeated-time/data/README.md) has four configurations. They store 10,584 rows describing 1,320 repeated minutes. The local bundle includes the original inputs, computed fields and independent reference. The existing catalog counts below refer to their respective releases.
+
 [Follow one input across ten source tables](case-rows/README.md). The two chart tables choose different representatives for 239 of the 336 inputs. The [offline reader](https://github.com/PRCrecluse/fatepal/releases/tag/case-rows-v1.0.0) traces both lists of aliases back to fixed Parquet offsets.
 
 Find a table by question in the [twelve-language guide](https://prcrecluse.github.io/fatepal/datasets/) or use the [table index](catalog/README.md). It covers seven collections with 1,990,194 rows in 15 test tables. Each example includes a record key and runnable Python code for an extracted Parquet file.

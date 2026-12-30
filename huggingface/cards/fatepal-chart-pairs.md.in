@@ -59,7 +59,7 @@ In [FPX-001](https://prcrecluse.github.io/fatepal/data/#FPX-001-note), moving th
 
 ## Can the same local clock reading mean two UTC times?
 
-[FPX-049](https://prcrecluse.github.io/fatepal/data/#FPX-049-note) gives 05:30 UTC and 06:30 UTC for New York on November 7, 2021 at 01:30. [FPX-065](https://prcrecluse.github.io/fatepal/data/#FPX-065-note) uses a half-hour rollback on Lord Howe Island. Keep both alternatives when the original record cannot distinguish them. [Time-zone method](https://fatepal.ai/en/learn/calendar/birth-time-zone-conversion).
+[FPX-049](https://prcrecluse.github.io/fatepal/data/#FPX-049-note) gives 05:30 UTC and 06:30 UTC for New York on November 7, 2021 at 01:30. [FPX-065](https://prcrecluse.github.io/fatepal/data/#FPX-065) uses a half-hour rollback on Lord Howe Island. Keep both alternatives when the original record cannot distinguish them. [Time-zone method](https://fatepal.ai/en/learn/calendar/birth-time-zone-conversion).
 
 ## Can 15 minutes change a rising sign?
 

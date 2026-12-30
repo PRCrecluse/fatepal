@@ -1,5 +1,12 @@
 # Changelog
 
+## FatePal Repeated Birth Times 1.0.0
+
+- [Compare both occurrences of one minute](https://prcrecluse.github.io/fatepal/repeated-time/) in twelve editions. The guide connects 24 repeated intervals to the 39-chapter reader in English, Simplified Chinese and Traditional Chinese.
+- Follow all 1,320 repeated minutes through 2,640 comparisons and 5,280 chart outputs. Review the [480 month-pillar disagreements](experiments/repeated-time/README.md) separately from differences between A and B.
+- Open [the original half-hour example](https://prcrecluse.github.io/fatepal/data/#FPX-065-note) on Lord Howe Island. Restore the missing guide anchor, retain the original pair and add a direct link to 01:45 in the new study.
+- Rebuild [four local Hugging Face Datasets configurations](huggingface/repeated-time/README.md) and check all 10,584 rows. The independent numerical reference and the shared-engine DevKit check have separate receipts. See [credit and changes](experiments/repeated-time/NOTICE.md).
+
 ## FatePal Case Rows 1.0.0
 
 - [Find the ten Parquet ranges behind one comparison](https://prcrecluse.github.io/fatepal/case-rows/#FPX-025-B) in twelve languages. Cite fixed releases, versions, offsets and SHA-256 digests.

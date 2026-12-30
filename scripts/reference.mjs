@@ -297,10 +297,12 @@ export function buildReferences(out, root) {
             : sample.guide.replace('https://fatepal.ai/en/', guide),
         }
       })
+      const repeated = root + prefix + 'repeated-time/#repeat=FPX-065-0145-civil_00'
+      const repeatedLabel = t('Check every repeated minute', '逐分钟核对回拨记录', '逐分鐘核對回撥紀錄')
       const notes = critical
         .map(
           ({ id, question, answer, guide }) =>
-            `<article id="${id}-note"><a class="num" href="#${id}-note">${id}</a><h3>${esc(question)}</h3><p>${esc(answer)}</p><div class="cta">${tag('#' + id, labels.row)} ${n ? '' : tag(demo(id), labels.open + ' ↗')} ${tag(guide, labels.read + ' ↗')}</div></article>`,
+            `<article id="${id}-note"><a class="num" href="#${id}-note">${id}</a><h3>${esc(question)}</h3><p>${esc(answer)}</p><div class="cta">${tag('#' + id, labels.row)} ${n ? '' : tag(demo(id), labels.open + ' ↗')} ${tag(guide, labels.read + ' ↗')}${id === 'FPX-065' ? ' ' + tag(repeated, repeatedLabel + ' ↗') : ''}</div></article>`,
         )
         .join('')
       const headers = n
@@ -444,6 +446,7 @@ export function buildReferences(out, root) {
             '## ' + question,
             link(url + '#' + id, id) + ' · ' + answer,
             (n ? '' : link(demo(id), labels.open) + ' · ') + link(guide, labels.read),
+            ...(id === 'FPX-065' ? [link(repeated, repeatedLabel)] : []),
           ]),
           '## ' + labels.source,
           schema,

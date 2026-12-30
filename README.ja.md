@@ -27,6 +27,8 @@ FatePal Chart Lab では、時刻の設定を一つずつ変えて、**四柱推
 
 [**一つの命盤から元の 10 表を調べるには？**](https://prcrecluse.github.io/fatepal/ja/case-rows/#FPX-025-B) FPX-025-B は紫微斗数で `FPX-001-A`、ハウスで `FPX-025-A` を参照します。別名をたどって 10 表の行番号を確認できます。
 
+[**時計を戻す日に生まれると、命盤はどう変わる？**](https://prcrecluse.github.io/fatepal/ja/repeated-time/#repeat=FPX-050-0130-solar_00) 24回の時計の巻き戻しで、計1,320分が2回現れました。現地の時計では時柱に差がなく、真太陽時では624分で時柱が分かれました。時刻を選ぶと該当する章を読み比べられます。 [方法とデータ](experiments/repeated-time/README.md) · [オフライン版](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 **[どちらの時刻で調べても123分。重なるのは何分？](https://prcrecluse.github.io/fatepal/ja/datasets/#intervals)** 甲辰 丁卯 戊戌 庚申に一致する時刻は、標準時で調べても真太陽時で調べても計123分です。うち112分が重なるので、重複を除くと134分になります。 1900〜2099年 · 東経120度 · UTC+08:00 · 23時に日付を切り替え · 夏時間なし。
 
 ## 手元で確かめる

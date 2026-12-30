@@ -1,0 +1,192 @@
+{
+  "name": "Heure de naissance et passage à l’heure d’hiver",
+  "title": "Mon heure de naissance s’est présentée deux fois. Laquelle retenir ?",
+  "lead": "Lorsqu’on recule les horloges, une même heure locale peut désigner deux instants. Comparez les Quatre Piliers, le palais de la Vie du Zi Wei et l’ascendant. Vérifiez ensuite ce qui change dans le texte et les références des 39 chapitres.",
+  "link": "Le passage à l’heure d’hiver change-t-il mon thème natal ?",
+  "preset": [
+    "New York · Deux fois 1 h 30",
+    "Berlin · Une minute plus tard",
+    "Lord Howe · Une demi-heure",
+    "New York · Début de l’hiver"
+  ],
+  "cities": [
+    "New York",
+    "Los Angeles",
+    "Londres",
+    "Berlin",
+    "Île Lord Howe",
+    "Auckland"
+  ],
+  "signs": [
+    "Lion",
+    "Vierge",
+    "Verseau",
+    "Poissons"
+  ],
+  "inputs": [
+    "Lieu",
+    "Année",
+    "Heure locale",
+    "Heure de calcul",
+    "Heure légale",
+    "Heure solaire vraie",
+    "Minute précédente",
+    "Minute suivante"
+  ],
+  "action": [
+    "Copier le lien",
+    "Copié",
+    "Télécharger le JSON",
+    "Lire les deux versions",
+    "Comparer les rapports",
+    "Voir la paire d’origine",
+    "Ouvrir l’exemple",
+    "Choisir la langue"
+  ],
+  "labels": [
+    "Première fois",
+    "Seconde fois",
+    "minutes d’écart",
+    "Décalage UTC",
+    "Heure locale",
+    "Identique",
+    "Différent"
+  ],
+  "fields": [
+    "Instant en UTC",
+    "Heure du BaZi",
+    "Heure du Zi Wei",
+    "Quatre Piliers",
+    "Branche du palais de la Vie",
+    "Branche du palais du Corps",
+    "Longitude de l’ascendant",
+    "Signe ascendant",
+    "Longitude du Milieu du Ciel",
+    "Date du Zi Wei"
+  ],
+  "matrix": [
+    "Sur tout l’intervalle répété",
+    "Pilier de l’heure différent",
+    "Signe ascendant différent",
+    "Choisir un chapitre",
+    "Texte modifié",
+    "Références modifiées",
+    "Références seules modifiées"
+  ],
+  "languages": [
+    "Notes en anglais",
+    "Original en chinois"
+  ],
+  "status": [
+    "Aucun changement",
+    "Texte et références",
+    "Références seules",
+    "Texte seul"
+  ],
+  "systems": [
+    "BaZi",
+    "Zi Wei Dou Shu",
+    "Astrologie occidentale"
+  ],
+  "chapterA": [
+    "Décisions",
+    "Travail",
+    "Argent",
+    "Relations",
+    "Famille",
+    "Partage des tâches",
+    "Apprentissage",
+    "Expression",
+    "Habitat",
+    "Changement",
+    "Repos",
+    "Transmission",
+    "Orientation"
+  ],
+  "chapterB": [
+    "Vie",
+    "Fratrie",
+    "Couple",
+    "Enfants",
+    "Patrimoine",
+    "Santé",
+    "Voyages",
+    "Amis",
+    "Carrière",
+    "Foyer",
+    "Vie intérieure",
+    "Parents",
+    "Vie et Corps"
+  ],
+  "chapterC": [
+    "Soleil",
+    "Lune",
+    "Mercure",
+    "Vénus",
+    "Mars",
+    "Jupiter",
+    "Saturne",
+    "Uranus",
+    "Neptune",
+    "Pluton",
+    "Ascendant",
+    "Milieu du Ciel",
+    "Aspect dont l’orbe est le plus faible"
+  ],
+  "explain": "Une référence change si le chemin d’accès à un champ, l’ordre des champs ou une valeur citée change. La comparaison du texte inclut les titres et les nombres. Ouvrez un chapitre pour lire les deux versions côte à côte.",
+  "rule": "Le choix de l’heure influe sur le BaZi et le Zi Wei. Le calcul occidental utilise chaque instant en UTC. Dans les deux réglages, la journée commence à minuit.",
+  "caution": "Vérifiez le pilier du mois. Le calendrier local du logiciel indique 戊戌. Aux deux instants considérés, la longitude du Soleil avait déjà dépassé 225°. Si le mois commence au moment précis de ce passage, on obtient 己亥. Précisez la convention retenue.",
+  "all": "24 changements d’heure, minute par minute",
+  "totals": [
+    "Minutes répétées",
+    "Pilier de l’heure différent en heure légale",
+    "Pilier de l’heure différent en heure solaire",
+    "Signe ascendant différent",
+    "Longitude de l’ascendant différente"
+  ],
+  "table": [
+    "Lieu et date",
+    "Plage répétée",
+    "Minutes",
+    "Pilier différent en heure solaire",
+    "Signe ascendant différent",
+    "Exemple"
+  ],
+  "q1": "Comment savoir à quel instant correspond l’heure inscrite ?",
+  "a1": "À New York le 6 novembre 2022, 1 h 30 avec le décalage UTC−04:00 correspond à 5 h 30 UTC. Avec UTC−05:00, il s’agit de 6 h 30 UTC. Cherchez sur le document d’origine un décalage ou une mention de l’heure d’été. En l’absence d’indice, gardez les deux possibilités. L’interprétation du thème ne permet pas de trancher.",
+  "q2": "Une minute peut-elle changer la comparaison ?",
+  "a2": "À Berlin le 31 octobre 2021, les deux occurrences de 2 h 49 se situent dans la même tranche de deux heures en heure solaire vraie. À 2 h 50, les heures du BaZi sont 02:00:02 et 03:00:02, avec les piliers 辛丑 et 壬寅. En 2022, la première différence apparaît à 2 h 51.",
+  "q3": "Recule-t-on toujours d’une heure entière ?",
+  "a3": "Sur l’île Lord Howe, le 4 avril 2021, les deux occurrences de 1 h 45 correspondent à 14 h 45 et à 15 h 15 UTC la veille. En heure légale, les Quatre Piliers sont identiques. L’ascendant passe de 311,1389° à 317,4312° et reste en Verseau.",
+  "q4": "Pourquoi le nombre de chapitres modifiés varie-t-il selon ce qu’on compare ?",
+  "a4": "Pour New York en 2022 à 1 h 30, en heure solaire vraie, le texte chinois change dans 26 chapitres et les références dans 29. Les notes en anglais donnent respectivement 36 et 39. Les deux versions citent des champs différents. Une simple variation numérique compte comme un changement de texte, même si le conseil reste le même.",
+  "scope": "Ces cas fictifs couvrent six fuseaux horaires de 2021 à 2024, à la seconde zéro de chaque minute. Ils ne permettent ni de retrouver une heure réelle de naissance ni de valider une prédiction. La paire d’origine conserve la minute choisie au départ. Les autres minutes de la plage ont été recalculées.",
+  "method": "Avec zoneinfo de Python, nous avons converti 34 560 minutes locales en UTC puis en heure locale. Les 1 320 minutes répétées donnent 2 640 possibilités pour 2 040 instants UTC distincts. La vérification indépendante avec Skyfield a relevé un écart sur le pilier du mois dans 480 des 5 280 lignes, toutes à New York et à Los Angeles en 2021.",
+  "download": [
+    "Méthode et données",
+    "Code source",
+    "Kit hors ligne",
+    "Comparaisons par minute",
+    "Thèmes individuels",
+    "Calcul de référence",
+    "Markdown"
+  ],
+  "version": [
+    "Langue",
+    "Période",
+    "Exemple d’origine"
+  ],
+  "readme": "Lors de 24 changements d’heure, 1 320 minutes se sont répétées. En heure légale, le pilier de l’heure est identique dans chaque paire. En heure solaire vraie, il diffère pour 624 minutes. Sélectionnez une minute pour ouvrir les chapitres correspondants.",
+  "practical": [
+    "Ce lien ne correspond à aucune minute de l’étude. Voici l’exemple de New York en 2022.",
+    "Vérifier les données d’origine",
+    "Données de test",
+    "Féminin",
+    "Masculin",
+    "Au sein d’une paire, seul le décalage UTC varie. D’une paire à l’autre, la date, le lieu et le sexe indiqué peuvent aussi changer.",
+    "Données du thème"
+  ],
+  "q5": "Le signe ascendant peut-il changer quand le pilier de l’heure reste le même ?",
+  "a5": "Sur les 1 320 minutes répétées, 10 donnent le même pilier de l’heure en heure solaire vraie mais deux signes ascendants différents. À Auckland le 7 avril 2024 à 2 h 53, le pilier est 己丑 dans les deux cas. Les ascendants se situent à 317,8868° en Verseau et à 330,0458° en Poissons. Une minute plus tôt, les deux sont en Verseau.",
+  "hour": "Pilier de l’heure"
+}

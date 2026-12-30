@@ -1,0 +1,192 @@
+{
+  "name": "Hora de nacimiento y cambio de hora",
+  "title": "¿Qué pasa si mi hora de nacimiento se repitió?",
+  "lead": "Al atrasar el reloj, una hora local puede corresponder a dos instantes. Compara los Cuatro Pilares, el Palacio de la Vida en Zi Wei y el ascendente. Después comprueba qué cambia en los textos y las referencias de los 39 capítulos.",
+  "link": "¿Cambia mi carta si la hora de nacimiento se repite?",
+  "preset": [
+    "Nueva York · La 01:30 dos veces",
+    "Berlín · Un minuto después",
+    "Lord Howe · Media hora",
+    "Nueva York · Inicio del invierno"
+  ],
+  "cities": [
+    "Nueva York",
+    "Los Ángeles",
+    "Londres",
+    "Berlín",
+    "Isla de Lord Howe",
+    "Auckland"
+  ],
+  "signs": [
+    "Leo",
+    "Virgo",
+    "Acuario",
+    "Piscis"
+  ],
+  "inputs": [
+    "Lugar",
+    "Año",
+    "Hora local",
+    "Hora de cálculo",
+    "Hora civil",
+    "Hora solar aparente",
+    "Minuto anterior",
+    "Minuto siguiente"
+  ],
+  "action": [
+    "Copiar enlace",
+    "Copiado",
+    "Descargar JSON",
+    "Leer ambas versiones",
+    "Comparar informes",
+    "Ver el par original",
+    "Abrir ejemplo",
+    "Elegir idioma"
+  ],
+  "labels": [
+    "Primera vez",
+    "Segunda vez",
+    "minutos de diferencia",
+    "Diferencia con UTC",
+    "Hora local",
+    "Igual",
+    "Distinto"
+  ],
+  "fields": [
+    "Instante en UTC",
+    "Hora para BaZi",
+    "Hora para Zi Wei",
+    "Cuatro Pilares",
+    "Rama del Palacio de la Vida",
+    "Rama del Palacio del Cuerpo",
+    "Longitud del ascendente",
+    "Signo ascendente",
+    "Longitud del Medio Cielo",
+    "Fecha para Zi Wei"
+  ],
+  "matrix": [
+    "En todo el intervalo repetido",
+    "Cambia el pilar de la hora",
+    "Cambia el signo ascendente",
+    "Elige un capítulo",
+    "Cambia el texto",
+    "Cambian las referencias",
+    "Solo cambian las referencias"
+  ],
+  "languages": [
+    "Notas en inglés",
+    "Original en chino"
+  ],
+  "status": [
+    "Sin cambios",
+    "Texto y referencias",
+    "Solo referencias",
+    "Solo texto"
+  ],
+  "systems": [
+    "BaZi",
+    "Zi Wei Dou Shu",
+    "Astrología occidental"
+  ],
+  "chapterA": [
+    "Decisiones",
+    "Trabajo",
+    "Dinero",
+    "Relaciones",
+    "Familia",
+    "Reparto de tareas",
+    "Aprendizaje",
+    "Expresión",
+    "Vivienda",
+    "Cambios",
+    "Descanso",
+    "Transmitir conocimientos",
+    "Rumbo"
+  ],
+  "chapterB": [
+    "Vida",
+    "Hermanos",
+    "Pareja",
+    "Hijos",
+    "Patrimonio",
+    "Salud",
+    "Viajes",
+    "Amistades",
+    "Profesión",
+    "Hogar",
+    "Vida interior",
+    "Padres",
+    "Vida y Cuerpo"
+  ],
+  "chapterC": [
+    "Sol",
+    "Luna",
+    "Mercurio",
+    "Venus",
+    "Marte",
+    "Júpiter",
+    "Saturno",
+    "Urano",
+    "Neptuno",
+    "Plutón",
+    "Ascendente",
+    "Medio Cielo",
+    "Aspecto con menor orbe"
+  ],
+  "explain": "Se cuenta un cambio en las referencias cuando varía la ruta a un campo, el orden o un valor citado. La comparación de los textos incluye títulos y cifras. Abre un capítulo para leer las dos versiones en paralelo.",
+  "rule": "La hora elegida afecta a BaZi y Zi Wei. La astrología occidental usa el instante en UTC de cada caso. Con ambas opciones, el día comienza a medianoche.",
+  "caution": "Revisa el pilar del mes. La tabla del calendario local del programa da 戊戌. En ambos instantes, la longitud del Sol ya había superado los 225°. Si el cambio de mes se fija en el momento exacto del cruce, el resultado es 己亥. Indica qué criterio has usado.",
+  "all": "24 cambios de hora, minuto a minuto",
+  "totals": [
+    "Minutos repetidos",
+    "Pilar de la hora distinto con hora civil",
+    "Pilar de la hora distinto con hora solar",
+    "Signo ascendente distinto",
+    "Longitud del ascendente distinta"
+  ],
+  "table": [
+    "Lugar y fecha",
+    "Intervalo repetido",
+    "Minutos",
+    "Pilar distinto con hora solar",
+    "Signo ascendente distinto",
+    "Ejemplo"
+  ],
+  "q1": "¿Cómo sé a cuál de los dos instantes se refiere el registro?",
+  "a1": "En Nueva York, el 6 de noviembre de 2022, la 01:30 con UTC−04:00 equivale a las 05:30 UTC. Con UTC−05:00 equivale a las 06:30 UTC. Busca en el registro original la diferencia con UTC o una mención al horario de verano. Si no aparece ninguna pista, conserva las dos posibilidades. La interpretación no permite identificar la hora real.",
+  "q2": "¿Puede cambiar el resultado en un minuto?",
+  "a2": "En Berlín, el 31 de octubre de 2021, las dos veces que el reloj marcó las 02:49 correspondían a la misma franja de dos horas según la hora solar aparente. A las 02:50, BaZi usa las 02:00:02 y las 03:00:02, con los pilares 辛丑 y 壬寅. En el ejemplo de 2022 la primera diferencia aparece a las 02:51.",
+  "q3": "¿Siempre se atrasa el reloj una hora entera?",
+  "a3": "En la isla de Lord Howe, el 4 de abril de 2021, la 01:45 correspondió a las 14:45 y a las 15:15 UTC del día anterior. Los Cuatro Pilares coinciden si se usa la hora civil. El ascendente pasa de 311,1389° a 317,4312° y se mantiene en Acuario.",
+  "q4": "¿Por qué no coinciden los cambios de texto y de referencias?",
+  "a4": "En el ejemplo de Nueva York de 2022 a la 01:30, con hora solar aparente, el texto chino cambia en 26 capítulos y las referencias en 29. En inglés son 36 y 39. Las dos versiones citan campos diferentes. Basta con que varíe un número para que se cuente un cambio en el texto, aunque el consejo siga siendo el mismo.",
+  "scope": "Los casos son ficticios y cubren seis zonas horarias entre 2021 y 2024. Se toma el segundo cero de cada minuto. La comparación no determina la hora real de nacimiento ni valida predicciones. El par original conserva el minuto inicial. Los demás minutos del intervalo se calcularon para esta prueba.",
+  "method": "Con zoneinfo de Python convertimos 34.560 minutos locales a UTC y de vuelta. Hallamos 1.320 minutos repetidos, con 2.640 posibilidades que corresponden a 2.040 instantes UTC únicos. En la comprobación independiente con Skyfield, el pilar del mes difirió en 480 de las 5.280 filas, todas de Nueva York y Los Ángeles en 2021.",
+  "download": [
+    "Método y datos",
+    "Código fuente",
+    "Paquete sin conexión",
+    "Comparaciones por minuto",
+    "Cartas individuales",
+    "Cálculo de referencia",
+    "Markdown"
+  ],
+  "version": [
+    "Idioma",
+    "Periodo",
+    "Ejemplo original"
+  ],
+  "readme": "En 24 cambios de hora se repitieron 1.320 minutos. Con hora civil, el pilar de la hora coincidió en todos los pares. Con hora solar aparente hubo diferencias en 624 minutos. Elige un minuto para comparar los capítulos correspondientes.",
+  "practical": [
+    "El enlace no corresponde a un minuto del estudio. Se muestra el ejemplo de Nueva York de 2022.",
+    "Revisar datos originales",
+    "Datos de prueba",
+    "Femenino",
+    "Masculino",
+    "En cada par solo cambia la diferencia con UTC. Entre pares pueden variar la fecha, el lugar y el sexo indicado.",
+    "Datos de la carta"
+  ],
+  "q5": "¿Puede cambiar el signo ascendente si el pilar de la hora es el mismo?",
+  "a5": "En 10 de los 1.320 minutos repetidos coincide el pilar de la hora solar aparente y cambia el signo ascendente. En Auckland, el 7 de abril de 2024 a las 02:53, ambos pilares son 己丑. Los ascendentes están a 317,8868° en Acuario y a 330,0458° en Piscis. Un minuto antes ambos están en Acuario.",
+  "hour": "Pilar de la hora"
+}

@@ -81,6 +81,8 @@ Les contributeurs de FatePal ont conçu la comparaison. Les moteurs et les règl
 
 [**Comment retrouver un thème dans les dix tables sources ?**](https://prcrecluse.github.io/fatepal/fr/case-rows/#FPX-025-B) Pour FPX-025-B, les palais renvoient à `FPX-001-A` et les maisons à `FPX-025-A`. Chaque liste d’alias permet de retrouver les lignes à citer.
 
+[**Le passage à l’heure d’hiver change-t-il mon thème natal ?**](https://prcrecluse.github.io/fatepal/fr/repeated-time/#repeat=FPX-050-0130-solar_00) Lors de 24 changements d’heure, 1 320 minutes se sont répétées. En heure légale, le pilier de l’heure est identique dans chaque paire. En heure solaire vraie, il diffère pour 624 minutes. Sélectionnez une minute pour ouvrir les chapitres correspondants. [Méthode et données](experiments/repeated-time/README.md) · [Kit hors ligne](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 **[Chaque recherche donne 123 minutes. Combien ont-elles en commun ?](https://prcrecluse.github.io/fatepal/fr/datasets/#intervals)** Pour 甲辰 丁卯 戊戌 庚申, la recherche en heure civile et celle en heure solaire vraie donnent chacune 123 minutes. Elles ont 112 minutes en commun. On obtient donc 134 minutes distinctes. 1900–2099 · 120° E · UTC+08:00 · Changement de jour à 23 h · Sans heure d’été.
 
 ## Pourquoi le contrôle propose-t-il 丙子 à la place de 戊子 ?

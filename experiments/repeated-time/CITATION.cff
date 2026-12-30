@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this release and the underlying chart sources in NOTICE.md."
+type: dataset
+title: "FatePal Repeated Birth Times"
+version: "1.0.0"
+authors:
+  - name: FatePal contributors
+repository-code: "https://github.com/PRCrecluse/fatepal"
+url: "https://prcrecluse.github.io/fatepal/repeated-time/"
+license: CC-BY-4.0
+abstract: "Synthetic rollback tests for six IANA zones. Each minute has two UTC offsets, two clock conventions, chapter change indicators and an independent numerical reference."
+keywords:
+  - BaZi
+  - Zi Wei Dou Shu
+  - Western astrology
+  - time zones
+  - daylight saving time
+  - regression testing

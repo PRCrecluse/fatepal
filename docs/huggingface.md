@@ -1,5 +1,22 @@
 # Read FatePal test cases with Hugging Face Datasets
 
+## Can the rising sign change while the hour pillar stays the same?
+
+[Try 02:53 in Auckland](https://prcrecluse.github.io/fatepal/repeated-time/#repeat=FPX-072-0253-solar_00). On 7 April 2024, both apparent solar hours give 己丑. The ascending signs are Aquarius and Pisces. At 02:52 both are Aquarius. Across 1,320 repeated minutes, there are ten cases where the solar-time pillars agree and the rising signs differ.
+
+To inspect the ten cases locally, run this in the repository root with [the pinned packages](../huggingface/requirements.txt).
+
+```python
+from datasets import load_dataset
+
+pairs = load_dataset("parquet", data_files={"test": "experiments/repeated-time/data/comparisons.parquet"}, split="test")
+rows = [(p["id"], p["time"]) for p in pairs if p["profile"] == "solar_00" and p["rising"] and not p["pillars"]]
+assert len(rows) == 10
+print(rows)
+```
+
+See the [four schemas and join keys](../experiments/repeated-time/data/README.md) and [rebuild the local dataset](../huggingface/repeated-time/README.md).
+
 ## Why is FPX-025-B missing when I filter by chart_id?
 
 The palace and house tables choose their representatives independently. In each table, look for the input in `aliases`. Its Zi Wei palaces use `FPX-001-A` at offsets 0–11 and its Western houses use `FPX-025-A` at 240–249. The [twelve-language reader](https://prcrecluse.github.io/fatepal/case-rows/#FPX-025-B) and [offline check](../huggingface/case-rows/README.md) map all 336 inputs to ten test tables. Download the four pinned archives described there, then run this example beside the extracted chart studies folder.

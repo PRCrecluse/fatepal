@@ -16,6 +16,8 @@ Mit FatePal Chart Lab lassen sich **BaZi (Vier Säulen), Zi Wei Dou Shu und west
 
 [**Wie finde ich zu einem Horoskop die Zeilen in zehn Tabellen?**](https://prcrecluse.github.io/fatepal/de/case-rows/#FPX-025-B) Für FPX-025-B steht in der Palasttabelle `FPX-001-A`, in der Häusertabelle `FPX-025-A`. Die beiden Aliaslisten führen zu den richtigen Zeilen.
 
+[**Ändert eine doppelte Geburtszeit mein Horoskop?**](https://prcrecluse.github.io/fatepal/de/repeated-time/#repeat=FPX-050-0130-solar_00) Bei 24 Zeitumstellungen kamen 1.320 Ortsminuten zweimal vor. Nach gesetzlicher Zeit stimmten die Stundensäulen immer überein. Nach wahrer Sonnenzeit unterschieden sie sich bei 624 Minuten. Wählen Sie eine Minute und vergleichen Sie die zugehörigen Kapitel. [Methode und Daten](experiments/repeated-time/README.md) · [Offlinepaket](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 **[Beide Suchen ergeben je 123 Minuten. Wie viele davon überschneiden sich?](https://prcrecluse.github.io/fatepal/de/datasets/#intervals)** Für 甲辰 丁卯 戊戌 庚申 ergeben die Suche nach Zonenzeit und die Suche nach wahrer Sonnenzeit jeweils 123 Minuten. Davon kommen 112 in beiden Ergebnissen vor. Zählt man sie nur einmal, bleiben 134 Minuten. 1900–2099 · 120° Ost · UTC+08:00 · Tageswechsel um 23:00 Uhr · Keine Sommerzeit.
 
 ## Zuerst die Ortszeit prüfen
