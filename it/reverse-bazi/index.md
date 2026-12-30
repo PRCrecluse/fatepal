@@ -4,6 +4,8 @@ Quando coincidono i pilastri di anno, mese, giorno e ora? Scegli un periodo e ve
 
 [Apri la ricerca](https://prcrecluse.github.io/fatepal/it/reverse-bazi/) · [English](https://prcrecluse.github.io/fatepal/reverse-bazi/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/reverse-bazi/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/reverse-bazi/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/reverse-bazi/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/reverse-bazi/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/reverse-bazi/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/reverse-bazi/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/reverse-bazi/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/reverse-bazi/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/reverse-bazi/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/reverse-bazi/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/reverse-bazi/index.md)
 
+FatePal Pillar Index · [Ricerca inversa dei Quattro Pilastri BaZi, 1900–2099 · 120° Est · UTC+08:00 · Senza ora legale](https://prcrecluse.github.io/fatepal/it/pillar-index/)
+
 ## Parametri di ricerca
 
 Inserisci le coppie nell’ordine anno, mese, giorno e ora. La longitudine va da −180° a 180°, con segno negativo a ovest. Scegli uno scarto fisso da UTC, per esempio +01:00, tenendo conto dell’eventuale ora legale, oppure un fuso come Europe/Rome.

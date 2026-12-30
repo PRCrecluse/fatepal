@@ -14,6 +14,8 @@
 
 多张表会用到同一张命盘。总行数包含这些重复引用，不能当作独立命盘数，也不能据此判断预测是否准确。
 
+FatePal Pillar Index · [八字反查出生日期与时段，1900–2099 年四柱对照 · 东经 120° · UTC+08:00 · 不计夏令时](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/)
+
 ## 按问题浏览
 
 - [改成 23 点换日，命盘哪里变了？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#pairs) · `pairs`

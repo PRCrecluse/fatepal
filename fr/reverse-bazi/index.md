@@ -4,6 +4,8 @@
 
 [Ouvrir le formulaire](https://prcrecluse.github.io/fatepal/fr/reverse-bazi/) · [English](https://prcrecluse.github.io/fatepal/reverse-bazi/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/reverse-bazi/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/reverse-bazi/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/reverse-bazi/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/reverse-bazi/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/reverse-bazi/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/reverse-bazi/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/reverse-bazi/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/reverse-bazi/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/reverse-bazi/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/reverse-bazi/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/reverse-bazi/index.md)
 
+FatePal Pillar Index · [Retrouver des dates à partir des quatre piliers du BaZi, 1900–2099 · 120° Est · UTC+08:00 · Sans heure d’été](https://prcrecluse.github.io/fatepal/fr/pillar-index/)
+
 ## Paramètres
 
 Saisissez les paires dans l’ordre année, mois, jour, heure. La longitude est comprise entre −180° et 180°, avec un signe moins à l’ouest. Indiquez soit un décalage fixe, par exemple +02:00 en tenant compte de l’heure d’été, soit un nom de fuseau tel que Europe/Paris.

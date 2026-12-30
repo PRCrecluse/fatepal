@@ -12,6 +12,8 @@ Elige un cálculo, revisa las filas de origen y ejecuta el ejemplo con Python o 
 
 Una misma carta puede aparecer en varias tablas. El total incluye todas las filas, también las que corresponden a cartas repetidas. Estos datos sirven para probar el software y no permiten determinar la precisión de las predicciones.
 
+FatePal Pillar Index · [Buscar fechas por los Cuatro Pilares del BaZi, 1900–2099 · 120° E · UTC+08:00 · Sin horario de verano](https://prcrecluse.github.io/fatepal/es/pillar-index/)
+
 ## Explorar por pregunta
 
 - [¿Qué cambia si el día empieza a las 23:00?](https://prcrecluse.github.io/fatepal/es/datasets/#pairs) · `pairs`

@@ -12,6 +12,8 @@ Escolha um cálculo, examine as linhas de origem e execute o exemplo com Python 
 
 O mesmo mapa pode aparecer em várias tabelas. A soma inclui todas as linhas, inclusive as que se referem ao mesmo mapa. Esses dados servem para testar o software e não comprovam a precisão de previsões.
 
+FatePal Pillar Index · [Encontrar datas pelos Quatro Pilares do BaZi, 1900–2099 · 120° L · UTC+08:00 · Sem horário de verão](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/)
+
 ## Escolher por pergunta
 
 - [O que muda quando o dia começa às 23:00?](https://prcrecluse.github.io/fatepal/pt-br/datasets/#pairs) · `pairs`

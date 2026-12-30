@@ -4,6 +4,8 @@ Kapan keempat pilar cocok? Cari per menit dalam rentang yang Anda ketahui, lalu 
 
 [Buka alat pencarian](https://prcrecluse.github.io/fatepal/id/reverse-bazi/) · [English](https://prcrecluse.github.io/fatepal/reverse-bazi/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/reverse-bazi/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/reverse-bazi/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/reverse-bazi/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/reverse-bazi/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/reverse-bazi/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/reverse-bazi/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/reverse-bazi/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/reverse-bazi/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/reverse-bazi/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/reverse-bazi/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/reverse-bazi/index.md)
 
+FatePal Pillar Index · [Cari tanggal dan waktu dari Empat Pilar BaZi, 1900–2099 · 120° BT · UTC+08:00 · Tanpa waktu musim panas](https://prcrecluse.github.io/fatepal/id/pillar-index/)
+
 ## Pengaturan
 
 Masukkan pasangan aksara untuk tahun, bulan, hari, lalu jam. Bujur berkisar dari −180° hingga 180°. Pakai tanda minus untuk bujur barat. Pilih selisih tetap, misalnya +07:00 untuk WIB, atau nama zona seperti Asia/Jakarta. Jika berlaku, selisih tetap perlu mencakup penyesuaian waktu musim panas.

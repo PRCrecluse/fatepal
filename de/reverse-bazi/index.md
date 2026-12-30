@@ -4,6 +4,8 @@ Durchsuchen Sie einen bekannten Zeitraum Minute für Minute. Prüfen Sie für je
 
 [Zur Suche](https://prcrecluse.github.io/fatepal/de/reverse-bazi/) · [English](https://prcrecluse.github.io/fatepal/reverse-bazi/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/reverse-bazi/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/reverse-bazi/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/reverse-bazi/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/reverse-bazi/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/reverse-bazi/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/reverse-bazi/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/reverse-bazi/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/reverse-bazi/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/reverse-bazi/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/reverse-bazi/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/reverse-bazi/index.md)
 
+FatePal Pillar Index · [BaZi-Rückwärtssuche für die vier Säulen, 1900–2099 · 120° Ost · UTC+08:00 · Keine Sommerzeit](https://prcrecluse.github.io/fatepal/de/pillar-index/)
+
 ## Suchkriterien
 
 Geben Sie die Zeichenpaare für Jahr, Monat, Tag und Stunde in dieser Reihenfolge ein. Der Längengrad liegt zwischen −180° und 180°. Westliche Längen sind negativ. Wählen Sie einen festen UTC-Versatz, etwa +02:00 einschließlich Sommerzeit, oder einen Zonennamen wie Europe/Berlin.

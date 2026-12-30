@@ -100,6 +100,7 @@ node fatepal-local.mjs --allow-local-inputs < requests.jsonl
 
 ## 時刻や流派の違いを確かめる三つの例
 
+- [四柱推命の生年月日を逆引き、1900〜2099年](https://prcrecluse.github.io/fatepal/ja/pillar-index/#qingming) 東経120度で真太陽時を使うと、甲辰 丁卯 戊戌 庚申に一致するのは2024年4月4日の3分間と2084年3月20日の2時間です。
 - [四柱から時刻を逆引き](https://prcrecluse.github.io/fatepal/ja/reverse-bazi/)　東経120度、UTC+08:00の標準時で計算すると、1995年6月15日に「乙亥 壬午 丁丑 乙巳」となるのは09:00から10:59まで。09:37もその一つです。
 - [紫微斗数の十二宮](https://prcrecluse.github.io/fatepal/ja/palaces/)　FPX-018のBでは官禄宮に主星がなくても文昌化科が残ります。対宮から借りる天機・天梁とは分けて確認できます。
 - [ハウス方式を比較](https://prcrecluse.github.io/fatepal/ja/houses/)　台北の例では金星の黄経は変わりません。ホールサインでは第3ハウス、アセンダントを起点とするイコールハウスでは第2ハウスです。

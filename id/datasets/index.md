@@ -12,6 +12,8 @@ Pilih perhitungan yang ingin Anda periksa, lihat baris data sumbernya, lalu jala
 
 Beberapa tabel memakai bagan yang sama. Semua kemunculan bagan itu ikut dihitung dalam jumlah baris. Data uji perangkat lunak ini tidak dapat membuktikan ketepatan ramalan.
 
+FatePal Pillar Index · [Cari tanggal dan waktu dari Empat Pilar BaZi, 1900–2099 · 120° BT · UTC+08:00 · Tanpa waktu musim panas](https://prcrecluse.github.io/fatepal/id/pillar-index/)
+
 ## Telusuri pertanyaan
 
 - [Apa yang berubah jika hari baru dimulai pukul 23:00?](https://prcrecluse.github.io/fatepal/id/datasets/#pairs) · `pairs`

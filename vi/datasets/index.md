@@ -12,6 +12,8 @@ Chọn phép tính cần kiểm tra, xem các dòng dữ liệu gốc rồi ch�
 
 Một lá số có thể được dùng lại ở nhiều bảng. Tổng số dòng vẫn tính cả những lần lặp này. Dữ liệu dùng để kiểm thử phần mềm, không cho biết dự đoán có chính xác hay không.
 
+FatePal Pillar Index · [Tra ngược ngày giờ theo Tứ trụ, 1900–2099 · 120° Đông · UTC+08:00 · Không dùng giờ mùa hè](https://prcrecluse.github.io/fatepal/vi/pillar-index/)
+
 ## Tìm theo câu hỏi
 
 - [Nếu tính ngày mới từ 23:00 thì lá số thay đổi thế nào?](https://prcrecluse.github.io/fatepal/vi/datasets/#pairs) · `pairs`

@@ -89,6 +89,7 @@ Pada pukul 12.50 WIB, kedua titik masih berada dalam jam Kuda. Setelah koreksi M
 
 ## Tiga cara memeriksa perbedaan hasil
 
+- [Cari tanggal dan waktu dari Empat Pilar BaZi, 1900–2099](https://prcrecluse.github.io/fatepal/id/pillar-index/#qingming) Pada 120° BT, waktu Matahari sejati memberi kecocokan 甲辰 丁卯 戊戌 庚申 selama tiga menit pada 4 April 2024 dan dua jam pada 20 Maret 2084.
 - [Cari waktu dari empat pilar BaZi](https://prcrecluse.github.io/fatepal/id/reverse-bazi/) Pada 15 Juni 1995, pukul 09.00 hingga 10.59 menghasilkan empat pilar yang sama pada 120° BT dan UTC+08.00. Pukul 09.37 hanya salah satu kemungkinan.
 - [Periksa satu istana Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/id/palaces/) Pada bagan B FPX-018, istana Karier tidak memiliki bintang utama. Wen Chang dengan Hua Ke tetap berada di sana. Tian Ji dan Tian Liang berada di istana seberangnya.
 - [Bandingkan dua sistem rumah](https://prcrecluse.github.io/fatepal/id/houses/) Dalam contoh Taipei, bujur Venus tetap. Venus berada di rumah ke-3 menurut sistem tanda utuh dan rumah ke-2 menurut sistem rumah sama besar yang dimulai dari asenden.

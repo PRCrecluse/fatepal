@@ -2,6 +2,26 @@
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
 
+## FatePal Pillar Index · 1900–2099
+
+The fixed UTC+08:00, 120° E index covers 105,190,560 whole minutes in 1,866,256 intervals. Search for four pairs or look up a minute. With a 23:00 solar day boundary, 甲辰 丁卯 戊戌 庚申 matches 15:03–15:05 civil time on 4 April 2024 and a second window on 20 March 2084.
+
+- [Four Pillars reverse lookup, 1900–2099](https://prcrecluse.github.io/fatepal/pillar-index/) · [English Markdown](https://prcrecluse.github.io/fatepal/pillar-index/index.md)
+- [八字反查出生日期与时段，1900–2099 年四柱对照](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/) · [简体中文 Markdown](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/index.md)
+- [八字反查出生日期與時段，1900 至 2099 年四柱對照](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/) · [繁體中文 Markdown](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/index.md)
+- [四柱推命の生年月日を逆引き、1900〜2099年](https://prcrecluse.github.io/fatepal/ja/pillar-index/) · [日本語 Markdown](https://prcrecluse.github.io/fatepal/ja/pillar-index/index.md)
+- [사주팔자로 날짜와 시간 역산하기, 1900–2099년](https://prcrecluse.github.io/fatepal/ko/pillar-index/) · [한국어 Markdown](https://prcrecluse.github.io/fatepal/ko/pillar-index/index.md)
+- [Cari tanggal dan waktu dari Empat Pilar BaZi, 1900–2099](https://prcrecluse.github.io/fatepal/id/pillar-index/) · [Bahasa Indonesia Markdown](https://prcrecluse.github.io/fatepal/id/pillar-index/index.md)
+- [Tra ngược ngày giờ theo Tứ trụ, 1900–2099](https://prcrecluse.github.io/fatepal/vi/pillar-index/) · [Tiếng Việt Markdown](https://prcrecluse.github.io/fatepal/vi/pillar-index/index.md)
+- [Encontrar datas pelos Quatro Pilares do BaZi, 1900–2099](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/) · [Português (Brasil) Markdown](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/index.md)
+- [Buscar fechas por los Cuatro Pilares del BaZi, 1900–2099](https://prcrecluse.github.io/fatepal/es/pillar-index/) · [Español Markdown](https://prcrecluse.github.io/fatepal/es/pillar-index/index.md)
+- [Retrouver des dates à partir des quatre piliers du BaZi, 1900–2099](https://prcrecluse.github.io/fatepal/fr/pillar-index/) · [Français Markdown](https://prcrecluse.github.io/fatepal/fr/pillar-index/index.md)
+- [BaZi-Rückwärtssuche für die vier Säulen, 1900–2099](https://prcrecluse.github.io/fatepal/de/pillar-index/) · [Deutsch Markdown](https://prcrecluse.github.io/fatepal/de/pillar-index/index.md)
+- [Ricerca inversa dei Quattro Pilastri BaZi, 1900–2099](https://prcrecluse.github.io/fatepal/it/pillar-index/) · [Italiano Markdown](https://prcrecluse.github.io/fatepal/it/pillar-index/index.md)
+- [Whole-minute study and query code](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/experiments/pillar-index)
+- [Parquet, field guide and Python example](https://github.com/PRCrecluse/fatepal/releases/tag/pillar-index-v1.0.0)
+- [Sampling comparison at 120° E](https://prcrecluse.github.io/fatepal/pillar-index/summary.json) · [693 additional windows](https://prcrecluse.github.io/fatepal/pillar-index/additional.csv)
+
 ## BaZi at midnight
 
 In FPW-017 row 1, midnight civil time becomes 23:59:59 on the previous date. A check from the printed day gives 壬子 while the late Zi chart hour is 甲子. Across four overlapping windows 93 review rows represent 61 UTC instants and one Four Pillars string. All test inputs are synthetic.

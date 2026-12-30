@@ -4,6 +4,8 @@
 
 [逆引きツールを開く](https://prcrecluse.github.io/fatepal/ja/reverse-bazi/) · [English](https://prcrecluse.github.io/fatepal/reverse-bazi/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/reverse-bazi/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/reverse-bazi/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/reverse-bazi/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/reverse-bazi/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/reverse-bazi/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/reverse-bazi/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/reverse-bazi/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/reverse-bazi/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/reverse-bazi/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/reverse-bazi/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/reverse-bazi/index.md)
 
+FatePal Pillar Index · [四柱推命の生年月日を逆引き、1900〜2099年 · 東経120度 · UTC+08:00 · 夏時間なし](https://prcrecluse.github.io/fatepal/ja/pillar-index/)
+
 ## 検索条件
 
 年柱、月柱、日柱、時柱の順に干支を入力します。経度は−180度から180度までで、西経にはマイナスを付けます。タイムゾーンは固定の時差（例は +09:00、夏時間を含む）か地域名（例は Asia/Tokyo）のどちらかで指定してください。

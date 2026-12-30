@@ -14,6 +14,8 @@
 
 同一張命盤可能出現在好幾張表。總筆數包含這些重複引用，無法當作獨立命盤數，也不能用來判斷預測準不準。
 
+FatePal Pillar Index · [八字反查出生日期與時段，1900 至 2099 年四柱對照 · 東經 120° · UTC+08:00 · 不採日光節約時間](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/)
+
 ## 依問題瀏覽
 
 - [改成晚上 11 點換日，命盤哪裡不一樣？](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#pairs) · `pairs`

@@ -98,6 +98,7 @@ Entre esos dos instantes solo pasó un minuto. El 31 de marzo de 2024, a las 00:
 
 ## Tres cálculos para comprobar en el navegador
 
+- [Buscar fechas por los Cuatro Pilares del BaZi, 1900–2099](https://prcrecluse.github.io/fatepal/es/pillar-index/#qingming) A 120° E, en hora solar aparente, 甲辰 丁卯 戊戌 庚申 coincide durante tres minutos el 4 de abril de 2024 y dos horas el 20 de marzo de 2084.
 - [Buscar horas a partir de los cuatro pilares](https://prcrecluse.github.io/fatepal/es/reverse-bazi/) A 120° de longitud este, con el reloj en UTC+08:00, todos los minutos entre las 09:00 y las 10:59 del 15 de junio de 1995 dan los mismos cuatro pilares. Las 09:37 son una de las posibilidades.
 - [Consultar un palacio de Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/es/palaces/) En la carta B de FPX-018, el palacio de la Carrera no tiene estrellas principales. Allí sigue Wen Chang con Hua Ke. Tian Ji y Tian Liang están en el palacio opuesto.
 - [Comparar dos sistemas de casas](https://prcrecluse.github.io/fatepal/es/houses/) En el ejemplo de Taipéi, Venus mantiene su longitud. Queda en la casa 3 con el sistema de signos enteros y en la casa 2 con casas iguales a partir del Ascendente.

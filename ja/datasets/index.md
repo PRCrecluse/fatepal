@@ -12,6 +12,8 @@
 
 同じ命式やチャートを複数の表で使っています。合計行数には重複分も含まれます。ソフトウェアの検証用データなので、占いの予測精度は判断できません。
 
+FatePal Pillar Index · [四柱推命の生年月日を逆引き、1900〜2099年 · 東経120度 · UTC+08:00 · 夏時間なし](https://prcrecluse.github.io/fatepal/ja/pillar-index/)
+
 ## 質問から探す
 
 - [日付の切り替えを23:00にすると、何が変わる？](https://prcrecluse.github.io/fatepal/ja/datasets/#pairs) · `pairs`

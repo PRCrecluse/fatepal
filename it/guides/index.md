@@ -88,6 +88,7 @@ Dal tronco del giorno 乙 lo strumento ricava 丙子. Il calcolo della carta usa
 
 ## Tre calcoli da verificare nel browser
 
+- [Ricerca inversa dei Quattro Pilastri BaZi, 1900–2099](https://prcrecluse.github.io/fatepal/it/pillar-index/#qingming) A 120° Est, con l’ora solare vera, 甲辰 丁卯 戊戌 庚申 corrisponde a tre minuti il 4 aprile 2024 e a due ore il 20 marzo 2084.
 - [Risali agli orari compatibili con i quattro pilastri](https://prcrecluse.github.io/fatepal/it/reverse-bazi/) Il 15 giugno 1995, a 120° di longitudine est e con il fuso UTC+08:00, ogni minuto dalle 09:00 alle 10:59 dà gli stessi quattro pilastri. Le 09:37 sono una delle 120 possibilità.
 - [Esamina un palazzo dello Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/it/palaces/) Nel tema B di FPX-018, il palazzo della Carriera non ha stelle principali. Wen Chang con Hua Ke si trova comunque in quel palazzo. Tian Ji e Tian Liang sono nel palazzo opposto.
 - [Confronta due sistemi di case](https://prcrecluse.github.io/fatepal/it/houses/) Nell’esempio di Taipei, la longitudine di Venere resta invariata. Venere si trova in casa 3 con il sistema a segno intero e in casa 2 con le case uguali a partire dall’Ascendente.
