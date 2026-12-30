@@ -66,6 +66,14 @@
 
 [開啟對照](https://prcrecluse.github.io/fatepal/#case=FPX-145&lang=zh-TW) · [計算方法](https://fatepal.ai/zh-tw/learn/midheaven-longitude)
 
+## 同一個出生時間，兩次怎麼只差半小時？
+
+[FPX-065](https://prcrecluse.github.io/fatepal/zh-tw/data/#FPX-065) · 2021 年 4 月 4 日，豪勳爵島兩次出現凌晨 1 點 45 分。當地時差先後為 UTC+11:00、UTC+10:30，換算成世界時，分別是前一天的 14:45、15:15。依鐘錶時間排盤，時柱同為辛丑。上升點黃經從 311.1389° 移至 317.4312°，都在水瓶座。若原始紀錄沒註明時差，請保留兩個可能的時間點。
+
+[開啟對照](https://prcrecluse.github.io/fatepal/#case=FPX-065&lang=zh-TW) · [計算方法](https://fatepal.ai/zh-tw/learn/calendar/birth-time-zone-conversion)
+
+[逐分鐘核對回撥紀錄](https://prcrecluse.github.io/fatepal/zh-tw/repeated-time/#repeat=FPX-065-0145-civil_00)
+
 ## 來源與欄位
 
 a 和 b 是兩套完整輸入。東經、北緯為正，offset 以小時記錄相對 UTC 的時差，向東為正。left 和 right 的 instant 是 UTC 時間點，baziClock 與 ziweiClock 是排盤使用的當地時間，ziweiDate 是安星日期。黃經從白羊座 0° 起算，以十進位度數表示。changed 與 stable 將 18 個欄位分為有變化與不變兩類，包含符合的規則編號。

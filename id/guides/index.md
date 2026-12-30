@@ -29,6 +29,8 @@ Di A, waktu hasil koreksi mundur **5 menit 5 detik**. Di B, waktunya maju **11 m
 
 [**Bagaimana menelusuri satu bagan ke sepuluh tabel sumber?**](https://prcrecluse.github.io/fatepal/id/case-rows/#FPX-025-B) FPX-025-B merujuk ke `FPX-001-A` untuk istana Zi Wei dan `FPX-025-A` untuk rumah astrologi Barat. Telusuri alias tiap tabel untuk menemukan barisnya.
 
+[**Apakah jam lahir yang berulang mengubah bagan?**](https://prcrecluse.github.io/fatepal/id/repeated-time/#repeat=FPX-050-0130-solar_00) Ada 1.320 menit berulang dalam 24 peristiwa saat jam dimundurkan. Pilar jam selalu sama menurut jam setempat. Jika memakai waktu Matahari sejati, pilar jam berbeda pada 624 menit. Pilih satu menit untuk membuka bab yang sesuai. [Metode dan data](https://github.com/PRCrecluse/fatepal/blob/main/experiments/repeated-time/README.md) · [Paket luring](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 **[Kedua cara menghasilkan 123 menit. Berapa menit yang sama?](https://prcrecluse.github.io/fatepal/id/datasets/#intervals)** Untuk 甲辰 丁卯 戊戌 庚申, waktu sipil dan waktu matahari sejati masing-masing menghasilkan 123 menit yang cocok. Sebanyak 112 menit cocok dengan keduanya. Setelah digabung, ada 134 menit yang berbeda. 1900–2099 · 120° BT · UTC+08:00 · Hari berganti pukul 23:00 · Tanpa waktu musim panas.
 
 ## Uji satu pengaturan pada setiap titik

@@ -23,6 +23,8 @@ Calculations stay in this page. Enter only what you need. A downloaded report in
 
 For a named zone, choose the offset in force on that date. A repeated minute can have two different offsets. Use decimal hours such as 5.75.
 
+[Compare both occurrences of a birth minute across 24 clock rollbacks](https://prcrecluse.github.io/fatepal/repeated-time/)
+
 ```sh
 node src/cli.mjs compare-readings examples/reading-comparison.json
 ```

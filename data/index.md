@@ -66,6 +66,14 @@ Each group contains 24 deliberately selected pairs. These counts describe softwa
 
 [Compare A and B](https://prcrecluse.github.io/fatepal/#case=FPX-145&lang=en) · [Method](https://fatepal.ai/en/learn/midheaven-longitude)
 
+## Can the two occurrences of a birth time be only 30 minutes apart?
+
+[FPX-065](https://prcrecluse.github.io/fatepal/data/#FPX-065) · On Lord Howe Island, 01:45 on 4 April 2021 occurred at 14:45 and 15:15 UTC on the previous day. The offsets were +11:00 and +10:30. Both civil-time charts give 辛丑 as the hour pillar. The Ascendant moves from 311.1389° to 317.4312° within Aquarius. Keep both instants if the record gives no offset.
+
+[Compare A and B](https://prcrecluse.github.io/fatepal/#case=FPX-065&lang=en) · [Method](https://fatepal.ai/en/learn/calendar/birth-time-zone-conversion)
+
+[Check every repeated minute](https://prcrecluse.github.io/fatepal/repeated-time/#repeat=FPX-065-0145-civil_00)
+
 ## Source & fields
 
 The a and b objects are complete inputs. Longitude is positive east, latitude positive north and offset is in hours east of UTC. In left and right, instant is UTC, baziClock and ziweiClock are local, and ziweiDate is the placement date. Ecliptic longitudes use decimal degrees from 0° Aries. The changed and stable arrays partition the 18 fields, including the matched rule IDs.

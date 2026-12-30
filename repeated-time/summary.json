@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "appVersion": "1.5.0",
+  "input_sha256": "a53318b5febfc01f37f97406bf299eb55457762cf7c7b1a2d6975d7fececacb5",
+  "count": {
+    "windows": 24,
+    "minutes": 1320,
+    "comparisons": 2640,
+    "readings": 5280
+  },
+  "totals": {
+    "civil_00": {
+      "minutes": 1320,
+      "pillars": 0,
+      "life": 0,
+      "body": 0,
+      "rising": 389,
+      "placement": 0,
+      "angle": 1320,
+      "meridian": 1320,
+      "en": {
+        "text": 1320,
+        "citations": 1320,
+        "onlyCitations": 0,
+        "someChapterEvidenceOnly": 21,
+        "chapterComparisons": 51480,
+        "textChanges": 17139,
+        "citedChanges": 17160,
+        "evidenceOnly": 21
+      },
+      "zh": {
+        "text": 1320,
+        "citations": 1320,
+        "onlyCitations": 0,
+        "someChapterEvidenceOnly": 0,
+        "chapterComparisons": 51480,
+        "textChanges": 7850,
+        "citedChanges": 7850,
+        "evidenceOnly": 0
+      }
+    },
+    "solar_00": {
+      "minutes": 1320,
+      "pillars": 624,
+      "life": 624,
+      "body": 624,
+      "rising": 389,
+      "placement": 0,
+      "angle": 1320,
+      "meridian": 1320,
+      "en": {
+        "text": 1320,
+        "citations": 1320,
+        "onlyCitations": 0,
+        "someChapterEvidenceOnly": 532,
+        "chapterComparisons": 51480,
+        "textChanges": 31578,
+        "citedChanges": 33384,
+        "evidenceOnly": 1806
+      },
+      "zh": {
+        "text": 1320,
+        "citations": 1320,
+        "onlyCitations": 0,
+        "someChapterEvidenceOnly": 212,
+        "chapterComparisons": 51480,
+        "textChanges": 23708,
+        "citedChanges": 24074,
+        "evidenceOnly": 366
+      }
+    }
+  },
+  "legend": {
+    "unchanged": ".",
+    "both": "B",
+    "reading-only": "T",
+    "evidence-only": "E"
+  },
+  "chapters": [
+    "bazi/temperament",
+    "bazi/work",
+    "bazi/money",
+    "bazi/love",
+    "bazi/family",
+    "bazi/friends",
+    "bazi/learning",
+    "bazi/voice",
+    "bazi/home",
+    "bazi/change",
+    "bazi/rest",
+    "bazi/care",
+    "bazi/direction",
+    "ziwei/life",
+    "ziwei/siblings",
+    "ziwei/partnership",
+    "ziwei/mentoring",
+    "ziwei/resources",
+    "ziwei/rhythm",
+    "ziwei/away",
+    "ziwei/allies",
+    "ziwei/work",
+    "ziwei/home",
+    "ziwei/rest",
+    "ziwei/elders",
+    "ziwei/life-body",
+    "western/sun",
+    "western/moon",
+    "western/mercury",
+    "western/venus",
+    "western/mars",
+    "western/jupiter",
+    "western/saturn",
+    "western/uranus",
+    "western/neptune",
+    "western/pluto",
+    "western/ascendant",
+    "western/midheaven",
+    "western/aspect"
+  ]
+}

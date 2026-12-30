@@ -23,6 +23,8 @@ A 盘的月支和时支都是寅。B 盘里，月支寅和日支巳的关系还�
 
 可填所在地区的时区名，确认该日适用的 UTC 时差。回拨时同一分钟可能有两个候选。时差用十进制小时，如 5.75。
 
+[出生时间遇到夏令时回拨，按分钟对照 24 次回拨记录](https://prcrecluse.github.io/fatepal/zh-cn/repeated-time/)
+
 ```sh
 node src/cli.mjs compare-readings examples/reading-comparison.json
 ```

@@ -1,0 +1,17 @@
+{
+  "packages": {
+    "skyfield": "1.55",
+    "skyfield-data": "7.0.0",
+    "jplephem": "2.24",
+    "sgp4": "2.27",
+    "numpy": "2.5.5",
+    "tzdata": "2026.6"
+  },
+  "pairs_sha256": "a53318b5febfc01f37f97406bf299eb55457762cf7c7b1a2d6975d7fececacb5",
+  "ephemeris_sha256": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+  "winter_2021_utc": "2021-11-07T04:58:46Z",
+  "local_minutes_scanned": 34560,
+  "repeated_minutes": 1320,
+  "distinct_utc": 2040,
+  "candidates": 2640
+}

@@ -66,6 +66,14 @@
 
 [打开对照](https://prcrecluse.github.io/fatepal/#case=FPX-145&lang=zh-CN) · [计算方法](https://fatepal.ai/learn/midheaven-longitude)
 
+## 同一个出生时间，为什么两次只差半小时？
+
+[FPX-065](https://prcrecluse.github.io/fatepal/zh-cn/data/#FPX-065) · 2021 年 4 月 4 日，豪勋爵岛的 01:45 先后对应 UTC+11:00 和 UTC+10:30。换成世界时，是前一天的 14:45 和 15:15。按钟表时间排盘，时柱都是辛丑。上升点黄经从 311.1389° 移到 317.4312°，仍在水瓶座。原始记录若没写时差，请同时保留这两种可能。
+
+[打开对照](https://prcrecluse.github.io/fatepal/#case=FPX-065&lang=zh-CN) · [计算方法](https://fatepal.ai/learn/calendar/birth-time-zone-conversion)
+
+[逐分钟核对回拨记录](https://prcrecluse.github.io/fatepal/zh-cn/repeated-time/#repeat=FPX-065-0145-civil_00)
+
 ## 来源与字段
 
 a 和 b 保存两套完整输入。东经、北纬为正，offset 为相对 UTC 的时差小时数，向东为正。left 和 right 中的 instant 是 UTC 时刻，baziClock 和 ziweiClock 是排盘采用的当地时间，ziweiDate 是安星日期。黄经从白羊座 0° 起算，以十进制度数表示。changed 和 stable 把 18 个字段分为变化和不变两类，包括匹配的规则编号。

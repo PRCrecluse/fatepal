@@ -61,6 +61,8 @@ Nell’ultima riga `midnight: false` fa iniziare il nuovo giorno alle 23:00. Il 
 
 [**Come si risale da un tema alle dieci tabelle di origine?**](https://prcrecluse.github.io/fatepal/it/case-rows/#FPX-025-B) Per FPX-025-B i palazzi rimandano a `FPX-001-A` e le case a `FPX-025-A`. Consulta le due liste di alias per trovare le righe da citare.
 
+[**Se l’ora di nascita si ripete, cambia il tema natale?**](https://prcrecluse.github.io/fatepal/it/repeated-time/#repeat=FPX-050-0130-solar_00) In 24 cambi d’ora si sono ripetuti 1.320 minuti. Con l’ora civile il pilastro dell’ora coincide in ogni coppia. Con il tempo solare vero cambia in 624 minuti. Scegli un minuto per leggere i capitoli corrispondenti. [Metodo e dati](https://github.com/PRCrecluse/fatepal/blob/main/experiments/repeated-time/README.md) · [Pacchetto offline](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
+
 **[Entrambe le ricerche trovano 123 minuti. Quanti sono in comune?](https://prcrecluse.github.io/fatepal/it/datasets/#intervals)** Per 甲辰 丁卯 戊戌 庚申, sia la ricerca con l’ora civile sia quella con l’ora solare vera restituiscono 123 minuti. I minuti in comune sono 112. Eliminando i duplicati restano 134 minuti distinti. 1900–2099 · 120° E · UTC+08:00 · Cambio di giorno alle 23:00 · Senza ora legale.
 
 ## Come distinguo un dato mancante da una regola non soddisfatta?

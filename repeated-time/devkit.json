@@ -1,0 +1,32 @@
+{
+  "devkit": "https://github.com/PRCrecluse/fatepal-devkit/tree/v1.1.0/mcp-clocks/data",
+  "files_sha256": {
+    "settings.jsonl": "208edaddc9249f2942ff0761b2b580b62d25fb5b5d495df1f8f7b18c8c07b249",
+    "references.jsonl": "e876d9d75df68c2ce040bc7f383991d37a4a91457969fe84a87993d8a4126aa5",
+    "windows.jsonl": "6ea387a23a1181e34773f9ea5b187b97be8e569d2ed4f00e71b8b8466176b2ca",
+    "readings.jsonl": "08a1c9db237485f11e7ab0979956146d7e8ac0bc6048a2d32021a663e68b40b6"
+  },
+  "sample_minutes": 24,
+  "profiles": [
+    "civil_00",
+    "solar_00"
+  ],
+  "rows": 96,
+  "fields": [
+    "date",
+    "time",
+    "latitude",
+    "longitude",
+    "gender",
+    "offset",
+    "utc",
+    "bazi_clock",
+    "ziwei_clock",
+    "placement_date",
+    "pillars",
+    "life",
+    "body"
+  ],
+  "comparisons": 1248,
+  "mismatches": 0
+}

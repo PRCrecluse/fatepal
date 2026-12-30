@@ -236,6 +236,28 @@ Seven datasets contain 15 test tables. The 1,990,194 rows include 1,866,256 time
 - [Français · Guide des jeux de données](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) — Comparez sept jeux de données ouverts sur le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale. Vérifiez une ligne précise avant de télécharger toute la table.
 - [Italiano · Guida ai dataset](https://prcrecluse.github.io/fatepal/it/datasets/index.md) — Confronta sette dataset aperti su BaZi, Zi Wei Dou Shu e astrologia occidentale. Verifica una singola riga prima di scaricare l’intera tabella.
 
+## Birth times during a clock rollback
+
+[Compare one minute at two UTC offsets](https://prcrecluse.github.io/fatepal/repeated-time/#repeat=FPX-050-0130-solar_00). Across 24 rollbacks in six zones, 1,320 local minutes each have two candidates. The hour pillar differs in 0 of these minutes on civil time and 624 on apparent solar time. The rising sign differs in 389. Both profiles use midnight as the day boundary. These counts describe synthetic tests.
+
+- [A 30-minute rollback on Lord Howe Island](https://prcrecluse.github.io/fatepal/repeated-time/#repeat=FPX-065-0145-civil_00)
+- [One minute in Berlin takes the two solar clocks into different double hours](https://prcrecluse.github.io/fatepal/repeated-time/#repeat=FPX-061-0250-solar_00)
+- [Chapter 5 in the New York example](https://prcrecluse.github.io/fatepal/compare/#repeat=FPX-050-0130-solar_00-05)
+- [Why 480 of 5,280 month pillars differ under the instant-based convention](https://github.com/PRCrecluse/fatepal/tree/repeated-time-v1.0.0/experiments/repeated-time)
+- [2,640 comparisons](https://prcrecluse.github.io/fatepal/repeated-time/comparisons.csv) · [5,280 outputs](https://prcrecluse.github.io/fatepal/repeated-time/readings.csv) · [independent reference](https://prcrecluse.github.io/fatepal/repeated-time/reference.csv)
+- [English · Does a repeated birth time change my chart?](https://prcrecluse.github.io/fatepal/repeated-time/index.md)
+- [简体中文 · 出生时间遇到时钟回拨，命盘会变吗？](https://prcrecluse.github.io/fatepal/zh-cn/repeated-time/index.md)
+- [繁體中文 · 出生時間碰上時鐘回撥，命盤會變嗎？](https://prcrecluse.github.io/fatepal/zh-tw/repeated-time/index.md)
+- [日本語 · 時計を戻す日に生まれると、命盤はどう変わる？](https://prcrecluse.github.io/fatepal/ja/repeated-time/index.md)
+- [한국어 · 출생 시각이 두 번이라면 명반도 달라질까요?](https://prcrecluse.github.io/fatepal/ko/repeated-time/index.md)
+- [Tiếng Việt · Giờ sinh lặp lại có làm thay đổi lá số?](https://prcrecluse.github.io/fatepal/vi/repeated-time/index.md)
+- [Bahasa Indonesia · Apakah jam lahir yang berulang mengubah bagan?](https://prcrecluse.github.io/fatepal/id/repeated-time/index.md)
+- [Deutsch · Ändert eine doppelte Geburtszeit mein Horoskop?](https://prcrecluse.github.io/fatepal/de/repeated-time/index.md)
+- [Português (Brasil) · Nascer em uma hora que se repete muda meu mapa?](https://prcrecluse.github.io/fatepal/pt-br/repeated-time/index.md)
+- [Español · ¿Cambia mi carta si la hora de nacimiento se repite?](https://prcrecluse.github.io/fatepal/es/repeated-time/index.md)
+- [Français · Le passage à l’heure d’hiver change-t-il mon thème natal ?](https://prcrecluse.github.io/fatepal/fr/repeated-time/index.md)
+- [Italiano · Se l’ora di nascita si ripete, cambia il tema natale?](https://prcrecluse.github.io/fatepal/it/repeated-time/index.md)
+
 ## How to cite individual charts
 
 Use a pair ID and side such as [FPX-025-B](https://prcrecluse.github.io/fatepal/case-rows/#FPX-025-B). Expand aliases separately for each table. Direct chart_id matching finds only 88 of the 336 inputs in both tables. Offsets refer to unfiltered, unsorted Parquet files. Include the version, configuration, split, SHA-256, offset and length.

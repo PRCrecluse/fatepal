@@ -23,6 +23,8 @@ A 盤的月支、時支都是寅。B 盤的月支寅與日支巳依然有關聯�
 
 可輸入所在地的時區名稱，確認當天適用的 UTC 時差。時鐘撥慢時，同一分鐘可能有兩個選項。時差以小時為單位，例如 5.75。
 
+[出生時間遇到日光節約時間結束，逐分鐘比對 24 次時鐘回撥紀錄](https://prcrecluse.github.io/fatepal/zh-tw/repeated-time/)
+
 ```sh
 node src/cli.mjs compare-readings examples/reading-comparison.json
 ```
