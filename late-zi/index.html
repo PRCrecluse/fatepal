@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; img-src data:; style-src 'sha256-E+phD9fu1tVtJKfRsQFVPl83Uzl48b1zmlC3OEILUYg='; script-src 'sha256-v/XIs7vi0DLEL/Th1e8C7luJtkPxwZWvSGSj9MTzFDw=' 'sha256-RRq69GnKntVhoimypLSoEgPJoJH2uJnk2NAglYbgPQU='">
+<meta name="referrer" content="no-referrer">
+<title>BaZi at midnight · Why the Zi hour can give two answers · FatePal</title>
+<meta name="description" content="Step through 1,841 BaZi observations. See why 93 hour-pillar warnings reduce to 61 instants and one Four Pillars string after solar-time correction and deduplication.">
+<link rel="canonical" href="https://prcrecluse.github.io/fatepal/late-zi/">
+<link rel="alternate" type="text/markdown" href="https://prcrecluse.github.io/fatepal/late-zi/index.md">
+<link rel="alternate" hreflang="en" href="https://prcrecluse.github.io/fatepal/late-zi/">
+<link rel="alternate" hreflang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/late-zi/">
+<link rel="alternate" hreflang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/late-zi/">
+<link rel="alternate" hreflang="x-default" href="https://prcrecluse.github.io/fatepal/late-zi/">
+<meta property="og:title" content="BaZi at midnight · Why the Zi hour can give two answers">
+<meta property="og:description" content="Step through 1,841 BaZi observations. See why 93 hour-pillar warnings reduce to 61 instants and one Four Pillars string after solar-time correction and deduplication.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://prcrecluse.github.io/fatepal/late-zi/">
+<meta property="og:site_name" content="FatePal">
+<style>/* SPDX-License-Identifier: MIT */
+:root {
+  color-scheme: light;
+  --ink:#14293b; --soft:#475b6c; --cool:#164a67; --teal:#09675f; --line:#cfd9dc; --paper:#f6f7f3;
+  --slab:Georgia,"Songti SC","Noto Serif CJK SC","PMingLiU",serif;
+}
+* {box-sizing:border-box}
+body {background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif;margin:0}
+header,main,footer {margin:auto;width:min(94%,994px)}
+a {color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover {color:#99431a}
+button,select,input {font:inherit;max-width:100%;min-height:44px}
+button,select {color:var(--cool);border:1px solid #bacad2;border-radius:9px;padding:.55em .9em;background:#fff}
+button:not(:disabled),select,input[type=range] {cursor:pointer}
+input[type=range] {accent-color:#fac16b;min-width:0;width:100%;margin:0}
+input[readonly] {width:100%}
+button:not(:disabled):hover {border-color:var(--teal);background:#ebf6f1;color:var(--teal)}
+button[aria-pressed=true] {background:var(--teal);border-color:var(--teal);color:white}
+button:disabled {opacity:.5}
+:where(button,a,select,input,summary,[tabindex="0"]):focus-visible {outline:3px solid #c0611c;outline-offset:2px}
+.display :focus-visible {outline-color:#ffd282}
+[hidden],html:not(.ready) .js {display:none!important}
+.skip {position:absolute;left:-200vw;background:#fff;padding:.7em;z-index:1}
+.skip:focus {left:4%;top:1rem}
+p,h1,h2,h3 {margin:0}
+header,footer,nav,.tags,.actions,.presets,.title,.instructions {display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+header {padding:18px 0;border-bottom:1px solid var(--line)}
+header a {text-decoration:none}
+.logo {font:bold 30px var(--slab);color:var(--ink);letter-spacing:-.04em}
+.parent {padding-left:16px;border-left:1px solid var(--line);font-size:15px}
+nav {margin-left:auto;gap:14px;font-size:15px}
+nav a {color:var(--soft);font-weight:540;padding:8px 1px;border-bottom:2px solid transparent}
+nav [aria-current] {border-color:currentColor;color:var(--teal)}
+.title {margin:35px 0 10px;justify-content:space-between;color:var(--teal);letter-spacing:.06em;font-size:14px;font-weight:650}
+.title span:last-child {font-weight:500;color:var(--soft)}
+h1,h2 {font-family:var(--slab);letter-spacing:-.03em;line-height:1.26;text-wrap:balance}
+h1 {font-size:clamp(33px,4.1vw,53px)}
+h2 {font-size:clamp(23px,2.35vw,29px)}
+h3 {font-size:18px}
+.lead {font-size:clamp(16px,1.6vw,19px);margin:13px 0 24px;max-width:53em;text-wrap:pretty}
+.widget {padding:clamp(14px,2.55vw,28px);background:#fff;border:1px solid var(--line);border-radius:22px;outline:none;scroll-margin-top:6px}
+.instructions {display:grid;grid-template-columns:1fr minmax(260px,33%);gap:18px 28px}
+#tip {color:var(--soft);line-height:1.5;margin:-3px 0 16px;font-size:15px}
+.instructions label {font-weight:600;font-size:14px;color:var(--soft)}
+select {margin-top:5px;display:block;width:100%;font-size:15px}
+.presets {margin:16px 0;gap:7px}
+.presets button {font-size:14px;padding:6px 13px;border-radius:26px}
+.display {
+  margin:15px 0 18px;
+  border-radius:15px;
+  background:radial-gradient(ellipse at 90% 40%,#20505f 0%,transparent 62%),#122e45;
+  color:#fff;padding:18px 24px 12px;
+  font-variant-numeric:tabular-nums;
+}
+.tags {justify-content:space-between;font-size:14px;color:#cce1ee;overflow-wrap:anywhere;gap:3px 16px}
+.clockpair,.stepper,.pillars {display:grid;align-items:center}
+.clockpair {grid-template-columns:1fr 40px 1fr;text-align:center;margin-top:10px}
+.time {display:flex;flex-direction:column;align-items:center}
+.time span {font-size:15px;color:#cce3ea}
+.time strong {font:500 clamp(39px,5.3vw,70px)/1.17 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.052em}
+.time:last-child strong {color:#ffd393}
+.time time {font-size:16px}
+.flow {color:#b0d2d9;font:33px var(--slab)}
+#utc,#meta {text-align:center;display:block;font-size:14px;color:#cee4e7}
+#utc {margin:13px auto;border-top:1px solid #ffffff26;padding-top:11px}
+#meta {font-size:13px}
+.stepper {grid-template-columns:auto 1fr auto;gap:14px;margin:8px 0}
+.stepper button {background:#ffffff0d;color:#fff;border-color:#a4c5cd;line-height:1.25;font-size:15px}
+#void {padding:35px 0}
+.pillars {grid-template-columns:2fr 1fr 1fr;gap:12px}
+.pillars div+div {padding-left:18px;border-left:1px solid var(--line)}
+.pillars b {display:block;font:600 clamp(23px,2.35vw,30px)/1.4 var(--slab);word-spacing:.2em}
+.pillars small,#info {display:block;color:var(--soft);font-size:14px}
+.notice {margin:15px auto;padding:13px 18px;background:#eaf5f1;color:#0b4b41;border-radius:10px}
+.notice.hot {background:#fdf0df;color:#753b10}
+.notice p {font-size:15px;margin-top:3px}
+.actions {gap:8px;font-size:15px}
+.actions a {margin-left:8px}
+#info {margin-top:15px;font-size:13px;overflow-wrap:anywhere}
+#feedback:not(:empty) {color:var(--teal);font-weight:550;margin-top:.7em}
+.numbers {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:34px 0 22px}
+.numbers div {border-left:2px solid #91b9af;padding:0 15px}
+.numbers b {font:600 42px/1 var(--slab);color:var(--teal)}
+.numbers span {display:block;margin-top:7px;color:var(--soft)}
+article {margin:auto;max-width:850px}
+article h2 {margin:1.45em 0 .55em}
+article p+p {margin-top:12px}
+article p,li {text-wrap:pretty}
+article ul {display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding-left:1.2em}
+.table {margin:17px 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table {width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;background:white;font-size:15px;font-variant-numeric:tabular-nums}
+th,td {padding:11px 13px}
+th {background:#e7eeec}
+tr+tr td {border-top:1px solid #e4e9e9}
+tr:focus-within,tbody tr:hover {background:#f4faf8}
+td a {padding:6px 0}
+footer {border-top:1px solid var(--line);margin-top:40px;font-size:15px;padding:20px 0 38px}
+footer a:last-child {margin-left:auto}
+@media(max-width:720px) {
+  header {gap:8px 16px;padding:14px 0 9px}
+  .logo {font-size:26px}
+  .instructions {display:block}
+  .instructions label {display:flex;align-items:center;gap:8px;margin-top:13px}
+  .instructions select {margin:0;flex:1;min-width:0}
+  .display {padding:15px 14px 10px}
+  .clockpair {grid-template-columns:1fr 25px 1fr}
+  .time strong {font-size:clamp(24px,6.65vw,44px)}
+  .flow {font-size:22px}
+  .tags,.time span,#utc {font-size:13px}
+  .time time {font-size:14px}
+  .stepper {gap:10px}
+  .stepper button {padding:7px 9px;font-size:14px}
+  .pillars {grid-template-columns:1fr 1fr;gap:7px}
+  .pillars div:first-child {grid-column:1/-1}
+  .pillars div:nth-child(2) {padding:0;border:0}
+  .pillars b {font-size:24px}
+  .numbers {gap:6px}
+  .numbers div {padding:0 9px}
+  .numbers span {font-size:14px}
+  .numbers b {font-size:36px}
+  .title {margin-top:23px}
+  .notice {padding:11px}
+  .notice h3 {font-size:16px}
+  .actions button {font-size:14px;flex-grow:1;padding:6px 10px}
+  .actions a {margin:4px 0}
+  .presets {display:grid;grid-template-columns:repeat(4,1fr)}
+  .presets button {font-size:13px;padding:5px 7px;line-height:1.3}
+  .instructions label {font-size:13px}
+  .instructions select {font-size:14px}
+  th,td {font-size:14px;padding:9px}
+  article ul {grid-template-columns:1fr}
+}
+@media(max-width:480px) {
+  nav {margin:0;min-width:100%;gap:22px}
+  h1 {font-size:31px}
+  h1 span {display:inline-block}
+  .time strong {font-size:6.35vw}
+  .time span {font-size:12px}
+  .numbers {margin:22px 0}
+  .numbers div {padding-left:7px;padding-right:2px}
+  .presets {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-block:11px}
+  .presets button{padding:4px 2px;overflow-wrap:anywhere}
+  .title{margin-top:16px}
+  .lead{margin-bottom:16px}
+  .display{margin-top:10px}
+  .stepper button {padding-inline:7px}
+}
+@media(max-width:359px) {
+  .presets {grid-template-columns:1fr 1fr}
+  .stepper {grid-template-columns:1fr 1fr}
+  .stepper input {grid-row:1;grid-column:1/-1}
+  .clockpair {grid-template-columns:1fr 14px 1fr}
+  .flow {font-size:17px}
+  .time strong {font-size:6.6vw}
+  .display {padding-inline:9px}
+  .numbers span {font-size:13px}
+  .instructions label {display:block}
+  .instructions select {margin-top:4px;width:100%}
+}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://prcrecluse.github.io/fatepal/late-zi/","headline":"Can midnight still belong to yesterday?","description":"Step through 1,841 BaZi observations. See why 93 hour-pillar warnings reduce to 61 instants and one Four Pillars string after solar-time correction and deduplication.","inLanguage":"en","articleSection":"BaZi · Clock comparisons","author":{"@type":"Organization","name":"FatePal","url":"https://fatepal.ai/"},"citation":["https://github.com/PRCrecluse/fatepal/blob/main/experiments/late-zi/README.md","https://github.com/PRCrecluse/fatepal/blob/timing-data-v1.0.0/web/datasets/catalog.json"],"about":{"@type":"Dataset","@id":"https://prcrecluse.github.io/fatepal/late-zi/#observations","name":"FatePal Late Zi · FPW-001–017","description":"Across 17 windows, 93 of 1,841 rows call for review. Four windows overlap. Counting distinct UTC instants gives 61. Counting distinct strings gives one, 甲辰 丙寅 癸亥 甲子. These counts describe synthetic examples and say nothing about population frequency.","url":"https://prcrecluse.github.io/fatepal/late-zi/","license":"https://creativecommons.org/licenses/by/4.0/","version":"1","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://prcrecluse.github.io/fatepal/late-zi/observations.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://prcrecluse.github.io/fatepal/late-zi/summary.json"}]}}</script>
+</head>
+<body>
+<a class="skip" href="#clocks">Skip to the clocks</a>
+<header>
+ <a class="logo" href="https://prcrecluse.github.io/fatepal/" aria-label="FatePal · Chart Lab">FatePal</a>
+ <a class="parent" href="https://prcrecluse.github.io/fatepal/datasets/">Data guide</a>
+ <nav aria-label="Languages" id="languages"><a hreflang="en" lang="en" href="https://prcrecluse.github.io/fatepal/late-zi/" aria-current="page">English</a><a hreflang="zh-CN" lang="zh-CN" href="https://prcrecluse.github.io/fatepal/zh-cn/late-zi/">简体中文</a><a hreflang="zh-TW" lang="zh-TW" href="https://prcrecluse.github.io/fatepal/zh-tw/late-zi/">繁體中文</a></nav>
+</header>
+<main>
+ <div class="title"><span>BaZi · Clock comparisons</span><span>Study v1</span></div>
+ <h1>Can midnight still belong to yesterday?</h1>
+ <p class="lead">In FPW-017, apparent solar correction turns 00:00 into 23:59:59 on the previous date. The chart and a text-only check now use different day stems for the same Zi hour.</p>
+ <section id="clocks" class="widget" aria-labelledby="intro" tabindex="-1">
+    <div class="instructions"><h2 id="intro">Three minutes at midnight</h2>
+    <label class="js">Time window<select id="window"><option value="FPW-001">FPW-001 · Asia/Shanghai</option><option value="FPW-002">FPW-002 · Asia/Shanghai</option><option value="FPW-003">FPW-003 · America/New York</option><option value="FPW-004">FPW-004 · America/New York</option><option value="FPW-005">FPW-005 · America/New York</option><option value="FPW-006">FPW-006 · America/New York</option><option value="FPW-007">FPW-007 · Australia/Lord Howe</option><option value="FPW-008">FPW-008 · Australia/Lord Howe</option><option value="FPW-009">FPW-009 · Asia/Kathmandu</option><option value="FPW-010">FPW-010 · Asia/Shanghai</option><option value="FPW-011">FPW-011 · Asia/Taipei</option><option value="FPW-012">FPW-012 · Pacific/Apia</option><option value="FPW-013">FPW-013 · Asia/Kathmandu</option><option value="FPW-014">FPW-014 · Asia/Shanghai</option><option value="FPW-015">FPW-015 · Pacific/Apia</option><option value="FPW-016">FPW-016 · Asia/Shanghai</option><option value="FPW-017" selected>FPW-017 · Asia/Shanghai</option></select></label></div>
+    <div class="js presets" role="group" aria-label="Try a boundary"><button type="button" data-goto="#FPW-017-1">One second</button><button type="button" data-goto="#FPW-002-15">23:00</button><button type="button" data-goto="#FPW-003-31">Rollback</button><button type="button" data-goto="#FPW-012-0">Skipped date</button></div>
+    <div class="display">
+      <div class="tags"><span id="zone">FPW-017 · Asia/Shanghai</span><span id="rule">Apparent solar time · Day starts at 00:00</span></div>
+      <div id="reading">
+        <div class="clockpair">
+          <div class="time"><span>Local time</span><strong id="civil">00:00:00</strong><time id="civil-day">2024-03-01</time></div>
+          <span class="flow" aria-hidden="true">→</span>
+          <div class="time"><span>BaZi clock</span><strong id="chart">23:59:59</strong><time id="chart-day">2024-02-29</time></div>
+        </div>
+        <div id="utc">2024-02-29 16:00:00 UTC · UTC+08:00</div>
+      </div>
+      <div id="void" hidden><h3>This local interval has no corresponding instant.</h3><p>A civil-clock jump skips the entire interval. Pick another window. No replacement time is assumed.</p></div>
+      <div class="js" id="controls">
+        <div class="stepper"><button id="prev" type="button">‹ Previous</button>
+        <input id="position" type="range" min="0" max="2" step="1" value="1" aria-label="Observation in time order">
+        <button id="next" type="button">Next ›</button></div>
+      </div>
+      <small id="meta">Row 1 / 0–2 · Parquet index 1839</small>
+    </div>
+    <p id="tip" class="js">Move one row forward. The day pillar changes while the hour pillar stays the same. Switch windows to inspect repeated or missing local times.</p>
+    <div id="answer">
+      <div class="pillars"><div><small>Four Pillars in year, month, day, hour order</small><b id="string">甲辰 丙寅 癸亥 甲子</b></div>
+      <div><small>Chart hour</small><b id="actual">甲子</b></div>
+      <div><small>From the printed day</small><b id="expected">壬子</b></div></div>
+      <div id="explanation" class="notice hot" role="status" aria-live="polite" aria-atomic="true">
+        <h3 id="verdict">Check the day boundary</h3><p id="why">At 23:00 the chart starts deriving the hour from the next day stem. The printed day still changes at midnight. The text check can only use the day stem it sees.</p>
+      </div>
+      <div class="actions"><button class="js" type="button" id="copy">Copy pillars</button>
+      <button class="js" type="button" id="share">Copy row link</button>
+      <button class="js" type="button" id="save">Save row · JSON</button>
+      <a href="https://fatepal.ai/en/developers/examples">Check these pillars ↗</a></div>
+    </div>
+    <small id="info"></small>
+    <p id="feedback" role="status"></p>
+    <input id="fallback" readonly hidden aria-label="Select and copy">
+    <noscript><p>The article and tables below work without scripts. Enable JavaScript to change the observation.</p></noscript>
+  </section>
+ <section class="numbers" id="observations" aria-label="How many different cases are there?"><div><b>93</b><span>rows to review</span></div><div><b>61</b><span>distinct UTC instants</span></div><div><b>1</b><span>distinct pillar string</span></div></section>
+ <article><h2>Read the three minutes together</h2>
+<p>The longitude of 123.095° E is a synthetic point in the Asia/Shanghai time zone. At this point the net correction rounds to −1 second. Adjacent observations are one minute apart.</p>
+<div class="table" tabindex="0" role="region" aria-label="Read the three minutes together"><table>
+<thead>
+<tr>
+<th>Local</th>
+<th>BaZi clock</th>
+<th>Day</th>
+<th>Hour</th>
+<th>From day</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#FPW-017-0">2024-02-29 23:59</a></td>
+<td>2024-02-29 23:58:59</td>
+<td>癸亥</td>
+<td>甲子</td>
+<td>壬子</td>
+</tr>
+<tr>
+<td><a href="#FPW-017-1">2024-03-01 00:00</a></td>
+<td>2024-02-29 23:59:59</td>
+<td>癸亥</td>
+<td>甲子</td>
+<td>壬子</td>
+</tr>
+<tr>
+<td><a href="#FPW-017-2">2024-03-01 00:01</a></td>
+<td>2024-03-01 00:00:59</td>
+<td>甲子</td>
+<td>甲子</td>
+<td>甲子</td>
+</tr>
+</tbody></table></div>
+<h2>Why does the checker propose 壬子?</h2>
+<p>The printed day is 癸亥. A Zi hour derived from 癸 begins with 壬. Chart Lab uses the next stem 甲 for the late Zi hour here, yielding 甲子. At 00:01 local, the corrected date advances and both calculations give 甲子. Check the chart settings before changing a recorded pillar.</p>
+<p><a href="https://fatepal.ai/en/developers/examples">Check these pillars</a> · <a href="https://fatepal.ai/en/learn/calendar/zi-hour-rollover">How day boundaries work</a></p>
+<h2>How many different cases are there?</h2>
+<p>Across 17 windows, 93 of 1,841 rows call for review. Four windows overlap. Counting distinct UTC instants gives 61. Counting distinct strings gives one, 甲辰 丙寅 癸亥 甲子. These counts describe synthetic examples and say nothing about population frequency.</p>
+<h2>Check against reverse lookup</h2>
+<p>Four matching reverse queries recover the same 16, 15, 60 and 2 observations. The indices start at zero inside each window. A text warning can coexist with a valid clock match.</p>
+<div class="table" tabindex="0" role="region" aria-label="Check against reverse lookup"><table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Row range</th>
+<th>Matches</th>
+<th>Reverse query</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#FPW-002-15">FPW-002</a></td>
+<td>15–30</td>
+<td>16</td>
+<td><a href="https://prcrecluse.github.io/fatepal/datasets/#pillar_reverse">FPW-002.2</a></td>
+</tr>
+<tr>
+<td><a href="#FPW-011-0">FPW-011</a></td>
+<td>0–14</td>
+<td>15</td>
+<td><a href="https://prcrecluse.github.io/fatepal/datasets/#pillar_reverse">FPW-011.1</a></td>
+</tr>
+<tr>
+<td><a href="#FPW-014-1380">FPW-014</a></td>
+<td>1380–1439</td>
+<td>60</td>
+<td><a href="https://prcrecluse.github.io/fatepal/datasets/#pillar_reverse">FPW-014.13</a></td>
+</tr>
+<tr>
+<td><a href="#FPW-017-0">FPW-017</a></td>
+<td>0–1</td>
+<td>2</td>
+<td><a href="https://prcrecluse.github.io/fatepal/datasets/#pillar_reverse">FPW-017.1</a></td>
+</tr>
+</tbody></table></div>
+<h2>Can you use the recorded hour alone?</h2>
+<p>No. In FPX-036-B the recorded time is 23:04, but correction moves it to 22:29:46. It passes. In FPW-017 row 1 the local hour is 00 and the corrected hour is 23. It calls for review. Use the clock selected for that chart.</p>
+<h2>The same check on 168 chart pairs</h2>
+<p>35 of the 336 sides across 31 pairs call for review. They contain 24 distinct pillar strings. Repeating the check at all 60 seconds of each input minute gives 2,100 review rows among 20,160. Each flagged side is counted 60 times. The second grid does not add 2,100 independent charts.</p>
+<h2>Compare each window</h2>
+<div class="table" tabindex="0" role="region" aria-label="Compare each window"><table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Zone</th>
+<th>Local interval</th>
+<th>Day starts</th>
+<th>Rows</th>
+<th>Review</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#FPW-001-0">FPW-001</a></td>
+<td>Asia/Shanghai</td>
+<td>2024-02-29 22:45–23:15</td>
+<td>23:00</td>
+<td>31</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-002-0">FPW-002</a></td>
+<td>Asia/Shanghai</td>
+<td>2024-02-29 22:45–23:15</td>
+<td>00:00</td>
+<td>31</td>
+<td>16</td>
+</tr>
+<tr>
+<td><a href="#FPW-003-0">FPW-003</a></td>
+<td>America/New_York</td>
+<td>2021-11-07 01:20–01:40</td>
+<td>00:00</td>
+<td>42</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-004-0">FPW-004</a></td>
+<td>America/New_York</td>
+<td>2021-11-07 01:20–01:40</td>
+<td>00:00</td>
+<td>42</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-005-0">FPW-005</a></td>
+<td>America/New_York</td>
+<td>2021-03-14 01:55–03:05</td>
+<td>00:00</td>
+<td>11</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-006-0">FPW-006</a></td>
+<td>America/New_York</td>
+<td>2021-03-14 02:15–02:20</td>
+<td>00:00</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-007-0">FPW-007</a></td>
+<td>Australia/Lord_Howe</td>
+<td>2024-04-07 01:15–02:15</td>
+<td>00:00</td>
+<td>91</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-008-0">FPW-008</a></td>
+<td>Australia/Lord_Howe</td>
+<td>2024-10-06 01:45–02:45</td>
+<td>00:00</td>
+<td>31</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-009-0">FPW-009</a></td>
+<td>Asia/Kathmandu</td>
+<td>2024-01-12 06:45–07:15</td>
+<td>00:00</td>
+<td>31</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-010-0">FPW-010</a></td>
+<td>Asia/Shanghai</td>
+<td>2024-02-04 16:10–16:45</td>
+<td>00:00</td>
+<td>36</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-011-0">FPW-011</a></td>
+<td>Asia/Taipei</td>
+<td>2024-02-29 23:45–00:15</td>
+<td>00:00</td>
+<td>31</td>
+<td>15</td>
+</tr>
+<tr>
+<td><a href="#FPW-012-0">FPW-012</a></td>
+<td>Pacific/Apia</td>
+<td>2011-12-30 00:00–23:59</td>
+<td>00:00</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-013-0">FPW-013</a></td>
+<td>Asia/Kathmandu</td>
+<td>1986-01-01 00:00–00:29</td>
+<td>00:00</td>
+<td>15</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-014-0">FPW-014</a></td>
+<td>Asia/Shanghai</td>
+<td>2024-02-29 00:00–23:59</td>
+<td>00:00</td>
+<td>1440</td>
+<td>60</td>
+</tr>
+<tr>
+<td><a href="#FPW-015-0">FPW-015</a></td>
+<td>Pacific/Apia</td>
+<td>2011-12-31 11:59–12:01</td>
+<td>00:00</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-016-0">FPW-016</a></td>
+<td>Asia/Shanghai</td>
+<td>2024-02-29 22:59–23:01</td>
+<td>23:00</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="#FPW-017-1">FPW-017</a></td>
+<td>Asia/Shanghai</td>
+<td>2024-02-29 23:59–00:01</td>
+<td>00:00</td>
+<td>3</td>
+<td>2</td>
+</tr>
+</tbody></table></div>
+<h2>Reproduce and cite</h2>
+<p>FatePal contributors, Late Zi study v1. Derived from eight frozen test tables in six FatePal collections. The Four Pillars Checks fixtures are separate controls. Cite the window ID and row, UTC instant, clock choice and day boundary. These are checks of software conventions, without claims about future events.</p>
+<ul>
+<li><a href="https://github.com/PRCrecluse/fatepal/blob/main/experiments/late-zi/README.md">Study and code</a></li>
+<li><a href="https://prcrecluse.github.io/fatepal/late-zi/observations.csv">Minute rows · CSV</a></li>
+<li><a href="https://prcrecluse.github.io/fatepal/late-zi/summary.json">Counts · JSON</a></li>
+<li><a href="https://github.com/PRCrecluse/fatepal-bazi-check">Four Pillars checker</a></li>
+<li><a href="https://prcrecluse.github.io/fatepal/datasets/#observations">Source tables</a></li>
+<li><a href="https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md">Attribution</a></li>
+<li><a href="https://github.com/PRCrecluse/fatepal/blob/main/docs/places/city-pillars.md">Nine city cases</a></li>
+<li><a href="https://prcrecluse.github.io/fatepal/late-zi/index.md">Markdown</a></li>
+</ul>
+<p>Credit for derived data · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</article>
+</main>
+<footer><a href="https://prcrecluse.github.io/fatepal/">FatePal Chart Lab</a> <a href="https://prcrecluse.github.io/fatepal/late-zi/index.md">Markdown</a> <a href="https://github.com/PRCrecluse/fatepal">GitHub ↗</a></footer>
+<script>'use strict'
+const label = {"lang":"English","series":"BaZi · Clock comparisons","home":"Chart Lab","directory":"Data guide","selector":"Languages","skip":"Skip to the clocks","title":"BaZi at midnight · Why the Zi hour can give two answers","h1":"Can midnight still belong to yesterday?","description":"Step through 1,841 BaZi observations. See why 93 hour-pillar warnings reduce to 61 instants and one Four Pillars string after solar-time correction and deduplication.","lead":"In FPW-017, apparent solar correction turns 00:00 into 23:59:59 on the previous date. The chart and a text-only check now use different day stems for the same Zi hour.","start":"Three minutes at midnight","hint":"Move one row forward. The day pillar changes while the hour pillar stays the same. Switch windows to inspect repeated or missing local times.","choose":"Time window","row":"Row","input":"Local time","chartTime":"BaZi clock","offset":"Offset","moment":"UTC instant","solar":"Apparent solar time","wall":"Civil time","midnight":"Day starts at 00:00","late":"Day starts at 23:00","previous":"Previous","next":"Next","slider":"Observation in time order","result":"Four Pillars in year, month, day, hour order","chartHour":"Chart hour","expected":"From the printed day","warn":"Check the day boundary","ok":"The hour pillars agree","empty":"This local interval has no corresponding instant.","explain":"At 23:00 the chart starts deriving the hour from the next day stem. The printed day still changes at midnight. The text check can only use the day stem it sees.","same":"The printed day stem and the hour branch reconstruct the chart hour here. Agreement cannot establish the original birth time or location.","gap":"A civil-clock jump skips the entire interval. Pick another window. No replacement time is assumed.","repeat":"Occurrence","missing":"Skipped local minutes","folds":"Repeated local minutes","total":"Observations","hits":"Review rows","sourceRow":"Parquet index","copy":"Copy pillars","share":"Copy row link","download":"Save row · JSON","done":"Copied","manual":"Select and copy","check":"Check these pillars","openCourse":"How day boundaries work","three":"Read the three minutes together","threeText":"The longitude of 123.095° E is a synthetic point in the Asia/Shanghai time zone. At this point the net correction rounds to −1 second. Adjacent observations are one minute apart.","tableHeaders":["Local","BaZi clock","Day","Hour","From day"],"problem":"Why does the checker propose 壬子?","reason":"The printed day is 癸亥. A Zi hour derived from 癸 begins with 壬. Chart Lab uses the next stem 甲 for the late Zi hour here, yielding 甲子. At 00:01 local, the corrected date advances and both calculations give 甲子. Check the chart settings before changing a recorded pillar.","study":"How many different cases are there?","studyText":"Across 17 windows, 93 of 1,841 rows call for review. Four windows overlap. Counting distinct UTC instants gives 61. Counting distinct strings gives one, 甲辰 丙寅 癸亥 甲子. These counts describe synthetic examples and say nothing about population frequency.","metrics":["rows to review","distinct UTC instants","distinct pillar string"],"all":"Inspect all 17 windows","rev":"Check against reverse lookup","revText":"Four matching reverse queries recover the same 16, 15, 60 and 2 observations. The indices start at zero inside each window. A text warning can coexist with a valid clock match.","revHeaders":["Window","Row range","Matches","Reverse query"],"detail":"Can you use the recorded hour alone?","detailText":"No. In FPX-036-B the recorded time is 23:04, but correction moves it to 22:29:46. It passes. In FPW-017 row 1 the local hour is 00 and the corrected hour is 23. It calls for review. Use the clock selected for that chart.","second":"The same check on 168 chart pairs","secondText":"35 of the 336 sides across 31 pairs call for review. They contain 24 distinct pillar strings. Repeating the check at all 60 seconds of each input minute gives 2,100 review rows among 20,160. Each flagged side is counted 60 times. The second grid does not add 2,100 independent charts.","source":"Reproduce and cite","sourceText":"FatePal contributors, Late Zi study v1. Derived from eight frozen test tables in six FatePal collections. The Four Pillars Checks fixtures are separate controls. Cite the window ID and row, UTC instant, clock choice and day boundary. These are checks of software conventions, without claims about future events.","links":["Study and code","Minute rows · CSV","Counts · JSON","Four Pillars checker","Source tables","Attribution","Nine city cases","Markdown"],"nojs":"The article and tables below work without scripts. Enable JavaScript to change the observation.","sample":"Open a row","clockTable":"Compare each window","windowHeaders":["Window","Zone","Local interval","Day starts","Rows","Review"],"switch":"Try a boundary","jump":["One second","23:00","Rollback","Skipped date"],"trace":"Study v1","cite":"Credit for derived data","emptyChoice":"No valid time"}
+const dataset = {"FPW-001":{"id":"FPW-001","date":"2024-02-29","from":"22:45","to":"23:15","zone":"Asia/Shanghai","longitude":120,"latitude":30.25,"gender":"female","solar":false,"midnight":false,"wall":31,"skipped":0,"repeated":0,"count":31,"flagged":0,"ranges":[{"start":0,"end":14,"base":{"source_index":0,"case":"FPW-001","row":0,"local":"2024-02-29T22:45","utc":"2024-02-29T14:45:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":0,"clock":"2024-02-29T22:45:00","pillars":"甲辰 丙寅 癸亥 癸亥","from_day":"癸亥","review":0}},{"start":15,"end":30,"base":{"source_index":15,"case":"FPW-001","row":15,"local":"2024-02-29T23:00","utc":"2024-02-29T15:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":0,"clock":"2024-02-29T23:00:00","pillars":"甲辰 丙寅 甲子 甲子","from_day":"甲子","review":0}}]},"FPW-002":{"id":"FPW-002","date":"2024-02-29","from":"22:45","to":"23:15","zone":"Asia/Shanghai","longitude":120,"latitude":30.25,"gender":"female","solar":false,"midnight":true,"wall":31,"skipped":0,"repeated":0,"count":31,"flagged":16,"ranges":[{"start":0,"end":14,"base":{"source_index":31,"case":"FPW-002","row":0,"local":"2024-02-29T22:45","utc":"2024-02-29T14:45:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T22:45:00","pillars":"甲辰 丙寅 癸亥 癸亥","from_day":"癸亥","review":0}},{"start":15,"end":30,"base":{"source_index":46,"case":"FPW-002","row":15,"local":"2024-02-29T23:00","utc":"2024-02-29T15:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T23:00:00","pillars":"甲辰 丙寅 癸亥 甲子","from_day":"壬子","review":1}}]},"FPW-003":{"id":"FPW-003","date":"2021-11-07","from":"01:20","to":"01:40","zone":"America/New_York","longitude":-74.006,"latitude":40.7128,"gender":"female","solar":false,"midnight":true,"wall":21,"skipped":0,"repeated":21,"count":42,"flagged":0,"ranges":[{"start":0,"end":20,"base":{"source_index":62,"case":"FPW-003","row":0,"local":"2021-11-07T01:20","utc":"2021-11-07T05:20:00Z","offset":"-04:00","occurrence":1,"candidates":2,"solar":0,"midnight":1,"clock":"2021-11-07T01:20:00","pillars":"辛丑 戊戌 己未 乙丑","from_day":"乙丑","review":0}},{"start":21,"end":41,"base":{"source_index":83,"case":"FPW-003","row":21,"local":"2021-11-07T01:20","utc":"2021-11-07T06:20:00Z","offset":"-05:00","occurrence":2,"candidates":2,"solar":0,"midnight":1,"clock":"2021-11-07T01:20:00","pillars":"辛丑 戊戌 己未 乙丑","from_day":"乙丑","review":0}}]},"FPW-004":{"id":"FPW-004","date":"2021-11-07","from":"01:20","to":"01:40","zone":"America/New_York","longitude":-74.006,"latitude":40.7128,"gender":"female","solar":true,"midnight":true,"wall":21,"skipped":0,"repeated":21,"count":42,"flagged":0,"ranges":[{"start":0,"end":19,"base":{"source_index":104,"case":"FPW-004","row":0,"local":"2021-11-07T01:20","utc":"2021-11-07T05:20:00Z","offset":"-04:00","occurrence":1,"candidates":2,"solar":1,"midnight":1,"clock":"2021-11-07T00:40:20","pillars":"辛丑 戊戌 己未 甲子","from_day":"甲子","review":0}},{"start":20,"end":20,"base":{"source_index":124,"case":"FPW-004","row":20,"local":"2021-11-07T01:40","utc":"2021-11-07T05:40:00Z","offset":"-04:00","occurrence":1,"candidates":2,"solar":1,"midnight":1,"clock":"2021-11-07T01:00:20","pillars":"辛丑 戊戌 己未 乙丑","from_day":"乙丑","review":0}},{"start":21,"end":41,"base":{"source_index":125,"case":"FPW-004","row":21,"local":"2021-11-07T01:20","utc":"2021-11-07T06:20:00Z","offset":"-05:00","occurrence":2,"candidates":2,"solar":1,"midnight":1,"clock":"2021-11-07T01:40:20","pillars":"辛丑 戊戌 己未 乙丑","from_day":"乙丑","review":0}}]},"FPW-005":{"id":"FPW-005","date":"2021-03-14","from":"01:55","to":"03:05","zone":"America/New_York","longitude":-74.006,"latitude":40.7128,"gender":"female","solar":false,"midnight":true,"wall":71,"skipped":60,"repeated":0,"count":11,"flagged":0,"ranges":[{"start":0,"end":4,"base":{"source_index":146,"case":"FPW-005","row":0,"local":"2021-03-14T01:55","utc":"2021-03-14T06:55:00Z","offset":"-05:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2021-03-14T01:55:00","pillars":"辛丑 辛卯 辛酉 己丑","from_day":"己丑","review":0}},{"start":5,"end":10,"base":{"source_index":151,"case":"FPW-005","row":5,"local":"2021-03-14T03:00","utc":"2021-03-14T07:00:00Z","offset":"-04:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2021-03-14T03:00:00","pillars":"辛丑 辛卯 辛酉 庚寅","from_day":"庚寅","review":0}}]},"FPW-006":{"id":"FPW-006","date":"2021-03-14","from":"02:15","to":"02:20","zone":"America/New_York","longitude":-74.006,"latitude":40.7128,"gender":"female","solar":false,"midnight":true,"wall":6,"skipped":6,"repeated":0,"count":0,"flagged":0,"ranges":[]},"FPW-007":{"id":"FPW-007","date":"2024-04-07","from":"01:15","to":"02:15","zone":"Australia/Lord_Howe","longitude":159.08,"latitude":-31.55,"gender":"female","solar":false,"midnight":true,"wall":61,"skipped":0,"repeated":30,"count":91,"flagged":0,"ranges":[{"start":0,"end":14,"base":{"source_index":157,"case":"FPW-007","row":0,"local":"2024-04-07T01:15","utc":"2024-04-06T14:15:00Z","offset":"+11:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-04-07T01:15:00","pillars":"甲辰 戊辰 辛丑 己丑","from_day":"己丑","review":0}},{"start":15,"end":44,"base":{"source_index":172,"case":"FPW-007","row":15,"local":"2024-04-07T01:30","utc":"2024-04-06T14:30:00Z","offset":"+11:00","occurrence":1,"candidates":2,"solar":0,"midnight":1,"clock":"2024-04-07T01:30:00","pillars":"甲辰 戊辰 辛丑 己丑","from_day":"己丑","review":0}},{"start":45,"end":74,"base":{"source_index":202,"case":"FPW-007","row":45,"local":"2024-04-07T01:30","utc":"2024-04-06T15:00:00Z","offset":"+10:30","occurrence":2,"candidates":2,"solar":0,"midnight":1,"clock":"2024-04-07T01:30:00","pillars":"甲辰 戊辰 辛丑 己丑","from_day":"己丑","review":0}},{"start":75,"end":90,"base":{"source_index":232,"case":"FPW-007","row":75,"local":"2024-04-07T02:00","utc":"2024-04-06T15:30:00Z","offset":"+10:30","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-04-07T02:00:00","pillars":"甲辰 戊辰 辛丑 己丑","from_day":"己丑","review":0}}]},"FPW-008":{"id":"FPW-008","date":"2024-10-06","from":"01:45","to":"02:45","zone":"Australia/Lord_Howe","longitude":159.08,"latitude":-31.55,"gender":"female","solar":false,"midnight":true,"wall":61,"skipped":30,"repeated":0,"count":31,"flagged":0,"ranges":[{"start":0,"end":14,"base":{"source_index":248,"case":"FPW-008","row":0,"local":"2024-10-06T01:45","utc":"2024-10-05T15:15:00Z","offset":"+10:30","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-10-06T01:45:00","pillars":"甲辰 癸酉 癸卯 癸丑","from_day":"癸丑","review":0}},{"start":15,"end":30,"base":{"source_index":263,"case":"FPW-008","row":15,"local":"2024-10-06T02:30","utc":"2024-10-05T15:30:00Z","offset":"+11:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-10-06T02:30:00","pillars":"甲辰 癸酉 癸卯 癸丑","from_day":"癸丑","review":0}}]},"FPW-009":{"id":"FPW-009","date":"2024-01-12","from":"06:45","to":"07:15","zone":"Asia/Kathmandu","longitude":85.324,"latitude":27.7172,"gender":"female","solar":true,"midnight":true,"wall":31,"skipped":0,"repeated":0,"count":31,"flagged":0,"ranges":[{"start":0,"end":26,"base":{"source_index":279,"case":"FPW-009","row":0,"local":"2024-01-12T06:45","utc":"2024-01-12T01:00:00Z","offset":"+05:45","occurrence":1,"candidates":1,"solar":1,"midnight":1,"clock":"2024-01-12T06:33:21","pillars":"癸卯 乙丑 乙亥 己卯","from_day":"己卯","review":0}},{"start":27,"end":30,"base":{"source_index":306,"case":"FPW-009","row":27,"local":"2024-01-12T07:12","utc":"2024-01-12T01:27:00Z","offset":"+05:45","occurrence":1,"candidates":1,"solar":1,"midnight":1,"clock":"2024-01-12T07:00:21","pillars":"癸卯 乙丑 乙亥 庚辰","from_day":"庚辰","review":0}}]},"FPW-010":{"id":"FPW-010","date":"2024-02-04","from":"16:10","to":"16:45","zone":"Asia/Shanghai","longitude":120,"latitude":30.25,"gender":"female","solar":false,"midnight":true,"wall":36,"skipped":0,"repeated":0,"count":36,"flagged":0,"ranges":[{"start":0,"end":17,"base":{"source_index":310,"case":"FPW-010","row":0,"local":"2024-02-04T16:10","utc":"2024-02-04T08:10:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-04T16:10:00","pillars":"癸卯 乙丑 戊戌 庚申","from_day":"庚申","review":0}},{"start":18,"end":35,"base":{"source_index":328,"case":"FPW-010","row":18,"local":"2024-02-04T16:28","utc":"2024-02-04T08:28:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-04T16:28:00","pillars":"甲辰 丙寅 戊戌 庚申","from_day":"庚申","review":0}}]},"FPW-011":{"id":"FPW-011","date":"2024-02-29","from":"23:45","to":"00:15","zone":"Asia/Taipei","longitude":121.5654,"latitude":25.033,"gender":"female","solar":false,"midnight":true,"wall":31,"skipped":0,"repeated":0,"count":31,"flagged":15,"ranges":[{"start":0,"end":14,"base":{"source_index":346,"case":"FPW-011","row":0,"local":"2024-02-29T23:45","utc":"2024-02-29T15:45:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T23:45:00","pillars":"甲辰 丙寅 癸亥 甲子","from_day":"壬子","review":1}},{"start":15,"end":30,"base":{"source_index":361,"case":"FPW-011","row":15,"local":"2024-03-01T00:00","utc":"2024-02-29T16:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-03-01T00:00:00","pillars":"甲辰 丙寅 甲子 甲子","from_day":"甲子","review":0}}]},"FPW-012":{"id":"FPW-012","date":"2011-12-30","from":"00:00","to":"23:59","zone":"Pacific/Apia","longitude":-171.75,"latitude":-13.833,"gender":"female","solar":false,"midnight":true,"wall":1440,"skipped":1440,"repeated":0,"count":0,"flagged":0,"ranges":[]},"FPW-013":{"id":"FPW-013","date":"1986-01-01","from":"00:00","to":"00:29","zone":"Asia/Kathmandu","longitude":85.324,"latitude":27.7172,"gender":"female","solar":false,"midnight":true,"wall":30,"skipped":15,"repeated":0,"count":15,"flagged":0,"ranges":[{"start":0,"end":14,"base":{"source_index":377,"case":"FPW-013","row":0,"local":"1986-01-01T00:15","utc":"1985-12-31T18:30:00Z","offset":"+05:45","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"1986-01-01T00:15:00","pillars":"乙丑 戊子 乙巳 丙子","from_day":"丙子","review":0}}]},"FPW-014":{"id":"FPW-014","date":"2024-02-29","from":"00:00","to":"23:59","zone":"Asia/Shanghai","longitude":120,"latitude":30.25,"gender":"female","solar":false,"midnight":true,"wall":1440,"skipped":0,"repeated":0,"count":1440,"flagged":60,"ranges":[{"start":0,"end":59,"base":{"source_index":392,"case":"FPW-014","row":0,"local":"2024-02-29T00:00","utc":"2024-02-28T16:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T00:00:00","pillars":"甲辰 丙寅 癸亥 壬子","from_day":"壬子","review":0}},{"start":60,"end":179,"base":{"source_index":452,"case":"FPW-014","row":60,"local":"2024-02-29T01:00","utc":"2024-02-28T17:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T01:00:00","pillars":"甲辰 丙寅 癸亥 癸丑","from_day":"癸丑","review":0}},{"start":180,"end":299,"base":{"source_index":572,"case":"FPW-014","row":180,"local":"2024-02-29T03:00","utc":"2024-02-28T19:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T03:00:00","pillars":"甲辰 丙寅 癸亥 甲寅","from_day":"甲寅","review":0}},{"start":300,"end":419,"base":{"source_index":692,"case":"FPW-014","row":300,"local":"2024-02-29T05:00","utc":"2024-02-28T21:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T05:00:00","pillars":"甲辰 丙寅 癸亥 乙卯","from_day":"乙卯","review":0}},{"start":420,"end":539,"base":{"source_index":812,"case":"FPW-014","row":420,"local":"2024-02-29T07:00","utc":"2024-02-28T23:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T07:00:00","pillars":"甲辰 丙寅 癸亥 丙辰","from_day":"丙辰","review":0}},{"start":540,"end":659,"base":{"source_index":932,"case":"FPW-014","row":540,"local":"2024-02-29T09:00","utc":"2024-02-29T01:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T09:00:00","pillars":"甲辰 丙寅 癸亥 丁巳","from_day":"丁巳","review":0}},{"start":660,"end":779,"base":{"source_index":1052,"case":"FPW-014","row":660,"local":"2024-02-29T11:00","utc":"2024-02-29T03:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T11:00:00","pillars":"甲辰 丙寅 癸亥 戊午","from_day":"戊午","review":0}},{"start":780,"end":899,"base":{"source_index":1172,"case":"FPW-014","row":780,"local":"2024-02-29T13:00","utc":"2024-02-29T05:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T13:00:00","pillars":"甲辰 丙寅 癸亥 己未","from_day":"己未","review":0}},{"start":900,"end":1019,"base":{"source_index":1292,"case":"FPW-014","row":900,"local":"2024-02-29T15:00","utc":"2024-02-29T07:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T15:00:00","pillars":"甲辰 丙寅 癸亥 庚申","from_day":"庚申","review":0}},{"start":1020,"end":1139,"base":{"source_index":1412,"case":"FPW-014","row":1020,"local":"2024-02-29T17:00","utc":"2024-02-29T09:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T17:00:00","pillars":"甲辰 丙寅 癸亥 辛酉","from_day":"辛酉","review":0}},{"start":1140,"end":1259,"base":{"source_index":1532,"case":"FPW-014","row":1140,"local":"2024-02-29T19:00","utc":"2024-02-29T11:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T19:00:00","pillars":"甲辰 丙寅 癸亥 壬戌","from_day":"壬戌","review":0}},{"start":1260,"end":1379,"base":{"source_index":1652,"case":"FPW-014","row":1260,"local":"2024-02-29T21:00","utc":"2024-02-29T13:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T21:00:00","pillars":"甲辰 丙寅 癸亥 癸亥","from_day":"癸亥","review":0}},{"start":1380,"end":1439,"base":{"source_index":1772,"case":"FPW-014","row":1380,"local":"2024-02-29T23:00","utc":"2024-02-29T15:00:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":0,"midnight":1,"clock":"2024-02-29T23:00:00","pillars":"甲辰 丙寅 癸亥 甲子","from_day":"壬子","review":1}}]},"FPW-015":{"id":"FPW-015","date":"2011-12-31","from":"11:59","to":"12:01","zone":"Pacific/Apia","longitude":-171.75,"latitude":-13.833,"gender":"female","solar":true,"midnight":true,"wall":3,"skipped":0,"repeated":0,"count":3,"flagged":0,"ranges":[{"start":0,"end":2,"base":{"source_index":1832,"case":"FPW-015","row":0,"local":"2011-12-31T11:59","utc":"2011-12-30T21:59:00Z","offset":"+14:00","occurrence":1,"candidates":1,"solar":1,"midnight":1,"clock":"2011-12-31T10:29:26","pillars":"辛卯 庚子 庚申 辛巳","from_day":"辛巳","review":0}}]},"FPW-016":{"id":"FPW-016","date":"2024-02-29","from":"22:59","to":"23:01","zone":"Asia/Shanghai","longitude":123.097,"latitude":30.25,"gender":"female","solar":true,"midnight":false,"wall":3,"skipped":0,"repeated":0,"count":3,"flagged":0,"ranges":[{"start":0,"end":1,"base":{"source_index":1835,"case":"FPW-016","row":0,"local":"2024-02-29T22:59","utc":"2024-02-29T14:59:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":1,"midnight":0,"clock":"2024-02-29T22:58:59","pillars":"甲辰 丙寅 癸亥 癸亥","from_day":"癸亥","review":0}},{"start":2,"end":2,"base":{"source_index":1837,"case":"FPW-016","row":2,"local":"2024-02-29T23:01","utc":"2024-02-29T15:01:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":1,"midnight":0,"clock":"2024-02-29T23:00:59","pillars":"甲辰 丙寅 甲子 甲子","from_day":"甲子","review":0}}]},"FPW-017":{"id":"FPW-017","date":"2024-02-29","from":"23:59","to":"00:01","zone":"Asia/Shanghai","longitude":123.095,"latitude":30.25,"gender":"female","solar":true,"midnight":true,"wall":3,"skipped":0,"repeated":0,"count":3,"flagged":2,"ranges":[{"start":0,"end":1,"base":{"source_index":1838,"case":"FPW-017","row":0,"local":"2024-02-29T23:59","utc":"2024-02-29T15:59:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":1,"midnight":1,"clock":"2024-02-29T23:58:59","pillars":"甲辰 丙寅 癸亥 甲子","from_day":"壬子","review":1}},{"start":2,"end":2,"base":{"source_index":1840,"case":"FPW-017","row":2,"local":"2024-03-01T00:01","utc":"2024-02-29T16:01:00Z","offset":"+08:00","occurrence":1,"candidates":1,"solar":1,"midnight":1,"clock":"2024-03-01T00:00:59","pillars":"甲辰 丙寅 甲子 甲子","from_day":"甲子","review":0}}]}}
+const canonical = "https://prcrecluse.github.io/fatepal/late-zi/"
+// UTC arithmetic here advances each *already labelled* series inside a constant run.
+// Converting via the visitor's local time zone would invent or remove rows.
+function lookup(windowData, i) {
+  if (!Number.isInteger(i) || i < 0 || i >= windowData.count) return null
+  const { base, start } = windowData.ranges.find((r) => r.start <= i && i <= r.end)
+  const delta = i - start
+  if (!delta) return { ...base }
+  const advance = (stamp) => {
+    const ms = Date.parse(stamp.endsWith('Z') ? stamp : stamp + 'Z') + delta * 60000
+    const time = new Date(ms).toISOString()
+    return stamp.endsWith('Z') ? time.slice(0, 19) + 'Z' : time.slice(0, stamp.length)
+  }
+  return { ...base, row: i, source_index: base.source_index + delta,
+    utc: advance(base.utc), local: advance(base.local), clock: advance(base.clock) }
+}
+// SPDX-License-Identifier: MIT
+// Inputs are fixed synthetic rows. Nothing here reads a live clock or sends form data.
+const $ = (id) => document.getElementById(id)
+const day = (s) => s.slice(0, 10)
+const time = (s) => s.slice(11, 19)
+const key = (id, i) => '#' + id + '-' + i
+const presets = [...document.querySelectorAll('[data-goto]')]
+const links = [...document.querySelectorAll('#languages a')]
+let active, position, selected
+const fallback = $('fallback')
+const original = ['FPW-017', 1]
+
+function parse(hash) {
+  const m = /^#(FPW-\d{3})-(0|[1-9]\d{0,3})$/.exec(hash)
+  const n = m && dataset[m[1]]
+  if (!n || Number(m[2]) >= Math.max(1, n.count)) return null
+  return [m[1], Number(m[2])]
+}
+
+function change(id, index, updateURL = true) {
+  active = dataset[id]
+  position = index
+  selected = lookup(active, index)
+  const address = key(id, index)
+  const hasRow = !!selected
+  $('window').value = id
+  $('tip').hidden = !(id === original[0] && index === original[1])
+  $('intro').textContent = id === original[0] ? label.start : label.clockTable
+  $('position').max = String(Math.max(active.count - 1, 0))
+  $('position').value = String(index)
+  $('prev').disabled = index === 0
+  $('next').disabled = index >= active.count - 1
+  $('reading').hidden = $('controls').hidden = $('answer').hidden = !hasRow
+  $('void').hidden = hasRow
+  $('zone').textContent = id + ' · ' + active.zone
+  $('rule').textContent = (active.solar ? label.solar : label.wall) + ' · ' + (active.midnight ? label.midnight : label.late)
+  $('info').textContent = [active.date + ' ' + active.from + '–' + active.to, active.longitude + '°',
+    label.total + ' ' + active.count, label.hits + ' ' + active.flagged, label.missing + ' ' + active.skipped,
+    label.folds + ' ' + active.repeated].join('  ·  ')
+  for (const b of presets) b.setAttribute('aria-pressed', String(b.dataset.goto === address))
+  for (const a of links) a.hash = address
+  $('feedback').textContent = ''
+  fallback.hidden = true
+  fallback.value = ''
+  if (hasRow) {
+    const r = selected
+    $('civil').textContent = time(r.local) + ':00'
+    $('civil-day').textContent = day(r.local)
+    $('chart').textContent = time(r.clock)
+    $('chart-day').textContent = day(r.clock)
+    $('utc').textContent = r.utc.slice(0, -1).replace('T', ' ') + ' UTC · UTC' + r.offset +
+      (r.candidates > 1 ? ' · ' + label.repeat + ' ' + r.occurrence + '/' + r.candidates : '')
+    $('meta').textContent = label.row + ' ' + index + ' / 0–' + (active.count - 1) + ' · ' + label.sourceRow + ' ' + r.source_index
+    $('position').setAttribute('aria-valuetext', label.row + ' ' + index + ', ' + r.local.replace('T', ' ') + ' UTC' + r.offset)
+    $('string').textContent = r.pillars
+    $('expected').textContent = r.from_day
+    $('actual').textContent = r.pillars.split(' ')[3]
+    $('verdict').textContent = r.review ? label.warn : label.ok
+    $('why').textContent = r.review ? label.explain : label.same
+    $('explanation').classList.toggle('hot', !!r.review)
+  } else {
+    $('meta').textContent = label.emptyChoice
+    $('position').removeAttribute('aria-valuetext')
+    for (const k of ['civil', 'civil-day', 'chart', 'chart-day', 'utc', 'string', 'expected',
+      'actual', 'verdict', 'why']) $(k).textContent = ''
+  }
+  if (updateURL && location.hash !== address) {
+    try { history.replaceState(null, '', address) } catch { location.hash = address }
+  }
+}
+
+async function copy(value) {
+  const before = selected
+  try {
+    await navigator.clipboard.writeText(value)
+    if (before === selected) $('feedback').textContent = label.done
+  } catch {
+    if (before !== selected) return
+    fallback.value = value
+    fallback.hidden = false
+    fallback.focus()
+    fallback.select()
+    $('feedback').textContent = label.manual
+  }
+}
+
+function scrollToClock() {
+  $('clocks').focus({ preventScroll: true })
+  $('clocks').scrollIntoView({ block: 'start' })
+}
+
+$('window').addEventListener('change', (e) => {
+  const id = e.target.value
+  change(id, id === original[0] ? original[1] : 0)
+})
+$('position').addEventListener('input', (e) => change(active.id, Number(e.target.value)))
+$('prev').addEventListener('click', () => change(active.id, position - 1))
+$('next').addEventListener('click', () => change(active.id, position + 1))
+$('copy').addEventListener('click', () => { if (selected) copy(selected.pillars) })
+$('share').addEventListener('click', () => { if (selected) copy(canonical + key(active.id, position)) })
+$('save').addEventListener('click', () => {
+  if (!selected) return
+  const { ranges, ...source } = active
+  const item = { url: canonical + key(active.id, position), window: source, observation: selected }
+  const blob = new Blob([JSON.stringify(item, null, 2) + '\n'], { type: 'application/json' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = active.id + '-' + position + '.json'
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000)
+})
+for (const b of presets) b.addEventListener('click', () => change(...parse(b.dataset.goto)))
+for (const a of document.querySelectorAll('article a[href^="#FPW-"]')) {
+  a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return
+    const target = parse(a.hash)
+    if (!target) return
+    e.preventDefault()
+    change(...target)
+    scrollToClock()
+  })
+}
+window.addEventListener('hashchange', () => {
+  const target = parse(location.hash)
+  if (target) { change(...target, false); scrollToClock() }
+  else if (!location.hash || location.hash.startsWith('#FPW-')) change(...original, false)
+})
+const initial = parse(location.hash)
+change(...(initial || original), false)
+document.documentElement.classList.add('ready')
+if (initial) scrollToClock()</script>
+</body></html>

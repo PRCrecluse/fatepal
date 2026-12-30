@@ -2,6 +2,16 @@
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
 
+## BaZi at midnight
+
+In FPW-017 row 1, midnight civil time becomes 23:59:59 on the previous date. A check from the printed day gives 壬子 while the late Zi chart hour is 甲子. Across four overlapping windows 93 review rows represent 61 UTC instants and one Four Pillars string. All test inputs are synthetic.
+
+- [Compare clocks](https://prcrecluse.github.io/fatepal/late-zi/) · [English source](https://prcrecluse.github.io/fatepal/late-zi/index.md)
+- [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/late-zi/) · [简中 Markdown](https://prcrecluse.github.io/fatepal/zh-cn/late-zi/index.md)
+- [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/late-zi/) · [繁中 Markdown](https://prcrecluse.github.io/fatepal/zh-tw/late-zi/index.md)
+- [Observed and reconstructed hours by minute](https://prcrecluse.github.io/fatepal/late-zi/observations.csv) · [Counts, settings and reverse queries](https://prcrecluse.github.io/fatepal/late-zi/summary.json)
+- [Study code and method](https://github.com/PRCrecluse/fatepal/blob/main/experiments/late-zi/README.md)
+
 ## Timing and branch roles
 
 - [Compare two birth times on one date](https://prcrecluse.github.io/fatepal/date-study/index.md)

@@ -10,6 +10,8 @@ Pick a calculation, inspect the source rows and run the example with Python or H
 
 6 datasets · 14 test tables · 123,938 rows across all tables
 
+[Why do 93 rows flagged for review correspond to just 61 instants?](https://prcrecluse.github.io/fatepal/late-zi/)
+
 Some tables reuse the same charts. The total counts rows, with overlaps. These records test software and cannot establish predictive accuracy.
 
 ## Browse by question
