@@ -82,5 +82,11 @@
     "Ein Himmelskörper im Transit und ein fester Bezugspunkt im Geburtshoroskop.",
     "Beim Aspekt zwischen der Venus im Transit und Saturn im Geburtshoroskop liegt FPX-082-B knapp innerhalb der Grenze und FPX-034-A knapp außerhalb. Gerundet ergeben beide Abweichungen 6,000°.",
     "Vergleichen Sie die ungerundete Abweichung mit dem Grenzwert, bevor Sie die Anzeige formatieren. Der Grenzwert selbst zählt noch mit."
+  ],
+  "intervals": [
+    "Beide Suchen ergeben je 123 Minuten. Wie viele davon überschneiden sich?",
+    "Ein Zeitabschnitt, in dem die Vier Säulen bei jeder der vier Einstellungen jeweils gleich bleiben.",
+    "Für 甲辰 丁卯 戊戌 庚申 ergeben die Suche nach Zonenzeit und die Suche nach wahrer Sonnenzeit jeweils 123 Minuten. Davon kommen 112 in beiden Ergebnissen vor. Zählt man sie nur einmal, bleiben 134 Minuten.",
+    "Die Datei schließt start ein und stop aus. Am 20. März 2084 wechselt die Stundensäule nach Zonenzeit um 17:00 Uhr. Nach wahrer Sonnenzeit stimmt sie bis einschließlich 17:07 Uhr überein."
   ]
 }

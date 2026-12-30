@@ -36,7 +36,9 @@ On 1 December 2002, one chart is still before onset and the other is in 癸未. 
 
 [**Find the dataset for a calculation**](https://prcrecluse.github.io/fatepal/datasets/) · [Look up a timing record](https://prcrecluse.github.io/fatepal/timing-data/) · [Run the bilingual notebook](notebooks/timing/README.md)
 
-Can a one-second difference move the calculated onset by nearly an hour? Compare [seconds 10 and 11 of FPX-002-A](https://prcrecluse.github.io/fatepal/datasets/#birth_seconds). The guide links to the exact records and includes a Python check using Hugging Face Datasets. Its 14 tables come from six datasets with different units.
+Can a one-second difference move the calculated onset by nearly an hour? Compare [seconds 10 and 11 of FPX-002-A](https://prcrecluse.github.io/fatepal/datasets/#birth_seconds). The guide links to the exact records and includes a Python check using Hugging Face Datasets. Its 15 tables come from seven datasets with different units.
+
+**[Both clocks find 123 minutes. How many match on both?](https://prcrecluse.github.io/fatepal/datasets/#intervals)** For 甲辰 丁卯 戊戌 庚申, civil time and apparent solar time each give 123 minutes. They share 112, so there are 134 distinct civil minutes across the two searches. 1900–2099 · 120° E · UTC+08:00 · Day starts at 23:00 · No daylight saving time.
 
 ## Which minute, palace or house should I check?
 

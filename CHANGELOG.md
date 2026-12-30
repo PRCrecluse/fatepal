@@ -1,5 +1,11 @@
 # Changelog
 
+## Data guide and clock comparison · 2026-12-30
+
+- Find all seven datasets in [one question index](huggingface/catalog/README.md). The 15 local test tables contain 1,990,194 rows. Six release archives reconstruct the [shared catalog](web/datasets/catalog.json).
+- Compare [civil and apparent solar matching minutes](https://prcrecluse.github.io/fatepal/pillar-index/#apart) in twelve editions. Reader 1.1 uses the original Pillar Index 1.0.0 data. The single-clock downloads and previous release files remain available.
+- Reproduce both day rules from local Parquet with the [clock overlap notebook](notebooks/pillar-index/FatePal-Clock-Overlap.ipynb) and [optional full comparison](notebooks/pillar-index/README.md).
+
 ## Birth Time Report 1.0.0 · 2026-12-30
 
 - [Compare five questions and their evidence](experiments/time-report/README.md) for a date or an inclusive range. English, Simplified Chinese and Traditional Chinese readers show gaps, repeated minutes and a separate exercise with fewer assumptions.

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { makeIndex, end, policies, signature, numberOf, label, minuteOf, parsePillars } from '../../experiments/pillar-index/search.mjs'
+import { compareClocks, views, includes } from '../../experiments/pillar-index/compare.mjs'
 
 const $ = id => document.getElementById(id)
 const { text: t, grid, extras, presets, lang } = JSON.parse($('calendar').textContent)
@@ -73,6 +74,9 @@ function renderPreview(n, align = false) {
     line.setAttribute('aria-pressed', String(active?.policy === k && active.pillars === value[k]))
     line.setAttribute('aria-label', choice(k) + ' · ' + value[k] + ' · ' + t.form[5])
   }
+  for (const button of $('clock-results').children) {
+    button.setAttribute('aria-current', String(s >= button.dataset.start && s < button.dataset.stop))
+  }
   for (const [i, button] of Array.from($('windows').querySelectorAll('button')).entries()) {
     const r = active.windows[i]
     button.setAttribute('aria-current', String(s >= r.start && s < r.stop))
@@ -85,7 +89,44 @@ function jump(id) {
 }
 function useExample(id) {
   for (const key of keys) $('eg-' + key).setAttribute('aria-pressed', String(key === id))
+  // Only pass a public example to another edition, never the visitor's input.
+  for (const link of document.querySelectorAll('#languages a')) link.hash = id || ''
 }
+const filters = [...document.querySelectorAll('[data-clock]')]
+function showOverlap(key) {
+  if (!active) return
+  const { pillars, boundary, totals, segments } = active.overlap
+  const copy = t.clockSummary
+  $('clock-heading').textContent = [pillars, boundary + ':00', 'UTC+08:00'].join(' · ')
+  for (const k of views) $('total-' + k).textContent = size(totals[k])
+  for (const btn of filters) btn.setAttribute('aria-pressed', String(btn.dataset.clock === key))
+  const list = $('clock-results')
+  const s = label(focus)
+  list.replaceChildren()
+  for (const r of segments) {
+    if (!includes(r, key)) continue
+    const mode = r.civil && r.solar ? 'both' : r.solar ? 'solar' : 'civil'
+    const b = el('button', undefined, 'clock-row')
+    b.type = 'button'
+    b.dataset.start = r.start
+    b.dataset.stop = r.stop
+    b.dataset.mode = mode
+    b.setAttribute('aria-current', String(s >= r.start && s < r.stop))
+    b.setAttribute('aria-label', [t.results[3], fmt(r), copy[mode], size(r.minutes) + ' ' + copy.minute].join(' · '))
+    b.append(el('span', fmt(r)), el('span', copy[mode], 'clock-mode'),
+      el('span', size(r.minutes) + ' ' + copy.minute, 'clock-length'))
+    b.addEventListener('click', () => {
+      renderPreview(minuteOf(r.start), true)
+      jump('inspect')
+    })
+    list.append(b)
+  }
+  const summary = copy[key] + ' · ' + size(totals[key]) + ' ' + copy.minute
+  $('clock-status').textContent = totals[key] ? summary : summary + ' — ' +
+    (key === 'both' && totals.either ? copy.none : t.results[5])
+  $('clock-compare').hidden = false
+}
+for (const btn of filters) btn.onclick = () => showOverlap(btn.dataset.clock)
 function resultList() {
   const { windows, pillars, policy: p } = active
   $('summary').textContent = pillars
@@ -131,7 +172,7 @@ function search(params = {}) {
   }
   const p = policy()
   const windows = index.find(pillars, p)
-  active = { policy: p, pillars, windows }
+  active = { policy: p, pillars, windows, overlap: compareClocks(index.find, pillars, p.slice(-2)) }
   setPicks(pillars)
   $('pillars').value = pillars
   $('pillars').removeAttribute('aria-invalid')
@@ -139,6 +180,7 @@ function search(params = {}) {
   $('complete').hidden = false
   useExample(params.key)
   resultList()
+  showOverlap('either')
   const same = windows.find(w => w.start <= label(focus) && w.stop > label(focus))
   const at = params.at ?? (same ? label(focus) : windows[0]?.start)
   renderPreview(at ? minuteOf(at) : focus, true)
@@ -146,6 +188,10 @@ function search(params = {}) {
 }
 function clearMatches() {
   active = undefined
+  $('clock-compare').hidden = true
+  $('clock-results').replaceChildren()
+  $('clock-heading').textContent = $('clock-status').textContent = ''
+  for (const key of views) $('total-' + key).textContent = ''
   $('complete').hidden = true
   $('dirty').hidden = false
   $('windows').replaceChildren()
@@ -220,6 +266,24 @@ function save(ext) {
     start: label(0), stop: label(end), stopExclusive: true, policy: active.policy, pillars: active.pillars,
     windows: records,
   }, null, 2) + '\n'
+  download(name, ext, csv, data)
+}
+function saveOverlap(ext) {
+  if (!active) return
+  const { pillars, boundary, totals, segments } = active.overlap
+  const records = segments.map(r => ({ ...r, last: last(r) }))
+  const header = 'version,longitude_east,offset_minutes,dst_minutes,second,boundary_hour,pillars,start,stop_exclusive,last,minutes,civil,solar'
+  const csv = [header, ...records.map(r => [
+    '1.0.0', 120, 480, 0, 0, boundary, pillars, r.start, r.stop, r.last, r.minutes, r.civil, r.solar,
+  ].join(','))].join('\r\n') + '\r\n'
+  const dataset = 'FatePal-Pillar-Index-1.0.0'
+  const data = JSON.stringify({
+    dataset, longitudeEast: 120, offsetMinutes: 480, daylightSavingMinutes: 0, second: 0,
+    start: label(0), stop: label(end), stopExclusive: true, boundary, pillars, totals, segments: records,
+  }, null, 2) + '\n'
+  download(dataset + '-clocks-' + boundary, ext, csv, data)
+}
+function download(name, ext, csv, data) {
   const blob = ext === 'json' ? new Blob([data], { type: 'application/json' }) :
     new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' })
   const a = el('a')
@@ -230,6 +294,8 @@ function save(ext) {
   a.remove()
   setTimeout(() => URL.revokeObjectURL(a.href), 15000)
 }
+$('clock-json').onclick = () => saveOverlap('json')
+$('clock-csv').onclick = () => saveOverlap('csv')
 $('json').onclick = () => save('json')
 $('csv').onclick = () => save('csv')
 const menu = $('languages')
@@ -241,6 +307,18 @@ document.addEventListener('keydown', event => {
   }
 })
 const example = () => keys.find(k => location.hash === '#' + k)
+// A link to the same fragment will not fire another hashchange.
+for (const link of document.querySelectorAll('article a')) {
+  const key = keys.find(k => link.hash === '#' + k)
+  if (!key) continue
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return
+    event.preventDefault()
+    chooseExample(key)
+    $('eg-' + key).focus({ preventScroll: true })
+    $('search').scrollIntoView({ block: 'start' })
+  })
+}
 window.addEventListener('hashchange', () => { if (example()) chooseExample(example()) })
 showExtra()
 chooseExample(example() ?? 'qingming')

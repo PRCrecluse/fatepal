@@ -6,9 +6,24 @@ Yes. At **120° east**, fixed **UTC+08:00** and a 23:00 apparent solar day bound
 
 FatePal Pillar Index 1.0.0 searches every whole minute of a fixed calendar from 1900 through 2099. Its inverse lookup joins adjacent matches under one selected policy. The [existing reverse search](../pillar-reverse/README.md) takes a bounded range, place and UTC offset or IANA zone. Use that tool for another longitude or a historical clock change.
 
+## Which minutes are shared by both clock rules?
+
+At a 23:00 day boundary, the civil rule gives 123 minutes for 甲辰 丁卯 戊戌 庚申. The solar rule also gives 123 minutes. Their intersection covers **112 minutes** and their union covers **134**. [Read the five rows](https://prcrecluse.github.io/fatepal/datasets/#intervals). For a case with equal duration and no overlap, [open the 14-minute example](https://prcrecluse.github.io/fatepal/pillar-index/#apart). The interface keeps the original one-clock exports and offers separate JSON and CSV files for the full comparison.
+
+```js
+import { find } from './experiments/pillar-index/index.mjs'
+import { compareClocks, ranges } from './experiments/pillar-index/compare.mjs'
+
+const match = compareClocks(find, '甲辰 丁卯 戊戌 庚申', '23')
+console.log(match.totals)  // civil 123, solar 123, both 112, either 134, only 22
+console.log(ranges(match, 'both'))  // 2084-03-20T15:08 up to 17:00 exclusive
+```
+
+Run the JavaScript in an ES module from the repository root. Match segments are half-open on the civil time axis. Their flags identify every matching rule. `ranges` merges adjacent segments for a chosen view. [Rebuild the counts from Parquet](../../notebooks/pillar-index/README.md) and compare every segment with this implementation.
+
 ## Take all twelve editions offline
 
-[Download the offline lookup](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Lookup-1.0.0.zip). Extract the whole folder, open `pillar-index/index.html` and use the language menu. The app, translated walkthroughs, examples, summary and extra cases work locally. The Parquet file and tools for other locations are separate downloads. To rebuild, run `node scripts/site.mjs` after the project's standard build, then `python3 experiments/pillar-index/offline.py FatePal-Pillar-Lookup-1.0.0.zip`. The output path must be new.
+[Download the offline lookup](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Lookup-1.0.0.zip). Extract the whole folder, open `pillar-index/index.html` and use the language menu. The app, translated walkthroughs, examples, summary and extra cases work locally. The Parquet file and tools for other locations are separate downloads. For the reader with the clock comparison and the [data guide](../../huggingface/catalog/README.md), run `node scripts/site.mjs` after the project's standard build, then `python3 experiments/pillar-index/offline.py FatePal-Pillar-Lookup-1.1.0.zip`. The output path must be new. To rebuild the earlier reader, use the [original source tag](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0).
 
 ## What changes at Qingming?
 

@@ -72,6 +72,18 @@
       "bytes": 43827926,
       "guide": "https://github.com/PRCrecluse/fatepal/blob/timing-data-v1.0.0/huggingface/timing/FIELDS.md",
       "source": "https://github.com/PRCrecluse/fatepal/tree/timing-data-v1.0.0/huggingface"
+    },
+    "index": {
+      "name": "FatePal Pillar Index",
+      "version": "1.0.0",
+      "folder": "fatepal-pillar-index",
+      "license": "cc-by-4.0",
+      "tag": "pillar-index-v1.0.0",
+      "url": "https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip",
+      "sha256": "2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467",
+      "bytes": 20773058,
+      "guide": "https://github.com/PRCrecluse/fatepal/blob/pillar-index-v1.0.0/huggingface/pillar-index/FIELDS.md",
+      "source": "https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/huggingface"
     }
   },
   "tables": {
@@ -892,6 +904,89 @@
             "deviation_deg": 6.000308333624105,
             "in_orb": false,
             "phase": null
+          }
+        }
+      ]
+    },
+    "intervals": {
+      "collection": "index",
+      "topic": "bazi",
+      "tool": "pillar-index",
+      "key": [
+        "start"
+      ],
+      "config": "intervals",
+      "file": "intervals.parquet",
+      "sha256": "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2",
+      "rows": 1866256,
+      "columns": [
+        "start",
+        "stop",
+        "minutes",
+        "solar_23",
+        "solar_00",
+        "civil_23",
+        "civil_00"
+      ],
+      "samples": [
+        {
+          "index": 1159605,
+          "fields": {
+            "start": "2024-04-04T15:00",
+            "stop": "2024-04-04T15:03",
+            "minutes": 3,
+            "civil_23": "甲辰 丁卯 戊戌 庚申",
+            "solar_23": "甲辰 丁卯 戊戌 己未",
+            "civil_00": "甲辰 丁卯 戊戌 庚申",
+            "solar_00": "甲辰 丁卯 戊戌 己未"
+          }
+        },
+        {
+          "index": 1159606,
+          "fields": {
+            "start": "2024-04-04T15:03",
+            "stop": "2024-04-04T15:06",
+            "minutes": 3,
+            "civil_23": "甲辰 戊辰 戊戌 庚申",
+            "solar_23": "甲辰 丁卯 戊戌 庚申",
+            "civil_00": "甲辰 戊辰 戊戌 庚申",
+            "solar_00": "甲辰 丁卯 戊戌 庚申"
+          }
+        },
+        {
+          "index": 1719052,
+          "fields": {
+            "start": "2084-03-20T15:00",
+            "stop": "2084-03-20T15:08",
+            "minutes": 8,
+            "civil_23": "甲辰 丁卯 戊戌 庚申",
+            "solar_23": "甲辰 丁卯 戊戌 己未",
+            "civil_00": "甲辰 丁卯 戊戌 庚申",
+            "solar_00": "甲辰 丁卯 戊戌 己未"
+          }
+        },
+        {
+          "index": 1719053,
+          "fields": {
+            "start": "2084-03-20T15:08",
+            "stop": "2084-03-20T17:00",
+            "minutes": 112,
+            "civil_23": "甲辰 丁卯 戊戌 庚申",
+            "solar_23": "甲辰 丁卯 戊戌 庚申",
+            "civil_00": "甲辰 丁卯 戊戌 庚申",
+            "solar_00": "甲辰 丁卯 戊戌 庚申"
+          }
+        },
+        {
+          "index": 1719054,
+          "fields": {
+            "start": "2084-03-20T17:00",
+            "stop": "2084-03-20T17:08",
+            "minutes": 8,
+            "civil_23": "甲辰 丁卯 戊戌 辛酉",
+            "solar_23": "甲辰 丁卯 戊戌 庚申",
+            "civil_00": "甲辰 丁卯 戊戌 辛酉",
+            "solar_00": "甲辰 丁卯 戊戌 庚申"
           }
         }
       ]

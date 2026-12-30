@@ -2,7 +2,7 @@
   "language": "Español",
   "title": "¿Qué conjunto de datos de FatePal responde a mi pregunta?",
   "nav": "Guía de conjuntos de datos",
-  "description": "Compara seis conjuntos de datos abiertos sobre BaZi, Zi Wei Dou Shu y astrología occidental. Comprueba una fila concreta antes de descargar la tabla completa.",
+  "description": "Compara siete conjuntos de datos abiertos sobre BaZi, Zi Wei Dou Shu y astrología occidental. Comprueba una fila concreta antes de descargar la tabla completa.",
   "intro": "Elige un cálculo, revisa las filas de origen y ejecuta el ejemplo con Python o Hugging Face Datasets. Todos los ejemplos usan datos sintéticos.",
   "count": [
     "conjuntos de datos",
@@ -66,7 +66,8 @@
     "windows": "Intervalos de nacimiento",
     "rules": "Reglas de patrones y evidencias",
     "studies": "Búsqueda inversa, palacios y casas",
-    "timing": "Ciclos de suerte, niveles temporales y tránsitos"
+    "timing": "Ciclos de suerte, niveles temporales y tránsitos",
+    "index": "Índice de los Cuatro Pilares por minuto"
   },
   "join": "Cómo combinar las tablas",
   "joinText": "En Rule Evidence, los valores del campo side están en minúsculas. Pásalos a mayúsculas para cruzarlos con las tablas de cálculos temporales. En Chart Studies, crea una fila por cada elemento de la lista aliases antes de combinar las tablas. Los intervalos de nacimiento usan su propio sistema de identificadores.",
@@ -78,5 +79,19 @@
   "backList": "Volver a las preguntas",
   "tools": "Herramientas y ejemplos",
   "settings": "Fecha de cálculo",
-  "fixed": "Todas las tablas de cálculos temporales toman como referencia el 9 de agosto de 2025 a las 12:00 (UTC+08:00). Los segundos de la hora de nacimiento solo varían en la tabla que recorre el minuto segundo a segundo."
+  "fixed": "Todas las tablas de cálculos temporales toman como referencia el 9 de agosto de 2025 a las 12:00 (UTC+08:00). Los segundos de la hora de nacimiento solo varían en la tabla que recorre el minuto segundo a segundo.",
+  "overlap": {
+    "civil": "Hora civil",
+    "solar": "Hora solar aparente",
+    "both": "En ambas",
+    "either": "En al menos una",
+    "only": "En una sola",
+    "minute": "min",
+    "limits": "1900–2099 · 120° E · UTC+08:00 · Cambio de día a las 23:00 · Sin horario de verano",
+    "how": "El gráfico muestra la hora civil e incluye el primer y el último minuto indicados.",
+    "example": "El 4 de abril de 2024, los intervalos de 3 minutos son consecutivos y no se solapan. El 20 de marzo de 2084, ambos resultados coinciden de 15:08 a 16:59, un total de 112 minutos.",
+    "show": "Comprobar las cinco filas originales",
+    "previous": "Versión anterior con seis conjuntos",
+    "compare": "Comparar los dos horarios"
+  }
 }

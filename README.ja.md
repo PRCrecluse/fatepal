@@ -19,7 +19,9 @@ FatePal Chart Lab では、時刻の設定を一つずつ変えて、**四柱推
 
 西洋占星術のアセンダント（上昇点）も確認しましょう。黄経を表す `ascendant` の値は、最初の例で **132.5744°**、次の例で **144.0899°** です。それぞれの例で補正前後の値は一致します。[計算コード](src/engines.mjs)をたどると、西洋占星術には補正前の日時と時差、同じ座標が渡されることが分かります。
 
-**[主星のない宮にも四化はある？](https://prcrecluse.github.io/fatepal/ja/datasets/#ziwei_borrowing)** 夫妻宮を二つの命盤で比べ、借りた主星と、その宮にある四化を区別します。 [6 つのデータセットと 14 の表から選ぶ](https://prcrecluse.github.io/fatepal/ja/datasets/)。
+**[主星のない宮にも四化はある？](https://prcrecluse.github.io/fatepal/ja/datasets/#ziwei_borrowing)** 夫妻宮を二つの命盤で比べ、借りた主星と、その宮にある四化を区別します。 [7 つのデータセットと 15 の表から選ぶ](https://prcrecluse.github.io/fatepal/ja/datasets/)。
+
+**[どちらの時刻で調べても123分。重なるのは何分？](https://prcrecluse.github.io/fatepal/ja/datasets/#intervals)** 甲辰 丁卯 戊戌 庚申に一致する時刻は、標準時で調べても真太陽時で調べても計123分です。うち112分が重なるので、重複を除くと134分になります。 1900〜2099年 · 東経120度 · UTC+08:00 · 23時に日付を切り替え · 夏時間なし。
 
 ## 手元で確かめる
 

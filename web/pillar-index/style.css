@@ -240,3 +240,83 @@ footer{padding:1.4rem 0 .5rem;border-top:1px solid var(--line);gap:1rem 2.1rem;f
   a{color:inherit}
   header::after{content:"prcrecluse.github.io/fatepal/pillar-index/";font-size:.84rem;color:#4b6370}
 }
+
+/* Compare by civil minute, with a readable label for every colour. */
+.compare-jump{display:inline-flex;align-items:center;min-height:44px;margin-top:.42rem;color:var(--sun);font-size:.96rem}
+.compare-jump:hover{color:#fff}
+#clock-compare{max-width:952px;margin:2.5rem auto 3rem;scroll-margin-top:24px}
+#clock-heading{letter-spacing:.042em;text-transform:none;line-height:1.6}
+#clock-title{margin:.56rem 0 .44rem}
+.clock-desc,.clock-exports{color:var(--dim);font-size:.93rem}
+.clock-picks{display:grid;grid-template-columns:repeat(5,1fr);gap:.58rem;margin-top:1.3rem}
+.clock-picks button{display:flex;flex-direction:column;justify-content:space-between;text-align:left;line-height:1.32;gap:.5rem;padding:1rem;border-color:var(--line);font-size:.94rem;background:#fffefa}
+.clock-count{white-space:nowrap}
+.clock-count b{font:500 1.92rem/1.1 var(--serif)}
+.clock-picks .clock-count{color:var(--sea)}
+.clock-picks button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+.clock-picks button[aria-pressed=true] .clock-count{color:#fff}
+#clock-status{font-size:1rem;font-weight:640;margin:1.6rem 0 .65rem}
+.clock-row{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr) auto;align-items:center;padding:.78rem 1rem;gap:.5rem 1.2rem;width:100%;text-align:left;margin:.34rem 0;font-size:1.01rem;background:transparent;border-color:var(--line)}
+.clock-row[aria-current=true]{border-color:var(--sea);background:var(--mint)}
+.clock-mode{display:flex;align-items:center;gap:.64rem;font-size:.94rem}
+.clock-mode::before{content:"";flex:0 0 .65rem;height:.65rem;border-radius:50%;background:var(--sea)}
+.clock-row[data-mode=civil] .clock-mode::before{background:#ad5520;border-radius:1px}
+.clock-row[data-mode=solar] .clock-mode::before{background:#385e95;border-radius:1px;transform:rotate(45deg)}
+.clock-length{min-width:6em;text-align:right;font-weight:620}
+.clock-exports{display:flex;flex-wrap:wrap;align-items:center;gap:.56rem;margin-top:1.1rem}
+.clock-exports button{color:var(--sea);padding:.42rem .94rem}
+@media(max-width:935px){
+  .clock-picks button{font-size:.9rem;padding:.88rem .74rem}
+}
+@media(max-width:760px){
+  .clock-picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:1rem}
+  .clock-picks button{padding:.7rem;gap:.36rem}
+  .clock-picks button:last-child{grid-column:1/-1;flex-direction:row;align-items:center}
+  .clock-count b{font-size:1.57rem}
+  .clock-row{grid-template-columns:minmax(0,1fr) auto;gap:.26rem .5rem;padding:.72rem .8rem;font-size:.96rem}
+  .clock-row>span:first-child{grid-column:1/-1;font-weight:610}
+  .clock-mode,.clock-length{font-size:.88rem}
+  .clock-length{min-width:0}
+  #clock-status{margin-top:1rem}
+}
+@media print{
+  #clock-compare{max-width:none}
+  .compare-jump,.clock-exports{display:none}
+  .clock-picks{grid-template-columns:repeat(5,1fr);gap:.42rem}
+  .clock-picks button,.clock-picks button:last-child{color:inherit;background:white;border-color:#888;flex-direction:column;align-items:start;padding:.55rem;grid-column:auto;font-size:9pt}
+  .clock-picks button[aria-pressed=true]{color:inherit;background:none;border-color:var(--sea)}
+  .clock-picks .clock-count,.clock-picks button[aria-pressed=true] .clock-count{color:inherit}
+  .clock-count b{font-size:1.24rem}
+  .clock-row{display:flex;justify-content:space-between;min-height:auto;padding:.35rem .55rem;font-size:10pt;break-inside:avoid}
+  .clock-mode,.clock-length{font-size:9pt}
+  article { font-size: 9.65pt; line-height: 1.34 }
+  article h2 { font-size: 12.5pt; margin: 7pt 0 2pt }
+  article p, article .example-list, article .fixed, article .scroll { margin-top: 3pt }
+  article .cite, article .resources, article .example-list { font-size: 9pt; line-height: 1.32 }
+  article .resources { margin-top: 6pt; row-gap: 2pt }
+  article a { min-height: 0; padding: 0 }
+  article td, article th { padding: 2pt 4pt }
+  .headline { padding: 5pt 0 }
+  .headline h1 { margin: 3pt 0; font-size: 17pt }
+  .headline p { font-size: 10pt; line-height: 1.35 }
+  .headline .kicker { font-size: 8.5pt }
+  .output { padding: 5pt 0 0 }
+  #summary { font-size: 16pt; margin: 3pt 0 4pt }
+  .stats { padding: 4pt 0 }
+  .stats div { display: flex; gap: 6pt; align-items: baseline }
+  .stats strong { font-size: 13pt }
+  .match { padding: 3pt 6pt; margin-bottom: 4pt; break-inside: avoid }
+  #inclusive { margin-top: 3pt }
+  #clock-compare { break-before: auto; margin: 9pt 0 5pt; border-top: 1px solid var(--line); padding-top: 6pt }
+  #clock-heading { font-size: 9pt; line-height: 1.2 }
+  #clock-title { font-size: 13pt; margin: 3pt 0 }
+  .clock-picks { margin-top: 4pt }
+  .clock-picks button, .clock-picks button:last-child { gap: 2pt; min-height: auto; padding: 4pt 6pt }
+  #clock-status { margin: 5pt 0 3pt; font-size: 9.5pt }
+  .clock-row { margin: 3pt 0; padding: 2.75pt 6pt; line-height: 1.3; font-size: 9.75pt }
+  .inspect { padding: 6pt 0 0; margin: 8pt 0 0 }
+  .cursor, .titles { margin: 3pt 0 0 }
+  .pillarrow { min-height: 0; padding: 2pt 5pt }
+  .glyph { font-size: 11pt }
+  .titles, .rule { font-size: 9pt }
+}

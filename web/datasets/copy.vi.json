@@ -82,5 +82,11 @@
     "Một thiên thể quá cảnh ghép với một điểm cố định trên lá số gốc.",
     "Với sao Kim quá cảnh và sao Thổ trên lá số gốc, độ lệch ở FPX-082-B vừa dưới ngưỡng, còn ở FPX-034-A vừa trên ngưỡng. Làm tròn thì cả hai đều hiện 6,000°.",
     "Hãy so sánh độ lệch chưa làm tròn với giới hạn trước khi định dạng để hiển thị. Giá trị đúng bằng giới hạn vẫn được tính."
+  ],
+  "intervals": [
+    "Mỗi cách tính đều cho 123 phút. Có bao nhiêu phút trùng nhau?",
+    "Một khoảng thời gian liên tục mà Tứ trụ của từng cách trong bốn cách tính đều giữ nguyên.",
+    "Với 甲辰 丁卯 戊戌 庚申, cả giờ dân dụng và giờ Mặt Trời thực đều cho 123 phút khớp. Có 112 phút trùng nhau nên khi gộp lại và loại trùng, ta được 134 phút.",
+    "Bảng gốc tính cả phút bắt đầu start và bỏ phút kết thúc stop. Ngày 20/03/2084, trụ giờ theo giờ dân dụng đổi lúc 17:00, còn theo giờ Mặt Trời thực thì vẫn khớp đến hết 17:07."
   ]
 }

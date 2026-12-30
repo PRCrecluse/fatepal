@@ -2,7 +2,7 @@
   "language": "Français",
   "title": "Quel jeu de données FatePal répond à ma question ?",
   "nav": "Guide des jeux de données",
-  "description": "Comparez six jeux de données ouverts sur le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale. Vérifiez une ligne précise avant de télécharger toute la table.",
+  "description": "Comparez sept jeux de données ouverts sur le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale. Vérifiez une ligne précise avant de télécharger toute la table.",
   "intro": "Choisissez un calcul, examinez les lignes d’origine et exécutez l’exemple avec Python ou Hugging Face Datasets. Tous les exemples utilisent des données synthétiques.",
   "count": [
     "jeux de données",
@@ -66,7 +66,8 @@
     "windows": "Plages horaires de naissance",
     "rules": "Reconnaissance des configurations et justificatifs",
     "studies": "Recherche inversée, palais et maisons",
-    "timing": "Cycles de chance, échelles de temps et transits"
+    "timing": "Cycles de chance, échelles de temps et transits",
+    "index": "Index des Quatre Piliers à la minute"
   },
   "join": "Comment relier les tables ?",
   "joinText": "Dans Rule Evidence, les valeurs de la colonne side sont en minuscules. Passez-les en majuscules pour effectuer la jointure avec les données temporelles. Dans Chart Studies, créez une ligne par élément de la liste aliases avant la jointure. Les plages horaires ont leurs propres identifiants.",
@@ -78,5 +79,19 @@
   "backList": "Retour aux questions",
   "tools": "Outils et exemples",
   "settings": "Date de calcul",
-  "fixed": "Les tables de calcul temporel ont toutes pour référence le 9 août 2025 à 12:00 (UTC+08:00). Seule la table qui détaille chaque seconde fait varier les secondes de l’heure de naissance."
+  "fixed": "Les tables de calcul temporel ont toutes pour référence le 9 août 2025 à 12:00 (UTC+08:00). Seule la table qui détaille chaque seconde fait varier les secondes de l’heure de naissance.",
+  "overlap": {
+    "civil": "Heure civile",
+    "solar": "Heure solaire vraie",
+    "both": "Les deux",
+    "either": "Au moins une",
+    "only": "Une seule",
+    "minute": "min",
+    "limits": "1900–2099 · 120° E · UTC+08:00 · Changement de jour à 23 h · Sans heure d’été",
+    "how": "Le graphique indique les heures civiles. La première et la dernière minute affichées sont incluses.",
+    "example": "Le 4 avril 2024, les deux intervalles de 3 minutes se suivent sans se chevaucher. Le 20 mars 2084, les deux résultats coïncident de 15:08 à 16:59 incluses, soit 112 minutes.",
+    "show": "Vérifier les cinq lignes d’origine",
+    "previous": "Ancienne version à six jeux de données",
+    "compare": "Comparer les deux heures"
+  }
 }

@@ -39,7 +39,8 @@
     "Qingming · 3 min",
     "Start of Spring · 1 min",
     "Late Zi hour",
-    "June · 2 hours"
+    "June · 2 hours",
+    "Two 14-minute windows"
   ],
   "results": [
     "Matching windows",
@@ -97,5 +98,25 @@
     "Credits and license",
     "Compare all four settings on a grid of 105,190,560 minutes. The table has 1,866,256 intervals. Merge adjacent matches in a single column before counting its windows.",
     "Compare possible birth hours on FatePal"
-  ]
+  ],
+  "clockQuestion": [
+    "Can two 14-minute matches have no minutes in common?",
+    "For 辛酉 己亥 乙亥 己卯 on 8 November 1921, apparent solar time gives 06:30–06:43 and civil time gives 06:46–06:59. Each window spans 14 minutes. A two-minute gap separates them.",
+    "With a 23:00 day boundary, 497,270 sets of Four Pillars have equal minute counts under the two clocks in the 1900–2099 index. Only 6,533 of those sets match exactly the same civil minutes."
+  ],
+  "clockSummary": {
+    "civil": "Civil time",
+    "solar": "Apparent solar time",
+    "both": "Both",
+    "either": "Either or both",
+    "only": "Only one",
+    "minute": "min",
+    "compare": "Compare the two clocks",
+    "all": "Show all matches from both clocks",
+    "none": "The two clocks have no matching minutes in common.",
+    "method": "Method and data",
+    "catalog": "Check the five source rows",
+    "example": "Both clocks find 123 minutes. How many match on both?",
+    "answer": "For 甲辰 丁卯 戊戌 庚申, civil time and apparent solar time each give 123 minutes. They share 112, so there are 134 distinct civil minutes across the two searches."
+  }
 }

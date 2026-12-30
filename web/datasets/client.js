@@ -20,6 +20,7 @@
       .normalize('NFKD')
       .toLowerCase()
       .replace(/[\u0300-\u036f]/g, '')
+  const compactPillars = (text) => text.replace(/([\u3400-\u9fff])[ ,，、]+(?=[\u3400-\u9fff])/g, '$1')
   const getPage = (key) => articles.find((a) => a.id === key || a.dataset.group === key)
   const address = () => location.hash.slice(1)
   const matches = new Map(
@@ -30,7 +31,7 @@
           a.id,
           a.dataset.group,
           ...all(
-            '.overline,h2,.answer,.unit,.matrix,.pitfall,.dataset,.file,.fields,.facts',
+            '.overline,h2,.answer,.unit,.matrix,.pitfall,.dataset,.file,.fields,.facts,.overlap',
             a,
           ).map((node) => node.innerText || node.textContent),
           ...all('code', one('.fields', a)).map((c) => c.textContent),
@@ -38,6 +39,10 @@
       ),
     ]),
   )
+  for (const [page, text] of matches) {
+    const compact = compactPillars(text)
+    if (compact !== text) matches.set(page, text + ' ' + compact)
+  }
   let active = getPage(address()) || articles[0],
     topic = 'all',
     shown = articles.slice(),
@@ -64,11 +69,13 @@
       a.hidden = !shown.includes(page)
       if (page === active) {
         a.setAttribute('aria-current', 'location')
-        scrollChoice(a)
       } else a.removeAttribute('aria-current')
     }
     const pos = shown.indexOf(active)
     pages.hidden = !active
+    // The pager changes the list height. Scroll only after filtering every link.
+    const choice = one('a[aria-current]', list)
+    if (choice) scrollChoice(choice)
     back.disabled = pos <= 0
     next.disabled = pos < 0 || pos === shown.length - 1
     one('#where').textContent = pos + 1 + ' / ' + shown.length
@@ -88,7 +95,7 @@
     if (focus) focusResult()
   }
   function filter(write = true, preferred = null) {
-    const terms = letters(search.value.trim()).split(/\s+/).filter(Boolean)
+    const terms = compactPillars(letters(search.value.trim())).split(/\s+/).filter(Boolean)
     shown = articles.filter(
       (a) =>
         (topic === 'all' || topic === a.dataset.topic) &&
@@ -193,8 +200,28 @@
       focusResult()
     } else if (!address()) reset(articles[0], false)
   })
+  const compare = one('.overlap')
+  if (compare) {
+    const buttons = all('[data-clock]', compare)
+    const setClock = (clock) => {
+      for (const button of buttons)
+        button.setAttribute('aria-pressed', String(button.dataset.clock === clock))
+      for (const key of ['area', 'view', 'total'])
+        for (const node of all('[data-' + key + ']', compare))
+          node.toggleAttribute('hidden', node.dataset[key] !== clock)
+    }
+    for (const button of buttons)
+      button.addEventListener('click', () => setClock(button.dataset.clock))
+    one('.clock-picks', compare).hidden = false
+  }
   one('.filters').hidden = false
   document.documentElement.classList.add('interactive')
   reset(active, false)
+  const keepChoiceVisible = () => {
+    const choice = one('a[aria-current]', list)
+    if (choice) scrollChoice(choice)
+  }
+  document.fonts?.ready.then(keepChoiceVisible)
+  window.addEventListener('resize', keepChoiceVisible)
   if (getPage(address())) requestAnimationFrame(() => active.scrollIntoView({ block: 'start' }))
 })()

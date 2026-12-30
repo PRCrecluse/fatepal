@@ -2,7 +2,7 @@
   "language": "English",
   "title": "Which FatePal dataset answers my question?",
   "nav": "Dataset guide",
-  "description": "Compare six open datasets for BaZi, Zi Wei Dou Shu and Western astrology. Check a specific row before you download the full table.",
+  "description": "Compare seven open datasets for BaZi, Zi Wei Dou Shu and Western astrology. Check a specific row before you download the full table.",
   "intro": "Pick a calculation, inspect the source rows and run the example with Python or Hugging Face Datasets. Every example uses synthetic data.",
   "count": [
     "datasets",
@@ -66,7 +66,8 @@
     "windows": "Birth time windows",
     "rules": "Pattern rules and evidence",
     "studies": "Reverse lookup, palaces and houses",
-    "timing": "Luck cycles, time layers and transits"
+    "timing": "Luck cycles, time layers and transits",
+    "index": "Four Pillars index, minute by minute"
   },
   "join": "How to combine tables",
   "joinText": "The Rule Evidence dataset uses a lower-case side. Convert it to upper case to join the timing records. Expand the list of aliases in Chart Studies before joining. Time windows use a separate ID system.",
@@ -78,5 +79,19 @@
   "backList": "Back to questions",
   "tools": "Tools and examples",
   "settings": "Calculation date",
-  "fixed": "The timing tables share a target of 9 August 2025 at 12:00 UTC+08:00. Birth seconds vary only in the second-by-second table."
+  "fixed": "The timing tables share a target of 9 August 2025 at 12:00 UTC+08:00. Birth seconds vary only in the second-by-second table.",
+  "overlap": {
+    "civil": "Civil time",
+    "solar": "Apparent solar time",
+    "both": "Both",
+    "either": "Either or both",
+    "only": "Only one",
+    "minute": "min",
+    "limits": "1900–2099 · 120° E · UTC+08:00 · Day starts at 23:00 · No daylight saving time",
+    "how": "All times below are civil clock readings. The last minute shown is included.",
+    "example": "On 4 April 2024 the two three-minute windows touch without overlapping. On 20 March 2084 they share the 112 minutes from 15:08 through 16:59.",
+    "show": "Check the five source rows",
+    "previous": "Six-dataset snapshot",
+    "compare": "Compare the two clocks"
+  }
 }

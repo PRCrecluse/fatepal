@@ -2,7 +2,7 @@
   "language": "Italiano",
   "title": "Quale dataset di FatePal risponde alla mia domanda?",
   "nav": "Guida ai dataset",
-  "description": "Confronta sei dataset aperti su BaZi, Zi Wei Dou Shu e astrologia occidentale. Verifica una singola riga prima di scaricare l’intera tabella.",
+  "description": "Confronta sette dataset aperti su BaZi, Zi Wei Dou Shu e astrologia occidentale. Verifica una singola riga prima di scaricare l’intera tabella.",
   "intro": "Scegli un calcolo, esamina le righe di origine ed esegui l’esempio con Python o Hugging Face Datasets. Tutti gli esempi usano dati sintetici.",
   "count": [
     "dataset",
@@ -66,7 +66,8 @@
     "windows": "Intervalli di nascita",
     "rules": "Regole per le configurazioni e riscontri",
     "studies": "Ricerca inversa, palazzi e case",
-    "timing": "Cicli di fortuna, livelli temporali e transiti"
+    "timing": "Cicli di fortuna, livelli temporali e transiti",
+    "index": "Indice dei Quattro Pilastri minuto per minuto"
   },
   "join": "Come unire le tabelle",
   "joinText": "In Rule Evidence i valori del campo side sono in minuscolo. Convertili in maiuscolo per unirli ai dati temporali. In Chart Studies, prima di unire le tabelle, crea una riga per ogni elemento della lista aliases. Gli intervalli di nascita hanno un proprio sistema di identificativi.",
@@ -78,5 +79,19 @@
   "backList": "Torna alle domande",
   "tools": "Strumenti ed esempi",
   "settings": "Data di calcolo",
-  "fixed": "Tutte le tabelle dei calcoli temporali prendono come riferimento il 9 agosto 2025 alle 12:00 (UTC+08:00). I secondi dell’ora di nascita variano solo nella tabella che esamina il minuto secondo per secondo."
+  "fixed": "Tutte le tabelle dei calcoli temporali prendono come riferimento il 9 agosto 2025 alle 12:00 (UTC+08:00). I secondi dell’ora di nascita variano solo nella tabella che esamina il minuto secondo per secondo.",
+  "overlap": {
+    "civil": "Ora civile",
+    "solar": "Ora solare vera",
+    "both": "Entrambe",
+    "either": "Almeno una",
+    "only": "Una sola",
+    "minute": "min",
+    "limits": "1900–2099 · 120° E · UTC+08:00 · Cambio di giorno alle 23:00 · Senza ora legale",
+    "how": "Il grafico mostra l’ora civile. Il primo e l’ultimo minuto indicati sono inclusi.",
+    "example": "Il 4 aprile 2024 i due intervalli di 3 minuti sono consecutivi e non si sovrappongono. Il 20 marzo 2084 coincidono dalle 15:08 alle 16:59, per un totale di 112 minuti.",
+    "show": "Verifica le cinque righe originali",
+    "previous": "Versione precedente con sei raccolte",
+    "compare": "Confronta i due orari"
+  }
 }

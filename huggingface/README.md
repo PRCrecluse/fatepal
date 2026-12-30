@@ -1,8 +1,10 @@
 # Build FatePal for Hugging Face
 
-Find a table by question in the [twelve-language guide](https://prcrecluse.github.io/fatepal/datasets/) or use the [table index](catalog/README.md). It covers six collections. Each example includes a record key and runnable Python code for an extracted Parquet file.
+Find a table by question in the [twelve-language guide](https://prcrecluse.github.io/fatepal/datasets/) or use the [table index](catalog/README.md). It covers seven collections with 1,990,194 rows in 15 test tables. Each example includes a record key and runnable Python code for an extracted Parquet file.
 
-The separate [FatePal Pillar Index](pillar-index/README.md) covers 1900–2099 at 120° E. It contains one additional test table of 1,866,256 intervals. [Search a four-pair string](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) or [look up an interval in Python](pillar-index/find.py). The six-collection catalog above retains its original scope.
+The seventh collection, [FatePal Pillar Index](pillar-index/README.md), covers 1900–2099 at 120° E. It contains one additional test table of 1,866,256 intervals. [Search a four-pair string](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) or [look up an interval in Python](pillar-index/find.py). The original six collections retain their existing 14 tables.
+
+[Inspect five calendar rows](https://prcrecluse.github.io/fatepal/datasets/#intervals) that explain why two searches of 123 minutes combine to 134. [Run the bilingual notebook](../notebooks/pillar-index/FatePal-Clock-Overlap.ipynb) on a local file and [check every labeled segment](../notebooks/pillar-index/README.md) in the browser algorithm.
 
 [Timing](timing/README.md) adds 336 endpoint rows, 20,160 birth-second candidates, 6,720 Zi Wei transformations and 40,320 transit pairs. [Inspect the records](https://prcrecluse.github.io/fatepal/timing-data/) or [verify the notebook](../notebooks/timing/README.md). See [field definitions](timing/FIELDS.md) for unrounded angles, offsets and onset conventions.
 

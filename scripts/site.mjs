@@ -198,7 +198,8 @@ const extra = `<section class="reference" id="examples" lang="en">
 <nav class="dataset-languages" aria-label="Four Pillars reverse lookup by language">${indexLinks(root)}</nav>
 </section>
 <h2 id="datasets">Which table explains a chart difference?</h2>
-<p>Start with the row that changes. The six FatePal datasets contain 14 test tables and 123,938 rows, including repeated charts. Each guide gives the original values, file, row number, license and a local Python example.</p>
+<p>Start with the row that changes. Seven FatePal datasets contain 15 test tables and 1,990,194 rows. The original 14 tables contain 123,938 rows, including repeated charts. The additional 1,866,256 rows are time intervals. Each guide gives the original values, file, row number, license and a local Python example.</p>
+<p><a href="datasets/#intervals">Why do 123 civil and 123 apparent solar minutes give just 134 distinct minutes?</a> Compare the five source rows at 120° E, UTC+08:00, with a 23:00 day boundary. <a href="datasets/catalog.json">Table catalog (JSON)</a> · <a href="datasets/overlap.json">Minute counts and intervals (JSON)</a></p>
 <nav aria-label="Dataset guides by language" class="dataset-languages">${datasetNavigation()}</nav>
 <nav aria-label="BaZi at midnight" class="timing-nav">
 <div lang="en"><a href="late-zi/">Why a BaZi chart can give a different Zi hour from a Four Pillars check</a> · 93 rows, 61 instants, one pillar string</div>
@@ -439,14 +440,21 @@ ${guideLinks(root,'md')}
 
 ## Synthetic test data by question
 
-Six datasets share charts across 14 tables. The sum of 123,938 rows includes repeated chart IDs. Use the specified release, case, configuration and settings. Do not infer predictive accuracy or population frequencies from this collection.
+Seven datasets contain 15 test tables. The 1,990,194 rows include 1,866,256 time intervals plus 123,938 rows in the original six datasets. Some tables repeat the same chart IDs. Use the specified release, case, configuration and settings. Do not infer predictive accuracy or population frequencies from this collection.
+
+- [All 15 tables, example rows, column names, release files, keys and SHA-256 digests](${root}datasets/catalog.json)
+- [Which minutes match both clocks?](${root}datasets/#intervals) For 甲辰 丁卯 戊戌 庚申, at UTC+08:00 and 120° E with a 23:00 day boundary, both searches give 123 matching minutes. They have 112 in common and 134 in total after deduplication.
+- [Do equal durations mean equal minutes?](${root}pillar-index/#apart) Two 14-minute windows on 8 November 1921 have no shared civil minute. The 23:00 day boundary gives 497,270 keys with equal duration and 6,533 with identical minute sets at 120° east and UTC+08:00 from 1900 through 2099.
+- [Executed notebook and independent lookup checks](${project}/blob/main/notebooks/pillar-index/README.md)
+- [Clock overlap totals by day rule](${project}/blob/main/notebooks/pillar-index/counts.json)
+- [Civil and apparent solar intervals, with row numbers and counts](${root}datasets/overlap.json)
 
 ${datasetReferences(root)}
 
 - [Timing data explorer](${root}timing-data/index.md) — first onset, birth seconds, Zi Wei layers and transit angles for 336 chart inputs.
 - [起运、出生秒、流月与行运数据](${root}zh-cn/timing-data/index.md)
 - [起運、出生秒、流月與行運資料](${root}zh-tw/timing-data/index.md)
-- [Shared table catalog with row keys and example values](${project}/blob/timing-data-v1.0.0/web/datasets/catalog.json)
+- [Original six-collection table catalog with row keys and example values](${project}/blob/timing-data-v1.0.0/web/datasets/catalog.json)
 - [Timing fields, keys and units](${project}/blob/timing-data-v1.0.0/huggingface/timing/FIELDS.md)
 - [Executed notebook and offline checks](${project}/blob/timing-data-v1.0.0/notebooks/timing/README.md)
 - [FatePal Timing 1.0.0, JSONL and Parquet](${project}/releases/download/timing-data-v1.0.0/FatePal-Timing.zip)

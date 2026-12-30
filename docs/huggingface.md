@@ -4,17 +4,23 @@
 
 Use the [Pillar Index test split](../huggingface/pillar-index/README.md) at fixed UTC+08:00, 120° E. The 1,866,256 intervals cover all 105,190,560 whole minutes from 1900 through 2099. Filter on `solar_23` for 甲辰 丁卯 戊戌 庚申 and merge adjacent rows. The first match spans three minutes in 2024. The second lasts two hours in 2084. [Check both in the browser](https://prcrecluse.github.io/fatepal/pillar-index/#qingming).
 
+### When two searches each give 14 minutes, do their times overlap?
+
+For [辛酉 己亥 乙亥 己卯](https://prcrecluse.github.io/fatepal/pillar-index/#apart) they have no common minute. The solar rule matches 06:30–06:43 and the civil rule 06:46–06:59 on 8 November 1921. Use a fixed offset of +08:00, longitude 120° E and a 23:00 day boundary. Both intervals are shown in civil time with inclusive endpoints.
+
+[Read five rows for a different key](https://prcrecluse.github.io/fatepal/datasets/#intervals) or [run the executed notebook](../notebooks/pillar-index/FatePal-Clock-Overlap.ipynb). In this case each search finds 123 minutes, including 112 shared minutes. Use the `minutes` column for durations. Count each shared minute once to obtain the combined 134 minutes.
+
 ## Can the same sentence cite different chart fields?
 
 [Compare 225 questions](../experiments/time-report/decisions.csv) across 15 synthetic birth windows. Of 110 with identical wording, 26 have changing evidence. [Use Datasets and PyArrow locally](../experiments/time-report/METHOD.md#check-the-hugging-face-tables-offline) to follow a decision back to its first differing minute and compare the eligible rows with the Pillar Index. Two additional windows were skipped entirely by the local clock.
 
 ## Which file answers my question?
 
-Start with the [data guide](https://prcrecluse.github.io/fatepal/datasets/). The [catalog and build instructions](../huggingface/catalog/README.md) cover six collections with 14 Parquet tables. In each HTML or Markdown example the Python code verifies the selected file before reading the `test` split. Code uses a local path. Archives and individual datasets have different names.
+Start with the [data guide](https://prcrecluse.github.io/fatepal/datasets/). The [catalog and build instructions](../huggingface/catalog/README.md) cover seven collections with 15 Parquet tables totaling 1,990,194 rows. In each HTML or Markdown example the Python code verifies the selected file before reading the `test` split. Code uses a local path. Archives and individual datasets have different names.
 
 ### Can I join tables without double-counting a chart?
 
-[Follow FPW-017 at midnight](https://prcrecluse.github.io/fatepal/late-zi/). A one-second solar correction leaves the printed day on 29 February. A clock-aware chart and a check of the printed pillars disagree on the hour stem. The [reproducible study](../experiments/late-zi/README.md) uses eight tables in these six collections. It keeps separate counts for observations, UTC instants, printed pillar strings, pair sides and repeated seconds.
+[Follow FPW-017 at midnight](https://prcrecluse.github.io/fatepal/late-zi/). A one-second solar correction leaves the printed day on 29 February. A clock-aware chart and a check of the printed pillars disagree on the hour stem. The [reproducible study](../experiments/late-zi/README.md) uses eight tables from the first six collections. It keeps separate counts for observations, UTC instants, printed pillar strings, pair sides and repeated seconds.
 
 ### Why do two values of 6.000° yield opposite results?
 

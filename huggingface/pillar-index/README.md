@@ -1,10 +1,14 @@
 # From a BaZi signature to all matching civil minutes
 
-[FatePal Pillar Index](https://prcrecluse.github.io/fatepal/pillar-index/) is an independent supplement to the [six-collection catalog](../catalog/README.md). It adds a single Parquet file with 1,866,256 intervals. The chart examples and their IDs stay in the earlier catalog. The index covers a continuous synthetic grid at UTC+08:00 and 120° E. There are no observed birth records or reading chapters.
+[FatePal Pillar Index](https://prcrecluse.github.io/fatepal/pillar-index/) is the seventh dataset in the [FatePal data guide](../catalog/README.md). It adds a single Parquet file with 1,866,256 intervals. The chart examples and their IDs stay in [the original six collections](https://github.com/PRCrecluse/fatepal/blob/timing-data-v1.0.0/web/datasets/catalog.json). The index covers a continuous synthetic grid at UTC+08:00 and 120° E. There are no observed birth records or reading chapters.
 
 [Get the ZIP with documentation](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) · [Get just the Parquet file](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/intervals.parquet) · [Fields](FIELDS.md) · [Calendar method](../../experiments/pillar-index/README.md) · [License and provenance](attribution.txt)
 
 [Compare the personal report over three minutes](https://prcrecluse.github.io/fatepal/birth-time-report/#three) within a single Four Pillars match. All five questions keep their wording, but the Midheaven longitude changes. [Check the overlap with Birth Time Windows offline](../../experiments/time-report/METHOD.md#check-the-hugging-face-tables-offline).
+
+## What if I want both clocks?
+
+[Compare five original rows](https://prcrecluse.github.io/fatepal/datasets/#intervals) for 甲辰 丁卯 戊戌 庚申, then [inspect two disjoint windows](https://prcrecluse.github.io/fatepal/pillar-index/#apart) for 辛酉 己亥 乙亥 己卯. Both examples use a 23:00 day boundary. The [executed notebook](../../notebooks/pillar-index/FatePal-Clock-Overlap.ipynb) checks every civil minute in the table. Use the [offline verifier](../../notebooks/pillar-index/README.md) to compare the raw rows with all reverse searches.
 
 ## Run the lookup
 

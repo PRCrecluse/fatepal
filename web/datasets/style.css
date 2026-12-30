@@ -1313,3 +1313,262 @@ footer h2 {
     max-height: 500px;
   }
 }
+
+.clock-example { font-size: .93rem; margin-top: 14px }
+/* Read the two clock columns against a single civil timeline for each date. */
+.overlap {
+  margin: 23px 0 17px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f0f5ee;
+  font-variant-numeric: tabular-nums;
+}
+#compare-clocks {
+  margin: 0 0 6px;
+  font: 600 1.34rem/1.35 var(--serif);
+  color: var(--green);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.clock-context,
+.clock-note {
+  font-size: .89rem;
+  color: var(--soft);
+  margin: 0 0 11px;
+}
+.clock-picks {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.clock-picks button {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 98px;
+  gap: 2px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #bdd3c7;
+  border-radius: 10px;
+  font-size: .85rem;
+  color: var(--green);
+  line-height: 1.37;
+  background: var(--card);
+  cursor: pointer;
+  min-width: 0;
+}
+.clock-picks button b {
+  font-size: .99rem;
+}
+.clock-picks button:hover {
+  border-color: var(--green);
+}
+.clock-picks button[aria-pressed='true'] {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.clock-total {
+  font-weight: 680;
+  color: var(--green);
+  margin-bottom: 3px;
+}
+.clock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(227px, 100%), 1fr));
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.day-view {
+  border-radius: 10px;
+  background: var(--card);
+  padding: 14px;
+  border: 1px solid #d6e0d9;
+  min-width: 0;
+}
+.day-view time {
+  display: block;
+  font: 700 1.1rem/1.3 var(--serif);
+  color: var(--ink);
+  margin-bottom: 11px;
+}
+.day-view svg {
+  width: 100%;
+  height: 38px;
+  display: block;
+  margin: 6px 0;
+  border-radius: 4px;
+  background: #eceee7;
+}
+.day-view [data-area] { fill: #f3d898 }
+.day-view .lane-civil { fill: #266b60 }
+.day-view .lane-solar { fill: #a34c22 }
+.day-view .civil { color: #185448 }
+.day-view .solar { color: #8a3e19 }
+.lane-label,
+.day-result {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  justify-content: space-between;
+  font-size: .84rem;
+  line-height: 1.46;
+}
+.lane-label b,
+.day-result b {
+  font: 600 .83rem/1.45 var(--mono);
+  color: var(--ink);
+}
+.day-result {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 10px;
+  color: var(--ink);
+}
+.overlap .json-link {
+  font-size: .86rem;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.matrix.source-rows {
+  background: var(--card);
+  margin: 12px 0 18px;
+}
+.matrix.source-rows summary { padding: 10px 0 }
+.source-record {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  margin: 0 0 10px;
+  padding: 11px 14px;
+  break-inside: avoid;
+}
+.source-record h4 {
+  margin: 0 0 5px;
+  font-size: .9rem;
+  color: var(--green);
+}
+.source-record dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(212px, 100%), 1fr));
+  gap: 4px 14px;
+  margin: 0;
+}
+.source-record dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 5px;
+  border-top: 1px solid #e8ece5;
+  padding-top: 4px;
+  font-size: .86rem;
+}
+.source-record dl > div:nth-child(3) {
+  grid-column: 1 / -1;
+  color: var(--green);
+}
+.source-record dt { color: var(--soft) }
+.source-record dd { margin: 0 }
+.source-record code { font-size: .81rem }
+@media(max-width:560px) {
+  .overlap { margin-inline: -4px; padding: 12px }
+  .day-view { padding: 11px }
+  .clock-picks button { flex-basis: 110px }
+  .clock-picks button:last-of-type { flex-direction: row; flex-basis: 100%; align-items: baseline }
+  .source-record { padding: 10px 9px }
+  .source-record code { font-size: .78rem }
+  .counts dl > div:last-child dd { font-size: clamp(1.04rem, 5.6vw, 1.52rem) }
+}
+@media print {
+  .day-view, .overlap, .source-record { break-inside: avoid }
+  .day-view svg { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}
+
+.clock-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3px 9px;
+  flex-wrap: wrap;
+}
+.clock-date small {
+  color: var(--soft);
+  font-size: .82rem;
+}
+@media(max-width:430px) {
+  .counts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+  .counts dl > div:last-child {
+    grid-column: span 2;
+    padding-top: 12px;
+    border-top: 1px solid #ffffff45;
+  }
+  .counts dl > div:last-child dd { font-size: 1.62rem }
+  .counts dt { hyphens:auto }
+}
+
+@media print {
+  .hero + .scope:has(a), .skip, .scope[data-index-link], .clock-picks, footer a[href="#catalog"] { display: none }
+  :root { font-size: 10.5pt; background: white }
+  body { background: white; font-size: 10pt; line-height: 1.33 }
+  .site .frame { min-height: 0; padding: 0 0 6pt; justify-content: space-between }
+  .site .frame::after { content: "prcrecluse.github.io/fatepal/datasets/"; font-size: 9pt; color: var(--soft) }
+  .hero { margin: 8pt 0; padding: 0 }
+  .hero h1 { font-size: 20pt; margin: 3pt 0; max-width: none }
+  .eyebrow { font-size: 8pt }
+  .hero .lead { font-size: 10pt; margin: 3pt 0; max-width: none }
+  .counts { border: 1px solid var(--line); padding: 5pt 9pt; margin: 6pt 0 0; border-radius: 5pt }
+  .counts dl { justify-content: space-between; align-items: start; gap: 9pt }
+  .counts dl > div, .counts dl > div:last-child { display:flex; flex-direction:row; gap: 5pt; align-items: baseline }
+  .counts dl dd, .counts dl > div:last-child dd { font: 650 12pt/1.1 var(--mono) }
+  .counts dl dt { font-weight: 400; font-size: 9pt; line-height: 1.3 }
+  .scope { font-size: 9.5pt; margin: 3pt 0; padding: 0; border: none }
+  .work { margin: 7pt 0 4pt; padding: 0 }
+  article { background: white; overflow: visible; box-shadow: none; border-radius: 0 }
+  .article-head, .body { padding: 5pt 0 }
+  .number { height: 18pt; width: 20pt }
+  .article-head h2 { font-size: 16pt; margin: 4pt 0; max-width: none }
+  .overline { margin-bottom: 4pt }
+  .answer { margin-top: 5pt; line-height: 1.4; font-size: 11pt }
+  .unit { margin: 6pt 0; font-size: 10pt }
+  .body h3, .body h3:not(:first-child) { margin: 7pt 0 5pt; font-size: 12pt; break-after: avoid }
+  .overlap { padding: 8pt; margin: 5pt 0; border-radius: 6pt }
+  .clock-grid { grid-template-columns: 1fr 1fr; gap: 10pt; margin: 6pt 0 }
+  .clock-context, .clock-note, .clock-total, .day-result { margin: 3pt 0 }
+  .day-view { padding: 7pt }
+  .lane-label, .day-result { font-size: 9.5pt }
+  .day-view time { font-size: 11pt }
+  .day-view svg { margin: 2pt 0; height: 25pt }
+  #compare-clocks { font-size: 13pt }
+  .matrix.source-rows { break-before: page; margin: 0; padding: 0; border: none }
+  .matrix.source-rows summary { padding: 3pt 0 6pt; font-weight: 650; font-size: 11pt }
+  .source-record { padding: 3pt 9pt; margin-bottom: 4pt; border-radius: 4pt }
+  .source-record h4 { margin: 0 0 3pt; font-size: 9.5pt }
+  .source-record dl { grid-template-columns: repeat(2,1fr); gap: 0 20pt }
+  .source-record dl > div { padding: 0; line-height: 1.35; font-size: 9pt }
+  .source-record code { font-size: 9pt }
+  .pitfall { margin: 6pt 0; padding: 5pt 8pt }
+  .clock-example { margin: 3pt 0; font-size: 9pt }
+  .dataset strong, .dataset small { display: inline; font-size: 10pt; margin-right: 4pt }
+  .dataset div { margin-top: 3pt }
+  .facts { padding: 5pt 0; margin: 5pt 0 }
+  .file { row-gap: 2pt }
+  .sample-links, .other, .ref, .body details:not(.matrix), .note { margin: 6pt 0 }
+  .body summary { padding: 3pt 0 }
+  #intervals .body > h3:last-of-type { break-before: page; margin-top: 0 }
+  .python { border: 1px solid var(--line); overflow: visible; margin: 4pt 0; break-inside: avoid }
+  .python > div { padding: 4pt 9pt; font-size: 8.5pt; border-color: var(--line) }
+  .python pre { overflow: visible; margin: 0; padding: 5pt 9pt; font-size: 8.4pt; line-height: 1.12 }
+  .python pre code { display: block; font-size: inherit; line-height: inherit }
+  .hash { margin: 4pt 0; gap: 3pt 12pt }
+  footer { grid-template-columns: 1fr 1fr; display: grid; gap: 14pt; padding: 6pt 0 0; break-inside: avoid }
+  footer h2 { font-size: 11pt }
+  footer p, .note { margin-top: 4pt; font-size: 9pt }
+}

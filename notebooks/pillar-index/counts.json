@@ -1,0 +1,30 @@
+{
+  "23": {
+    "signatures": 515289,
+    "civil_only": 2,
+    "solar_only": 0,
+    "found_by_both": 515287,
+    "disjoint_when_found_by_both": 53,
+    "same_count": 497270,
+    "same_minutes": 6533,
+    "same_count_different_minutes": 490737,
+    "different_count_when_found_by_both": 18017,
+    "civil_minutes": 105190560,
+    "solar_minutes": 105190560,
+    "minutes_with_same_pillars": 98840765
+  },
+  "00": {
+    "signatures": 558204,
+    "civil_only": 2,
+    "solar_only": 0,
+    "found_by_both": 558202,
+    "disjoint_when_found_by_both": 59,
+    "same_count": 540166,
+    "same_minutes": 7090,
+    "same_count_different_minutes": 533076,
+    "different_count_when_found_by_both": 18036,
+    "civil_minutes": 105190560,
+    "solar_minutes": 105190560,
+    "minutes_with_same_pillars": 98313111
+  }
+}

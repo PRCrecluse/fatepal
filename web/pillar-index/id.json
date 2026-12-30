@@ -39,7 +39,8 @@
     "Qingming · 3 menit",
     "Lichun · 1 menit",
     "Jam Zi larut",
-    "Juni · 2 jam"
+    "Juni · 2 jam",
+    "Dua rentang 14 menit"
   ],
   "results": [
     "Rentang cocok",
@@ -97,5 +98,25 @@
     "Sumber dan lisensi",
     "Keempat pengaturan mencakup 105.190.560 menit dalam 1.866.256 baris. Untuk satu kolom, gabungkan hasil yang berurutan sebelum menghitung rentangnya.",
     "Bandingkan jam lahir di FatePal"
-  ]
+  ],
+  "clockQuestion": [
+    "Mengapa dua rentang 14 menit sama sekali tidak beririsan?",
+    "Pada 8 November 1921, 辛酉 己亥 乙亥 己卯 cocok pada 06:30–06:43 menurut waktu matahari sejati dan 06:46–06:59 menurut waktu sipil. Masing-masing berlangsung 14 menit dengan jeda 2 menit.",
+    "Jika hari berganti pukul 23:00, ada 497.270 susunan Empat Pilar dalam indeks 1900–2099 dengan jumlah menit yang sama pada kedua cara. Hanya 6.533 di antaranya yang juga cocok pada menit yang persis sama."
+  ],
+  "clockSummary": {
+    "civil": "Waktu sipil",
+    "solar": "Waktu matahari sejati",
+    "both": "Keduanya cocok",
+    "either": "Minimal satu cocok",
+    "only": "Hanya satu cocok",
+    "minute": "menit",
+    "compare": "Bandingkan kedua acuan waktu",
+    "all": "Lihat semua hasil dari kedua cara",
+    "none": "Tidak ada menit yang cocok dengan kedua cara sekaligus.",
+    "method": "Metode dan data",
+    "catalog": "Periksa 5 baris sumber",
+    "example": "Kedua cara menghasilkan 123 menit. Berapa menit yang sama?",
+    "answer": "Untuk 甲辰 丁卯 戊戌 庚申, waktu sipil dan waktu matahari sejati masing-masing menghasilkan 123 menit yang cocok. Sebanyak 112 menit cocok dengan keduanya. Setelah digabung, ada 134 menit yang berbeda."
+  }
 }

@@ -39,7 +39,8 @@
     "Qingming · 3 Min.",
     "Frühlingsbeginn · 1 Min.",
     "Späte Zi-Stunde",
-    "Juni · 2 Std."
+    "Juni · 2 Std.",
+    "Zweimal 14 Minuten"
   ],
   "results": [
     "Zeiträume",
@@ -97,5 +98,25 @@
     "Quellen und Lizenz",
     "Die vier Einstellungen decken 105.190.560 Minuten in 1.866.256 Zeilen ab. Fasse direkt aufeinanderfolgende Treffer einer Spalte zusammen, bevor du die Zeiträume zählst.",
     "Mögliche Geburtszeiten bei FatePal vergleichen"
-  ]
+  ],
+  "clockQuestion": [
+    "Wie können zwei Treffer von je 14 Minuten ganz ohne Überschneidung bleiben?",
+    "Für 辛酉 己亥 乙亥 己卯 am 8. November 1921 ergibt die wahre Sonnenzeit 06:30–06:43 Uhr und die Zonenzeit 06:46–06:59 Uhr. Beide Zeiträume dauern 14 Minuten. Dazwischen liegen zwei Minuten.",
+    "Bei einem Tageswechsel um 23 Uhr ergeben sich im Index für 1900–2099 bei 497.270 Kombinationen der Vier Säulen gleich viele Minuten nach beiden Zeitangaben. Nur bei 6.533 davon stimmen auch alle einzelnen Minuten überein."
+  ],
+  "clockSummary": {
+    "civil": "Zonenzeit",
+    "solar": "Wahre Sonnenzeit",
+    "both": "Beide",
+    "either": "Mindestens eine",
+    "only": "Nur eine",
+    "minute": "Min.",
+    "compare": "Beide Zeitangaben vergleichen",
+    "all": "Alle Treffer beider Suchen anzeigen",
+    "none": "Keine Minute kommt in beiden Ergebnissen vor.",
+    "method": "Methode und Daten",
+    "catalog": "Die fünf Originalzeilen prüfen",
+    "example": "Beide Suchen ergeben je 123 Minuten. Wie viele davon überschneiden sich?",
+    "answer": "Für 甲辰 丁卯 戊戌 庚申 ergeben die Suche nach Zonenzeit und die Suche nach wahrer Sonnenzeit jeweils 123 Minuten. Davon kommen 112 in beiden Ergebnissen vor. Zählt man sie nur einmal, bleiben 134 Minuten."
+  }
 }

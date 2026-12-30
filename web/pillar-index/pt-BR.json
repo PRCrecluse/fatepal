@@ -39,7 +39,8 @@
     "Qingming · 3 min",
     "Início da primavera · 1 min",
     "Fim do dia na hora Zi",
-    "Junho · 2 h"
+    "Junho · 2 h",
+    "Dois intervalos de 14 min"
   ],
   "results": [
     "Intervalos",
@@ -97,5 +98,25 @@
     "Créditos e licença",
     "As quatro opções cobrem 105.190.560 minutos em 1.866.256 linhas. Para contar os intervalos de uma coluna, una os resultados consecutivos.",
     "Comparar horários de nascimento no FatePal"
-  ]
+  ],
+  "clockQuestion": [
+    "Como dois intervalos de 14 minutos podem não ter nenhum minuto em comum?",
+    "Em 8 de novembro de 1921, 辛酉 己亥 乙亥 己卯 corresponde a 06:30–06:43 pela hora solar aparente e a 06:46–06:59 pela hora civil. Cada intervalo dura 14 minutos. Há uma pausa de 2 minutos entre eles.",
+    "Com a mudança de dia às 23:00, o índice de 1900 a 2099 contém 497.270 combinações dos Quatro Pilares com o mesmo número de minutos nos dois métodos. Em apenas 6.533 delas, todos os horários também coincidem."
+  ],
+  "clockSummary": {
+    "civil": "Hora civil",
+    "solar": "Hora solar aparente",
+    "both": "Nas duas buscas",
+    "either": "Em pelo menos uma",
+    "only": "Em apenas uma",
+    "minute": "min",
+    "compare": "Comparar os dois horários",
+    "all": "Ver todos os resultados das duas buscas",
+    "none": "Nenhum minuto aparece nas duas buscas.",
+    "method": "Método e dados",
+    "catalog": "Conferir as cinco linhas originais",
+    "example": "Cada busca encontra 123 minutos. Quantos aparecem nas duas?",
+    "answer": "Para 甲辰 丁卯 戊戌 庚申, tanto a busca pela hora civil quanto a busca pela hora solar aparente retornam 123 minutos. Como 112 aparecem nas duas, há 134 minutos distintos ao todo."
+  }
 }

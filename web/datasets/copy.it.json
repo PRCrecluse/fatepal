@@ -82,5 +82,11 @@
     "Un astro in transito abbinato a un punto fisso del tema natale.",
     "Per l’aspetto tra Venere in transito e Saturno natale, FPX-082-B è appena dentro il limite e FPX-034-A appena fuori. Entrambi gli scarti arrotondati risultano pari a 6,000°.",
     "Confronta lo scarto non arrotondato con il limite prima di formattarlo per la visualizzazione. Il valore limite è incluso."
+  ],
+  "intervals": [
+    "Entrambe le ricerche trovano 123 minuti. Quanti sono in comune?",
+    "Un intervallo continuo nel quale i Quattro Pilastri restano invariati per ciascuna delle quattro impostazioni.",
+    "Per 甲辰 丁卯 戊戌 庚申, sia la ricerca con l’ora civile sia quella con l’ora solare vera restituiscono 123 minuti. I minuti in comune sono 112. Eliminando i duplicati restano 134 minuti distinti.",
+    "La tabella include il minuto iniziale start ed esclude quello finale stop. Il 20 marzo 2084, il pilastro dell’ora cambia alle 17:00 secondo l’ora civile. Con l’ora solare vera la corrispondenza dura fino alle 17:07 comprese."
   ]
 }

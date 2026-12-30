@@ -82,5 +82,11 @@
     "Um astro em trânsito associado a um ponto fixo do mapa natal.",
     "No aspecto entre Vênus em trânsito e Saturno natal, FPX-082-B fica logo abaixo do limite e FPX-034-A, logo acima. Os dois desvios arredondados dão 6,000°.",
     "Compare o desvio sem arredondar com o limite antes de formatar o valor para exibição. O próprio limite está incluído."
+  ],
+  "intervals": [
+    "Cada busca encontra 123 minutos. Quantos aparecem nas duas?",
+    "Um intervalo contínuo em que os Quatro Pilares de cada uma das quatro configurações permanecem iguais.",
+    "Para 甲辰 丁卯 戊戌 庚申, tanto a busca pela hora civil quanto a busca pela hora solar aparente retornam 123 minutos. Como 112 aparecem nas duas, há 134 minutos distintos ao todo.",
+    "A tabela original inclui o minuto inicial start e exclui o minuto final stop. Em 20 de março de 2084, o pilar da hora muda às 17:00 pela hora civil. Pela hora solar aparente, ainda há correspondência até as 17:07."
   ]
 }

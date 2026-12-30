@@ -51,7 +51,9 @@ Nell’ultima riga `midnight: false` fa iniziare il nuovo giorno alle 23:00. Il 
 
 [Come verificare i riferimenti della lettura](docs/relationship-reading.md) · [A Roma, un minuto cambia il pilastro dell’ora](docs/places/it.md) · [Confronto interattivo FPX-001 in inglese](https://prcrecluse.github.io/fatepal/#case=FPX-001&lang=en)
 
-**[Due scarti di 6,000° rientrano entrambi nel limite?](https://prcrecluse.github.io/fatepal/it/datasets/#transit_aspects)** Confronta i valori di Venere e Saturno prima di arrotondarli. Il codice Python legge le righe originali dei casi FPX-082-B e FPX-034-A. [Consulta 14 tabelle in sei raccolte di dati](https://prcrecluse.github.io/fatepal/it/datasets/).
+**[Due scarti di 6,000° rientrano entrambi nel limite?](https://prcrecluse.github.io/fatepal/it/datasets/#transit_aspects)** Confronta i valori di Venere e Saturno prima di arrotondarli. Il codice Python legge le righe originali dei casi FPX-082-B e FPX-034-A. [Consulta 15 tabelle in sette raccolte di dati](https://prcrecluse.github.io/fatepal/it/datasets/).
+
+**[Entrambe le ricerche trovano 123 minuti. Quanti sono in comune?](https://prcrecluse.github.io/fatepal/it/datasets/#intervals)** Per 甲辰 丁卯 戊戌 庚申, sia la ricerca con l’ora civile sia quella con l’ora solare vera restituiscono 123 minuti. I minuti in comune sono 112. Eliminando i duplicati restano 134 minuti distinti. 1900–2099 · 120° E · UTC+08:00 · Cambio di giorno alle 23:00 · Senza ora legale.
 
 ## Come distinguo un dato mancante da una regola non soddisfatta?
 

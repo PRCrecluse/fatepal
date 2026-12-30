@@ -2,7 +2,7 @@
   "language": "Tiếng Việt",
   "title": "Nên dùng bộ dữ liệu FatePal nào cho câu hỏi của bạn?",
   "nav": "Chọn bộ dữ liệu",
-  "description": "So sánh sáu bộ dữ liệu mở về Bát tự, Tử Vi Đẩu Số và chiêm tinh học phương Tây. Bạn có thể kiểm tra từng dòng cụ thể trước khi tải cả bảng.",
+  "description": "So sánh bảy bộ dữ liệu mở về Bát tự, Tử Vi Đẩu Số và chiêm tinh học phương Tây. Bạn có thể kiểm tra từng dòng cụ thể trước khi tải cả bảng.",
   "intro": "Chọn phép tính cần kiểm tra, xem các dòng dữ liệu gốc rồi chạy lại ví dụ bằng Python hoặc Hugging Face Datasets. Tất cả ví dụ đều dùng dữ liệu giả lập.",
   "count": [
     "bộ dữ liệu",
@@ -66,7 +66,8 @@
     "windows": "Khoảng giờ sinh",
     "rules": "Quy tắc xét cách cục và căn cứ đối chiếu",
     "studies": "Tra ngược giờ, đối chiếu cung và nhà",
-    "timing": "Đại vận, các tầng hạn và quá cảnh"
+    "timing": "Đại vận, các tầng hạn và quá cảnh",
+    "index": "Tra ngược Tứ trụ theo từng phút"
   },
   "join": "Cách nối các bảng",
   "joinText": "Trong Rule Evidence, giá trị của trường side được viết thường. Hãy đổi sang chữ hoa trước khi nối với Timing. Với Chart Studies, hãy tách từng phần tử trong aliases thành một dòng riêng trước khi nối. Birth Time Windows dùng hệ thống ID riêng.",
@@ -78,5 +79,19 @@
   "backList": "Trở lại danh sách câu hỏi",
   "tools": "Công cụ và ví dụ",
   "settings": "Mốc thời gian đối chiếu",
-  "fixed": "Các bảng Timing cùng dùng mốc 12:00 ngày 9 tháng 8 năm 2025 (UTC+08:00). Chỉ bảng đối chiếu từng giây mới thay đổi phần giây của giờ sinh."
+  "fixed": "Các bảng Timing cùng dùng mốc 12:00 ngày 9 tháng 8 năm 2025 (UTC+08:00). Chỉ bảng đối chiếu từng giây mới thay đổi phần giây của giờ sinh.",
+  "overlap": {
+    "civil": "Giờ dân dụng",
+    "solar": "Giờ Mặt Trời thực",
+    "both": "Khớp cả hai",
+    "either": "Khớp ít nhất một",
+    "only": "Chỉ khớp một",
+    "minute": "phút",
+    "limits": "1900–2099 · 120° Đông · UTC+08:00 · Đổi ngày lúc 23:00 · Không áp dụng giờ mùa hè",
+    "how": "Biểu đồ dùng giờ dân dụng và tính cả phút đầu lẫn phút cuối hiển thị.",
+    "example": "Ngày 04/04/2024, hai khoảng 3 phút nối tiếp nhau và không trùng phút nào. Ngày 20/03/2084, cả hai cách đều khớp từ 15:08 đến hết 16:59, tổng cộng 112 phút.",
+    "show": "Kiểm tra 5 dòng trong bảng gốc",
+    "previous": "Bản cũ gồm 6 bộ dữ liệu",
+    "compare": "So sánh hai cách tính giờ"
+  }
 }

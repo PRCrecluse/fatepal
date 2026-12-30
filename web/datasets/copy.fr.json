@@ -82,5 +82,11 @@
     "Un astre en transit associé à un point fixe du thème natal.",
     "Pour l’aspect entre Vénus en transit et Saturne du thème natal, FPX-082-B est juste en deçà de la limite et FPX-034-A juste au-delà. Les deux écarts arrondis valent 6,000°.",
     "Comparez l’écart non arrondi à la limite avant de le mettre en forme pour l’affichage. La valeur limite est incluse."
+  ],
+  "intervals": [
+    "Chaque recherche donne 123 minutes. Combien ont-elles en commun ?",
+    "Un intervalle continu durant lequel les Quatre Piliers restent constants pour chacun des quatre réglages.",
+    "Pour 甲辰 丁卯 戊戌 庚申, la recherche en heure civile et celle en heure solaire vraie donnent chacune 123 minutes. Elles ont 112 minutes en commun. On obtient donc 134 minutes distinctes.",
+    "Dans le fichier, la minute de début start est incluse et celle de fin stop est exclue. Le 20 mars 2084, le pilier de l’heure change à 17 h en heure civile. En heure solaire vraie, il correspond encore à 17 h 07."
   ]
 }

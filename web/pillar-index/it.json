@@ -39,7 +39,8 @@
     "Qingming · 3 min",
     "Inizio primavera · 1 min",
     "Ora Zi prima di mezzanotte",
-    "Giugno · 2 ore"
+    "Giugno · 2 ore",
+    "Due intervalli di 14 min"
   ],
   "results": [
     "Intervalli trovati",
@@ -97,5 +98,25 @@
     "Fonti e licenza",
     "Le quattro impostazioni coprono 105.190.560 minuti in 1.866.256 righe. Prima di contare gli intervalli di una colonna, unisci i risultati contigui.",
     "Confronta gli orari di nascita su FatePal"
-  ]
+  ],
+  "clockQuestion": [
+    "Com’è possibile che due intervalli di 14 minuti non abbiano nemmeno un minuto in comune?",
+    "L’8 novembre 1921, per 辛酉 己亥 乙亥 己卯, la ricerca con l’ora solare vera dà 06:30–06:43 e quella con l’ora civile 06:46–06:59. Ciascun intervallo dura 14 minuti. Tra i due c’è una pausa di 2 minuti.",
+    "Con il cambio di giorno alle 23:00, nell’indice 1900–2099 ci sono 497.270 combinazioni dei Quattro Pilastri con lo stesso numero di minuti in entrambe le ricerche. Solo in 6.533 casi coincidono anche tutti gli orari."
+  ],
+  "clockSummary": {
+    "civil": "Ora civile",
+    "solar": "Ora solare vera",
+    "both": "Entrambe",
+    "either": "Almeno una",
+    "only": "Una sola",
+    "minute": "min",
+    "compare": "Confronta i due orari",
+    "all": "Mostra tutti i risultati delle due ricerche",
+    "none": "Le due ricerche non hanno minuti in comune.",
+    "method": "Metodo e dati",
+    "catalog": "Verifica le cinque righe originali",
+    "example": "Entrambe le ricerche trovano 123 minuti. Quanti sono in comune?",
+    "answer": "Per 甲辰 丁卯 戊戌 庚申, sia la ricerca con l’ora civile sia quella con l’ora solare vera restituiscono 123 minuti. I minuti in comune sono 112. Eliminando i duplicati restano 134 minuti distinti."
+  }
 }

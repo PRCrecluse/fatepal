@@ -82,5 +82,11 @@
     "Un astro en tránsito emparejado con un punto fijo de la carta natal.",
     "Para el aspecto entre Venus en tránsito y Saturno natal, FPX-082-B queda apenas dentro del límite y FPX-034-A apenas fuera. Las dos desviaciones redondeadas dan 6,000°.",
     "Compara la desviación sin redondear con el límite antes de darle formato para mostrarla. El valor límite está incluido."
+  ],
+  "intervals": [
+    "Si cada búsqueda da 123 minutos, ¿cuántos coinciden?",
+    "Un intervalo continuo en el que los Cuatro Pilares se mantienen constantes en cada una de las cuatro configuraciones.",
+    "Para 甲辰 丁卯 戊戌 庚申, tanto la búsqueda por hora civil como la de hora solar aparente dan 123 minutos. Hay 112 minutos en común, así que al eliminar los duplicados quedan 134 minutos distintos.",
+    "La tabla incluye el minuto inicial start y excluye el final stop. El 20 de marzo de 2084, el pilar de la hora cambia a las 17:00 según la hora civil. Con la hora solar aparente coincide hasta las 17:07 inclusive."
   ]
 }

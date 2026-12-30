@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+import pyarrow.compute as pc
 import pyarrow.parquet as parquet
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,6 +19,7 @@ ZIP = {
     "Rule-Evidence": ("v1.5.0", "9290cdb2321cc654b27e20a1e485e9806e69af76bcc9870156e4c4000d141640"),
     "Chart-Studies": ("reports-v1.0.0", "fcc9b5263932eaec1fc22901eb5a36511ca3973ecda41978a76bc0291aab315b"),
     "Timing": ("timing-data-v1.0.0", "f0680174e0b38f2bfcfe59cdc4c435edc369b92a8ff0c5adf6be48c758d28684"),
+    "Pillar-Index-1.0.0": ("pillar-index-v1.0.0", "2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467"),
 }
 # The version describes the named data release or the versioned schema, not the app.
 # Archives with no standalone release use their unambiguous GitHub release tag.
@@ -28,6 +30,7 @@ COLLECTIONS = {
     "rules": ("Rule Evidence", "Rule-Evidence", "v1.5.0", "rule-evidence/FIELDS.md"),
     "studies": ("Chart Studies", "Chart-Studies", "reports-v1.0.0", "studies/FIELDS.md"),
     "timing": ("Timing", "Timing", "1.0.0", "timing/FIELDS.md"),
+    "index": ("Pillar Index", "Pillar-Index-1.0.0", "1.0.0", "pillar-index/FIELDS.md"),
 }
 # Collection, topic, calculator, unique key, zero-based file indices, extra example fields.
 TABLES = {
@@ -59,6 +62,8 @@ TABLES = {
                      "target_date star natal_palace layer_palace"),
     "transit_aspects": ("timing", "sky", "transit-aspects", "endpoint_id transit natal", [19589, 7943],
                         "aspect deviation_deg in_orb phase"),
+    "intervals": ("index", "bazi", "pillar-index", "start", [1159605, 1159606, 1719052, 1719053, 1719054],
+                  "stop minutes civil_23 solar_23 civil_00 solar_00"),
 }
 
 
@@ -66,6 +71,29 @@ def field(row, column):
     for key in column.split("."):
         row = row[key]
     return row
+
+
+def validate_intervals(table, indices):
+    """Validate the entire clock axis and select every matching record, including shared ones."""
+    if len(table) != 1866256 or any(c.null_count for c in table.columns):
+        raise ValueError("Invalid interval coverage")
+    start, stop, size = table["start"], table["stop"], table["minutes"]
+    if (start[0].as_py() != "1900-01-01T00:00" or stop[-1].as_py() != "2100-01-01T00:00"
+            or not pc.all(pc.equal(start[1:], stop[:-1])).as_py()
+            or not pc.all(pc.less(start, stop)).as_py()):
+        raise ValueError("Check the sorted start key and the exclusive end of each interval")
+    minutes = lambda a: pc.cast(pc.strptime(a, format="%Y-%m-%dT%H:%M", unit="s"), "int64")
+    if (pc.sum(size).as_py() != 105190560
+            or not pc.all(pc.equal(pc.subtract(minutes(stop), minutes(start)), pc.multiply(size, 60))).as_py()):
+        raise ValueError("Invalid minute counts")
+    target = "甲辰 丁卯 戊戌 庚申"
+    a, b = (pc.equal(table[key], target) for key in ["civil_23", "solar_23"])
+    union = pc.or_(a, b)
+    if pc.indices_nonzero(union).to_pylist() != indices:
+        raise ValueError("These five rows must cover both searches over all 200 years")
+    counts = [pc.sum(pc.filter(size, test)).as_py() for test in (a, b, pc.and_(a, b), union)]
+    if counts != [123, 123, 112, 134]:
+        raise ValueError("Counting a matching row twice would overstate coverage")
 
 
 def table_info(archive, folder, name):
@@ -76,9 +104,12 @@ def table_info(archive, folder, name):
     table = parquet.read_table(BytesIO(data), use_threads=False)
     ids = key.split()
     columns = ids + extra.split()
-    keys = list(zip(*(table[k].to_pylist() for k in ids)))
-    if len(set(keys)) != len(table) or any(None in k for k in keys):
-        raise ValueError(f"Invalid lookup fields: {name}")
+    if name == "intervals":
+        validate_intervals(table, indices)
+    else:
+        keys = list(zip(*(table[k].to_pylist() for k in ids)))
+        if len(set(keys)) != len(table) or any(None in k for k in keys):
+            raise ValueError(f"Invalid lookup fields: {name}")
     samples = []
     for index in indices:
         row = table.slice(index, 1).to_pylist()[0]
@@ -116,7 +147,7 @@ def derive(archives):
                 guide=f"{REPO}/blob/{tag}/huggingface/{guide}",
                 source=f"{REPO}/tree/{tag}/huggingface",
             )
-    if list(tables) != list(TABLES) or sum(t["rows"] for t in tables.values()) != 123938:
+    if list(tables) != list(TABLES) or sum(t["rows"] for t in tables.values()) != 1990194:
         raise ValueError("Unexpected table or row inventory")
     return (json.dumps(dict(split="test", datasets=datasets, tables=tables), ensure_ascii=False,
                        allow_nan=False, indent=2) + "\n").encode()
@@ -132,7 +163,7 @@ def main():
         CATALOG.write_bytes(output)
     elif CATALOG.read_bytes() != output:
         raise SystemExit("catalog.json differs from the release files")
-    print(f"6 datasets, 14 unique lookup keys, 123,938 rows. catalog.json SHA-256 {sha256(output).hexdigest()}")
+    print(f"7 datasets, 15 tables with unique lookup keys, 1,990,194 rows. catalog.json SHA-256 {sha256(output).hexdigest()}")
 
 
 if __name__ == "__main__":

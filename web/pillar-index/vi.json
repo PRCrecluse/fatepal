@@ -39,7 +39,8 @@
     "Thanh minh · 3 phút",
     "Lập xuân · 1 phút",
     "Giờ Tý muộn",
-    "Tháng 6 · 2 giờ"
+    "Tháng 6 · 2 giờ",
+    "Hai khoảng 14 phút"
   ],
   "results": [
     "Khoảng giờ khớp",
@@ -97,5 +98,25 @@
     "Nguồn và giấy phép",
     "Bốn thiết lập dùng chung bảng 1.866.256 dòng cho 105.190.560 phút. Khi xét một cột, hãy gộp các khoảng khớp liền nhau trước khi đếm.",
     "Đối chiếu giờ sinh trên FatePal"
-  ]
+  ],
+  "clockQuestion": [
+    "Vì sao có hai khoảng cùng dài 14 phút nhưng không trùng phút nào?",
+    "Ngày 08/11/1921, 辛酉 己亥 乙亥 己卯 khớp từ 06:30 đến 06:43 theo giờ Mặt Trời thực và từ 06:46 đến 06:59 theo giờ dân dụng. Mỗi khoảng dài 14 phút và cách nhau 2 phút.",
+    "Nếu đổi ngày lúc 23:00, trong chỉ mục 1900–2099 có 497.270 tổ hợp Tứ trụ cho cùng số phút theo hai cách tính. Chỉ 6.533 tổ hợp trong số đó trùng khớp cả về từng thời điểm."
+  ],
+  "clockSummary": {
+    "civil": "Giờ dân dụng",
+    "solar": "Giờ Mặt Trời thực",
+    "both": "Khớp cả hai",
+    "either": "Khớp ít nhất một",
+    "only": "Chỉ khớp một",
+    "minute": "phút",
+    "compare": "So sánh hai cách tính giờ",
+    "all": "Xem mọi kết quả của hai cách tính",
+    "none": "Không có phút nào khớp với cả hai cách tính.",
+    "method": "Phương pháp và dữ liệu",
+    "catalog": "Kiểm tra 5 dòng trong bảng gốc",
+    "example": "Mỗi cách tính đều cho 123 phút. Có bao nhiêu phút trùng nhau?",
+    "answer": "Với 甲辰 丁卯 戊戌 庚申, cả giờ dân dụng và giờ Mặt Trời thực đều cho 123 phút khớp. Có 112 phút trùng nhau nên khi gộp lại và loại trùng, ta được 134 phút."
+  }
 }

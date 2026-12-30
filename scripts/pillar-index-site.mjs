@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 import { edition as txt } from '../web/pillar-index/links.mjs'
 import { languages } from '../web/reverse-lab/words.mjs'
+import { compareClocks, views } from '../experiments/pillar-index/compare.mjs'
 import { at, find, policies, label, minuteOf } from '../experiments/pillar-index/index.mjs'
 
 const repo = 'https://github.com/PRCrecluse/fatepal'
@@ -33,6 +34,7 @@ const presets = {
   lichun: ['2008-02-04T19:14', 'solar_23'],
   zi: ['1995-06-15T23:37', 'solar_00'],
   june: ['1995-06-15T09:37', 'civil_23'],
+  apart: ['1921-11-08T06:30', 'solar_23'],
 }
 const extras = data('additional.csv').trimEnd().split('\n').slice(1).map(line => {
   const [pairs, start, , minutes, edge] = line.split(',')
@@ -45,6 +47,8 @@ const fig = [
 ]
 const records = JSON.parse(data('summary.json'))
 const dataset = 'FatePal Pillar Index'
+const methods = repo + '/blob/main/notebooks/pillar-index/README.md'
+const catalog = (l, site) => site + l.folder + 'datasets/#intervals'
 const icon = `<svg viewBox="0 0 42 42" width="36" height="36" fill="none" stroke="currentColor" aria-hidden="true">
 <circle cx="21" cy="21" r="19" stroke-width="1.6"/><circle cx="21" cy="21" r="15.5" stroke-width="3" stroke-dasharray=".75 3.308"/><path d="M9 21h24M21 9v24"/><path d="m24 22-9 10 3-12 9-10z" stroke-width="1.4" fill="#dca850"/></svg>`
 function arc() {
@@ -80,6 +84,10 @@ function display(t, site, l) {
     t.refs[0] + ' · 2024-04-04', '## ' + t.qa[0], '**' + example + '** · ' + rule,
     readings.map(s => '- ' + s).join('\n'), t.results[2], t.qa[1], table, '## ' + t.qa[2], t.qa[3],
     link(records.comparison.source, 'OpenFate BaZi Corpus 2.1.0') + ' · ' + link(site + 'pillar-index/additional.csv', t.refs[3]),
+    '## ' + t.clockQuestion[0], t.clockQuestion[1], t.clockQuestion[2],
+    link(place(l, site) + '#apart', t.example[4]) + ' · ' + link(methods, t.clockSummary.method),
+    '## ' + t.clockSummary.example, t.clockSummary.answer,
+    link(catalog(l, site), t.clockSummary.catalog) + ' · ' + link(site + 'datasets/overlap.json', 'JSON'),
     '## ' + t.qa[4], t.qa[5], link(official(l), t.refs[6]), '## ' + dataset + ' 1.0.0', t.refs[5],
     reference.map(([url, text]) => '- ' + link(url, text)).join('\n'),
     languages.map(b => link(place(b, site), b.label)).join(' · '),
@@ -94,6 +102,10 @@ function display(t, site, l) {
  <tbody>${fig.map(([civil, solar, month, hour]) => `<tr><th scope="row">${civil}</th><td>${solar}</td><td>${month}</td><td>${hour}</td></tr>`).join('')}</tbody></table></div>
  <h2>${esc(t.qa[2])}</h2><p>${esc(t.qa[3])}</p>
  <p class="cite">${a(records.comparison.source, 'OpenFate BaZi Corpus 2.1.0')} · ${a(site + 'pillar-index/additional.csv', t.refs[3])}</p>
+ <h2>${esc(t.clockQuestion[0])}</h2><p>${esc(t.clockQuestion[1])}</p><p>${esc(t.clockQuestion[2])}</p>
+ <p class="cite">${a(place(l, site) + '#apart', t.example[4])} · ${a(methods, t.clockSummary.method)}</p>
+ <h2>${esc(t.clockSummary.example)}</h2><p>${esc(t.clockSummary.answer)}</p>
+ <p class="cite">${a(catalog(l, site), t.clockSummary.catalog)} · ${a(site + 'datasets/overlap.json', 'JSON')}</p>
  <h2>${esc(t.qa[4])}</h2><p>${esc(t.qa[5])}</p>
  <p class="cite">${a(official(l), t.refs[6])}</p>
  <h2 id="data">${dataset} 1.0.0</h2><p>${esc(t.refs[5])}</p>
@@ -135,10 +147,25 @@ function search(t) {
    <div id="windows"></div>
    <p id="inclusive">${esc(t.results[2])}</p>
    <div class="download">${esc(t.results[4])}<button type="button" id="csv">CSV</button><button type="button" id="json">JSON</button></div>
+   <a class="compare-jump" href="#clock-compare">${esc(t.clockSummary.all)} ↓</a>
   </div>
  </section>
 </div>
 <p class="privacy">${esc(t.form[7])}</p>
+<section id="clock-compare" aria-labelledby="clock-title" tabindex="-1" hidden>
+ <div class="kicker" id="clock-heading"></div>
+ <h2 id="clock-title">${esc(t.clockSummary.compare)}</h2>
+ <p class="clock-desc">${esc(t.results[2])}</p>
+ <div class="clock-picks" role="group" aria-labelledby="clock-title">
+ ${views.map(k => `<button type="button" data-clock="${k}" aria-controls="clock-details" aria-pressed="${k==='either'}"><span>${esc(t.clockSummary[k])}</span><span class="clock-count"><b id="total-${k}"></b> ${esc(t.clockSummary.minute)}</span></button>`).join('')}
+ </div>
+ <div id="clock-details">
+   <p id="clock-status" aria-live="polite" aria-atomic="true"></p>
+   <div id="clock-results"></div>
+ </div>
+ <div class="clock-exports"><span>${esc(t.results[4])} · ${esc(t.clockSummary.either)}</span>
+ <button id="clock-csv" type="button">CSV</button><button id="clock-json" type="button">JSON</button></div>
+</section>
 <section class="inspect" id="inspect" tabindex="-1">
  <h2>${esc(t.inspect[0])}</h2>
  <form id="check" autocomplete="off" novalidate>
@@ -174,7 +201,8 @@ function structured(l, t, site) {
   const id = (name) => ({ '@id': url + '#' + name })
   const app = { '@type': 'WebApplication', ...id('app'), url, name: t.meta[0], description: t.meta[2], inLanguage: l.lang,
     isBasedOn: { '@id': main + '#data' }, applicationCategory: 'EducationalApplication', operatingSystem: 'Any',
-    isAccessibleForFree: true, creator, softwareVersion: '1.0.0' }
+    isAccessibleForFree: true, creator, softwareVersion: '1.1.0',
+    featureList: [t.form[5], t.inspect[0], t.clockSummary.compare] }
   const web = { '@type': 'WebPage', '@id': url, inLanguage: l.lang, url, name: t.meta[0], description: t.meta[2],
     mainEntity: id('app'), about: { '@id': main + '#data' }, author: creator }
   const source = { '@type': 'Dataset', '@id': main + '#data', url: main, name: dataset, description: t.refs[5] + ' ' + t.form[6],
@@ -208,6 +236,10 @@ export async function buildPillarIndex(out, site) {
   if (extras.length !== 693 || find('甲辰 丁卯 戊戌 庚申', 'solar_23')[0].minutes !== 3) {
     throw new Error('Unexpected index edition')
   }
+  const sample = compareClocks(find, '辛酉 己亥 乙亥 己卯', '23')
+  if (sample.totals.civil !== 14 || sample.totals.solar !== 14 || sample.totals.both ||
+      sample.segments[0].start !== presets.apart[0] || sample.segments[1].start !== '1921-11-08T06:46')
+    throw new Error('Unexpected 14-minute example')
   const target = join(out, 'pillar-index')
   mkdirSync(target, { recursive: true })
   for (const f of ['additional.csv', 'summary.json']) writeFileSync(join(target, f), data(f))

@@ -82,5 +82,11 @@
     "One transiting body paired with a fixed natal point.",
     "For Venus and natal Saturn, FPX-082-B is just inside the limit and FPX-034-A is just outside. Both deviations round to 6.000°.",
     "Test the full deviation against the inclusive limit before formatting it for display."
+  ],
+  "intervals": [
+    "Both clocks find 123 minutes. How many match on both?",
+    "One continuous interval with unchanged Four Pillars under all four settings.",
+    "For 甲辰 丁卯 戊戌 庚申, civil time and apparent solar time each give 123 minutes. They share 112, so there are 134 distinct civil minutes across the two searches.",
+    "Include start and exclude stop. At 17:00 on 20 March 2084 the civil hour pillar changes, but the solar match lasts through 17:07."
   ]
 }

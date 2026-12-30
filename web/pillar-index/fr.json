@@ -39,7 +39,8 @@
     "Qingming · 3 min",
     "Début du printemps · 1 min",
     "Heure Zi avant minuit",
-    "Juin · 2 h"
+    "Juin · 2 h",
+    "Deux fois 14 min"
   ],
   "results": [
     "Plages trouvées",
@@ -97,5 +98,25 @@
     "Crédits et licence",
     "Les quatre réglages couvrent 105 190 560 minutes sur 1 866 256 lignes. Pour compter les plages d’une colonne, réunissez d’abord les résultats contigus.",
     "Comparer les heures de naissance sur FatePal"
-  ]
+  ],
+  "clockQuestion": [
+    "Comment deux intervalles de 14 minutes peuvent-ils n’avoir aucune minute en commun ?",
+    "Le 8 novembre 1921, pour 辛酉 己亥 乙亥 己卯, la recherche en heure solaire vraie donne 06:30–06:43 et celle en heure civile 06:46–06:59. Chaque intervalle dure 14 minutes. Deux minutes les séparent.",
+    "Avec un changement de jour à 23 h, l’index de 1900 à 2099 compte 497 270 combinaisons des Quatre Piliers pour lesquelles les deux recherches donnent le même nombre de minutes. Dans seulement 6 533 cas, les minutes coïncident toutes."
+  ],
+  "clockSummary": {
+    "civil": "Heure civile",
+    "solar": "Heure solaire vraie",
+    "both": "Les deux",
+    "either": "Au moins une",
+    "only": "Une seule",
+    "minute": "min",
+    "compare": "Comparer les deux heures",
+    "all": "Voir tous les résultats des deux recherches",
+    "none": "Les deux recherches n’ont aucune minute en commun.",
+    "method": "Méthode et données",
+    "catalog": "Vérifier les cinq lignes d’origine",
+    "example": "Chaque recherche donne 123 minutes. Combien ont-elles en commun ?",
+    "answer": "Pour 甲辰 丁卯 戊戌 庚申, la recherche en heure civile et celle en heure solaire vraie donnent chacune 123 minutes. Elles ont 112 minutes en commun. On obtient donc 134 minutes distinctes."
+  }
 }

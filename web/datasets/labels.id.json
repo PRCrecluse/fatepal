@@ -2,7 +2,7 @@
   "language": "Bahasa Indonesia",
   "title": "Dataset FatePal mana yang sesuai dengan pertanyaan Anda?",
   "nav": "Panduan dataset",
-  "description": "Bandingkan enam dataset terbuka tentang BaZi, Zi Wei Dou Shu, dan astrologi Barat. Periksa baris yang Anda perlukan sebelum mengunduh seluruh tabel.",
+  "description": "Bandingkan tujuh dataset terbuka tentang BaZi, Zi Wei Dou Shu, dan astrologi Barat. Periksa baris yang Anda perlukan sebelum mengunduh seluruh tabel.",
   "intro": "Pilih perhitungan yang ingin Anda periksa, lihat baris data sumbernya, lalu jalankan contoh dengan Python atau Hugging Face Datasets. Semua contoh menggunakan data rekaan.",
   "count": [
     "dataset",
@@ -66,7 +66,8 @@
     "windows": "Rentang waktu kelahiran",
     "rules": "Aturan pola dan bukti pendukung",
     "studies": "Pencarian waktu, istana, dan rumah",
-    "timing": "Siklus keberuntungan, periode Zi Wei, dan transit"
+    "timing": "Siklus keberuntungan, periode Zi Wei, dan transit",
+    "index": "Indeks Empat Pilar per menit"
   },
   "join": "Cara menggabungkan tabel",
   "joinText": "Nilai side dalam Rule Evidence berupa huruf kecil. Ubah ke huruf kapital untuk menggabungkannya dengan Timing. Untuk Chart Studies, uraikan dulu daftar aliases menjadi satu baris per elemen. Birth Time Windows menggunakan sistem ID tersendiri.",
@@ -78,5 +79,19 @@
   "backList": "Kembali ke pertanyaan",
   "tools": "Alat dan contoh",
   "settings": "Waktu acuan",
-  "fixed": "Semua tabel Timing menggunakan waktu acuan 9 Agustus 2025 pukul 12:00 UTC+08:00. Hanya tabel perbandingan per detik yang mengubah nilai detik pada waktu kelahiran."
+  "fixed": "Semua tabel Timing menggunakan waktu acuan 9 Agustus 2025 pukul 12:00 UTC+08:00. Hanya tabel perbandingan per detik yang mengubah nilai detik pada waktu kelahiran.",
+  "overlap": {
+    "civil": "Waktu sipil",
+    "solar": "Waktu matahari sejati",
+    "both": "Keduanya cocok",
+    "either": "Minimal satu cocok",
+    "only": "Hanya satu cocok",
+    "minute": "menit",
+    "limits": "1900–2099 · 120° BT · UTC+08:00 · Hari berganti pukul 23:00 · Tanpa waktu musim panas",
+    "how": "Semua jam pada diagram mengikuti waktu sipil. Menit pertama dan terakhir yang ditampilkan ikut dihitung.",
+    "example": "Pada 4 April 2024, dua rentang yang masing-masing berdurasi 3 menit berurutan tanpa tumpang tindih. Pada 20 Maret 2084, keduanya cocok dari 15:08 hingga 16:59, selama 112 menit.",
+    "show": "Periksa 5 baris sumber",
+    "previous": "Versi lama dengan 6 dataset",
+    "compare": "Bandingkan kedua acuan waktu"
+  }
 }

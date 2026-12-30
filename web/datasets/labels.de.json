@@ -2,7 +2,7 @@
   "language": "Deutsch",
   "title": "Welcher FatePal-Datensatz beantwortet meine Frage?",
   "nav": "Datensätze im Überblick",
-  "description": "Vergleichen Sie sechs offene Datensätze zu BaZi, Zi Wei Dou Shu und westlicher Astrologie. Prüfen Sie eine einzelne Zeile, bevor Sie die ganze Tabelle herunterladen.",
+  "description": "Vergleichen Sie sieben offene Datensätze zu BaZi, Zi Wei Dou Shu und westlicher Astrologie. Prüfen Sie eine einzelne Zeile, bevor Sie die ganze Tabelle herunterladen.",
   "intro": "Wählen Sie eine Berechnung aus, prüfen Sie die zugrunde liegenden Zeilen und führen Sie das Beispiel mit Python oder Hugging Face Datasets aus. Alle Beispiele verwenden synthetische Daten.",
   "count": [
     "Datensätze",
@@ -66,7 +66,8 @@
     "windows": "Zeitfenster für die Geburt",
     "rules": "Musterregeln und Belege",
     "studies": "Rückwärtssuche, Paläste und Häuser",
-    "timing": "Glückszyklen, Zeitebenen und Transite"
+    "timing": "Glückszyklen, Zeitebenen und Transite",
+    "index": "Minutengenauer Index der Vier Säulen"
   },
   "join": "Tabellen verknüpfen",
   "joinText": "In Rule Evidence steht der Wert von side in Kleinbuchstaben. Wandeln Sie ihn für die Verknüpfung mit den Zeitdaten in Großbuchstaben um. Erzeugen Sie in Chart Studies vor der Verknüpfung für jeden Eintrag der Liste aliases eine eigene Zeile. Die Zeitfenster haben ein eigenes ID-System.",
@@ -78,5 +79,19 @@
   "backList": "Zurück zu den Fragen",
   "tools": "Werkzeuge und Beispiele",
   "settings": "Stichtag der Berechnung",
-  "fixed": "Für alle Zeittabellen gilt der 9. August 2025 um 12:00 Uhr (UTC+08:00) als Bezugszeitpunkt. Nur in der Tabelle mit einzelnen Sekunden variiert der Sekundenwert der Geburtszeit."
+  "fixed": "Für alle Zeittabellen gilt der 9. August 2025 um 12:00 Uhr (UTC+08:00) als Bezugszeitpunkt. Nur in der Tabelle mit einzelnen Sekunden variiert der Sekundenwert der Geburtszeit.",
+  "overlap": {
+    "civil": "Zonenzeit",
+    "solar": "Wahre Sonnenzeit",
+    "both": "Beide",
+    "either": "Mindestens eine",
+    "only": "Nur eine",
+    "minute": "Min.",
+    "limits": "1900–2099 · 120° Ost · UTC+08:00 · Tageswechsel um 23:00 Uhr · Keine Sommerzeit",
+    "how": "Die Grafik zeigt die Zonenzeit. Die erste und die letzte angegebene Minute zählen mit.",
+    "example": "Am 4. April 2024 folgen zwei Abschnitte von je 3 Minuten direkt aufeinander. Am 20. März 2084 überschneiden sich die Ergebnisse von 15:08 bis einschließlich 16:59 Uhr, also 112 Minuten lang.",
+    "show": "Die fünf Originalzeilen prüfen",
+    "previous": "Frühere Fassung mit sechs Datensätzen",
+    "compare": "Beide Zeitangaben vergleichen"
+  }
 }

@@ -20,7 +20,9 @@ FatePal Chart Lab은 시간 설정을 하나씩 바꿔 가며 **사주팔자(四
 
 자정을 사이에 두고 날짜는 달라져도 보정 전후가 모두 자시(子時)에 들어갑니다. 이 예에서는 시주가 그대로입니다. [서양 점성술 계산](src/engines.mjs)에는 두 경우 모두 같은 좌표와 같은 시각(2월 29일 15:12 UTC)을 사용합니다. 그래서 상승점의 황경(`ascendant`)도 **234.4269°**로 같습니다.
 
-**[21분 동안 두 검색 결과를 더하면 왜 41분이 될까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#pillar_reverse)** 시계가 한 시간 뒤로 돌아간 날에는 같은 시각이 두 번 나타납니다. 실제 행과 Python 예제로 두 검색이 겹치는 구간을 확인하세요. [데이터 세트 6개와 표 14개 살펴보기](https://prcrecluse.github.io/fatepal/ko/datasets/).
+**[21분 동안 두 검색 결과를 더하면 왜 41분이 될까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#pillar_reverse)** 시계가 한 시간 뒤로 돌아간 날에는 같은 시각이 두 번 나타납니다. 실제 행과 Python 예제로 두 검색이 겹치는 구간을 확인하세요. [데이터 세트 7개와 표 15개 살펴보기](https://prcrecluse.github.io/fatepal/ko/datasets/).
+
+**[두 방식으로 각각 123분을 찾았다면 몇 분이 겹칠까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#intervals)** 甲辰 丁卯 戊戌 庚申과 일치하는 시간은 표준시와 진태양시로 각각 123분입니다. 이 가운데 112분이 겹치므로 중복을 빼면 모두 134분입니다. 1900~2099년 · 동경 120도 · UTC+08:00 · 23시 기준 날짜 변경 · 서머타임 미적용.
 
 ## 직접 계산하기
 

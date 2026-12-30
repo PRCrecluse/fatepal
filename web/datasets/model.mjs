@@ -38,7 +38,7 @@ export const licenseURL = (ds) =>
 export const licenseName = (ds) => (ds.license === 'mit' ? 'MIT' : 'CC BY 4.0')
 export const englishOrChinese = (code) => (languages.slice(0, 3).includes(code) ? code : 'en')
 export const toolLanguage = (code, table) =>
-  ['reverse-bazi', 'houses', 'palaces'].includes(table.tool) ? code : englishOrChinese(code)
+  ['reverse-bazi', 'houses', 'palaces', 'pillar-index'].includes(table.tool) ? code : englishOrChinese(code)
 export const timingRoute = (name, fields) => {
   const id = fields.endpoint_id
   switch (name) {
@@ -68,12 +68,14 @@ export function resources(site, code, name) {
     rules: 'rule-evidence/FatePal-Rule-Evidence-Lab',
     studies: 'chart-studies/FatePal-Chart-Studies',
     timing: 'timing/FatePal-Timing',
+    index: 'pillar-index/FatePal-Clock-Overlap',
   }[table.collection]
+  const lessonRef = table.collection === 'index' ? 'main' : tag
   return {
-    tool: site + prefix(lang) + table.tool + '/',
+    tool: site + prefix(lang) + table.tool + '/' + (name === 'intervals' ? '#qingming' : ''),
     toolLang: lang,
     explorer: table.collection === 'timing' ? site + prefix(lang) + 'timing-data/#' : null,
-    notebook: notebook ? repo + '/blob/' + tag + '/notebooks/' + notebook + '.ipynb' : null,
+    notebook: notebook ? repo + '/blob/' + lessonRef + '/notebooks/' + notebook + '.ipynb' : null,
     checksum: repo + '/releases/download/' + ds.tag + '/SHA256SUMS',
   }
 }
@@ -81,7 +83,7 @@ export function resources(site, code, name) {
 export function snippet(name) {
   const { samples, file, rows, sha256 } = data.tables[name]
   const fields = Object.keys(samples[0].fields)
-  return `from hashlib import sha256
+  const program = `from hashlib import sha256
 from pathlib import Path
 from datasets import load_dataset
 
@@ -104,6 +106,31 @@ for i in [${samples.map((row) => row.index).join(', ')}]:
             value = value[part]
         result[field] = value
     print(i + 1, result)`
+  if (name !== 'intervals') return program
+  // The first part shows the five selected records. The second part verifies
+  // that no matching minute was omitted anywhere in the full release.
+  return program + `
+
+import pyarrow.compute as pc
+
+table = ds.with_format("arrow")[:]
+target = "甲辰 丁卯 戊戌 庚申"
+civil = pc.equal(table["civil_23"], target)
+solar = pc.equal(table["solar_23"], target)
+either = pc.or_(civil, solar)
+both = pc.and_(civil, solar)
+assert pc.indices_nonzero(either).to_pylist() == [
+    ${samples.map((row) => row.index).join(', ')}
+]
+def minutes(mask):
+    return pc.sum(pc.filter(table["minutes"], mask)).as_py()
+
+counts = [
+    minutes(civil), minutes(solar), minutes(both),
+    minutes(either), minutes(pc.xor(civil, solar))
+]
+assert counts == [123, 123, 112, 134, 22]
+print(counts)`
 }
 
 export function schema(site, locale) {
@@ -118,6 +145,12 @@ export function schema(site, locale) {
     inLanguage: code,
     description: L.description,
     publisher: { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' },
+    hasPart: {
+      '@type': 'DigitalDocument',
+      encodingFormat: 'application/json',
+      url: site + 'datasets/catalog.json',
+      name: L.catalog,
+    },
     dataset: groups.map((group) => {
       const ds = data.datasets[group],
         list = members(group),
@@ -129,6 +162,13 @@ export function schema(site, locale) {
         name: ds.name,
         alternateName: L.collections[group],
         description: list.map((k) => C[k][0] + ' ' + C[k][2]).join(' '),
+        citation: repo + '/releases/tag/' + ds.tag,
+        variableMeasured: list.map((k) => ({
+          '@type': 'PropertyValue',
+          name: k,
+          description: C[k][1],
+          url: url + '#' + k,
+        })),
         identifier: ds.folder + '@' + ds.version,
         version: ds.version,
         creator: { '@type': 'Organization', name: 'FatePal contributors', url: repo },

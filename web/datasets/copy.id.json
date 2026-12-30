@@ -82,5 +82,11 @@
     "Satu benda langit yang sedang transit dipasangkan dengan satu titik tetap pada bagan kelahiran.",
     "Pada aspek Venus terhadap Saturnus di bagan kelahiran, simpangan FPX-082-B sedikit di bawah batas, sedangkan FPX-034-A sedikit di atasnya. Keduanya dibulatkan menjadi 6,000°.",
     "Bandingkan simpangan asli dengan batas sebelum membulatkannya untuk tampilan. Nilai yang tepat sama dengan batas masih termasuk."
+  ],
+  "intervals": [
+    "Kedua cara menghasilkan 123 menit. Berapa menit yang sama?",
+    "Satu rentang waktu berurutan saat hasil Empat Pilar pada masing-masing dari empat pengaturan tetap sama.",
+    "Untuk 甲辰 丁卯 戊戌 庚申, waktu sipil dan waktu matahari sejati masing-masing menghasilkan 123 menit yang cocok. Sebanyak 112 menit cocok dengan keduanya. Setelah digabung, ada 134 menit yang berbeda.",
+    "Tabel asli menyertakan menit awal start dan mengecualikan menit akhir stop. Pada 20 Maret 2084, pilar jam menurut waktu sipil berubah pukul 17:00. Menurut waktu matahari sejati, hasilnya masih cocok hingga 17:07."
   ]
 }

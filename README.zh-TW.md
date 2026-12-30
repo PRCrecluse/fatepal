@@ -32,7 +32,9 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [**依問題查資料集**](https://prcrecluse.github.io/fatepal/zh-tw/datasets/) · [查詢起運、流月和行運的原始紀錄](https://prcrecluse.github.io/fatepal/zh-tw/timing-data/) · [執行雙語筆記本](notebooks/timing/README.md)
 
-晚一秒出生，為什麼起運時間反而提早將近一小時？[比對 FPX-002-A 的第 10 秒和第 11 秒](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#birth_seconds)，再用 Hugging Face Datasets 核對原始紀錄。指南收錄六份資料集的 14 張測試表，每張都附上可執行的 Python 範例。
+晚一秒出生，為什麼起運時間反而提早將近一小時？[比對 FPX-002-A 的第 10 秒和第 11 秒](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#birth_seconds)，再用 Hugging Face Datasets 核對原始紀錄。指南收錄七份資料集的 15 張測試表，每張都附上可執行的 Python 範例。
+
+**[兩種計時方式各查到 123 分鐘，有幾分鐘重疊？](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#intervals)** 反查甲辰 丁卯 戊戌 庚申，按鐘錶時間和真太陽時各找到 123 分鐘。其中有 112 分鐘重疊，扣掉重複的部分後，共有 134 分鐘符合。 1900–2099 年 · 東經 120° · UTC+08:00 · 23 點換日 · 不計日光節約時間。
 
 ## 怎麼反查四柱、查紫微單宮和比較宮位制？
 

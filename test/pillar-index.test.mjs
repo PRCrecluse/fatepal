@@ -180,11 +180,23 @@ test('every translated page has an offline reader, static worked example and sou
       const html = doc('index.html'), md = doc('index.md'), t = edition(l.lang)
       assert.equal((html.match(/<h1>/gu) ?? []).length, 1)
       for (const [group, words] of Object.entries(t)) {
-        assert.equal(words.length, edition('en')[group].length)
-        assert(words.every(x => typeof x === 'string' && x.trim()))
+        const reference = edition('en')[group]
+        assert.deepEqual(Object.keys(words), Object.keys(reference))
+        if (group !== 'clockSummary') {
+          assert.equal(words.length, reference.length)
+          assert(Array.isArray(words))
+        }
+        assert(Object.values(words).every(x => typeof x === 'string' && x.trim()))
       }
-      for (const value of [key, t.meta[3], ...t.qa, '15:02:07', '15:00:07', '1.0.0']) {
+      for (const value of [key, t.meta[3], ...t.qa, ...t.clockQuestion, t.clockSummary.answer, '#apart', '15:02:07', '15:00:07', '1.0.0']) {
         assert(md.includes(value) && html.replaceAll('&amp;', '&').includes(value), l.lang + ' ' + value)
+      }
+      assert.equal((html.match(/data-clock="/g) ?? []).length, 5)
+      for (const id of ['clock-status', 'clock-results', 'clock-compare', 'clock-csv', 'clock-json', 'apart']) {
+        assert.equal(html.split('id="' + id + '"').length, 2)
+      }
+      for (const marker of ['datasets/#intervals', 'datasets/overlap.json', '/notebooks/pillar-index/README.md']) {
+        assert(html.includes(marker) && md.includes(marker))
       }
       const page = base + l.folder + 'pillar-index/'
       assert(html.includes('rel="canonical" href="' + page + '"'))
