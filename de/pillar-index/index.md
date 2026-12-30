@@ -6,7 +6,7 @@ Passende Tage und Minuten zu vier BaZi-Säulen bei 120° Ost und UTC+08:00 finde
 
 [Zeiträume suchen](https://prcrecluse.github.io/fatepal/de/pillar-index/)
 
-[Qingming · 3 Min.](https://prcrecluse.github.io/fatepal/de/pillar-index/#qingming) · [Frühlingsbeginn · 1 Min.](https://prcrecluse.github.io/fatepal/de/pillar-index/#lichun) · [Späte Zi-Stunde](https://prcrecluse.github.io/fatepal/de/pillar-index/#zi) · [Juni · 2 Std.](https://prcrecluse.github.io/fatepal/de/pillar-index/#june)
+[Qingming · 3 Min.](https://prcrecluse.github.io/fatepal/de/pillar-index/#qingming) · [Frühlingsbeginn · 1 Min.](https://prcrecluse.github.io/fatepal/de/pillar-index/#lichun) · [Späte Zi-Stunde](https://prcrecluse.github.io/fatepal/de/pillar-index/#zi) · [Juni · 2 Std.](https://prcrecluse.github.io/fatepal/de/pillar-index/#june) · [Zweimal 14 Minuten](https://prcrecluse.github.io/fatepal/de/pillar-index/#apart)
 
 Vergleich · 2024-04-04
 
@@ -34,6 +34,20 @@ In diesem Kalender beginnt Qingming um 15:02:17 Uhr. Um 15:03 Uhr zeigt die wahr
 Für den Zeitraum vom 1. Januar 1900 bis 22. November 2026 haben wir die öffentlichen OpenFate-Daten bei 120° Ost mit Tagesbeginn um 23 Uhr Sonnenzeit geprüft. Die 556.164 Stichproben ergeben 402.736 verschiedene Kombinationen. Über alle 66.739.680 Minuten sind es 403.429. Von den 693 zusätzlichen Kombinationen grenzen 692 an einen solaren Monatswechsel und eine an das Ende des Vergleichszeitraums. Der Vergleich erfasst nur die Abdeckung durch die Stichproben.
 
 [OpenFate BaZi Corpus 2.1.0](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [693 zusätzliche Zeiträume](https://prcrecluse.github.io/fatepal/pillar-index/additional.csv)
+
+## Wie können zwei Treffer von je 14 Minuten ganz ohne Überschneidung bleiben?
+
+Für 辛酉 己亥 乙亥 己卯 am 8. November 1921 ergibt die wahre Sonnenzeit 06:30–06:43 Uhr und die Zonenzeit 06:46–06:59 Uhr. Beide Zeiträume dauern 14 Minuten. Dazwischen liegen zwei Minuten.
+
+Bei einem Tageswechsel um 23 Uhr ergeben sich im Index für 1900–2099 bei 497.270 Kombinationen der Vier Säulen gleich viele Minuten nach beiden Zeitangaben. Nur bei 6.533 davon stimmen auch alle einzelnen Minuten überein.
+
+[Zweimal 14 Minuten](https://prcrecluse.github.io/fatepal/de/pillar-index/#apart) · [Methode und Daten](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+## Beide Suchen ergeben je 123 Minuten. Wie viele davon überschneiden sich?
+
+Für 甲辰 丁卯 戊戌 庚申 ergeben die Suche nach Zonenzeit und die Suche nach wahrer Sonnenzeit jeweils 123 Minuten. Davon kommen 112 in beiden Ergebnissen vor. Zählt man sie nur einmal, bleiben 134 Minuten.
+
+[Die fünf Originalzeilen prüfen](https://prcrecluse.github.io/fatepal/de/datasets/#intervals) · [JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
 
 ## Lässt sich die Geburtszeit eindeutig bestimmen?
 

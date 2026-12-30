@@ -18,7 +18,9 @@ FatePal Chart Lab cho phép đối chiếu **Bát tự, Tử Vi Đẩu Số và 
 
 Các số đo là kinh độ hoàng đạo, tính từ 0° Bạch Dương. Điểm Mọc vượt mốc 240° trước khi Thiên Đỉnh vượt mốc 150°. Lấy mẫu mỗi phút chỉ cho biết **phút đầu tiên ghi nhận cung mới**. Muốn biết chính xác thời điểm chuyển cung đến từng giây thì ba dòng trên chưa đủ.
 
-**[Vì sao sao Thổ ở nhà 7 lại chuyển sang nhà 6?](https://prcrecluse.github.io/fatepal/vi/datasets/#house_placements)** Đối chiếu hai cách chia nhà trên cùng lá số FPX-051-A. Ví dụ Python dùng kinh độ chưa làm tròn để kiểm tra vị trí so với đỉnh nhà. [Tra cứu 14 bảng trong 6 bộ dữ liệu](https://prcrecluse.github.io/fatepal/vi/datasets/).
+**[Vì sao sao Thổ ở nhà 7 lại chuyển sang nhà 6?](https://prcrecluse.github.io/fatepal/vi/datasets/#house_placements)** Đối chiếu hai cách chia nhà trên cùng lá số FPX-051-A. Ví dụ Python dùng kinh độ chưa làm tròn để kiểm tra vị trí so với đỉnh nhà. [Tra cứu 15 bảng trong 7 bộ dữ liệu](https://prcrecluse.github.io/fatepal/vi/datasets/).
+
+**[Mỗi cách tính đều cho 123 phút. Có bao nhiêu phút trùng nhau?](https://prcrecluse.github.io/fatepal/vi/datasets/#intervals)** Với 甲辰 丁卯 戊戌 庚申, cả giờ dân dụng và giờ Mặt Trời thực đều cho 123 phút khớp. Có 112 phút trùng nhau nên khi gộp lại và loại trùng, ta được 134 phút. 1900–2099 · 120° Đông · UTC+08:00 · Đổi ngày lúc 23:00 · Không áp dụng giờ mùa hè.
 
 ## Tìm hai lần chuyển cung trong kết quả
 

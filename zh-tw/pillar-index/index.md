@@ -6,7 +6,7 @@
 
 [查詢符合的時段](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/)
 
-[清明 · 3 分鐘](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#qingming) · [立春 · 1 分鐘](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#lichun) · [晚子時](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#zi) · [六月 · 2 小時](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#june)
+[清明 · 3 分鐘](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#qingming) · [立春 · 1 分鐘](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#lichun) · [晚子時](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#zi) · [六月 · 2 小時](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#june) · [兩段 14 分鐘](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#apart)
 
 比較研究 · 2024-04-04
 
@@ -34,6 +34,20 @@
 比對 OpenFate 公開樣本，從 1900 年 1 月 1 日到 2026 年 11 月 22 日，固定東經 120°，採真太陽時於 23 點換日。556,164 個代表時刻共有 402,736 組不同的四柱。逐一檢查 66,739,680 個整分後，找到 403,429 組。多出的 693 組當中，692 組緊鄰交節，1 組出現在比較期末。這裡只比較取樣涵蓋的範圍。
 
 [OpenFate BaZi Corpus 2.1.0](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [新增的 693 組時段](https://prcrecluse.github.io/fatepal/pillar-index/additional.csv)
+
+## 兩種計時方式都查到 14 分鐘，怎麼連一分鐘都沒重疊？
+
+1921 年 11 月 8 日，辛酉 己亥 乙亥 己卯按真太陽時對應 06:30–06:43，按鐘錶時間則對應 06:46–06:59。兩段各有 14 分鐘，中間隔了兩分鐘。
+
+以 23 點換日，這份 1900–2099 年曆表中有 497,270 組四柱，兩種計時方式查到的分鐘數相同。逐分比對後，只有 6,533 組連實際時刻也完全相同。
+
+[兩段 14 分鐘](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#apart) · [檢核方式與資料](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+## 兩種計時方式各查到 123 分鐘，有幾分鐘重疊？
+
+反查甲辰 丁卯 戊戌 庚申，按鐘錶時間和真太陽時各找到 123 分鐘。其中有 112 分鐘重疊，扣掉重複的部分後，共有 134 分鐘符合。
+
+[核對原表的 5 筆資料](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#intervals) · [JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
 
 ## 能靠八字確定出生時間嗎？
 

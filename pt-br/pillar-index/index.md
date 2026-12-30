@@ -6,7 +6,7 @@ Consulte os minutos compatíveis com os Quatro Pilares a 120° L, UTC+08:00. Com
 
 [Buscar intervalos](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/)
 
-[Qingming · 3 min](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#qingming) · [Início da primavera · 1 min](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#lichun) · [Fim do dia na hora Zi](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#zi) · [Junho · 2 h](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#june)
+[Qingming · 3 min](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#qingming) · [Início da primavera · 1 min](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#lichun) · [Fim do dia na hora Zi](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#zi) · [Junho · 2 h](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#june) · [Dois intervalos de 14 min](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#apart)
 
 Estudo · 2024-04-04
 
@@ -34,6 +34,20 @@ Neste calendário, Qingming começa às 15:02:17. Às 15:03 do relógio civil, a
 Conferimos a amostra pública da OpenFate de 1º de janeiro de 1900 a 22 de novembro de 2026, a 120° L, com mudança de dia às 23h solares. Os 556.164 horários da amostra geram 402.736 combinações distintas. Nos 66.739.680 minutos do período, encontramos 403.429. Das 693 adicionais, 692 ficam junto à virada do mês solar e uma no fim do período. Só comparamos a cobertura da amostragem.
 
 [OpenFate BaZi Corpus 2.1.0](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [693 intervalos adicionais](https://prcrecluse.github.io/fatepal/pillar-index/additional.csv)
+
+## Como dois intervalos de 14 minutos podem não ter nenhum minuto em comum?
+
+Em 8 de novembro de 1921, 辛酉 己亥 乙亥 己卯 corresponde a 06:30–06:43 pela hora solar aparente e a 06:46–06:59 pela hora civil. Cada intervalo dura 14 minutos. Há uma pausa de 2 minutos entre eles.
+
+Com a mudança de dia às 23:00, o índice de 1900 a 2099 contém 497.270 combinações dos Quatro Pilares com o mesmo número de minutos nos dois métodos. Em apenas 6.533 delas, todos os horários também coincidem.
+
+[Dois intervalos de 14 min](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#apart) · [Método e dados](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+## Cada busca encontra 123 minutos. Quantos aparecem nas duas?
+
+Para 甲辰 丁卯 戊戌 庚申, tanto a busca pela hora civil quanto a busca pela hora solar aparente retornam 123 minutos. Como 112 aparecem nas duas, há 134 minutos distintos ao todo.
+
+[Conferir as cinco linhas originais](https://prcrecluse.github.io/fatepal/pt-br/datasets/#intervals) · [JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
 
 ## Os pilares revelam a hora exata do nascimento?
 

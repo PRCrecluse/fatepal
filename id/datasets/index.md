@@ -1,18 +1,18 @@
 # Dataset FatePal mana yang sesuai dengan pertanyaan Anda?
 
-Bandingkan enam dataset terbuka tentang BaZi, Zi Wei Dou Shu, dan astrologi Barat. Periksa baris yang Anda perlukan sebelum mengunduh seluruh tabel.
+Bandingkan tujuh dataset terbuka tentang BaZi, Zi Wei Dou Shu, dan astrologi Barat. Periksa baris yang Anda perlukan sebelum mengunduh seluruh tabel.
 
 Pilih perhitungan yang ingin Anda periksa, lihat baris data sumbernya, lalu jalankan contoh dengan Python atau Hugging Face Datasets. Semua contoh menggunakan data rekaan.
 
-[Panduan dataset](https://prcrecluse.github.io/fatepal/id/datasets/) · [Kode sumber](https://github.com/PRCrecluse/fatepal) · [Unduh daftar rujukan semua tabel](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
+[Panduan dataset](https://prcrecluse.github.io/fatepal/id/datasets/) · [Kode sumber](https://github.com/PRCrecluse/fatepal) · [Unduh daftar rujukan semua tabel](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [Versi lama dengan 6 dataset](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
 
 [English](https://prcrecluse.github.io/fatepal/datasets/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/datasets/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/datasets/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/datasets/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/datasets/index.md)
 
-6 dataset · 14 tabel pada bagian test · 123.938 baris di seluruh tabel
+7 dataset · 15 tabel pada bagian test · 1.990.194 baris di seluruh tabel
 
 Beberapa tabel memakai bagan yang sama. Semua kemunculan bagan itu ikut dihitung dalam jumlah baris. Data uji perangkat lunak ini tidak dapat membuktikan ketepatan ramalan.
 
-FatePal Pillar Index · [Cari tanggal dan waktu dari Empat Pilar BaZi, 1900–2099 · 120° BT · UTC+08:00 · Tanpa waktu musim panas](https://prcrecluse.github.io/fatepal/id/pillar-index/)
+FatePal Pillar Index · [Cari tanggal dan waktu dari Empat Pilar BaZi, 1900–2099 · 120° BT · UTC+08:00 · Tanpa waktu musim panas](https://prcrecluse.github.io/fatepal/id/pillar-index/) · [Periksa 5 baris sumber](https://prcrecluse.github.io/fatepal/id/datasets/#intervals)
 
 ## Telusuri pertanyaan
 
@@ -30,6 +30,7 @@ FatePal Pillar Index · [Cari tanggal dan waktu dari Empat Pilar BaZi, 1900–20
 - [Mengapa selisih satu detik bisa memajukan awal siklus hampir satu jam?](https://prcrecluse.github.io/fatepal/id/datasets/#birth_seconds) · `birth_seconds`
 - [Apakah transformasi sebuah bintang selalu sama di setiap periode?](https://prcrecluse.github.io/fatepal/id/datasets/#ziwei_layers) · `ziwei_layers`
 - [Apakah aspek Venus masih dalam batas toleransi 6°?](https://prcrecluse.github.io/fatepal/id/datasets/#transit_aspects) · `transit_aspects`
+- [Kedua cara menghasilkan 123 menit. Berapa menit yang sama?](https://prcrecluse.github.io/fatepal/id/datasets/#intervals) · `intervals`
 
 ## FatePal Chart Pairs · Pasangan bagan
 
@@ -1032,6 +1033,158 @@ for i in [19589, 7943]:
             value = value[part]
         result[field] = value
     print(i + 1, result)
+```
+
+## FatePal Pillar Index · Indeks Empat Pilar per menit
+
+Versi `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Baca panduan kolom](https://github.com/PRCrecluse/fatepal/blob/pillar-index-v1.0.0/huggingface/pillar-index/FIELDS.md) · [Kode sumber](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/huggingface)
+
+[Unduh ZIP](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/SHA256SUMS)
+
+SHA-256 · `2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467`
+
+### Kedua cara menghasilkan 123 menit. Berapa menit yang sama?
+
+Untuk 甲辰 丁卯 戊戌 庚申, waktu sipil dan waktu matahari sejati masing-masing menghasilkan 123 menit yang cocok. Sebanyak 112 menit cocok dengan keduanya. Setelah digabung, ada 134 menit yang berbeda.
+
+Satu rentang waktu berurutan saat hasil Empat Pilar pada masing-masing dari empat pengaturan tetap sama.
+
+[intervals](https://prcrecluse.github.io/fatepal/id/datasets/#intervals) · [Buka program yang sesuai](https://prcrecluse.github.io/fatepal/id/pillar-index/#qingming) · [Notebook Jupyter](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/FatePal-Clock-Overlap.ipynb)
+
+- Berkas · `fatepal-pillar-index/intervals.parquet`
+- Jumlah baris 1.866.256 · Bagian data `test` · Konfigurasi `intervals`
+- Kolom pencarian · `start`
+- Nama kolom · `start`, `stop`, `minutes`, `solar_23`, `solar_00`, `civil_23`, `civil_00`
+
+#### Bandingkan kedua acuan waktu
+
+1900–2099 · 120° BT · UTC+08:00 · Hari berganti pukul 23:00 · Tanpa waktu musim panas
+
+Semua jam pada diagram mengikuti waktu sipil. Menit pertama dan terakhir yang ditampilkan ikut dihitung.
+
+| Bandingkan kedua acuan waktu | 2024-04-04 | 2084-03-20 | menit |
+| --- | --- | --- | ---: |
+| Waktu sipil | 15:00–15:02 | 15:00–16:59 | 123 |
+| Waktu matahari sejati | 15:03–15:05 | 15:08–17:07 | 123 |
+| Keduanya cocok | — | 15:08–16:59 | 112 |
+| Minimal satu cocok | 15:00–15:05 | 15:00–17:07 | 134 |
+| Hanya satu cocok | 15:00–15:05 | 15:00–15:07 · 17:00–17:07 | 22 |
+
+Pada 4 April 2024, dua rentang yang masing-masing berdurasi 3 menit berurutan tanpa tumpang tindih. Pada 20 Maret 2084, keduanya cocok dari 15:08 hingga 16:59, selama 112 menit.
+
+[Bandingkan kedua acuan waktu · JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
+
+Hanya kolom terpilih yang ditampilkan. Nomor baris dimulai dari 1 sesuai urutan dalam berkas Parquet di arsip.
+
+**Baris 1.159.606**
+
+- `start` = `2024-04-04T15:00`
+- `stop` = `2024-04-04T15:03`
+- `minutes` = `3`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**Baris 1.159.607**
+
+- `start` = `2024-04-04T15:03`
+- `stop` = `2024-04-04T15:06`
+- `minutes` = `3`
+- `civil_23` = `甲辰 戊辰 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 戊辰 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Baris 1.719.053**
+
+- `start` = `2084-03-20T15:00`
+- `stop` = `2084-03-20T15:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**Baris 1.719.054**
+
+- `start` = `2084-03-20T15:08`
+- `stop` = `2084-03-20T17:00`
+- `minutes` = `112`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Baris 1.719.055**
+
+- `start` = `2084-03-20T17:00`
+- `stop` = `2084-03-20T17:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Hal yang perlu diperiksa** · Tabel asli menyertakan menit awal start dan mengecualikan menit akhir stop. Pada 20 Maret 2084, pilar jam menurut waktu sipil berubah pukul 17:00. Menurut waktu matahari sejati, hasilnya masih cocok hingga 17:07.
+
+[Mengapa dua rentang 14 menit sama sekali tidak beririsan?](https://prcrecluse.github.io/fatepal/id/pillar-index/#apart) · [Metode dan data](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+#### Ulangi perhitungan
+
+Ekstrak ZIP lalu buka folder berisi berkas Parquet yang dipilih. Jalankan kode berikut dengan Python yang sudah dilengkapi paket datasets. Kode ini membaca berkas lokal dengan indeks baris mulai dari 0.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("intervals.parquet").resolve(strict=True)
+digest = "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1866256
+fields = [
+    "start",
+    "stop",
+    "minutes",
+    "civil_23",
+    "solar_23",
+    "civil_00",
+    "solar_00",
+]
+for i in [1159605, 1159606, 1719052, 1719053, 1719054]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+
+import pyarrow.compute as pc
+
+table = ds.with_format("arrow")[:]
+target = "甲辰 丁卯 戊戌 庚申"
+civil = pc.equal(table["civil_23"], target)
+solar = pc.equal(table["solar_23"], target)
+either = pc.or_(civil, solar)
+both = pc.and_(civil, solar)
+assert pc.indices_nonzero(either).to_pylist() == [
+    1159605, 1159606, 1719052, 1719053, 1719054
+]
+def minutes(mask):
+    return pc.sum(pc.filter(table["minutes"], mask)).as_py()
+
+counts = [
+    minutes(civil), minutes(solar), minutes(both),
+    minutes(either), minutes(pc.xor(civil, solar))
+]
+assert counts == [123, 123, 112, 134, 22]
+print(counts)
 ```
 
 ## Cara menggabungkan tabel

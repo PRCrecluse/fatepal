@@ -6,7 +6,7 @@ Temukan setiap menit yang cocok dengan Empat Pilar pada 120° BT, UTC+08:00. Ban
 
 [Cari rentang waktu](https://prcrecluse.github.io/fatepal/id/pillar-index/)
 
-[Qingming · 3 menit](https://prcrecluse.github.io/fatepal/id/pillar-index/#qingming) · [Lichun · 1 menit](https://prcrecluse.github.io/fatepal/id/pillar-index/#lichun) · [Jam Zi larut](https://prcrecluse.github.io/fatepal/id/pillar-index/#zi) · [Juni · 2 jam](https://prcrecluse.github.io/fatepal/id/pillar-index/#june)
+[Qingming · 3 menit](https://prcrecluse.github.io/fatepal/id/pillar-index/#qingming) · [Lichun · 1 menit](https://prcrecluse.github.io/fatepal/id/pillar-index/#lichun) · [Jam Zi larut](https://prcrecluse.github.io/fatepal/id/pillar-index/#zi) · [Juni · 2 jam](https://prcrecluse.github.io/fatepal/id/pillar-index/#june) · [Dua rentang 14 menit](https://prcrecluse.github.io/fatepal/id/pillar-index/#apart)
 
 Perbandingan · 2024-04-04
 
@@ -34,6 +34,20 @@ Dalam kalender ini, Qingming dimulai pukul 15:02:17. Pukul 15:03 pada jam sipil 
 Kami memeriksa sampel terbuka OpenFate dari 1 Januari 1900 hingga 22 November 2026 di 120° BT, dengan awal hari pukul 23:00 waktu Matahari sejati. Sebanyak 556.164 waktu sampel menghasilkan 402.736 susunan berbeda. Seluruh 66.739.680 menit menghasilkan 403.429 susunan. Dari 693 susunan tambahan, 692 bersinggungan dengan pergantian bulan surya dan satu berada di akhir periode. Perbandingan ini hanya mengukur cakupan sampel.
 
 [OpenFate BaZi Corpus 2.1.0](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [693 rentang tambahan](https://prcrecluse.github.io/fatepal/pillar-index/additional.csv)
+
+## Mengapa dua rentang 14 menit sama sekali tidak beririsan?
+
+Pada 8 November 1921, 辛酉 己亥 乙亥 己卯 cocok pada 06:30–06:43 menurut waktu matahari sejati dan 06:46–06:59 menurut waktu sipil. Masing-masing berlangsung 14 menit dengan jeda 2 menit.
+
+Jika hari berganti pukul 23:00, ada 497.270 susunan Empat Pilar dalam indeks 1900–2099 dengan jumlah menit yang sama pada kedua cara. Hanya 6.533 di antaranya yang juga cocok pada menit yang persis sama.
+
+[Dua rentang 14 menit](https://prcrecluse.github.io/fatepal/id/pillar-index/#apart) · [Metode dan data](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+## Kedua cara menghasilkan 123 menit. Berapa menit yang sama?
+
+Untuk 甲辰 丁卯 戊戌 庚申, waktu sipil dan waktu matahari sejati masing-masing menghasilkan 123 menit yang cocok. Sebanyak 112 menit cocok dengan keduanya. Setelah digabung, ada 134 menit yang berbeda.
+
+[Periksa 5 baris sumber](https://prcrecluse.github.io/fatepal/id/datasets/#intervals) · [JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
 
 ## Bisakah empat pilar memastikan waktu lahir?
 

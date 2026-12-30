@@ -6,7 +6,7 @@ Find the dates and civil minutes for a set of Four Pillars. Compare apparent sol
 
 [Find matching times](https://prcrecluse.github.io/fatepal/pillar-index/)
 
-[Qingming · 3 min](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) · [Start of Spring · 1 min](https://prcrecluse.github.io/fatepal/pillar-index/#lichun) · [Late Zi hour](https://prcrecluse.github.io/fatepal/pillar-index/#zi) · [June · 2 hours](https://prcrecluse.github.io/fatepal/pillar-index/#june)
+[Qingming · 3 min](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) · [Start of Spring · 1 min](https://prcrecluse.github.io/fatepal/pillar-index/#lichun) · [Late Zi hour](https://prcrecluse.github.io/fatepal/pillar-index/#zi) · [June · 2 hours](https://prcrecluse.github.io/fatepal/pillar-index/#june) · [Two 14-minute windows](https://prcrecluse.github.io/fatepal/pillar-index/#apart)
 
 Study · 2024-04-04
 
@@ -34,6 +34,20 @@ Qingming changes the month at 15:02:17 in this calendar. At 15:03 civil time, th
 From 1 January 1900 through 22 November 2026, we checked 556,164 representative times from the OpenFate corpus at 120° E. At a 23:00 solar day boundary they give 402,736 distinct four-pair strings. Searching all 66,739,680 civil minutes gives 403,429. Of the additional 693, 692 touch a monthly boundary and one reaches the study cutoff. This comparison measures sampling coverage only.
 
 [OpenFate BaZi Corpus 2.1.0](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [693 additional windows](https://prcrecluse.github.io/fatepal/pillar-index/additional.csv)
+
+## Can two 14-minute matches have no minutes in common?
+
+For 辛酉 己亥 乙亥 己卯 on 8 November 1921, apparent solar time gives 06:30–06:43 and civil time gives 06:46–06:59. Each window spans 14 minutes. A two-minute gap separates them.
+
+With a 23:00 day boundary, 497,270 sets of Four Pillars have equal minute counts under the two clocks in the 1900–2099 index. Only 6,533 of those sets match exactly the same civil minutes.
+
+[Two 14-minute windows](https://prcrecluse.github.io/fatepal/pillar-index/#apart) · [Method and data](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+## Both clocks find 123 minutes. How many match on both?
+
+For 甲辰 丁卯 戊戌 庚申, civil time and apparent solar time each give 123 minutes. They share 112, so there are 134 distinct civil minutes across the two searches.
+
+[Check the five source rows](https://prcrecluse.github.io/fatepal/datasets/#intervals) · [JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
 
 ## Can the four pairs pinpoint a birth time?
 

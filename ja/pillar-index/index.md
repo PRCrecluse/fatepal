@@ -6,7 +6,7 @@
 
 [時間帯を検索](https://prcrecluse.github.io/fatepal/ja/pillar-index/)
 
-[清明 · 3分](https://prcrecluse.github.io/fatepal/ja/pillar-index/#qingming) · [立春 · 1分](https://prcrecluse.github.io/fatepal/ja/pillar-index/#lichun) · [23時台の子の刻](https://prcrecluse.github.io/fatepal/ja/pillar-index/#zi) · [6月 · 2時間](https://prcrecluse.github.io/fatepal/ja/pillar-index/#june)
+[清明 · 3分](https://prcrecluse.github.io/fatepal/ja/pillar-index/#qingming) · [立春 · 1分](https://prcrecluse.github.io/fatepal/ja/pillar-index/#lichun) · [23時台の子の刻](https://prcrecluse.github.io/fatepal/ja/pillar-index/#zi) · [6月 · 2時間](https://prcrecluse.github.io/fatepal/ja/pillar-index/#june) · [14分ずつの例](https://prcrecluse.github.io/fatepal/ja/pillar-index/#apart)
 
 検証 · 2024-04-04
 
@@ -34,6 +34,20 @@
 1900年1月1日から2026年11月22日まで、東経120度、真太陽時の23時に日付が変わる条件で、OpenFateの公開資料と照合しました。代表時刻556,164件には402,736通りの四柱があります。全66,739,680分を調べると403,429通りです。増えた693通りのうち692通りは節入りに接し、1通りは比較期間の末尾にあります。比べたのは抽出時刻による網羅性だけです。
 
 [OpenFate BaZi Corpus 2.1.0](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [追加の693件](https://prcrecluse.github.io/fatepal/pillar-index/additional.csv)
+
+## どちらも14分間なのに、1分も重ならないのはなぜ？
+
+1921年11月8日に辛酉 己亥 乙亥 己卯に一致するのは、真太陽時で調べると06:30〜06:43、標準時で調べると06:46〜06:59です。それぞれ14分間で、間に2分の空きがあります。
+
+日付を23時に切り替えると、1900〜2099年の索引で両方の合計分数が等しい四柱の組み合わせは497,270通りです。このうち該当する時刻まで完全に同じなのは6,533通りです。
+
+[14分ずつの例](https://prcrecluse.github.io/fatepal/ja/pillar-index/#apart) · [検証方法とデータ](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+## どちらの時刻で調べても123分。重なるのは何分？
+
+甲辰 丁卯 戊戌 庚申に一致する時刻は、標準時で調べても真太陽時で調べても計123分です。うち112分が重なるので、重複を除くと134分になります。
+
+[元の表で5行を確認](https://prcrecluse.github.io/fatepal/ja/datasets/#intervals) · [JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
 
 ## 四柱から出生時刻を特定できる？
 

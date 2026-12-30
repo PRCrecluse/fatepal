@@ -1,20 +1,20 @@
 # Which FatePal dataset answers my question?
 
-Compare six open datasets for BaZi, Zi Wei Dou Shu and Western astrology. Check a specific row before you download the full table.
+Compare seven open datasets for BaZi, Zi Wei Dou Shu and Western astrology. Check a specific row before you download the full table.
 
 Pick a calculation, inspect the source rows and run the example with Python or Hugging Face Datasets. Every example uses synthetic data.
 
-[Dataset guide](https://prcrecluse.github.io/fatepal/datasets/) · [Source code](https://github.com/PRCrecluse/fatepal) · [Download all table references](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
+[Dataset guide](https://prcrecluse.github.io/fatepal/datasets/) · [Source code](https://github.com/PRCrecluse/fatepal) · [Download all table references](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [Six-dataset snapshot](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
 
 [English](https://prcrecluse.github.io/fatepal/datasets/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/datasets/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/datasets/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/datasets/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/datasets/index.md)
 
-6 datasets · 14 test tables · 123,938 rows across all tables
+7 datasets · 15 test tables · 1,990,194 rows across all tables
 
 [Why do 93 rows flagged for review correspond to just 61 instants?](https://prcrecluse.github.io/fatepal/late-zi/)
 
 Some tables reuse the same charts. The total counts rows, with overlaps. These records test software and cannot establish predictive accuracy.
 
-FatePal Pillar Index · [Four Pillars reverse lookup, 1900–2099 · 120° E · UTC+08:00 · No daylight saving](https://prcrecluse.github.io/fatepal/pillar-index/)
+FatePal Pillar Index · [Four Pillars reverse lookup, 1900–2099 · 120° E · UTC+08:00 · No daylight saving](https://prcrecluse.github.io/fatepal/pillar-index/) · [Check the five source rows](https://prcrecluse.github.io/fatepal/datasets/#intervals)
 
 ## Browse by question
 
@@ -32,6 +32,7 @@ FatePal Pillar Index · [Four Pillars reverse lookup, 1900–2099 · 120° E · 
 - [Can one second move the nominal onset back almost an hour?](https://prcrecluse.github.io/fatepal/datasets/#birth_seconds) · `birth_seconds`
 - [Does the same star carry the same transformation in every layer?](https://prcrecluse.github.io/fatepal/datasets/#ziwei_layers) · `ziwei_layers`
 - [Which side of the 6° limit is Venus on?](https://prcrecluse.github.io/fatepal/datasets/#transit_aspects) · `transit_aspects`
+- [Both clocks find 123 minutes. How many match on both?](https://prcrecluse.github.io/fatepal/datasets/#intervals) · `intervals`
 
 ## FatePal Chart Pairs · Chart pairs
 
@@ -1034,6 +1035,158 @@ for i in [19589, 7943]:
             value = value[part]
         result[field] = value
     print(i + 1, result)
+```
+
+## FatePal Pillar Index · Four Pillars index, minute by minute
+
+Version `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Read the field guide](https://github.com/PRCrecluse/fatepal/blob/pillar-index-v1.0.0/huggingface/pillar-index/FIELDS.md) · [Source code](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/huggingface)
+
+[Download ZIP](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/SHA256SUMS)
+
+SHA-256 · `2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467`
+
+### Both clocks find 123 minutes. How many match on both?
+
+For 甲辰 丁卯 戊戌 庚申, civil time and apparent solar time each give 123 minutes. They share 112, so there are 134 distinct civil minutes across the two searches.
+
+One continuous interval with unchanged Four Pillars under all four settings.
+
+[intervals](https://prcrecluse.github.io/fatepal/datasets/#intervals) · [Open the matching program](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) · [Notebook](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/FatePal-Clock-Overlap.ipynb)
+
+- File · `fatepal-pillar-index/intervals.parquet`
+- Rows 1,866,256 · Split `test` · Configuration `intervals`
+- Lookup fields · `start`
+- Column names · `start`, `stop`, `minutes`, `solar_23`, `solar_00`, `civil_23`, `civil_00`
+
+#### Compare the two clocks
+
+1900–2099 · 120° E · UTC+08:00 · Day starts at 23:00 · No daylight saving time
+
+All times below are civil clock readings. The last minute shown is included.
+
+| Compare the two clocks | 2024-04-04 | 2084-03-20 | min |
+| --- | --- | --- | ---: |
+| Civil time | 15:00–15:02 | 15:00–16:59 | 123 |
+| Apparent solar time | 15:03–15:05 | 15:08–17:07 | 123 |
+| Both | — | 15:08–16:59 | 112 |
+| Either or both | 15:00–15:05 | 15:00–17:07 | 134 |
+| Only one | 15:00–15:05 | 15:00–15:07 · 17:00–17:07 | 22 |
+
+On 4 April 2024 the two three-minute windows touch without overlapping. On 20 March 2084 they share the 112 minutes from 15:08 through 16:59.
+
+[Compare the two clocks · JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
+
+Selected fields only. Row numbers start at 1 in the archived Parquet file.
+
+**Row 1,159,606**
+
+- `start` = `2024-04-04T15:00`
+- `stop` = `2024-04-04T15:03`
+- `minutes` = `3`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**Row 1,159,607**
+
+- `start` = `2024-04-04T15:03`
+- `stop` = `2024-04-04T15:06`
+- `minutes` = `3`
+- `civil_23` = `甲辰 戊辰 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 戊辰 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Row 1,719,053**
+
+- `start` = `2084-03-20T15:00`
+- `stop` = `2084-03-20T15:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**Row 1,719,054**
+
+- `start` = `2084-03-20T15:08`
+- `stop` = `2084-03-20T17:00`
+- `minutes` = `112`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Row 1,719,055**
+
+- `start` = `2084-03-20T17:00`
+- `stop` = `2084-03-20T17:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**What to check** · Include start and exclude stop. At 17:00 on 20 March 2084 the civil hour pillar changes, but the solar match lasts through 17:07.
+
+[Can two 14-minute matches have no minutes in common?](https://prcrecluse.github.io/fatepal/pillar-index/#apart) · [Method and data](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+#### Reproduce the example
+
+Extract the ZIP. Run this code in the directory containing the selected Parquet file with the Python datasets package installed. It reads the local file and counts from zero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("intervals.parquet").resolve(strict=True)
+digest = "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1866256
+fields = [
+    "start",
+    "stop",
+    "minutes",
+    "civil_23",
+    "solar_23",
+    "civil_00",
+    "solar_00",
+]
+for i in [1159605, 1159606, 1719052, 1719053, 1719054]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+
+import pyarrow.compute as pc
+
+table = ds.with_format("arrow")[:]
+target = "甲辰 丁卯 戊戌 庚申"
+civil = pc.equal(table["civil_23"], target)
+solar = pc.equal(table["solar_23"], target)
+either = pc.or_(civil, solar)
+both = pc.and_(civil, solar)
+assert pc.indices_nonzero(either).to_pylist() == [
+    1159605, 1159606, 1719052, 1719053, 1719054
+]
+def minutes(mask):
+    return pc.sum(pc.filter(table["minutes"], mask)).as_py()
+
+counts = [
+    minutes(civil), minutes(solar), minutes(both),
+    minutes(either), minutes(pc.xor(civil, solar))
+]
+assert counts == [123, 123, 112, 134, 22]
+print(counts)
 ```
 
 ## How to combine tables

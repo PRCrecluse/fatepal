@@ -21,7 +21,9 @@ Contoh ini memakai tanggal **29 Februari 2024**. Titik A berada di Jakarta, 6,20
 
 Di A, waktu hasil koreksi mundur **5 menit 5 detik**. Di B, waktunya maju **11 menit 32 detik**. Jadi, periksalah jam hasil koreksi sebelum menyimpulkan bahwa pilar jam akan berganti. Tiga pilar pertama, yaitu tahun, bulan, dan hari, tetap **甲辰 丙寅 癸亥**.
 
-**[Pukul 01.30 yang mana?](https://prcrecluse.github.io/fatepal/id/datasets/#observations)** Di New York, jam yang sama muncul dua kali saat waktu musim panas berakhir. Bandingkan dua baris FPW-003 dan periksa selisih waktu terhadap UTC dengan Python. [Lihat 14 tabel dalam 6 set data](https://prcrecluse.github.io/fatepal/id/datasets/).
+**[Pukul 01.30 yang mana?](https://prcrecluse.github.io/fatepal/id/datasets/#observations)** Di New York, jam yang sama muncul dua kali saat waktu musim panas berakhir. Bandingkan dua baris FPW-003 dan periksa selisih waktu terhadap UTC dengan Python. [Lihat 15 tabel dalam 7 set data](https://prcrecluse.github.io/fatepal/id/datasets/).
+
+**[Kedua cara menghasilkan 123 menit. Berapa menit yang sama?](https://prcrecluse.github.io/fatepal/id/datasets/#intervals)** Untuk 甲辰 丁卯 戊戌 庚申, waktu sipil dan waktu matahari sejati masing-masing menghasilkan 123 menit yang cocok. Sebanyak 112 menit cocok dengan keduanya. Setelah digabung, ada 134 menit yang berbeda. 1900–2099 · 120° BT · UTC+08:00 · Hari berganti pukul 23:00 · Tanpa waktu musim panas.
 
 ## Uji satu pengaturan pada setiap titik
 

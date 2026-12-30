@@ -1,18 +1,18 @@
 # Welcher FatePal-Datensatz beantwortet meine Frage?
 
-Vergleichen Sie sechs offene Datensätze zu BaZi, Zi Wei Dou Shu und westlicher Astrologie. Prüfen Sie eine einzelne Zeile, bevor Sie die ganze Tabelle herunterladen.
+Vergleichen Sie sieben offene Datensätze zu BaZi, Zi Wei Dou Shu und westlicher Astrologie. Prüfen Sie eine einzelne Zeile, bevor Sie die ganze Tabelle herunterladen.
 
 Wählen Sie eine Berechnung aus, prüfen Sie die zugrunde liegenden Zeilen und führen Sie das Beispiel mit Python oder Hugging Face Datasets aus. Alle Beispiele verwenden synthetische Daten.
 
-[Datensätze im Überblick](https://prcrecluse.github.io/fatepal/de/datasets/) · [Quellcode](https://github.com/PRCrecluse/fatepal) · [Verweise auf alle Tabellen herunterladen](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
+[Datensätze im Überblick](https://prcrecluse.github.io/fatepal/de/datasets/) · [Quellcode](https://github.com/PRCrecluse/fatepal) · [Verweise auf alle Tabellen herunterladen](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [Frühere Fassung mit sechs Datensätzen](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
 
 [English](https://prcrecluse.github.io/fatepal/datasets/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/datasets/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/datasets/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/datasets/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/datasets/index.md)
 
-6 Datensätze · 14 Testtabellen · 123.938 Zeilen insgesamt
+7 Datensätze · 15 Testtabellen · 1.990.194 Zeilen insgesamt
 
 Ein Horoskop kann in mehreren Tabellen vorkommen. Die Summe zählt alle Zeilen einschließlich solcher Überschneidungen. Die Daten dienen dem Testen von Software. Sie belegen keine Vorhersagegenauigkeit.
 
-FatePal Pillar Index · [BaZi-Rückwärtssuche für die vier Säulen, 1900–2099 · 120° Ost · UTC+08:00 · Keine Sommerzeit](https://prcrecluse.github.io/fatepal/de/pillar-index/)
+FatePal Pillar Index · [BaZi-Rückwärtssuche für die vier Säulen, 1900–2099 · 120° Ost · UTC+08:00 · Keine Sommerzeit](https://prcrecluse.github.io/fatepal/de/pillar-index/) · [Die fünf Originalzeilen prüfen](https://prcrecluse.github.io/fatepal/de/datasets/#intervals)
 
 ## Nach Fragen suchen
 
@@ -30,6 +30,7 @@ FatePal Pillar Index · [BaZi-Rückwärtssuche für die vier Säulen, 1900–209
 - [Kann eine Sekunde den rechnerischen Zyklusbeginn um fast eine Stunde vorverlegen?](https://prcrecluse.github.io/fatepal/de/datasets/#birth_seconds) · `birth_seconds`
 - [Trägt derselbe Stern auf jeder Zeitebene dieselbe Wandlung?](https://prcrecluse.github.io/fatepal/de/datasets/#ziwei_layers) · `ziwei_layers`
 - [Liegt Venus noch innerhalb der Grenze von 6°?](https://prcrecluse.github.io/fatepal/de/datasets/#transit_aspects) · `transit_aspects`
+- [Beide Suchen ergeben je 123 Minuten. Wie viele davon überschneiden sich?](https://prcrecluse.github.io/fatepal/de/datasets/#intervals) · `intervals`
 
 ## FatePal Chart Pairs · Horoskoppaare
 
@@ -1032,6 +1033,158 @@ for i in [19589, 7943]:
             value = value[part]
         result[field] = value
     print(i + 1, result)
+```
+
+## FatePal Pillar Index · Minutengenauer Index der Vier Säulen
+
+Version `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Feldbeschreibungen lesen](https://github.com/PRCrecluse/fatepal/blob/pillar-index-v1.0.0/huggingface/pillar-index/FIELDS.md) · [Quellcode](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/huggingface)
+
+[ZIP herunterladen](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/SHA256SUMS)
+
+SHA-256 · `2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467`
+
+### Beide Suchen ergeben je 123 Minuten. Wie viele davon überschneiden sich?
+
+Für 甲辰 丁卯 戊戌 庚申 ergeben die Suche nach Zonenzeit und die Suche nach wahrer Sonnenzeit jeweils 123 Minuten. Davon kommen 112 in beiden Ergebnissen vor. Zählt man sie nur einmal, bleiben 134 Minuten.
+
+Ein Zeitabschnitt, in dem die Vier Säulen bei jeder der vier Einstellungen jeweils gleich bleiben.
+
+[intervals](https://prcrecluse.github.io/fatepal/de/datasets/#intervals) · [Passendes Programm öffnen](https://prcrecluse.github.io/fatepal/de/pillar-index/#qingming) · [Notebook](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/FatePal-Clock-Overlap.ipynb)
+
+- Datei · `fatepal-pillar-index/intervals.parquet`
+- Zeilen 1.866.256 · Split `test` · Konfiguration `intervals`
+- Suchfelder · `start`
+- Spaltennamen · `start`, `stop`, `minutes`, `solar_23`, `solar_00`, `civil_23`, `civil_00`
+
+#### Beide Zeitangaben vergleichen
+
+1900–2099 · 120° Ost · UTC+08:00 · Tageswechsel um 23:00 Uhr · Keine Sommerzeit
+
+Die Grafik zeigt die Zonenzeit. Die erste und die letzte angegebene Minute zählen mit.
+
+| Beide Zeitangaben vergleichen | 2024-04-04 | 2084-03-20 | Min. |
+| --- | --- | --- | ---: |
+| Zonenzeit | 15:00–15:02 | 15:00–16:59 | 123 |
+| Wahre Sonnenzeit | 15:03–15:05 | 15:08–17:07 | 123 |
+| Beide | — | 15:08–16:59 | 112 |
+| Mindestens eine | 15:00–15:05 | 15:00–17:07 | 134 |
+| Nur eine | 15:00–15:05 | 15:00–15:07 · 17:00–17:07 | 22 |
+
+Am 4. April 2024 folgen zwei Abschnitte von je 3 Minuten direkt aufeinander. Am 20. März 2084 überschneiden sich die Ergebnisse von 15:08 bis einschließlich 16:59 Uhr, also 112 Minuten lang.
+
+[Beide Zeitangaben vergleichen · JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
+
+Hier sehen Sie eine Auswahl der Felder. Die Zeilennummern beziehen sich auf die archivierte Parquet-Datei und beginnen bei 1.
+
+**Zeile 1.159.606**
+
+- `start` = `2024-04-04T15:00`
+- `stop` = `2024-04-04T15:03`
+- `minutes` = `3`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**Zeile 1.159.607**
+
+- `start` = `2024-04-04T15:03`
+- `stop` = `2024-04-04T15:06`
+- `minutes` = `3`
+- `civil_23` = `甲辰 戊辰 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 戊辰 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Zeile 1.719.053**
+
+- `start` = `2084-03-20T15:00`
+- `stop` = `2084-03-20T15:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**Zeile 1.719.054**
+
+- `start` = `2084-03-20T15:08`
+- `stop` = `2084-03-20T17:00`
+- `minutes` = `112`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Zeile 1.719.055**
+
+- `start` = `2084-03-20T17:00`
+- `stop` = `2084-03-20T17:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Worauf Sie achten sollten** · Die Datei schließt start ein und stop aus. Am 20. März 2084 wechselt die Stundensäule nach Zonenzeit um 17:00 Uhr. Nach wahrer Sonnenzeit stimmt sie bis einschließlich 17:07 Uhr überein.
+
+[Wie können zwei Treffer von je 14 Minuten ganz ohne Überschneidung bleiben?](https://prcrecluse.github.io/fatepal/de/pillar-index/#apart) · [Methode und Daten](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+#### Beispiel nachvollziehen
+
+Entpacken Sie die ZIP-Datei. Wenn das Python-Paket datasets installiert ist, führen Sie den Code im Ordner der ausgewählten Parquet-Datei aus. Er liest die lokale Datei und zählt ab null.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("intervals.parquet").resolve(strict=True)
+digest = "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1866256
+fields = [
+    "start",
+    "stop",
+    "minutes",
+    "civil_23",
+    "solar_23",
+    "civil_00",
+    "solar_00",
+]
+for i in [1159605, 1159606, 1719052, 1719053, 1719054]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+
+import pyarrow.compute as pc
+
+table = ds.with_format("arrow")[:]
+target = "甲辰 丁卯 戊戌 庚申"
+civil = pc.equal(table["civil_23"], target)
+solar = pc.equal(table["solar_23"], target)
+either = pc.or_(civil, solar)
+both = pc.and_(civil, solar)
+assert pc.indices_nonzero(either).to_pylist() == [
+    1159605, 1159606, 1719052, 1719053, 1719054
+]
+def minutes(mask):
+    return pc.sum(pc.filter(table["minutes"], mask)).as_py()
+
+counts = [
+    minutes(civil), minutes(solar), minutes(both),
+    minutes(either), minutes(pc.xor(civil, solar))
+]
+assert counts == [123, 123, 112, 134, 22]
+print(counts)
 ```
 
 ## Tabellen verknüpfen

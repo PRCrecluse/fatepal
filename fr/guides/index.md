@@ -75,7 +75,9 @@ Les données utilisées pour Brest sont fictives. Ces essais vérifient des conv
 
 Les contributeurs de FatePal ont conçu la comparaison. Les moteurs et les règles d’interprétation d’origine proviennent d’OpenFate. Le code est sous [licence MIT](https://github.com/PRCrecluse/fatepal/blob/main/LICENSE). Les [données de Chart Pairs](https://github.com/PRCrecluse/fatepal/blob/main/data/attribution.txt), le catalogue des règles et les textes adaptés sont sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). En cas de réutilisation, conservez les [mentions d’origine](https://github.com/PRCrecluse/fatepal/blob/main/NOTICE.md), citez la licence et précisez vos modifications.
 
-**[Que change le passage au jour suivant à 23 h ?](https://prcrecluse.github.io/fatepal/fr/datasets/#pairs)** Dans le cas FPX-001, l’heure de naissance reste fixée à 23 h 55. Comparez les deux piliers du jour et les dates utilisées en Zi Wei à partir du fichier Parquet. [Consulter les 14 tables de six jeux de données](https://prcrecluse.github.io/fatepal/fr/datasets/).
+**[Que change le passage au jour suivant à 23 h ?](https://prcrecluse.github.io/fatepal/fr/datasets/#pairs)** Dans le cas FPX-001, l’heure de naissance reste fixée à 23 h 55. Comparez les deux piliers du jour et les dates utilisées en Zi Wei à partir du fichier Parquet. [Consulter les 15 tables de sept jeux de données](https://prcrecluse.github.io/fatepal/fr/datasets/).
+
+**[Chaque recherche donne 123 minutes. Combien ont-elles en commun ?](https://prcrecluse.github.io/fatepal/fr/datasets/#intervals)** Pour 甲辰 丁卯 戊戌 庚申, la recherche en heure civile et celle en heure solaire vraie donnent chacune 123 minutes. Elles ont 112 minutes en commun. On obtient donc 134 minutes distinctes. 1900–2099 · 120° E · UTC+08:00 · Changement de jour à 23 h · Sans heure d’été.
 
 ## Pourquoi le contrôle propose-t-il 丙子 à la place de 戊子 ?
 

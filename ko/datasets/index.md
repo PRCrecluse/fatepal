@@ -1,18 +1,18 @@
 # 내 질문에 맞는 FatePal 데이터셋은 무엇일까요?
 
-사주, 자미두수, 서양 점성술을 다루는 공개 데이터셋 여섯 개를 비교해 보세요. 표 전체를 내려받기 전에 원하는 행을 먼저 확인할 수 있습니다.
+사주, 자미두수, 서양 점성술을 다루는 공개 데이터셋 일곱 개를 비교해 보세요. 표 전체를 내려받기 전에 원하는 행을 먼저 확인할 수 있습니다.
 
 궁금한 계산을 고르고 근거가 된 행을 살펴보세요. Python이나 Hugging Face Datasets로 예시를 직접 실행할 수 있습니다. 모든 예시는 가상 데이터로 만들었습니다.
 
-[데이터셋 안내](https://prcrecluse.github.io/fatepal/ko/datasets/) · [소스 코드](https://github.com/PRCrecluse/fatepal) · [모든 표의 참조 정보 다운로드](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
+[데이터셋 안내](https://prcrecluse.github.io/fatepal/ko/datasets/) · [소스 코드](https://github.com/PRCrecluse/fatepal) · [모든 표의 참조 정보 다운로드](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [이전 버전의 데이터셋 6개](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
 
 [English](https://prcrecluse.github.io/fatepal/datasets/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/datasets/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/datasets/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/datasets/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/datasets/index.md)
 
-6 데이터셋 수 · 14 test에 포함된 표 수 · 123,938 전체 행 수
+7 데이터셋 수 · 15 test에 포함된 표 수 · 1,990,194 전체 행 수
 
 같은 명식이나 차트를 여러 표에서 다시 사용합니다. 전체 행 수에는 중복도 포함됩니다. 소프트웨어 검증용 자료이므로 운세 예측의 정확성을 판단할 수 없습니다.
 
-FatePal Pillar Index · [사주팔자로 날짜와 시간 역산하기, 1900–2099년 · 동경 120도 · UTC+08:00 · 서머타임 미적용](https://prcrecluse.github.io/fatepal/ko/pillar-index/)
+FatePal Pillar Index · [사주팔자로 날짜와 시간 역산하기, 1900–2099년 · 동경 120도 · UTC+08:00 · 서머타임 미적용](https://prcrecluse.github.io/fatepal/ko/pillar-index/) · [원본 표 5개 행 확인](https://prcrecluse.github.io/fatepal/ko/datasets/#intervals)
 
 ## 질문별로 찾기
 
@@ -30,6 +30,7 @@ FatePal Pillar Index · [사주팔자로 날짜와 시간 역산하기, 1900–2
 - [출생 시각이 1초 늦어지면 계산상 대운 시작이 한 시간 가까이 앞당겨질까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#birth_seconds) · `birth_seconds`
 - [같은 별에 붙는 사화가 본명반과 유월반에서도 같을까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#ziwei_layers) · `ziwei_layers`
 - [금성의 각도 편차가 허용 범위 6° 안에 들어갈까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#transit_aspects) · `transit_aspects`
+- [두 방식으로 각각 123분을 찾았다면 몇 분이 겹칠까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#intervals) · `intervals`
 
 ## FatePal Chart Pairs · 설정을 달리한 두 명식 비교
 
@@ -1032,6 +1033,158 @@ for i in [19589, 7943]:
             value = value[part]
         result[field] = value
     print(i + 1, result)
+```
+
+## FatePal Pillar Index · 분 단위 사주 역조회 색인
+
+버전 `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [필드 설명 보기](https://github.com/PRCrecluse/fatepal/blob/pillar-index-v1.0.0/huggingface/pillar-index/FIELDS.md) · [소스 코드](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/huggingface)
+
+[ZIP 다운로드](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/SHA256SUMS)
+
+SHA-256 · `2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467`
+
+### 두 방식으로 각각 123분을 찾았다면 몇 분이 겹칠까요?
+
+甲辰 丁卯 戊戌 庚申과 일치하는 시간은 표준시와 진태양시로 각각 123분입니다. 이 가운데 112분이 겹치므로 중복을 빼면 모두 134분입니다.
+
+네 가지 설정에서 각각 사주가 바뀌지 않고 이어지는 한 구간입니다.
+
+[intervals](https://prcrecluse.github.io/fatepal/ko/datasets/#intervals) · [해당 프로그램 열기](https://prcrecluse.github.io/fatepal/ko/pillar-index/#qingming) · [노트북](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/FatePal-Clock-Overlap.ipynb)
+
+- 파일 · `fatepal-pillar-index/intervals.parquet`
+- 행 수 1,866,256 · 분할 이름 `test` · 구성 이름 `intervals`
+- 조회 필드 · `start`
+- 열 이름 · `start`, `stop`, `minutes`, `solar_23`, `solar_00`, `civil_23`, `civil_00`
+
+#### 두 가지 시간 기준 비교
+
+1900~2099년 · 동경 120도 · UTC+08:00 · 23시 기준 날짜 변경 · 서머타임 미적용
+
+그림의 시각은 모두 표준시이며 시작 분과 마지막 분을 포함합니다.
+
+| 두 가지 시간 기준 비교 | 2024-04-04 | 2084-03-20 | 분 |
+| --- | --- | --- | ---: |
+| 표준시 | 15:00–15:02 | 15:00–16:59 | 123 |
+| 진태양시 | 15:03–15:05 | 15:08–17:07 | 123 |
+| 두 방식 모두 일치 | — | 15:08–16:59 | 112 |
+| 하나 이상 일치 | 15:00–15:05 | 15:00–17:07 | 134 |
+| 한 방식만 일치 | 15:00–15:05 | 15:00–15:07 · 17:00–17:07 | 22 |
+
+2024년 4월 4일에는 3분씩 두 구간이 맞닿지만 겹치지 않습니다. 2084년 3월 20일에는 15:08부터 16:59까지 112분이 겹칩니다.
+
+[두 가지 시간 기준 비교 · JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
+
+일부 필드만 표시합니다. 배포된 Parquet 파일의 행 번호는 1부터 시작합니다.
+
+**행 번호 1,159,606**
+
+- `start` = `2024-04-04T15:00`
+- `stop` = `2024-04-04T15:03`
+- `minutes` = `3`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**행 번호 1,159,607**
+
+- `start` = `2024-04-04T15:03`
+- `stop` = `2024-04-04T15:06`
+- `minutes` = `3`
+- `civil_23` = `甲辰 戊辰 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 戊辰 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**행 번호 1,719,053**
+
+- `start` = `2084-03-20T15:00`
+- `stop` = `2084-03-20T15:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**행 번호 1,719,054**
+
+- `start` = `2084-03-20T15:08`
+- `stop` = `2084-03-20T17:00`
+- `minutes` = `112`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**행 번호 1,719,055**
+
+- `start` = `2084-03-20T17:00`
+- `stop` = `2084-03-20T17:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**확인할 점** · 원본 표는 시작 시각인 start를 포함하고 끝 시각인 stop은 제외합니다. 2084년 3월 20일 17:00에 표준시 기준 시주가 바뀌어도 진태양시로는 17:07까지 일치합니다.
+
+[두 방식 모두 14분인데 왜 1분도 겹치지 않을까요?](https://prcrecluse.github.io/fatepal/ko/pillar-index/#apart) · [검증 방법과 데이터](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+#### 예시 재현하기
+
+ZIP 파일의 압축을 풀고 Python의 datasets 패키지를 준비하세요. 선택한 Parquet 파일이 있는 폴더에서 아래 코드를 실행하면 로컬 파일을 읽습니다. 행 인덱스는 0부터 시작합니다.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("intervals.parquet").resolve(strict=True)
+digest = "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1866256
+fields = [
+    "start",
+    "stop",
+    "minutes",
+    "civil_23",
+    "solar_23",
+    "civil_00",
+    "solar_00",
+]
+for i in [1159605, 1159606, 1719052, 1719053, 1719054]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+
+import pyarrow.compute as pc
+
+table = ds.with_format("arrow")[:]
+target = "甲辰 丁卯 戊戌 庚申"
+civil = pc.equal(table["civil_23"], target)
+solar = pc.equal(table["solar_23"], target)
+either = pc.or_(civil, solar)
+both = pc.and_(civil, solar)
+assert pc.indices_nonzero(either).to_pylist() == [
+    1159605, 1159606, 1719052, 1719053, 1719054
+]
+def minutes(mask):
+    return pc.sum(pc.filter(table["minutes"], mask)).as_py()
+
+counts = [
+    minutes(civil), minutes(solar), minutes(both),
+    minutes(either), minutes(pc.xor(civil, solar))
+]
+assert counts == [123, 123, 112, 134, 22]
+print(counts)
 ```
 
 ## 표를 연결하는 방법

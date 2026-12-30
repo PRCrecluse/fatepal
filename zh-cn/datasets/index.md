@@ -1,20 +1,20 @@
 # 查命盘差异，该用哪份数据？ · FatePal
 
-用八字、紫微斗数和西洋占星的六份开放数据集核对计算结果。先看原表中的具体记录，再决定下载哪一份。
+用八字、紫微斗数和西洋占星的七份开放数据集核对计算结果。先看原表中的具体记录，再决定下载哪一份。
 
 从你要核对的问题开始，查看原始记录，再用 Python 和 Hugging Face Datasets 复算。所有示例均为合成数据。
 
-[数据集指南](https://prcrecluse.github.io/fatepal/zh-cn/datasets/) · [源代码](https://github.com/PRCrecluse/fatepal) · [下载全部表格索引](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
+[数据集指南](https://prcrecluse.github.io/fatepal/zh-cn/datasets/) · [源代码](https://github.com/PRCrecluse/fatepal) · [下载全部表格索引](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [旧版六份数据集](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
 
 [English](https://prcrecluse.github.io/fatepal/datasets/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/datasets/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/datasets/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/datasets/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/datasets/index.md)
 
-6 份数据集 · 14 张测试表 · 123,938 行表格记录
+7 份数据集 · 15 张测试表 · 1,990,194 行表格记录
 
 [六套数据交叉复算，93 条时柱提示为何只对应 61 个瞬间？](https://prcrecluse.github.io/fatepal/zh-cn/late-zi/)
 
 多张表会用到同一张命盘。总行数包含这些重复引用，不能当作独立命盘数，也不能据此判断预测是否准确。
 
-FatePal Pillar Index · [八字反查出生日期与时段，1900–2099 年四柱对照 · 东经 120° · UTC+08:00 · 不计夏令时](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/)
+FatePal Pillar Index · [八字反查出生日期与时段，1900–2099 年四柱对照 · 东经 120° · UTC+08:00 · 不计夏令时](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/) · [核对原表中的 5 行](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#intervals)
 
 ## 按问题浏览
 
@@ -32,6 +32,7 @@ FatePal Pillar Index · [八字反查出生日期与时段，1900–2099 年四�
 - [出生只晚一秒，起运时间怎么提前了将近一小时？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#birth_seconds) · `birth_seconds`
 - [同一颗星在本命盘和流月盘的四化相同吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#ziwei_layers) · `ziwei_layers`
 - [行运金星与本命土星的偏差在 6° 以内吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#transit_aspects) · `transit_aspects`
+- [两种计时各查到 123 分钟，有多少分钟重合？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#intervals) · `intervals`
 
 ## FatePal Chart Pairs · 命盘对照
 
@@ -1034,6 +1035,158 @@ for i in [19589, 7943]:
             value = value[part]
         result[field] = value
     print(i + 1, result)
+```
+
+## FatePal Pillar Index · 四柱逐分索引
+
+版本 `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [字段说明](https://github.com/PRCrecluse/fatepal/blob/pillar-index-v1.0.0/huggingface/pillar-index/FIELDS.md) · [源代码](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/huggingface)
+
+[下载 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/SHA256SUMS)
+
+SHA-256 · `2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467`
+
+### 两种计时各查到 123 分钟，有多少分钟重合？
+
+反查甲辰 丁卯 戊戌 庚申，按钟表时间和真太阳时各找到 123 分钟。其中有 112 分钟重合，合并去重后共有 134 分钟。
+
+四种设置下的四柱都各自保持不变的一段连续时间。
+
+[intervals](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#intervals) · [打开对应工具](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/#qingming) · [示例笔记本](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/FatePal-Clock-Overlap.ipynb)
+
+- 文件 · `fatepal-pillar-index/intervals.parquet`
+- 行数 1,866,256 · 数据划分 `test` · 配置名 `intervals`
+- 定位字段 · `start`
+- 列名 · `start`, `stop`, `minutes`, `solar_23`, `solar_00`, `civil_23`, `civil_00`
+
+#### 对比两种计时
+
+1900–2099 年 · 东经 120° · UTC+08:00 · 23 点换日 · 不计夏令时
+
+图中都用钟表时间，起止两分钟都计入。
+
+| 对比两种计时 | 2024-04-04 | 2084-03-20 | 分钟 |
+| --- | --- | --- | ---: |
+| 钟表时间 | 15:00–15:02 | 15:00–16:59 | 123 |
+| 真太阳时 | 15:03–15:05 | 15:08–17:07 | 123 |
+| 两种都符合 | — | 15:08–16:59 | 112 |
+| 至少一种符合 | 15:00–15:05 | 15:00–17:07 | 134 |
+| 只符合一种 | 15:00–15:05 | 15:00–15:07 · 17:00–17:07 | 22 |
+
+2024 年 4 月 4 日，两段各 3 分钟，首尾相接但没有重合。2084 年 3 月 20 日，两种计时从 15:08 到 16:59 都符合，共 112 分钟。
+
+[对比两种计时 · JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 1,159,606**
+
+- `start` = `2024-04-04T15:00`
+- `stop` = `2024-04-04T15:03`
+- `minutes` = `3`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**行号 1,159,607**
+
+- `start` = `2024-04-04T15:03`
+- `stop` = `2024-04-04T15:06`
+- `minutes` = `3`
+- `civil_23` = `甲辰 戊辰 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 戊辰 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**行号 1,719,053**
+
+- `start` = `2084-03-20T15:00`
+- `stop` = `2084-03-20T15:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**行号 1,719,054**
+
+- `start` = `2084-03-20T15:08`
+- `stop` = `2084-03-20T17:00`
+- `minutes` = `112`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**行号 1,719,055**
+
+- `start` = `2084-03-20T17:00`
+- `stop` = `2084-03-20T17:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**容易看错的地方** · 原表含起点 start，不含终点 stop。2084 年 3 月 20 日 17:00，按钟表时间排出的时柱已变，按真太阳时仍能匹配到 17:07。
+
+[两种计时都查到 14 分钟，为什么一分钟也没重合？](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/#apart) · [校验方法与数据](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("intervals.parquet").resolve(strict=True)
+digest = "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1866256
+fields = [
+    "start",
+    "stop",
+    "minutes",
+    "civil_23",
+    "solar_23",
+    "civil_00",
+    "solar_00",
+]
+for i in [1159605, 1159606, 1719052, 1719053, 1719054]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+
+import pyarrow.compute as pc
+
+table = ds.with_format("arrow")[:]
+target = "甲辰 丁卯 戊戌 庚申"
+civil = pc.equal(table["civil_23"], target)
+solar = pc.equal(table["solar_23"], target)
+either = pc.or_(civil, solar)
+both = pc.and_(civil, solar)
+assert pc.indices_nonzero(either).to_pylist() == [
+    1159605, 1159606, 1719052, 1719053, 1719054
+]
+def minutes(mask):
+    return pc.sum(pc.filter(table["minutes"], mask)).as_py()
+
+counts = [
+    minutes(civil), minutes(solar), minutes(both),
+    minutes(either), minutes(pc.xor(civil, solar))
+]
+assert counts == [123, 123, 112, 134, 22]
+print(counts)
 ```
 
 ## 怎样关联多张表

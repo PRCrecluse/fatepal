@@ -10,7 +10,9 @@ Am **26. Oktober 2025** gab es in Berlin zweimal 02:55 Uhr. Beim ersten Mal galt
 
 Mit FatePal Chart Lab lassen sich **BaZi (Vier Säulen), Zi Wei Dou Shu und westliche Astrologie** für beide Zeitpunkte berechnen. Im Berliner Beispiel ändert sich der Grad des Aszendenten in jedem Fall. Ob sich auch die Stundensäule ändert, hängt davon ab, welche Uhrzeit der Berechnung zugrunde liegt.
 
-**[Welche der beiden Uhrzeiten ist gemeint?](https://prcrecluse.github.io/fatepal/de/datasets/#observations)** Beim Zurückstellen der Uhr in New York kommt 01:30 Uhr zweimal vor. Zwei Zeilen aus FPW-003 und ein Python-Beispiel zeigen, wie sich die UTC-Zeitpunkte unterscheiden. [Sechs Datensätze mit 14 Tabellen durchsuchen](https://prcrecluse.github.io/fatepal/de/datasets/).
+**[Welche der beiden Uhrzeiten ist gemeint?](https://prcrecluse.github.io/fatepal/de/datasets/#observations)** Beim Zurückstellen der Uhr in New York kommt 01:30 Uhr zweimal vor. Zwei Zeilen aus FPW-003 und ein Python-Beispiel zeigen, wie sich die UTC-Zeitpunkte unterscheiden. [Sieben Datensätze mit 15 Tabellen durchsuchen](https://prcrecluse.github.io/fatepal/de/datasets/).
+
+**[Beide Suchen ergeben je 123 Minuten. Wie viele davon überschneiden sich?](https://prcrecluse.github.io/fatepal/de/datasets/#intervals)** Für 甲辰 丁卯 戊戌 庚申 ergeben die Suche nach Zonenzeit und die Suche nach wahrer Sonnenzeit jeweils 123 Minuten. Davon kommen 112 in beiden Ergebnissen vor. Zählt man sie nur einmal, bleiben 134 Minuten. 1900–2099 · 120° Ost · UTC+08:00 · Tageswechsel um 23:00 Uhr · Keine Sommerzeit.
 
 ## Zuerst die Ortszeit prüfen
 

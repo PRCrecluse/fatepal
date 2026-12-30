@@ -1,18 +1,18 @@
 # FatePal のどのデータセットを使えばいい？
 
-四柱推命・紫微斗数・西洋占星術の公開データセット六つを比較できます。表全体をダウンロードする前に、必要な行の内容を確かめられます。
+四柱推命・紫微斗数・西洋占星術の公開データセット七つを比較できます。表全体をダウンロードする前に、必要な行の内容を確かめられます。
 
 調べたい計算を選んで、根拠となる行を見てみましょう。Python や Hugging Face Datasets で同じ結果を再現できます。例にはすべて架空のデータを使っています。
 
-[データセット案内](https://prcrecluse.github.io/fatepal/ja/datasets/) · [ソースコード](https://github.com/PRCrecluse/fatepal) · [全表の参照情報をダウンロード](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
+[データセット案内](https://prcrecluse.github.io/fatepal/ja/datasets/) · [ソースコード](https://github.com/PRCrecluse/fatepal) · [全表の参照情報をダウンロード](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [旧版の6データセット](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
 
 [English](https://prcrecluse.github.io/fatepal/datasets/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/datasets/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/datasets/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/datasets/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/datasets/index.md)
 
-6 データセット数 · 14 test に含まれる表の数 · 123,938 全表の合計行数
+7 データセット数 · 15 test に含まれる表の数 · 1,990,194 全表の合計行数
 
 同じ命式やチャートを複数の表で使っています。合計行数には重複分も含まれます。ソフトウェアの検証用データなので、占いの予測精度は判断できません。
 
-FatePal Pillar Index · [四柱推命の生年月日を逆引き、1900〜2099年 · 東経120度 · UTC+08:00 · 夏時間なし](https://prcrecluse.github.io/fatepal/ja/pillar-index/)
+FatePal Pillar Index · [四柱推命の生年月日を逆引き、1900〜2099年 · 東経120度 · UTC+08:00 · 夏時間なし](https://prcrecluse.github.io/fatepal/ja/pillar-index/) · [元の表で5行を確認](https://prcrecluse.github.io/fatepal/ja/datasets/#intervals)
 
 ## 質問から探す
 
@@ -30,6 +30,7 @@ FatePal Pillar Index · [四柱推命の生年月日を逆引き、1900〜2099�
 - [出生が一秒遅いと、計算上の大運の開始が一時間近く早まる？](https://prcrecluse.github.io/fatepal/ja/datasets/#birth_seconds) · `birth_seconds`
 - [同じ星なら、命盤と流月盤で四化も同じ？](https://prcrecluse.github.io/fatepal/ja/datasets/#ziwei_layers) · `ziwei_layers`
 - [金星はオーブ6°の範囲に入る？](https://prcrecluse.github.io/fatepal/ja/datasets/#transit_aspects) · `transit_aspects`
+- [どちらの時刻で調べても123分。重なるのは何分？](https://prcrecluse.github.io/fatepal/ja/datasets/#intervals) · `intervals`
 
 ## FatePal Chart Pairs · 設定を変えたペアの比較
 
@@ -1032,6 +1033,158 @@ for i in [19589, 7943]:
             value = value[part]
         result[field] = value
     print(i + 1, result)
+```
+
+## FatePal Pillar Index · 四柱推命の日時を分単位で逆引き
+
+バージョン `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [各項目の説明を読む](https://github.com/PRCrecluse/fatepal/blob/pillar-index-v1.0.0/huggingface/pillar-index/FIELDS.md) · [ソースコード](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/huggingface)
+
+[ZIP をダウンロード](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/SHA256SUMS)
+
+SHA-256 · `2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467`
+
+### どちらの時刻で調べても123分。重なるのは何分？
+
+甲辰 丁卯 戊戌 庚申に一致する時刻は、標準時で調べても真太陽時で調べても計123分です。うち112分が重なるので、重複を除くと134分になります。
+
+4通りの設定で、それぞれの四柱が変わらずに続く時間帯。
+
+[intervals](https://prcrecluse.github.io/fatepal/ja/datasets/#intervals) · [対応するプログラムを開く](https://prcrecluse.github.io/fatepal/ja/pillar-index/#qingming) · [ノートブック](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/FatePal-Clock-Overlap.ipynb)
+
+- ファイル · `fatepal-pillar-index/intervals.parquet`
+- 行数 1,866,256 · 分割名 `test` · 構成名 `intervals`
+- 検索に使う項目 · `start`
+- 列名 · `start`, `stop`, `minutes`, `solar_23`, `solar_00`, `civil_23`, `civil_00`
+
+#### 2通りの時刻で比較
+
+1900〜2099年 · 東経120度 · UTC+08:00 · 23時に日付を切り替え · 夏時間なし
+
+図はすべて標準時で、最初の分と最後の分を含みます。
+
+| 2通りの時刻で比較 | 2024-04-04 | 2084-03-20 | 分 |
+| --- | --- | --- | ---: |
+| 標準時 | 15:00–15:02 | 15:00–16:59 | 123 |
+| 真太陽時 | 15:03–15:05 | 15:08–17:07 | 123 |
+| 両方に一致 | — | 15:08–16:59 | 112 |
+| 少なくとも一方に一致 | 15:00–15:05 | 15:00–17:07 | 134 |
+| 片方だけに一致 | 15:00–15:05 | 15:00–15:07 · 17:00–17:07 | 22 |
+
+2024年4月4日は各3分の時間帯が前後に並び、重なりません。2084年3月20日は15:08から16:59までの112分が重なります。
+
+[2通りの時刻で比較 · JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
+
+主な項目のみ表示しています。行番号は配布版の Parquet ファイルの先頭を 1 として数えます。
+
+**行番号 1,159,606**
+
+- `start` = `2024-04-04T15:00`
+- `stop` = `2024-04-04T15:03`
+- `minutes` = `3`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**行番号 1,159,607**
+
+- `start` = `2024-04-04T15:03`
+- `stop` = `2024-04-04T15:06`
+- `minutes` = `3`
+- `civil_23` = `甲辰 戊辰 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 戊辰 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**行番号 1,719,053**
+
+- `start` = `2084-03-20T15:00`
+- `stop` = `2084-03-20T15:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**行番号 1,719,054**
+
+- `start` = `2084-03-20T15:08`
+- `stop` = `2084-03-20T17:00`
+- `minutes` = `112`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**行番号 1,719,055**
+
+- `start` = `2084-03-20T17:00`
+- `stop` = `2084-03-20T17:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**確認のポイント** · 元の表では start を含み、stop は含みません。2084年3月20日17:00に標準時の時柱が変わりますが、真太陽時では17:07まで一致します。
+
+[どちらも14分間なのに、1分も重ならないのはなぜ？](https://prcrecluse.github.io/fatepal/ja/pillar-index/#apart) · [検証方法とデータ](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+#### 同じ結果を再現する
+
+ZIP を展開し、Python の datasets パッケージを用意します。該当する Parquet ファイルと同じディレクトリでこのコードを実行してください。手元のファイルを読み込み、行のインデックスを 0 から数えます。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("intervals.parquet").resolve(strict=True)
+digest = "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1866256
+fields = [
+    "start",
+    "stop",
+    "minutes",
+    "civil_23",
+    "solar_23",
+    "civil_00",
+    "solar_00",
+]
+for i in [1159605, 1159606, 1719052, 1719053, 1719054]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+
+import pyarrow.compute as pc
+
+table = ds.with_format("arrow")[:]
+target = "甲辰 丁卯 戊戌 庚申"
+civil = pc.equal(table["civil_23"], target)
+solar = pc.equal(table["solar_23"], target)
+either = pc.or_(civil, solar)
+both = pc.and_(civil, solar)
+assert pc.indices_nonzero(either).to_pylist() == [
+    1159605, 1159606, 1719052, 1719053, 1719054
+]
+def minutes(mask):
+    return pc.sum(pc.filter(table["minutes"], mask)).as_py()
+
+counts = [
+    minutes(civil), minutes(solar), minutes(both),
+    minutes(either), minutes(pc.xor(civil, solar))
+]
+assert counts == [123, 123, 112, 134, 22]
+print(counts)
 ```
 
 ## 表の結合方法

@@ -6,7 +6,7 @@ Tra từng phút khớp với Bát tự ở kinh độ 120° Đông, UTC+08:00. 
 
 [Tìm khoảng giờ khớp](https://prcrecluse.github.io/fatepal/vi/pillar-index/)
 
-[Thanh minh · 3 phút](https://prcrecluse.github.io/fatepal/vi/pillar-index/#qingming) · [Lập xuân · 1 phút](https://prcrecluse.github.io/fatepal/vi/pillar-index/#lichun) · [Giờ Tý muộn](https://prcrecluse.github.io/fatepal/vi/pillar-index/#zi) · [Tháng 6 · 2 giờ](https://prcrecluse.github.io/fatepal/vi/pillar-index/#june)
+[Thanh minh · 3 phút](https://prcrecluse.github.io/fatepal/vi/pillar-index/#qingming) · [Lập xuân · 1 phút](https://prcrecluse.github.io/fatepal/vi/pillar-index/#lichun) · [Giờ Tý muộn](https://prcrecluse.github.io/fatepal/vi/pillar-index/#zi) · [Tháng 6 · 2 giờ](https://prcrecluse.github.io/fatepal/vi/pillar-index/#june) · [Hai khoảng 14 phút](https://prcrecluse.github.io/fatepal/vi/pillar-index/#apart)
 
 Đối chiếu · 2024-04-04
 
@@ -34,6 +34,20 @@ Theo lịch này, tiết Thanh minh bắt đầu lúc 15:02:17. Khi đồng hồ
 Từ ngày 1 tháng 1 năm 1900 đến ngày 22 tháng 11 năm 2026, chúng tôi đối chiếu dữ liệu mở của OpenFate ở 120° Đông, đổi ngày lúc 23 giờ mặt trời thật. Có 402.736 bộ Tứ trụ khác nhau tại 556.164 thời điểm mẫu. Kiểm tra đủ 66.739.680 phút cho 403.429 bộ. Trong 693 bộ bổ sung, 692 bộ nằm sát lúc giao tiết và một bộ ở cuối kỳ đối chiếu. Phép so sánh chỉ xét độ bao phủ của lịch lấy mẫu.
 
 [OpenFate BaZi Corpus 2.1.0](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [693 khoảng bổ sung](https://prcrecluse.github.io/fatepal/pillar-index/additional.csv)
+
+## Vì sao có hai khoảng cùng dài 14 phút nhưng không trùng phút nào?
+
+Ngày 08/11/1921, 辛酉 己亥 乙亥 己卯 khớp từ 06:30 đến 06:43 theo giờ Mặt Trời thực và từ 06:46 đến 06:59 theo giờ dân dụng. Mỗi khoảng dài 14 phút và cách nhau 2 phút.
+
+Nếu đổi ngày lúc 23:00, trong chỉ mục 1900–2099 có 497.270 tổ hợp Tứ trụ cho cùng số phút theo hai cách tính. Chỉ 6.533 tổ hợp trong số đó trùng khớp cả về từng thời điểm.
+
+[Hai khoảng 14 phút](https://prcrecluse.github.io/fatepal/vi/pillar-index/#apart) · [Phương pháp và dữ liệu](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+## Mỗi cách tính đều cho 123 phút. Có bao nhiêu phút trùng nhau?
+
+Với 甲辰 丁卯 戊戌 庚申, cả giờ dân dụng và giờ Mặt Trời thực đều cho 123 phút khớp. Có 112 phút trùng nhau nên khi gộp lại và loại trùng, ta được 134 phút.
+
+[Kiểm tra 5 dòng trong bảng gốc](https://prcrecluse.github.io/fatepal/vi/datasets/#intervals) · [JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
 
 ## Bốn trụ có xác định được giờ sinh không?
 

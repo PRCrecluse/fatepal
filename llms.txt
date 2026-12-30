@@ -192,25 +192,32 @@ In FPW-017 row 1, midnight civil time becomes 23:59:59 on the previous date. A c
 
 ## Synthetic test data by question
 
-Six datasets share charts across 14 tables. The sum of 123,938 rows includes repeated chart IDs. Use the specified release, case, configuration and settings. Do not infer predictive accuracy or population frequencies from this collection.
+Seven datasets contain 15 test tables. The 1,990,194 rows include 1,866,256 time intervals plus 123,938 rows in the original six datasets. Some tables repeat the same chart IDs. Use the specified release, case, configuration and settings. Do not infer predictive accuracy or population frequencies from this collection.
 
-- [English · Dataset guide](https://prcrecluse.github.io/fatepal/datasets/index.md) — Compare six open datasets for BaZi, Zi Wei Dou Shu and Western astrology. Check a specific row before you download the full table.
-- [简体中文 · 数据集指南](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) — 用八字、紫微斗数和西洋占星的六份开放数据集核对计算结果。先看原表中的具体记录，再决定下载哪一份。
-- [繁體中文 · 資料集指南](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) — 用八字、紫微斗數和西洋占星的六份開放資料集核對計算結果。先看原始紀錄，再決定要下載哪一份。
-- [日本語 · データセット案内](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) — 四柱推命・紫微斗数・西洋占星術の公開データセット六つを比較できます。表全体をダウンロードする前に、必要な行の内容を確かめられます。
-- [한국어 · 데이터셋 안내](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) — 사주, 자미두수, 서양 점성술을 다루는 공개 데이터셋 여섯 개를 비교해 보세요. 표 전체를 내려받기 전에 원하는 행을 먼저 확인할 수 있습니다.
-- [Tiếng Việt · Chọn bộ dữ liệu](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) — So sánh sáu bộ dữ liệu mở về Bát tự, Tử Vi Đẩu Số và chiêm tinh học phương Tây. Bạn có thể kiểm tra từng dòng cụ thể trước khi tải cả bảng.
-- [Bahasa Indonesia · Panduan dataset](https://prcrecluse.github.io/fatepal/id/datasets/index.md) — Bandingkan enam dataset terbuka tentang BaZi, Zi Wei Dou Shu, dan astrologi Barat. Periksa baris yang Anda perlukan sebelum mengunduh seluruh tabel.
-- [Deutsch · Datensätze im Überblick](https://prcrecluse.github.io/fatepal/de/datasets/index.md) — Vergleichen Sie sechs offene Datensätze zu BaZi, Zi Wei Dou Shu und westlicher Astrologie. Prüfen Sie eine einzelne Zeile, bevor Sie die ganze Tabelle herunterladen.
-- [Português (Brasil) · Guia dos conjuntos de dados](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) — Compare seis conjuntos de dados abertos de BaZi, Zi Wei Dou Shu e astrologia ocidental. Confira uma linha específica antes de baixar a tabela inteira.
-- [Español · Guía de conjuntos de datos](https://prcrecluse.github.io/fatepal/es/datasets/index.md) — Compara seis conjuntos de datos abiertos sobre BaZi, Zi Wei Dou Shu y astrología occidental. Comprueba una fila concreta antes de descargar la tabla completa.
-- [Français · Guide des jeux de données](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) — Comparez six jeux de données ouverts sur le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale. Vérifiez une ligne précise avant de télécharger toute la table.
-- [Italiano · Guida ai dataset](https://prcrecluse.github.io/fatepal/it/datasets/index.md) — Confronta sei dataset aperti su BaZi, Zi Wei Dou Shu e astrologia occidentale. Verifica una singola riga prima di scaricare l’intera tabella.
+- [All 15 tables, example rows, column names, release files, keys and SHA-256 digests](https://prcrecluse.github.io/fatepal/datasets/catalog.json)
+- [Which minutes match both clocks?](https://prcrecluse.github.io/fatepal/datasets/#intervals) For 甲辰 丁卯 戊戌 庚申, at UTC+08:00 and 120° E with a 23:00 day boundary, both searches give 123 matching minutes. They have 112 in common and 134 in total after deduplication.
+- [Do equal durations mean equal minutes?](https://prcrecluse.github.io/fatepal/pillar-index/#apart) Two 14-minute windows on 8 November 1921 have no shared civil minute. The 23:00 day boundary gives 497,270 keys with equal duration and 6,533 with identical minute sets at 120° east and UTC+08:00 from 1900 through 2099.
+- [Executed notebook and independent lookup checks](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+- [Clock overlap totals by day rule](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/counts.json)
+- [Civil and apparent solar intervals, with row numbers and counts](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
+
+- [English · Dataset guide](https://prcrecluse.github.io/fatepal/datasets/index.md) — Compare seven open datasets for BaZi, Zi Wei Dou Shu and Western astrology. Check a specific row before you download the full table.
+- [简体中文 · 数据集指南](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) — 用八字、紫微斗数和西洋占星的七份开放数据集核对计算结果。先看原表中的具体记录，再决定下载哪一份。
+- [繁體中文 · 資料集指南](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) — 用八字、紫微斗數和西洋占星的七份開放資料集核對計算結果。先看原始紀錄，再決定要下載哪一份。
+- [日本語 · データセット案内](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) — 四柱推命・紫微斗数・西洋占星術の公開データセット七つを比較できます。表全体をダウンロードする前に、必要な行の内容を確かめられます。
+- [한국어 · 데이터셋 안내](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) — 사주, 자미두수, 서양 점성술을 다루는 공개 데이터셋 일곱 개를 비교해 보세요. 표 전체를 내려받기 전에 원하는 행을 먼저 확인할 수 있습니다.
+- [Tiếng Việt · Chọn bộ dữ liệu](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) — So sánh bảy bộ dữ liệu mở về Bát tự, Tử Vi Đẩu Số và chiêm tinh học phương Tây. Bạn có thể kiểm tra từng dòng cụ thể trước khi tải cả bảng.
+- [Bahasa Indonesia · Panduan dataset](https://prcrecluse.github.io/fatepal/id/datasets/index.md) — Bandingkan tujuh dataset terbuka tentang BaZi, Zi Wei Dou Shu, dan astrologi Barat. Periksa baris yang Anda perlukan sebelum mengunduh seluruh tabel.
+- [Deutsch · Datensätze im Überblick](https://prcrecluse.github.io/fatepal/de/datasets/index.md) — Vergleichen Sie sieben offene Datensätze zu BaZi, Zi Wei Dou Shu und westlicher Astrologie. Prüfen Sie eine einzelne Zeile, bevor Sie die ganze Tabelle herunterladen.
+- [Português (Brasil) · Guia dos conjuntos de dados](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) — Compare sete conjuntos de dados abertos de BaZi, Zi Wei Dou Shu e astrologia ocidental. Confira uma linha específica antes de baixar a tabela inteira.
+- [Español · Guía de conjuntos de datos](https://prcrecluse.github.io/fatepal/es/datasets/index.md) — Compara siete conjuntos de datos abiertos sobre BaZi, Zi Wei Dou Shu y astrología occidental. Comprueba una fila concreta antes de descargar la tabla completa.
+- [Français · Guide des jeux de données](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) — Comparez sept jeux de données ouverts sur le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale. Vérifiez une ligne précise avant de télécharger toute la table.
+- [Italiano · Guida ai dataset](https://prcrecluse.github.io/fatepal/it/datasets/index.md) — Confronta sette dataset aperti su BaZi, Zi Wei Dou Shu e astrologia occidentale. Verifica una singola riga prima di scaricare l’intera tabella.
 
 - [Timing data explorer](https://prcrecluse.github.io/fatepal/timing-data/index.md) — first onset, birth seconds, Zi Wei layers and transit angles for 336 chart inputs.
 - [起运、出生秒、流月与行运数据](https://prcrecluse.github.io/fatepal/zh-cn/timing-data/index.md)
 - [起運、出生秒、流月與行運資料](https://prcrecluse.github.io/fatepal/zh-tw/timing-data/index.md)
-- [Shared table catalog with row keys and example values](https://github.com/PRCrecluse/fatepal/blob/timing-data-v1.0.0/web/datasets/catalog.json)
+- [Original six-collection table catalog with row keys and example values](https://github.com/PRCrecluse/fatepal/blob/timing-data-v1.0.0/web/datasets/catalog.json)
 - [Timing fields, keys and units](https://github.com/PRCrecluse/fatepal/blob/timing-data-v1.0.0/huggingface/timing/FIELDS.md)
 - [Executed notebook and offline checks](https://github.com/PRCrecluse/fatepal/blob/timing-data-v1.0.0/notebooks/timing/README.md)
 - [FatePal Timing 1.0.0, JSONL and Parquet](https://github.com/PRCrecluse/fatepal/releases/download/timing-data-v1.0.0/FatePal-Timing.zip)

@@ -1,18 +1,18 @@
 # Nên dùng bộ dữ liệu FatePal nào cho câu hỏi của bạn?
 
-So sánh sáu bộ dữ liệu mở về Bát tự, Tử Vi Đẩu Số và chiêm tinh học phương Tây. Bạn có thể kiểm tra từng dòng cụ thể trước khi tải cả bảng.
+So sánh bảy bộ dữ liệu mở về Bát tự, Tử Vi Đẩu Số và chiêm tinh học phương Tây. Bạn có thể kiểm tra từng dòng cụ thể trước khi tải cả bảng.
 
 Chọn phép tính cần kiểm tra, xem các dòng dữ liệu gốc rồi chạy lại ví dụ bằng Python hoặc Hugging Face Datasets. Tất cả ví dụ đều dùng dữ liệu giả lập.
 
-[Chọn bộ dữ liệu](https://prcrecluse.github.io/fatepal/vi/datasets/) · [Mã nguồn](https://github.com/PRCrecluse/fatepal) · [Tải thông tin tham chiếu của tất cả các bảng](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
+[Chọn bộ dữ liệu](https://prcrecluse.github.io/fatepal/vi/datasets/) · [Mã nguồn](https://github.com/PRCrecluse/fatepal) · [Tải thông tin tham chiếu của tất cả các bảng](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [Bản cũ gồm 6 bộ dữ liệu](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
 
 [English](https://prcrecluse.github.io/fatepal/datasets/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/datasets/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/datasets/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/datasets/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/datasets/index.md)
 
-6 bộ dữ liệu · 14 bảng thuộc tập test · 123.938 dòng trên tất cả các bảng
+7 bộ dữ liệu · 15 bảng thuộc tập test · 1.990.194 dòng trên tất cả các bảng
 
 Một lá số có thể được dùng lại ở nhiều bảng. Tổng số dòng vẫn tính cả những lần lặp này. Dữ liệu dùng để kiểm thử phần mềm, không cho biết dự đoán có chính xác hay không.
 
-FatePal Pillar Index · [Tra ngược ngày giờ theo Tứ trụ, 1900–2099 · 120° Đông · UTC+08:00 · Không dùng giờ mùa hè](https://prcrecluse.github.io/fatepal/vi/pillar-index/)
+FatePal Pillar Index · [Tra ngược ngày giờ theo Tứ trụ, 1900–2099 · 120° Đông · UTC+08:00 · Không dùng giờ mùa hè](https://prcrecluse.github.io/fatepal/vi/pillar-index/) · [Kiểm tra 5 dòng trong bảng gốc](https://prcrecluse.github.io/fatepal/vi/datasets/#intervals)
 
 ## Tìm theo câu hỏi
 
@@ -30,6 +30,7 @@ FatePal Pillar Index · [Tra ngược ngày giờ theo Tứ trụ, 1900–2099 �
 - [Vì sao sinh muộn một giây mà giờ khởi vận lại sớm gần một giờ?](https://prcrecluse.github.io/fatepal/vi/datasets/#birth_seconds) · `birth_seconds`
 - [Từ lá số gốc sang lưu nguyệt, cùng một sao có thể hóa khác đi không?](https://prcrecluse.github.io/fatepal/vi/datasets/#ziwei_layers) · `ziwei_layers`
 - [Góc chiếu của sao Kim có nằm trong giới hạn sai lệch 6° không?](https://prcrecluse.github.io/fatepal/vi/datasets/#transit_aspects) · `transit_aspects`
+- [Mỗi cách tính đều cho 123 phút. Có bao nhiêu phút trùng nhau?](https://prcrecluse.github.io/fatepal/vi/datasets/#intervals) · `intervals`
 
 ## FatePal Chart Pairs · Các cặp lá số
 
@@ -1032,6 +1033,158 @@ for i in [19589, 7943]:
             value = value[part]
         result[field] = value
     print(i + 1, result)
+```
+
+## FatePal Pillar Index · Tra ngược Tứ trụ theo từng phút
+
+Phiên bản `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Xem giải thích các trường](https://github.com/PRCrecluse/fatepal/blob/pillar-index-v1.0.0/huggingface/pillar-index/FIELDS.md) · [Mã nguồn](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/huggingface)
+
+[Tải tệp ZIP](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/SHA256SUMS)
+
+SHA-256 · `2491052e252f5969feaa967e8392eb84410fab93c05b075841f6093d49490467`
+
+### Mỗi cách tính đều cho 123 phút. Có bao nhiêu phút trùng nhau?
+
+Với 甲辰 丁卯 戊戌 庚申, cả giờ dân dụng và giờ Mặt Trời thực đều cho 123 phút khớp. Có 112 phút trùng nhau nên khi gộp lại và loại trùng, ta được 134 phút.
+
+Một khoảng thời gian liên tục mà Tứ trụ của từng cách trong bốn cách tính đều giữ nguyên.
+
+[intervals](https://prcrecluse.github.io/fatepal/vi/datasets/#intervals) · [Mở chương trình tương ứng](https://prcrecluse.github.io/fatepal/vi/pillar-index/#qingming) · [Sổ tay Jupyter](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/FatePal-Clock-Overlap.ipynb)
+
+- Tệp · `fatepal-pillar-index/intervals.parquet`
+- Số dòng 1.866.256 · Tập con `test` · Cấu hình `intervals`
+- Trường tra cứu · `start`
+- Tên cột · `start`, `stop`, `minutes`, `solar_23`, `solar_00`, `civil_23`, `civil_00`
+
+#### So sánh hai cách tính giờ
+
+1900–2099 · 120° Đông · UTC+08:00 · Đổi ngày lúc 23:00 · Không áp dụng giờ mùa hè
+
+Biểu đồ dùng giờ dân dụng và tính cả phút đầu lẫn phút cuối hiển thị.
+
+| So sánh hai cách tính giờ | 2024-04-04 | 2084-03-20 | phút |
+| --- | --- | --- | ---: |
+| Giờ dân dụng | 15:00–15:02 | 15:00–16:59 | 123 |
+| Giờ Mặt Trời thực | 15:03–15:05 | 15:08–17:07 | 123 |
+| Khớp cả hai | — | 15:08–16:59 | 112 |
+| Khớp ít nhất một | 15:00–15:05 | 15:00–17:07 | 134 |
+| Chỉ khớp một | 15:00–15:05 | 15:00–15:07 · 17:00–17:07 | 22 |
+
+Ngày 04/04/2024, hai khoảng 3 phút nối tiếp nhau và không trùng phút nào. Ngày 20/03/2084, cả hai cách đều khớp từ 15:08 đến hết 16:59, tổng cộng 112 phút.
+
+[So sánh hai cách tính giờ · JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
+
+Chỉ một số trường được hiển thị. Các dòng được đánh số từ 1 theo thứ tự trong tệp Parquet đã phát hành.
+
+**Dòng 1.159.606**
+
+- `start` = `2024-04-04T15:00`
+- `stop` = `2024-04-04T15:03`
+- `minutes` = `3`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**Dòng 1.159.607**
+
+- `start` = `2024-04-04T15:03`
+- `stop` = `2024-04-04T15:06`
+- `minutes` = `3`
+- `civil_23` = `甲辰 戊辰 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 戊辰 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Dòng 1.719.053**
+
+- `start` = `2084-03-20T15:00`
+- `stop` = `2084-03-20T15:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 己未`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 己未`
+
+**Dòng 1.719.054**
+
+- `start` = `2084-03-20T15:08`
+- `stop` = `2084-03-20T17:00`
+- `minutes` = `112`
+- `civil_23` = `甲辰 丁卯 戊戌 庚申`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 庚申`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Dòng 1.719.055**
+
+- `start` = `2084-03-20T17:00`
+- `stop` = `2084-03-20T17:08`
+- `minutes` = `8`
+- `civil_23` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_23` = `甲辰 丁卯 戊戌 庚申`
+- `civil_00` = `甲辰 丁卯 戊戌 辛酉`
+- `solar_00` = `甲辰 丁卯 戊戌 庚申`
+
+**Điểm cần lưu ý** · Bảng gốc tính cả phút bắt đầu start và bỏ phút kết thúc stop. Ngày 20/03/2084, trụ giờ theo giờ dân dụng đổi lúc 17:00, còn theo giờ Mặt Trời thực thì vẫn khớp đến hết 17:07.
+
+[Vì sao có hai khoảng cùng dài 14 phút nhưng không trùng phút nào?](https://prcrecluse.github.io/fatepal/vi/pillar-index/#apart) · [Phương pháp và dữ liệu](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+#### Chạy lại ví dụ
+
+Giải nén tệp ZIP rồi mở thư mục chứa tệp Parquet đã chọn. Chạy đoạn mã sau trong môi trường Python đã cài gói datasets. Mã đọc tệp trên máy và đánh chỉ số dòng từ 0.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("intervals.parquet").resolve(strict=True)
+digest = "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1866256
+fields = [
+    "start",
+    "stop",
+    "minutes",
+    "civil_23",
+    "solar_23",
+    "civil_00",
+    "solar_00",
+]
+for i in [1159605, 1159606, 1719052, 1719053, 1719054]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+
+import pyarrow.compute as pc
+
+table = ds.with_format("arrow")[:]
+target = "甲辰 丁卯 戊戌 庚申"
+civil = pc.equal(table["civil_23"], target)
+solar = pc.equal(table["solar_23"], target)
+either = pc.or_(civil, solar)
+both = pc.and_(civil, solar)
+assert pc.indices_nonzero(either).to_pylist() == [
+    1159605, 1159606, 1719052, 1719053, 1719054
+]
+def minutes(mask):
+    return pc.sum(pc.filter(table["minutes"], mask)).as_py()
+
+counts = [
+    minutes(civil), minutes(solar), minutes(both),
+    minutes(either), minutes(pc.xor(civil, solar))
+]
+assert counts == [123, 123, 112, 134, 22]
+print(counts)
 ```
 
 ## Cách nối các bảng

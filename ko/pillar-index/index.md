@@ -6,7 +6,7 @@
 
 [일치하는 시간대 찾기](https://prcrecluse.github.io/fatepal/ko/pillar-index/)
 
-[청명 · 3분](https://prcrecluse.github.io/fatepal/ko/pillar-index/#qingming) · [입춘 · 1분](https://prcrecluse.github.io/fatepal/ko/pillar-index/#lichun) · [야자시](https://prcrecluse.github.io/fatepal/ko/pillar-index/#zi) · [6월 · 2시간](https://prcrecluse.github.io/fatepal/ko/pillar-index/#june)
+[청명 · 3분](https://prcrecluse.github.io/fatepal/ko/pillar-index/#qingming) · [입춘 · 1분](https://prcrecluse.github.io/fatepal/ko/pillar-index/#lichun) · [야자시](https://prcrecluse.github.io/fatepal/ko/pillar-index/#zi) · [6월 · 2시간](https://prcrecluse.github.io/fatepal/ko/pillar-index/#june) · [각각 14분인 예시](https://prcrecluse.github.io/fatepal/ko/pillar-index/#apart)
 
 비교 연구 · 2024-04-04
 
@@ -34,6 +34,20 @@
 1900년 1월 1일부터 2026년 11월 22일까지 동경 120도, 진태양시 23시를 날짜 변경 기준으로 삼아 OpenFate 공개 자료와 대조했습니다. 대표 시각 556,164개에서 서로 다른 사주 402,736개가 나왔습니다. 총 66,739,680분을 모두 확인하면 403,429개입니다. 추가로 확인한 693개 중 692개는 절입에 맞닿아 있고 1개는 비교 기간 끝에 있습니다. 이 비교는 시각을 추출하는 간격에 따른 차이만 다룹니다.
 
 [OpenFate BaZi Corpus 2.1.0](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) · [추가된 693개 시간대](https://prcrecluse.github.io/fatepal/pillar-index/additional.csv)
+
+## 두 방식 모두 14분인데 왜 1분도 겹치지 않을까요?
+
+1921년 11월 8일에 辛酉 己亥 乙亥 己卯와 일치하는 시각은 진태양시 기준으로 06:30~06:43, 표준시 기준으로 06:46~06:59입니다. 두 구간은 각각 14분이며 사이에 2분의 공백이 있습니다.
+
+23시에 날짜를 바꾸는 기준으로 1900~2099년 색인을 조회하면 두 방식에서 일치하는 분 수가 같은 사주는 497,270가지입니다. 이 중 실제 시각까지 완전히 같은 경우는 6,533가지입니다.
+
+[각각 14분인 예시](https://prcrecluse.github.io/fatepal/ko/pillar-index/#apart) · [검증 방법과 데이터](https://github.com/PRCrecluse/fatepal/blob/main/notebooks/pillar-index/README.md)
+
+## 두 방식으로 각각 123분을 찾았다면 몇 분이 겹칠까요?
+
+甲辰 丁卯 戊戌 庚申과 일치하는 시간은 표준시와 진태양시로 각각 123분입니다. 이 가운데 112분이 겹치므로 중복을 빼면 모두 134분입니다.
+
+[원본 표 5개 행 확인](https://prcrecluse.github.io/fatepal/ko/datasets/#intervals) · [JSON](https://prcrecluse.github.io/fatepal/datasets/overlap.json)
 
 ## 사주만으로 출생 시각을 특정할 수 있나요?
 

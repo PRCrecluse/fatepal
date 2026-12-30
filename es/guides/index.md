@@ -63,7 +63,9 @@ node src/cli.mjs birth-minute FPW-005 02:30
 
 El resultado también indica `gap`. En esta [consulta de datos publicados](https://github.com/PRCrecluse/fatepal/blob/main/src/birth-windows.mjs), la lista vacía se llama `rows`. Si solo conoces el día, la [lectura de BaZi sin hora](https://github.com/PRCrecluse/fatepal/blob/main/docs/relationship-reading.md) permite dejar el pilar de la hora sin calcular.
 
-**[¿Cómo puede un segundo adelantar el inicio del ciclo casi una hora?](https://prcrecluse.github.io/fatepal/es/datasets/#birth_seconds)** Compara los segundos 10 y 11 del caso FPX-002-A. El ejemplo en Python permite comprobar el resto que se descarta en la conversión. [Consultar 14 tablas de seis conjuntos de datos](https://prcrecluse.github.io/fatepal/es/datasets/).
+**[¿Cómo puede un segundo adelantar el inicio del ciclo casi una hora?](https://prcrecluse.github.io/fatepal/es/datasets/#birth_seconds)** Compara los segundos 10 y 11 del caso FPX-002-A. El ejemplo en Python permite comprobar el resto que se descarta en la conversión. [Consultar 15 tablas de siete conjuntos de datos](https://prcrecluse.github.io/fatepal/es/datasets/).
+
+**[Si cada búsqueda da 123 minutos, ¿cuántos coinciden?](https://prcrecluse.github.io/fatepal/es/datasets/#intervals)** Para 甲辰 丁卯 戊戌 庚申, tanto la búsqueda por hora civil como la de hora solar aparente dan 123 minutos. Hay 112 minutos en común, así que al eliminar los duplicados quedan 134 minutos distintos. 1900–2099 · 120° E · UTC+08:00 · Cambio de día a las 23:00 · Sin horario de verano.
 
 ## ¿Qué pasa si intento calcular la carta de las 01:30 con el servidor MCP local?
 

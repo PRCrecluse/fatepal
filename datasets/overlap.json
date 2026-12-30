@@ -1,0 +1,160 @@
+{
+  "target": "甲辰 丁卯 戊戌 庚申",
+  "longitude": 120,
+  "utcOffset": "+08:00",
+  "dst": false,
+  "dayBoundary": "23:00",
+  "from": "1900-01-01T00:00",
+  "until": "2100-01-01T00:00",
+  "interval": "[start, stop)",
+  "matchColumns": [
+    "civil_23",
+    "solar_23"
+  ],
+  "file": "fatepal-pillar-index/intervals.parquet",
+  "tableSha256": "2355fde83d117c7036f718edc829cb9b79eb5b4fd15719c90bb5595c017f48e2",
+  "rowNumbersStartAt": 1,
+  "totals": {
+    "civil": 123,
+    "solar": 123,
+    "both": 112,
+    "either": 134,
+    "only": 22
+  },
+  "days": [
+    {
+      "date": "2024-04-04",
+      "results": {
+        "civil": {
+          "minutes": 3,
+          "rows": [
+            1159606
+          ],
+          "spans": [
+            {
+              "start": "2024-04-04T15:00",
+              "stop": "2024-04-04T15:03"
+            }
+          ]
+        },
+        "solar": {
+          "minutes": 3,
+          "rows": [
+            1159607
+          ],
+          "spans": [
+            {
+              "start": "2024-04-04T15:03",
+              "stop": "2024-04-04T15:06"
+            }
+          ]
+        },
+        "both": {
+          "minutes": 0,
+          "rows": [],
+          "spans": []
+        },
+        "either": {
+          "minutes": 6,
+          "rows": [
+            1159606,
+            1159607
+          ],
+          "spans": [
+            {
+              "start": "2024-04-04T15:00",
+              "stop": "2024-04-04T15:06"
+            }
+          ]
+        },
+        "only": {
+          "minutes": 6,
+          "rows": [
+            1159606,
+            1159607
+          ],
+          "spans": [
+            {
+              "start": "2024-04-04T15:00",
+              "stop": "2024-04-04T15:06"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "date": "2084-03-20",
+      "results": {
+        "civil": {
+          "minutes": 120,
+          "rows": [
+            1719053,
+            1719054
+          ],
+          "spans": [
+            {
+              "start": "2084-03-20T15:00",
+              "stop": "2084-03-20T17:00"
+            }
+          ]
+        },
+        "solar": {
+          "minutes": 120,
+          "rows": [
+            1719054,
+            1719055
+          ],
+          "spans": [
+            {
+              "start": "2084-03-20T15:08",
+              "stop": "2084-03-20T17:08"
+            }
+          ]
+        },
+        "both": {
+          "minutes": 112,
+          "rows": [
+            1719054
+          ],
+          "spans": [
+            {
+              "start": "2084-03-20T15:08",
+              "stop": "2084-03-20T17:00"
+            }
+          ]
+        },
+        "either": {
+          "minutes": 128,
+          "rows": [
+            1719053,
+            1719054,
+            1719055
+          ],
+          "spans": [
+            {
+              "start": "2084-03-20T15:00",
+              "stop": "2084-03-20T17:08"
+            }
+          ]
+        },
+        "only": {
+          "minutes": 16,
+          "rows": [
+            1719053,
+            1719055
+          ],
+          "spans": [
+            {
+              "start": "2084-03-20T15:00",
+              "stop": "2084-03-20T15:08"
+            },
+            {
+              "start": "2084-03-20T17:00",
+              "stop": "2084-03-20T17:08"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
