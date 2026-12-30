@@ -4,6 +4,8 @@ Explore one question through BaZi, Zi Wei Dou Shu and Western astrology. Check e
 
 [English](https://prcrecluse.github.io/fatepal/personal-report/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/personal-report/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/personal-report/)
 
+[Report without a birth hour](https://prcrecluse.github.io/fatepal/birth-time-report/)
+
 The calculator sends no inputs and saves no history. Exported files can identify you. Traditional readings support reflection. They cannot predict an outcome or identify the correct birth time.
 
 ## Four reproducible checks

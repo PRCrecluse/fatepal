@@ -2,6 +2,16 @@
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
 
+## If a birth hour is unknown
+
+FatePal Birth Time Report compares five prompts and their cited fields across all valid minutes of a date or shorter range. At 120° E and UTC+08:00 on 4 April 2024, apparent solar time gives a new hour pillar at 15:03 and a new month pillar at 15:06 on the civil clock. All five work prompts stay the same from 15:03 through 15:05. Four keep identical evidence.
+
+- [English](https://prcrecluse.github.io/fatepal/birth-time-report/) · [English Markdown](https://prcrecluse.github.io/fatepal/birth-time-report/index.md)
+- [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/birth-time-report/) · [简中 Markdown](https://prcrecluse.github.io/fatepal/zh-cn/birth-time-report/index.md)
+- [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/birth-time-report/) · [繁中 Markdown](https://prcrecluse.github.io/fatepal/zh-tw/birth-time-report/index.md)
+- [Method, CLI and opt-in local MCP](https://github.com/PRCrecluse/fatepal/blob/main/experiments/time-report/README.md)
+- [OpenFate MCP 0.8.0 and FatePal, three dates and 4,320 supplied minutes](https://github.com/PRCrecluse/fatepal/blob/main/experiments/time-report/pair.json)
+
 ## FatePal Pillar Index · 1900–2099
 
 The fixed UTC+08:00, 120° E index covers 105,190,560 whole minutes in 1,866,256 intervals. Search for four pairs or look up a minute. With a 23:00 solar day boundary, 甲辰 丁卯 戊戌 庚申 matches 15:03–15:05 civil time on 4 April 2024 and a second window on 20 March 2084.

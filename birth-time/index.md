@@ -4,6 +4,8 @@ Unsure of a birth time? Compare BaZi, Zi Wei Dou Shu and Western astrology minut
 
 [Compare times](https://prcrecluse.github.io/fatepal/birth-time/)
 
+[Compare five personal prompts across a whole date or range](https://prcrecluse.github.io/fatepal/birth-time-report/)
+
 [English](https://prcrecluse.github.io/fatepal/birth-time/index.md) · [简体](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/index.md) · [繁體](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/index.md)
 
 ## How much can a few minutes change a birth chart?

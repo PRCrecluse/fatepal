@@ -4,6 +4,8 @@
 
 [比较这个时段](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/)
 
+[逐分查看五条个人报告提示和依据](https://prcrecluse.github.io/fatepal/zh-cn/birth-time-report/)
+
 [English](https://prcrecluse.github.io/fatepal/birth-time/index.md) · [简体](https://prcrecluse.github.io/fatepal/zh-cn/birth-time/index.md) · [繁體](https://prcrecluse.github.io/fatepal/zh-tw/birth-time/index.md)
 
 ## 只记得一个大概的出生时间，还能看出多少？

@@ -4,6 +4,8 @@
 
 [English](https://prcrecluse.github.io/fatepal/personal-report/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/personal-report/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/personal-report/)
 
+[時辰不詳的個人報告](https://prcrecluse.github.io/fatepal/zh-tw/birth-time-report/)
+
 計算時不會上傳資料，也不儲存紀錄。匯出的檔案可能含有可辨識身分的資訊。 傳統解讀僅供回顧經歷，無法預測結果或推斷出生時間。
 
 ## 四個可以重算的時間問題
