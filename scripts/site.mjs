@@ -293,6 +293,8 @@ In FPW-017 row 1, midnight civil time becomes 23:59:59 on the previous date. A c
 - [Personal chart report](${root}personal-report/index.md)
 - [个人命盘报告](${root}zh-cn/personal-report/index.md)
 - [個人命盤報告](${root}zh-tw/personal-report/index.md)
+- [Why 16:25 and 16:29 can give different year and month pillars](${project}/blob/main/docs/start-of-spring.md)
+- [Start of Spring in Beijing, both clock readings and the signed intervals](${project}/blob/main/examples/term-check.json)
 - [Inspect the report API and example inputs](${project}/blob/main/docs/personal-report.md)
 - [Four Pillars, Zi Wei palaces and house systems via local MCP](${project}/blob/main/docs/local-chart-studies.md)
 - [Local reports via an explicit MCP option](${project}/blob/main/docs/local-personal-report.md)

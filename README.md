@@ -10,6 +10,8 @@
 
 Pick a question about work, an agreement or the pace of a day. A report compares the three charts, offers an alternative explanation and shows the fields each reading uses. Keep one birth time or compare two settings on your device. [Connect a local MCP client](docs/local-personal-report.md) to read the result as Markdown and structured data.
 
+**Did four minutes change the year pillar?** On 4 February 2024 the two Beijing times straddle the Start of Spring. The chart clock keeps 癸卯 and 乙丑 on both sides. The term table at 16:29 gives 甲辰 and 丙寅. [Compare the two clocks](https://prcrecluse.github.io/fatepal/personal-report/#lichun) · [Reproduce the calculation](docs/start-of-spring.md)
+
 **Which of two charts has reached its first BaZi luck cycle?**
 
 On 1 December 2002, one chart is still before onset and the other is in 癸未. Both have a Sun–Jupiter conjunction. It is applying in A and separating in B. [Recreate the two charts](docs/date-study.md)

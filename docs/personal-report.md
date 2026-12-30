@@ -4,6 +4,8 @@
 
 [中文](#用两次排盘找出差别) · [Report API](../src/personal-report.mjs) · [Tests](../test/personal-report.test.mjs) · [Clock conventions](local-mcp.md) · [Credits](../NOTICE.md)
 
+[Check a cycle start near the Start of Spring](start-of-spring.md#when-does-the-first-ten-year-cycle-start). The original chart can have an unavailable start even when a separate civil-time calculation succeeds. Open the cycle row to review its direction, interval, and rounding.
+
 Try the synthetic examples from the repository root, with Node.js 20+ and the dependencies pinned in the lockfile already installed. The report runs locally without a server, API key or model.
 
 ```sh
@@ -18,6 +20,10 @@ node --test test/personal-report.test.mjs
 | `work` | Which contribution made it into the handover? Compare the month and hour stem roles, Career palace, Midheaven and whole-sign house 10. | [FPX-018 · 简中](../examples/personal-report.work.zh-CN.md) |
 | `connection` | Did a gesture sound like a promise? Check the day and hour branches, Partnership palace, Venus and Mercury. Each input describes one chart. | [FPX-049 · English](../examples/personal-report.connection.en.md) |
 | `rhythm` | Who chose when a break ended? Compare the principal stem hidden in the day branch with the visible hour stem, then look at Inner Life, the Moon and Saturn. | [FPX-009 · 繁中](../examples/personal-report.rhythm.zh-TW.md) |
+
+## Which month did the reading use?
+
+[Compare 16:25 with 16:29 in Beijing](https://prcrecluse.github.io/fatepal/personal-report/#lichun). [Review the boundary and rerun the example](start-of-spring.md). Use `node examples/personal-report.mjs work en FPJ-001 both` for the annotated copy. The original API keeps its output format. For the extra section use `reportWithTerms(request)` and `markdownWithTerms(report)` from [report-terms.mjs](../src/report-terms.mjs).
 
 ## One known minute or two alternatives
 
@@ -52,6 +58,8 @@ Supply `timeZone` to check a named zone. An offset alone cannot detect gaps or f
 The report module does not send or save inputs. Local clients, shell history and exported files can retain identifying information. Review times and chart values before sharing. These questions use traditional interpretations for reflection. They have no established predictive validity and cannot establish another person’s intentions.
 
 ## 用两次排盘找出差别
+
+[北京立春前后四分钟](https://prcrecluse.github.io/fatepal/zh-cn/personal-report/#lichun) · [立春前後四分鐘](https://prcrecluse.github.io/fatepal/zh-tw/personal-report/#lichun) · [年月柱复算与资料来源](start-of-spring.md)
 
 工作题的 [FPX-018](../examples/personal-report.work.zh-CN.md) 固定在 2016 年 6 月 19 日 23:36，UTC+08:00。A 午夜换日，破军坐官禄宫。B 改为 23:00 换日，按次日安星。官禄宫没有主星，借对宫夫妻宫的天机、天梁。两张盘的文昌化科都在官禄宫，B 的天机化权仍在夫妻宫。可以回到一次交接，找出谁调整了安排，哪一句反馈提到了这一步，再查有没有同样的付出没被看见。
 

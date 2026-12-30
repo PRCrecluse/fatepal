@@ -1,0 +1,161 @@
+{
+  "id": "FPJ-001",
+  "samples": [
+    {
+      "input": {
+        "date": "2024-02-04",
+        "time": "16:25",
+        "offset": 8,
+        "longitude": 116.39,
+        "latitude": 39.907,
+        "gender": "female",
+        "solar": true,
+        "midnight": false,
+        "timeZone": "Asia/Shanghai"
+      },
+      "instant": "2024-02-04T08:25:00.000Z",
+      "pillars": "癸卯 乙丑 戊戌 庚申",
+      "termCheck": {
+        "side": "A",
+        "standard": "2024-02-04 16:25:00",
+        "edge": {
+          "name": "Start of Spring",
+          "local": "2024-02-04 16:27:07",
+          "utc": "2024-02-04T08:27:07.000Z",
+          "seconds": -127
+        },
+        "chartClock": "2024-02-04 15:56:42",
+        "chart": {
+          "year": "癸卯",
+          "month": "乙丑"
+        },
+        "atInstant": {
+          "year": "癸卯",
+          "month": "乙丑"
+        },
+        "table": "lunar-javascript 1.7.7, UTC+08:00",
+        "different": [],
+        "chartClockMatchesTable": true,
+        "cycle": {
+          "title": "First cycle · forward · 2024-02-04 20:25:00",
+          "explanation": [
+            "The interval is 127 s. Each 30 s counts as one hour. Add 4 h to the recorded time and leave 7 s unused."
+          ],
+          "selected": {
+            "clock": "apparent-solar",
+            "pillars": "癸卯 乙丑 戊戌 庚申",
+            "instant": "2024-02-04T08:25:00.000Z",
+            "status": "CALCULATED",
+            "version": "DAYUN_SECOND_V2",
+            "forward": true,
+            "jieUtc": "2024-02-04T08:27:07Z",
+            "intervalSeconds": 127,
+            "remainder": 7,
+            "offset": {
+              "years": 0,
+              "months": 0,
+              "days": 0,
+              "hours": 4
+            },
+            "start": "2024-02-04 20:25:00",
+            "basis": "NOMINAL_BIRTHPLACE_CIVIL"
+          },
+          "civil": null
+        },
+        "position": "127 s before",
+        "monthRole": null
+      },
+      "onset": {
+        "status": "CALCULATED"
+      }
+    },
+    {
+      "input": {
+        "date": "2024-02-04",
+        "time": "16:29",
+        "offset": 8,
+        "longitude": 116.39,
+        "latitude": 39.907,
+        "gender": "female",
+        "solar": true,
+        "midnight": false,
+        "timeZone": "Asia/Shanghai"
+      },
+      "instant": "2024-02-04T08:29:00.000Z",
+      "pillars": "癸卯 乙丑 戊戌 庚申",
+      "termCheck": {
+        "side": "B",
+        "standard": "2024-02-04 16:29:00",
+        "edge": {
+          "name": "Start of Spring",
+          "local": "2024-02-04 16:27:07",
+          "utc": "2024-02-04T08:27:07.000Z",
+          "seconds": 113
+        },
+        "chartClock": "2024-02-04 16:00:42",
+        "chart": {
+          "year": "癸卯",
+          "month": "乙丑"
+        },
+        "atInstant": {
+          "year": "甲辰",
+          "month": "丙寅"
+        },
+        "table": "lunar-javascript 1.7.7, UTC+08:00",
+        "different": [
+          "year",
+          "month"
+        ],
+        "chartClockMatchesTable": true,
+        "cycle": {
+          "title": "First cycle · no verified start for this chart",
+          "explanation": [
+            "The pillars and the term instant fall on opposite sides of the boundary. The older fallback time is omitted.",
+            "A separate civil-time chart for the same instant gives 甲辰 丙寅 戊戌 庚申, reverse. It starts at 2024-02-04 19:29:00. The reading below keeps the original chart.",
+            "The interval is 113 s. Each 30 s counts as one hour. Add 3 h to the recorded time and leave 23 s unused."
+          ],
+          "selected": {
+            "clock": "apparent-solar",
+            "pillars": "癸卯 乙丑 戊戌 庚申",
+            "instant": "2024-02-04T08:29:00.000Z",
+            "status": "UNAVAILABLE",
+            "reason": "PILLAR_TERM_BOUNDARY_MISMATCH"
+          },
+          "civil": {
+            "clock": "civil",
+            "pillars": "甲辰 丙寅 戊戌 庚申",
+            "instant": "2024-02-04T08:29:00.000Z",
+            "status": "CALCULATED",
+            "version": "DAYUN_SECOND_V2",
+            "forward": false,
+            "jieUtc": "2024-02-04T08:27:07Z",
+            "intervalSeconds": 113,
+            "remainder": 23,
+            "offset": {
+              "years": 0,
+              "months": 0,
+              "days": 0,
+              "hours": 3
+            },
+            "start": "2024-02-04 19:29:00",
+            "basis": "NOMINAL_BIRTHPLACE_CIVIL"
+          }
+        },
+        "position": "113 s after",
+        "monthRole": {
+          "day": "戊",
+          "chartStem": "乙",
+          "atInstantStem": "丙",
+          "chartRole": "Direct Officer (正官)",
+          "atInstantRole": "Indirect Resource (偏印)",
+          "test": "Hold the day stem 戊 fixed. The month stem in the work reading is 乙 · Direct Officer (正官). The other stem, 丙, would give Indirect Resource (偏印). In the handover, is there a record of clarifying what would count as finished, finding an overlooked explanation, both or neither?"
+        }
+      },
+      "onset": {
+        "status": "UNAVAILABLE",
+        "reason": "PILLAR_TERM_BOUNDARY_MISMATCH",
+        "fallback": "LEGACY_SHICHEN_V1"
+      }
+    }
+  ]
+}

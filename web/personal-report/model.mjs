@@ -1,6 +1,7 @@
 // MIT · FatePal contributors. No personal values in URL fragments or preset links.
 import { cases } from '../../src/cases.mjs'
-import { personalReport, reportTopics } from '../../src/personal-report.mjs'
+import { reportTopics } from '../../src/personal-report.mjs'
+import { reportWithTerms, springCase } from '../../src/report-terms.mjs'
 
 export const languages = ['en', 'zh-CN', 'zh-TW']
 export const prefixes = ['', 'zh-cn/', 'zh-tw/']
@@ -9,16 +10,17 @@ export const presets = [
   { id: 'FPX-018', topic: 'work', anchor: 'midnight' },
   { id: 'FPX-049', topic: 'connection', anchor: 'fold' },
   { id: 'FPX-025', topic: 'rhythm', anchor: 'solar' },
+  { id: springCase.id, topic: 'work', anchor: 'lichun' },
 ]
 export const presetRequest = (id, language) => {
   const preset = presets.find((x) => x.id === id)
-  const entry = cases.find((x) => x.id === id)
+  const entry = id === springCase.id ? springCase : cases.find((x) => x.id === id)
   if (!entry || !preset || !languages.includes(language)) throw new RangeError('Unknown example')
   const input = (k) => ({ ...entry[k], ...(entry.zone && { timeZone: entry.zone }) })
   return { language, topic: preset.topic, left: input('a'), right: input('b') }
 }
 
-export const getReport = personalReport
+export const getReport = reportWithTerms
 export const topicIds = reportTopics('en').map((x) => x.id)
 export const choose = (language) => {
   const index = languages.indexOf(language)
@@ -64,9 +66,9 @@ export function words(language) {
       ['工作交接', '相處約定', '生活步調'],
     ),
     labels: t(
-      ['23:00 or midnight', 'Two 01:30s in New York', 'Civil or apparent solar time'],
-      ['23 点还是零点换日', '纽约的两个 01:30', '钟表时与真太阳时'],
-      ['23 點或午夜換日', '紐約的兩個 01:30', '鐘錶時間與真太陽時'],
+      ['23:00 or midnight', 'Two 01:30s in New York', 'Civil or apparent solar time', 'Across the Start of Spring'],
+      ['23 点还是零点换日', '纽约的两个 01:30', '钟表时与真太阳时', '立春前后四分钟'],
+      ['23 點或午夜換日', '紐約的兩個 01:30', '鐘錶時間與真太陽時', '立春前後四分鐘'],
     ),
     fields: {
       date: t('Birth date', '出生日期'),

@@ -2,6 +2,32 @@
 
 # When a plan fell through, what did we each think we had agreed to?
 
+## A / B · Check the month pillar before reading
+
+The reading keeps the chart values. The second lookup uses the original instant in UTC+08. Compare the two pairs before interpreting the month. A different pair would require a new reading.
+
+### A · Start of Winter · 1873 s after
+
+- Chart clock · 2021-11-07 01:30:00 · 辛丑 戊戌
+- Birth instant · 2021-11-07 13:30:00 UTC+08 · 辛丑 己亥
+- Start of Winter · 2021-11-07 12:58:47 UTC+08 · lunar-javascript 1.7.7, UTC+08:00
+
+**First cycle · no verified start for this chart**
+
+The pillars and the term instant fall on opposite sides of the boundary. The older fallback time is omitted.
+
+### B · Start of Winter · 5473 s after
+
+- Chart clock · 2021-11-07 01:30:00 · 辛丑 戊戌
+- Birth instant · 2021-11-07 14:30:00 UTC+08 · 辛丑 己亥
+- Start of Winter · 2021-11-07 12:58:47 UTC+08 · lunar-javascript 1.7.7, UTC+08:00
+
+**First cycle · no verified start for this chart**
+
+The pillars and the term instant fall on opposite sides of the boundary. The older fallback time is omitted.
+
+Seconds are model values. A rounded clock entry cannot establish the exact birth second.
+
 The local clock readings match, but the UTC instants differ. The selected markers agree. Check the chapter evidence separately.
 
 > These traditions offer questions for reflection. They cannot verify what happened, predict outcomes or choose a birth time.

@@ -787,7 +787,7 @@ details dd code {
 }
 .articles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px;
   margin-top: 22px;
 }
@@ -1211,6 +1211,96 @@ details dd code {
 
 @media print {
   .within {
+    display: none;
+  }
+}
+
+.term-review {
+  --line: #ddd6bc;
+  margin: 1rem 0 1.4rem;
+  padding: clamp(14px, 2.3vw, 24px);
+  background: #fffaf0;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.term-review h3 {
+  color: #7c441f;
+  margin: 0 0 0.5rem;
+  font: 600 1.22rem/1.4 var(--serif);
+}
+.term-review .term-row {
+  padding: 12px 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+.term-review .term-row + .term-row {
+  margin-top: 0;
+}
+.term-review h4 {
+  margin: 0 0 0.5rem;
+  font-weight: 650;
+  font-size: 1rem;
+}
+.term-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+}
+.term-pairs p {
+  color: var(--muted);
+  font-size: 0.87rem;
+  display: flex;
+  flex-direction: column;
+}
+.term-pairs strong {
+  color: var(--ink);
+  font: 600 1.28rem/1.65 var(--serif);
+}
+.term-row[data-check=compare] .term-pairs p:last-child strong {
+  color: #89451c;
+}
+.term-review .term-table,
+.term-review .term-note {
+  margin-top: 7px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.term-review .term-role {
+  margin-top: 9px;
+  font-size: 0.95rem;
+}
+.term-review .term-note {
+  margin-top: 0;
+}
+
+.term-review details.term-cycle {
+  margin: 12px 0 0;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--paper, #fffdf8);
+  font-size: 0.92rem;
+  break-inside: avoid;
+}
+.term-review .term-cycle summary {
+  display: flex;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.term-review .term-cycle p {
+  margin-top: 7px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+@media print {
+  .term-cycle summary:after {
     display: none;
   }
 }

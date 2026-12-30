@@ -59,6 +59,14 @@ function examples(w) {
         '東經 115°、UTC+08:00，2024 年 2 月 29 日 01:04 依這套算法換算為八字真太陽時是 00:31:26，跨過 01:00 的子丑交界。兩張西洋占星盤採用同一個 UTC 時刻。',
       ),
     ],
+    [
+      t('Do four minutes change the year and month?', '立春前后四分钟，哪两柱会变？', '立春前後四分鐘，哪兩柱會變？'),
+      t(
+        'On 4 February 2024 in Beijing, 16:25 and 16:29 straddle the 16:27 Start of Spring. At the two instants, the table moves from 癸卯 乙丑 to 甲辰 丙寅. Both apparent solar clocks still read before 16:27. Check which pair the work reading uses. Recalculating B on the civil clock gives a first cycle start at 19:29.',
+        '北京，2024 年 2 月 4 日。16:25 和 16:29 分别在 16:27 立春的前后。按实际瞬间查表，年柱和月柱从癸卯、乙丑变为甲辰、丙寅。两次校正的真太阳时都早于 16:27。打开报告，核对工作解读引用的年月。第二组改用钟表时重排，起运时间为 19:29。',
+        '北京，2024 年 2 月 4 日。16:25 和 16:29 分別落在 16:27 立春的前後。依實際時刻查表，年柱和月柱從癸卯、乙丑變為甲辰、丙寅。兩次校正的真太陽時都早於 16:27。開啟報告，確認工作解讀引用哪組年月。第二組改用鐘錶時間重排，起運時間為 19:29。',
+      ),
+    ],
   ]
 }
 function resources(w, root, folder) {
@@ -66,6 +74,8 @@ function resources(w, root, folder) {
   return [
     [t('Run the examples', '复算说明', '重算說明'), gh + 'docs/personal-report.md'],
     [t('Source code', '报告源码', '報告原始碼'), gh + 'src/personal-report.mjs'],
+    [t('Start of Spring worked example', '立春复算步骤', '立春重算步驟'), gh + 'docs/start-of-spring.md'],
+    [t('February 2024 calendar · Hong Kong Observatory', '香港天文台 2024 年 2 月历', '香港天文台 2024 年 2 月曆'), 'https://www.hko.gov.hk/en/gts/astron2024/files/2024cal02.pdf'],
     [t('Tests', '验证用例', '測試案例'), gh + 'test/personal-report.test.mjs'],
     [t('All 39 chapters', '对照 39 章', '對照 39 章'), root + folder + 'compare/'],
     [t('Zi Wei palaces', '紫微十二宫', '紫微十二宮'), root + folder + 'palaces/'],
@@ -166,7 +176,7 @@ ${themes(w, report.topic)}
 ${actions(w)}
 </section>
 </div>
-<section class="trials"><h2>${t('Three time checks you can repeat', '三个可以复算的时间问题', '三個可以重算的時間問題')}</h2><div class="articles">${steps}</div></section>
+<section class="trials"><h2>${t('Four time checks you can repeat', '四个可以复算的时间问题', '四個可以重算的時間問題')}</h2><div class="articles">${steps}</div></section>
 <section class="sources"><h2>${t('Methods and source files', '方法与来源', '方法與來源')}</h2>
 <p>${w.limit} ${t('The examples are synthetic. Changing languages opens a fresh example.', '示例使用合成资料，切换语言时会重新载入示例。', '範例使用模擬資料，切換語言時會重新載入範例。')}</p>
 <nav aria-label="${lab}">${links.map(([label, href]) => `<a href="${href}">${label}</a>`).join(' ')}<a href="${canonical}index.md">Markdown</a></nav>
@@ -186,7 +196,7 @@ function markdown({ w, urls, idx, report, topics, links }) {
       w.intro,
       urls.map((href, i) => '[' + titles[i] + '](' + href + ')').join(' · '),
       w.locked + ' ' + w.limit,
-      '## ' + t('Three reproducible checks', '三个可以复算的时间问题', '三個可以重算的時間問題'),
+      '## ' + t('Four reproducible checks', '四个可以复算的时间问题', '四個可以重算的時間問題'),
       ...topics.map(
         ([q, a], i) =>
           '### ' +
@@ -261,6 +271,9 @@ export async function buildReportSite(out, root = url) {
       ['05:30', '06:30'],
     )
     assert.equal(solar.sides[1].clocks.baziClock.slice(11), '00:31:26')
+    const spring = getReport(presetRequest('FPJ-001', lang)).termReview
+    assert.deepEqual(spring.rows.map((x) => x.edge.seconds), [-127, 113])
+    assert.deepEqual(spring.rows[1].different, ['year', 'month'])
     const target = resolve(out, prefixes[idx], 'personal-report')
     const data = {
       root,

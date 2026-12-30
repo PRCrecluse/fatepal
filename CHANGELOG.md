@@ -1,5 +1,11 @@
 # Changelog
 
+## Start of Spring in personal reports · 2026-12-30
+
+- Keep unavailable cycle starts explicit. A separate full civil-time chart may resolve a solar-clock disagreement at the same instant. Inspect the selected term, direction, rounding and remainder.
+- [Reproduce two Beijing times](docs/start-of-spring.md) on either side of the February 2024 boundary. Reports show which clock supplies the year and month before the interpretation. Compare the month stem role against the original day stem.
+- The browser and example CLI add a check for differences or a recorded minute within ten minutes of a monthly boundary. The base report API and published package versions stay unchanged.
+
 ## Timing Data 1.0.0 for Chart Lab 1.5.0 · 2026-12-28
 
 - [Find a table by question](https://prcrecluse.github.io/fatepal/datasets/). Twelve language editions connect 14 tables to exact sample rows, local Python examples, licenses and original files. The [catalog](web/datasets/catalog.json) includes lookup keys and download checksums.

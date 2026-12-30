@@ -1,7 +1,7 @@
 // MIT · runs from file:// or HTTPS. No input storage, requests, model calls or query parameters.
 import { words, presets, getReport, presetRequest, fmtOffset } from './model.mjs'
 import { render } from './view.mjs'
-import { reportMarkdown } from '../../src/personal-report.mjs'
+import { markdownWithTerms as reportMarkdown } from '../../src/report-terms.mjs'
 
 const $ = (s) => document.querySelector(s)
 const all = (s) => Array.from(document.querySelectorAll(s))
@@ -259,6 +259,20 @@ $('#copy').addEventListener('click', async () => {
     manual.select()
   }
 })
+// Include the cycle evidence on paper even when its row was collapsed on screen.
+let printRows = null
+function preparePrint() {
+  if (printRows) return
+  printRows = all('#result .term-cycle:not([open])')
+  for (const el of printRows) el.open = true
+}
+function restorePrint() {
+  for (const el of printRows || []) el.open = false
+  printRows = null
+}
+addEventListener('beforeprint', preparePrint)
+addEventListener('afterprint', restorePrint)
+addEventListener('pagehide', restorePrint)
 $('#print').addEventListener('click', () => {
   if (current) window.print()
 })
@@ -290,7 +304,7 @@ addEventListener('pagehide', () => {
 })
 addEventListener('pageshow', (ev) => {
   if (ev.persisted) start()
-  // Share only the three published examples. A fragment never carries form settings.
+  // Share only the four published examples. A fragment never carries form settings.
   if (presets.some((p) => location.hash === '#' + p.anchor)) {
     requestAnimationFrame(() => $('#topics').scrollIntoView({ block: 'start' }))
   }

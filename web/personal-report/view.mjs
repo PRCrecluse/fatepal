@@ -111,6 +111,26 @@ function readings(w, report) {
    .join('')}</section>`
 }
 
+function termReview(w, report) {
+  if (!report.termReview) return ''
+  const { t } = w
+  const { title, note, scope, rows } = report.termReview
+  const pair = (p) => e(p.year) + ' ' + e(p.month)
+  const one = (r) => `<section class="term-row" data-check="${r.different.length ? 'compare' : 'agree'}">
+ <h4>${sideMark(r.side)} ${e(r.edge.name)} · ${e(r.position)}</h4>
+ <div class="term-pairs">
+ <p>${t('Chart used here', '本报告用盘', '本報告採用的命盤')}<strong>${pair(r.chart)}</strong><time>${e(r.chartClock)}</time></p>
+ <p>${t('At the birth instant', '按出生瞬间查表', '依出生時刻查表')}<strong>${pair(r.atInstant)}</strong><time>${e(r.standard)} UTC+08</time></p>
+ </div><p class="term-table">${e(r.edge.name)} · ${e(r.edge.local)} UTC+08 · ${e(r.table)}</p>
+ ${r.monthRole ? `<p class="term-role">${e(r.monthRole.test)}</p>` : ''}
+ ${r.cycle ? `<details class="term-cycle"${r.cycle.civil ? ' open' : ''}><summary>${e(r.cycle.title)}</summary>${r.cycle.explanation.map((s) => `<p>${e(s)}</p>`).join('')}</details>` : ''}
+ </section>`
+  return `<aside class="term-review" aria-labelledby="review-title">
+  <h3 id="review-title">${e(title)}</h3><p>${e(scope)}</p>
+  ${rows.map(one).join('')}
+  <p class="term-note">${e(note)}</p></aside>`
+}
+
 export function render(w, report, req, sample) {
   const { t } = w
   const name = sample ? w.sample + ' · ' + sample : w.custom
@@ -118,6 +138,7 @@ export function render(w, report, req, sample) {
  <header class="verdict">
  <div class="cap"><span class="stamp">${e(name)}</span><span>${w.topics[topicIds.indexOf(report.topic)]}</span></div>
  <h2 tabindex="-1" id="question">${e(report.question)}</h2>
+${termReview(w, report)}
  <p class="summary">${e(report.summary)}</p>
  <div class="sides">${report.sides.map((s) => `<p>${sideMark(s.side)}<span>${e(line(w, s.clocks))}</span></p>`).join('')}</div>
  ${shortcuts(w, report)}
