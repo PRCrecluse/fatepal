@@ -6,7 +6,7 @@ Explore one question through BaZi, Zi Wei Dou Shu and Western astrology. Check e
 
 The calculator sends no inputs and saves no history. Exported files can identify you. Traditional readings support reflection. They cannot predict an outcome or identify the correct birth time.
 
-## Three reproducible checks
+## Four reproducible checks
 
 ### What changes if a day begins at 23:00?
 
@@ -36,6 +36,16 @@ At 115° E on 29 February 2024, 01:04 civil time at UTC+08:00 becomes 00:31:26 o
 
 ```sh
 node examples/personal-report.mjs rhythm en FPX-025 both
+```
+
+### Do four minutes change the year and month?
+
+On 4 February 2024 in Beijing, 16:25 and 16:29 straddle the 16:27 Start of Spring. At the two instants, the table moves from 癸卯 乙丑 to 甲辰 丙寅. Both apparent solar clocks still read before 16:27. Check which pair the work reading uses. Recalculating B on the civil clock gives a first cycle start at 19:29.
+
+[Example FPJ-001](https://prcrecluse.github.io/fatepal/personal-report/#lichun)
+
+```sh
+node examples/personal-report.mjs work en FPJ-001 both
 ```
 
 ## Example · FPX-018
@@ -276,6 +286,8 @@ Original chapter pointers can differ from the fields selected for these question
 
 - [Run the examples](https://github.com/PRCrecluse/fatepal/blob/main/docs/personal-report.md)
 - [Source code](https://github.com/PRCrecluse/fatepal/blob/main/src/personal-report.mjs)
+- [Start of Spring worked example](https://github.com/PRCrecluse/fatepal/blob/main/docs/start-of-spring.md)
+- [February 2024 calendar · Hong Kong Observatory](https://www.hko.gov.hk/en/gts/astron2024/files/2024cal02.pdf)
 - [Tests](https://github.com/PRCrecluse/fatepal/blob/main/test/personal-report.test.mjs)
 - [All 39 chapters](https://prcrecluse.github.io/fatepal/compare/)
 - [Zi Wei palaces](https://prcrecluse.github.io/fatepal/palaces/)

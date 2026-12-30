@@ -6,7 +6,7 @@
 
 計算時不會上傳資料，也不儲存紀錄。匯出的檔案可能含有可辨識身分的資訊。 傳統解讀僅供回顧經歷，無法預測結果或推斷出生時間。
 
-## 三個可以重算的時間問題
+## 四個可以重算的時間問題
 
 ### 23 點換日會改變什麼？
 
@@ -36,6 +36,16 @@ node examples/personal-report.mjs connection zh-TW FPX-049 both
 
 ```sh
 node examples/personal-report.mjs rhythm zh-TW FPX-025 both
+```
+
+### 立春前後四分鐘，哪兩柱會變？
+
+北京，2024 年 2 月 4 日。16:25 和 16:29 分別落在 16:27 立春的前後。依實際時刻查表，年柱和月柱從癸卯、乙丑變為甲辰、丙寅。兩次校正的真太陽時都早於 16:27。開啟報告，確認工作解讀引用哪組年月。第二組改用鐘錶時間重排，起運時間為 19:29。
+
+[模擬範例 FPJ-001](https://prcrecluse.github.io/fatepal/zh-tw/personal-report/#lichun)
+
+```sh
+node examples/personal-report.mjs work zh-TW FPJ-001 both
 ```
 
 ## 模擬範例 · FPX-018
@@ -276,6 +286,8 @@ node examples/personal-report.mjs rhythm zh-TW FPX-025 both
 
 - [重算說明](https://github.com/PRCrecluse/fatepal/blob/main/docs/personal-report.md)
 - [報告原始碼](https://github.com/PRCrecluse/fatepal/blob/main/src/personal-report.mjs)
+- [立春重算步驟](https://github.com/PRCrecluse/fatepal/blob/main/docs/start-of-spring.md)
+- [香港天文台 2024 年 2 月曆](https://www.hko.gov.hk/en/gts/astron2024/files/2024cal02.pdf)
 - [測試案例](https://github.com/PRCrecluse/fatepal/blob/main/test/personal-report.test.mjs)
 - [對照 39 章](https://prcrecluse.github.io/fatepal/zh-tw/compare/)
 - [紫微十二宮](https://prcrecluse.github.io/fatepal/zh-tw/palaces/)
