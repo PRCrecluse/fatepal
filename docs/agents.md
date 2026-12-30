@@ -1,8 +1,10 @@
 # Local MCP server for chart comparisons
 
+Use [FatePal Local Tools](../web/local-tools/README.md) to connect a trusted client to the full local server. It requires Node.js 20 or later and `--allow-local-inputs`. Add `--allow-birth-time-report` for [uncertain birth times](https://prcrecluse.github.io/fatepal/local-tools/#local_birth_time_report). Give either a fixed offset or an IANA zone for that tool. Preserve repeated instants, exclude nonexistent minutes, and distinguish stable wording from unchanged evidence. Use [the input schemas](https://prcrecluse.github.io/fatepal/local-tools/tools.json) to confirm supported languages and [the case catalog](https://prcrecluse.github.io/fatepal/local-tools/catalog.json) for versioned examples. Keep names out of requests. Never pass personal inputs to the published-example server.
+
 [Use six timing tools and trace branch roles](local-timing.md) with `--allow-local-inputs --allow-timing` in the separate local entry. The [portable timing kit](https://github.com/PRCrecluse/fatepal/releases/download/timing-v1.0.0/FatePal-Timing-MCP-1.0.0.zip) also works with all three optional groups. The sample-only server below stays independent.
 
-To ask a question about one known birth minute or two alternative settings, use the [optional personal report tool](local-personal-report.md). It requires a separate opt-in from a source checkout. The example server below accepts synthetic inputs only.
+To ask a question about one known birth minute or two alternative settings, use the [optional personal report tool](local-personal-report.md). Enable it separately in the source checkout, the timing kit or Local Tools. The example server below accepts synthetic inputs only.
 
 To reverse four pillars, inspect all twelve Zi Wei palaces or compare house systems from a local client, [enable the three chart studies](local-chart-studies.md). Read the privacy note before sharing exact times with a client.
 

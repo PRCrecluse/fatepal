@@ -6,6 +6,10 @@
 
 **FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu (Ziwei) and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
 
+[**Local MCP for BaZi, Zi Wei Dou Shu and Western astrology**](https://prcrecluse.github.io/fatepal/local-tools/) · [Download offline ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Input schemas](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
+
+[Can the same Four Pillars give two Midheaven angles?](https://prcrecluse.github.io/fatepal/local-tools/#region) Both occurrences of 01:30 in New York give the same four pillars using civil time. The Midheaven moves from 57.4125° to 71.6983°. The two clock readings are an hour apart in UTC. `node check.mjs --city new-york` · [Check all 18 examples after extracting the ZIP](https://prcrecluse.github.io/fatepal/local-tools/#start)
+
 [**Create a personal chart report**](https://prcrecluse.github.io/fatepal/personal-report/) · [Calculate all three charts](https://prcrecluse.github.io/fatepal/#view=reader&lang=en) · [Reproduce the report from source](docs/personal-report.md)
 
 Pick a question about work, an agreement or the pace of a day. A report compares the three charts, offers an alternative explanation and shows the fields each reading uses. Keep one birth time or compare two settings on your device. [Connect a local MCP client](docs/local-personal-report.md) to read the result as Markdown and structured data.

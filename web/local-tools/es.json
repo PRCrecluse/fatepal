@@ -1,0 +1,147 @@
+{
+  "title": "MCP local para BaZi y Zi Wei",
+  "lead": "Ejecuta 18 herramientas de BaZi, Zi Wei Dou Shu y astrología occidental con Node.js. Reproduce un ejemplo y comprueba en qué campos se basa cada interpretación.",
+  "feature": "¿Qué cambia de un minuto a otro?",
+  "result": "El ejemplo usa la hora solar aparente del 4 de abril de 2024 a 120° E, UTC+08:00. Diez minutos posibles dan lugar a tres versiones de una reflexión sobre el trabajo. La pregunta final es la misma, aunque sus fundamentos cambian cada minuto.",
+  "safety": "Los ejemplos son ficticios. El servidor funciona sin conexión, pero el cliente puede guardar o reenviar datos. Usa un cliente de confianza, pide consentimiento y omite los nombres. Las cartas sirven para estudiar una tradición cultural. No permiten determinar la hora de nacimiento ni predecir sucesos.",
+  "run": "Descomprime el ZIP y abre una terminal en esa carpeta. Con Node.js 20 o posterior puedes ejecutar un ejemplo o comprobarlos todos. No necesitas instalar paquetes ni usar una clave de API.",
+  "enable": "La primera opción permite la entrada local y activa siete herramientas básicas. Añade los grupos que necesites. En un cliente stdio, introduce las rutas absolutas de Node y fatepal.mjs y pasa cada opción como argumento independiente. Esta página solo genera el comando.",
+  "verify": "Las rutas parten de result.structuredContent. El recuento indica la longitud de una lista. El comando devuelve el resultado estructurado completo. Los campos conservan el idioma de la solicitud o del motor. Las 71 comprobaciones se aplican a estos ejemplos.",
+  "credit": "Cita la herramienta, la línea de entrada de la versión usada y los campos consultados. Para comparar cartas, anota también la zona horaria y el criterio de cambio de día. El ZIP es la versión 1.0.0. El servidor muestra la versión 1.5.0 de la aplicación común.",
+  "readme": "Herramientas MCP locales de BaZi, Zi Wei Dou Shu y astrología occidental",
+  "groups": [
+    "Herramientas básicas",
+    "Comparación personal",
+    "Estudio de cartas",
+    "Ciclos y tiempo",
+    "Hora de nacimiento incierta"
+  ],
+  "download": "Descargar ZIP",
+  "demo": "10 momentos posibles",
+  "start": "Primeros pasos",
+  "setup": "Elegir herramientas",
+  "replay": "Ejecutar un ejemplo",
+  "commands": "Comando del servidor",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "manual": "Selecciona el texto para copiarlo",
+  "all": "Todas",
+  "clear": "Restablecer",
+  "shown": "Herramientas activas",
+  "schemas": "Esquemas de entrada",
+  "input": "Solicitud",
+  "output": "Campos esperados",
+  "count": "Recuento",
+  "flag": "Comando mínimo",
+  "transcript": "Archivo de reproducción",
+  "source": "Línea de origen",
+  "details": "Ver solicitud y comprobaciones",
+  "share": "Copiar enlace",
+  "privacy": "Privacidad y límites",
+  "checks": "Comprobar los 18 ejemplos",
+  "guide": "Guía de herramientas",
+  "index": "Conjuntos de datos",
+  "developers": "Guía de desarrollo",
+  "examples": "Ejemplos",
+  "language": "Idioma",
+  "method": "Método",
+  "license": "Fuentes y licencias",
+  "cite": "Cómo citar",
+  "srcHelp": "Código y datos de ejemplo",
+  "fallback": "Buscar herramienta o pregunta",
+  "items": [
+    [
+      "¿Qué instante corresponde a las 01:30 en Nueva York?",
+      "El 7 de noviembre de 2021 el reloj marcó las 01:30 dos veces, a las 05:30 y a las 06:30 UTC. Conserva ambas opciones hasta confirmar el desfase horario."
+    ],
+    [
+      "¿Puedo consultar un capítulo de Zi Wei sin dar datos de nacimiento?",
+      "Sí. El catálogo incluye 13 capítulos y 83 identificadores de reglas. El primer capítulo tiene el identificador life. Puedes elegir el capítulo antes de introducir datos."
+    ],
+    [
+      "¿Qué muestra el primer instante?",
+      "Con UTC−04:00 se elige la primera aparición. Los cuatro pilares son 辛丑 戊戌 己未 乙丑, el Palacio de la Vida está en 戌 y el ascendente es Virgo."
+    ],
+    [
+      "¿Por qué aparecen dos estrellas en el primer capítulo?",
+      "El Palacio de la Vida en 丑 contiene 太陽 y 太陰. Los campos citados indican la rama y ambas estrellas. El identificador de la regla permite rastrear la interpretación."
+    ],
+    [
+      "¿Se forma un gran trígono?",
+      "No hay coincidencias. Hasta la combinación más cercana incumple tres condiciones. Puedes consultar cada una de las comprobaciones fallidas."
+    ],
+    [
+      "¿Qué ramas explican la pregunta sobre las relaciones?",
+      "La rama del día 丑 está en choque con la de la hora 未. La referencia lleva a una interacción dentro de una sola carta. No mide la compatibilidad de una pareja."
+    ],
+    [
+      "¿Puede mantenerse el texto si cambian los datos citados?",
+      "Al pasar de las 09:37 a las 13:37, cambian las rutas y los valores citados en el capítulo de relaciones de BaZi en inglés. La redacción se conserva."
+    ],
+    [
+      "¿Qué cambia si el día empieza a las 23:00 en vez de a medianoche?",
+      "Para el mismo instante, las 23:36, el informe de trabajo conserva cinco observaciones y cambia otras cinco. El tronco del día pasa de 壬 a 癸."
+    ],
+    [
+      "¿Qué minutos coinciden con los cuatro pilares?",
+      "Entre las 08:30 y las 11:30, ambos extremos incluidos, coinciden 120 de 181 minutos. Contando desde 0, las posiciones 30 a 149 corresponden a las 09:00 hasta las 10:59 inclusive."
+    ],
+    [
+      "¿Coinciden los palacios de la Vida y del Cuerpo?",
+      "Ambos tienen el índice 4. La lista empieza en 0, así que la quinta entrada muestra la rama 午 y la estrella principal 七殺."
+    ],
+    [
+      "¿Se mueve Venus al cambiar el sistema de casas?",
+      "Su longitud permanece fija. Por signos enteros, Venus está en la casa 3. En casas iguales, está en la casa 2 porque cambia la cúspide inicial."
+    ],
+    [
+      "¿Por qué el cálculo de 2002 distingue tres periodos?",
+      "El año pasa de 辛巳 a 壬午 antes de que empiece el primer ciclo de fortuna, 癸未. Estos dos cambios dividen el año en tres tramos."
+    ],
+    [
+      "¿Qué capa mensual se usa el 8 de agosto de 2025?",
+      "A los 31 años según el cómputo tradicional, la capa mensual tiene el índice 9 y el par 癸未. Lee el par por separado del palacio natal con el mismo índice."
+    ],
+    [
+      "¿Se acerca el Sol en tránsito a Júpiter natal?",
+      "Sí. Ya está dentro del orbe de la conjunción. La fase applying indica que la separación angular sigue disminuyendo."
+    ],
+    [
+      "¿Qué se mantiene al desplazar la hora de nacimiento cuatro horas?",
+      "Las 09:37 y las 13:37 dan distintos pilares e índices mensuales de Zi Wei. Coinciden el primer ciclo de fortuna y el aspecto elegido."
+    ],
+    [
+      "¿Alguna interacción necesita tanto la rama del ciclo como la anual?",
+      "Entre las nueve interacciones de seis posiciones, una usa ambas ramas, la del índice 5. Cuenta cada posición aunque se repitan los caracteres."
+    ],
+    [
+      "¿Pueden los segundos alterar el inicio del ciclo?",
+      "En los 60 segundos de las 09:37 se repiten los mismos cuatro pilares, pero hay 60 inicios distintos. Saber el minuto no basta para elegir uno."
+    ],
+    [
+      "¿Qué parte del informe se mantiene entre las 15:00 y las 15:09?",
+      "La reflexión cambia a las 15:03 y a las 15:06. La pregunta final conserva su redacción con diez conjuntos de datos distintos. Ni la duración ni la frecuencia revelan la hora de nacimiento."
+    ]
+  ],
+  "prompt": "En la última entrega, ¿qué pasos llamaron la atención?",
+  "terms": [
+    "Repartir recursos limitados",
+    "Contrastar una decisión con una guía fiable",
+    "Preparar un borrador que otros puedan reutilizar",
+    "Dividir una tarea a partes iguales con un colega"
+  ],
+  "empty": "No hay ejemplos que coincidan. Prueba con un término más corto.",
+  "choose": "Elegir intervalo",
+  "contrast": "Compara las dos acciones de la reflexión sobre el trabajo.",
+  "pillars": "Cuatro Pilares",
+  "jump": "Ver ejemplo",
+  "city": {
+    "q": "¿Qué ocurrió con las 01:30 en Las Palmas?",
+    "a": "Tras las 00:59, el reloj pasó a las 02:00. La consulta de las 01:30 devuelve cero instantes. Las horas vecinas sirven de referencia y no sustituyen el dato ausente.",
+    "label": "Hora registrada",
+    "clock": "Reloj de BaZi",
+    "field": "Palacio de la Vida",
+    "try": "Probar el caso local",
+    "full": "Ver el cálculo completo"
+  }
+}

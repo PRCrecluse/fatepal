@@ -1,0 +1,147 @@
+{
+  "title": "MCP local pour le BaZi et le Zi Wei",
+  "lead": "Utilisez 18 outils de BaZi, de Zi Wei Dou Shu et d’astrologie occidentale avec Node.js. Rejouez un exemple et retrouvez dans les résultats les champs qui fondent chaque interprétation.",
+  "feature": "Que se passe-t-il d’une minute à l’autre ?",
+  "result": "L’exemple suit le temps solaire vrai le 4 avril 2024 à 120° Est, UTC+08:00. Dix horaires possibles donnent trois formulations pour réfléchir à son travail. La dernière question reste identique, mais ses fondements changent chaque minute.",
+  "safety": "Les exemples sont fictifs. Le serveur fonctionne hors ligne. Le client peut conserver ou transmettre les données. Choisissez un client de confiance, demandez l’accord de la personne et omettez son nom. Ces thèmes ont un intérêt culturel. Ils ne permettent ni de retrouver une heure de naissance ni de prédire un événement.",
+  "run": "Décompressez le ZIP et ouvrez un terminal dans le dossier obtenu. Avec Node.js 20 ou une version ultérieure, lancez un exemple ou vérifiez l’ensemble. Aucun paquet supplémentaire ni aucune clé d’API ne sont nécessaires.",
+  "enable": "La première option autorise la saisie locale et active sept outils de base. Ajoutez les groupes utiles. Dans un client stdio, indiquez les chemins absolus de Node et de fatepal.mjs et passez chaque option séparément. Cette page se limite à préparer la commande.",
+  "verify": "Les chemins partent de result.structuredContent. Le nombre indique la longueur d’un tableau. La commande affiche le résultat structuré complet. Les champs d’origine gardent la langue de la requête ou du moteur. Les 71 vérifications portent sur ces exemples.",
+  "credit": "Indiquez l’outil, la ligne d’entrée de la version utilisée et les champs consultés. Pour une comparaison, précisez le fuseau horaire et la règle de changement de jour. Le ZIP porte la version 1.0.0 et le serveur indique la version 1.5.0 de l’application commune.",
+  "readme": "Outils MCP locaux pour le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale",
+  "groups": [
+    "Outils de base",
+    "Comparaison personnelle",
+    "Étude des thèmes",
+    "Cycles et horaires",
+    "Heure de naissance incertaine"
+  ],
+  "download": "Télécharger le ZIP",
+  "demo": "10 horaires possibles",
+  "start": "Prise en main",
+  "setup": "Choisir les outils",
+  "replay": "Lancer un exemple",
+  "commands": "Commande du serveur",
+  "copy": "Copier",
+  "copied": "Copié",
+  "manual": "Sélectionnez le texte pour le copier",
+  "all": "Tous les outils",
+  "clear": "Réinitialiser",
+  "shown": "Outils actifs",
+  "schemas": "Schémas d’entrée",
+  "input": "Requête",
+  "output": "Champs attendus",
+  "count": "Nombre",
+  "flag": "Commande minimale",
+  "transcript": "Fichier à rejouer",
+  "source": "Ligne source",
+  "details": "Voir la requête et les contrôles",
+  "share": "Copier le lien",
+  "privacy": "Confidentialité et limites",
+  "checks": "Vérifier les 18 exemples",
+  "guide": "Guide des outils",
+  "index": "Jeux de données",
+  "developers": "Guide de développement",
+  "examples": "Exemples",
+  "language": "Langue",
+  "method": "Méthode",
+  "license": "Sources et licences",
+  "cite": "Comment citer",
+  "srcHelp": "Code et exemples",
+  "fallback": "Chercher un outil ou une question",
+  "items": [
+    [
+      "À quel instant correspond 1 h 30 à New York ?",
+      "Le 7 novembre 2021, l’horloge a indiqué 1 h 30 deux fois, à 05:30 et à 06:30 UTC. Gardez les deux possibilités jusqu’à confirmation du décalage horaire."
+    ],
+    [
+      "Peut-on consulter un chapitre de Zi Wei sans données de naissance ?",
+      "Oui. Le catalogue comprend 13 chapitres et 83 identifiants de règles. Le premier chapitre a pour identifiant life. Vous pouvez choisir le chapitre avant toute saisie."
+    ],
+    [
+      "Que donne la première occurrence de 1 h 30 ?",
+      "Avec UTC−04:00, les quatre piliers sont 辛丑 戊戌 己未 乙丑, le palais de la vie se trouve en 戌 et l’ascendant est en Vierge."
+    ],
+    [
+      "Pourquoi le premier chapitre mentionne-t-il deux étoiles ?",
+      "Le palais de la vie en 丑 contient 太陽 et 太陰. Les champs cités donnent la branche et les deux étoiles. L’identifiant de la règle permet de retracer la lecture."
+    ],
+    [
+      "Ce thème forme-t-il un grand trigone ?",
+      "Aucune combinaison ne convient. Même la plus proche échoue à trois contrôles. Vous pouvez examiner les conditions manquantes une par une."
+    ],
+    [
+      "Quelles branches motivent la question sur les relations ?",
+      "La branche du jour 丑 est en conflit avec celle de l’heure 未. Le chemin renvoie à cette interaction dans un seul thème. Il ne mesure pas la compatibilité d’un couple."
+    ],
+    [
+      "Le texte peut-il rester identique si ses sources changent ?",
+      "En passant de 09:37 à 13:37, les chemins et les valeurs cités dans le chapitre anglais du BaZi sur les relations changent. La formulation reste la même."
+    ],
+    [
+      "Que change un début de journée à 23 h au lieu de minuit ?",
+      "Au même instant, à 23:36, cinq observations du rapport sur le travail restent stables et cinq autres changent. Le tronc du jour passe de 壬 à 癸."
+    ],
+    [
+      "Quelles minutes correspondent aux quatre piliers ?",
+      "De 08:30 à 11:30, bornes incluses, 120 des 181 minutes correspondent. En comptant à partir de 0, les positions 30 à 149 vont de 09:00 à 10:59 inclus."
+    ],
+    [
+      "Les palais de la vie et du corps coïncident-ils ?",
+      "Tous deux ont l’indice 4. Le tableau commence à 0. La cinquième entrée indique la branche 午 et l’étoile principale 七殺."
+    ],
+    [
+      "Vénus se déplace-t-elle quand on change de domification ?",
+      "Sa longitude reste fixe. Vénus est en maison 3 en signes entiers et en maison 2 en maisons égales, car le point de départ de la première maison change."
+    ],
+    [
+      "Pourquoi le calcul distingue-t-il trois périodes en 2002 ?",
+      "L’année passe de 辛巳 à 壬午 avant le début du premier cycle de chance, 癸未. Ces deux transitions délimitent trois périodes."
+    ],
+    [
+      "Quel niveau mensuel consulter le 8 août 2025 ?",
+      "À 31 ans selon le décompte traditionnel, le niveau mensuel porte l’indice 9 et la paire 癸未. Lisez cette paire séparément du palais natal de même indice."
+    ],
+    [
+      "Le Soleil en transit se rapproche-t-il de Jupiter natal ?",
+      "Oui. Il est déjà dans l’orbe de la conjonction. La phase applying indique que l’écart angulaire continue de diminuer."
+    ],
+    [
+      "Que retrouve-t-on en décalant la naissance de quatre heures ?",
+      "Entre 09:37 et 13:37, les quatre piliers et l’indice mensuel du Zi Wei diffèrent. Le premier cycle de chance et l’aspect choisi coïncident."
+    ],
+    [
+      "Une interaction exige-t-elle à la fois la branche du cycle et celle de l’année ?",
+      "Sur neuf interactions pour six positions, une seule utilise les deux branches, à l’indice 5. Comptez les positions séparément même si un caractère se répète."
+    ],
+    [
+      "Les secondes changent-elles le début du cycle ?",
+      "Pendant les 60 secondes de 09:37, les quatre piliers restent identiques. Le calcul donne pourtant 60 débuts distincts. La minute seule ne suffit pas à en choisir un."
+    ],
+    [
+      "Que garde le rapport entre 15:00 et 15:09 ?",
+      "La réflexion change à 15:03 et à 15:06. La dernière question garde une seule formulation pour dix ensembles de données différents. Ni la durée ni la fréquence ne révèlent l’heure de naissance."
+    ]
+  ],
+  "prompt": "Lors de la dernière passation, quelles étapes ont été remarquées ?",
+  "terms": [
+    "Répartir des ressources limitées",
+    "Vérifier une décision à l’aide d’un guide fiable",
+    "Préparer une ébauche réutilisable",
+    "Partager une tâche à parts égales avec un collègue"
+  ],
+  "empty": "Aucun exemple ne correspond. Essayez un terme plus court.",
+  "choose": "Choisir un intervalle",
+  "contrast": "Comparez les deux actions évoquées dans la question sur le travail.",
+  "pillars": "Quatre piliers",
+  "jump": "Voir l’exemple",
+  "city": {
+    "q": "À Brest, quel jour retenir pour 2 h 05 le 1er juillet ?",
+    "a": "Le temps solaire vrai indique 23:43:08 le 30 juin. Avec un changement de jour à minuit, le pilier du jour devient 乙丑. Avec un changement à 23 h, il reste 丙寅. Dans les deux cas, le pilier de l’heure est 戊子.",
+    "label": "Heure et réglage",
+    "clock": "Horloge du BaZi",
+    "field": "Palais de la vie",
+    "try": "Rejouer ce cas local",
+    "full": "Voir le calcul complet"
+  }
+}

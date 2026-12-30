@@ -1,0 +1,7 @@
+# FatePal Local Tools 1.0.0
+
+FatePal contributors wrote the local guide, example selector, replay client and checks. The code is [MIT](../../LICENSE). Retain all third-party notices in the distribution. The synthetic examples, translated explanations and adapted reading data are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). State your changes. For a chart reading, identify the engine, clock settings and input example.
+
+The guide selects one request per tool from [five FatePal transcripts](../../examples/) and annotates specific returned fields. The city examples add three comparisons to the nine [city studies](../guides/cities.mjs) and keep the settings and alternatives used in each study. Calculation engines and traditional readings include work by OpenFate Engineering and OpenFate, the calendar uses work by 6tail, and the western positions use Astronomy Engine by Don Cross. See [source and license details](../../NOTICE.md#calculation-engines-and-readings), [Birth Time Report](../../experiments/time-report/NOTICE.md), [Birth Time Windows](../../experiments/window/NOTICE.md) and [Pillar Index](../../huggingface/pillar-index/attribution.txt). FatePal is independent of OpenFate.
+
+For adapted cases, credit “FatePal contributors, [FatePal Local Tools 1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/local-guide-v1.0.0), with OpenFate Engineering, OpenFate, 6tail and Don Cross, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).” Retain the original project credits and describe any edits alongside this line.

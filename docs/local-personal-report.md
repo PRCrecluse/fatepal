@@ -1,5 +1,7 @@
 # A personal report in one local MCP call · 本机单次生成个人读盘报告
 
+For one offline kit with all 18 opt-in tools, use [FatePal Local Tools](../web/local-tools/README.md). After extracting the ZIP, run `node check.mjs local_personal_report` to [verify this example](https://prcrecluse.github.io/fatepal/local-tools/#local_personal_report). The commands below retain their original filenames and scope.
+
 [中文说明](#本机使用) · [Synthetic transcript](../examples/local-personal-report.jsonl) · [Report calculations](personal-report.md) · [Clock settings](local-mcp.md) · [Tests](../test/local-personal-report.test.mjs)
 
 A report for an uncertain time uses a [separate local tool](../experiments/time-report/README.md#use-an-opt-in-local-mcp-client). Enable `--allow-birth-time-report` alongside `--allow-local-inputs`. For a whole date, omit both `from` and `to`. [不知道出生时辰时，逐分比较依据](../experiments/time-report/README.zh-CN.md)。

@@ -1,0 +1,147 @@
+{
+  "title": "MCP lokal untuk BaZi dan Zi Wei",
+  "lead": "Jalankan 18 alat BaZi, Zi Wei Dou Shu, dan astrologi Barat dengan Node.js. Ulangi contoh, lalu periksa dasar tiap penjelasan pada kolom hasil yang dikembalikan server.",
+  "feature": "Apa yang berubah dari menit ke menit?",
+  "result": "Contoh ini memakai waktu Matahari sejati pada 4 April 2024 di 120° BT, UTC+08:00. Sepuluh kemungkinan waktu menghasilkan tiga versi refleksi tentang pekerjaan. Pertanyaan terakhir tetap sama, tetapi dasarnya berubah setiap menit.",
+  "safety": "Semua contoh memakai data rekaan. Server dapat berjalan luring, tetapi klien dapat menyimpan atau meneruskan permintaan. Gunakan klien tepercaya, minta persetujuan dan jangan masukkan nama. Bagan hanya untuk kajian budaya dan tidak dapat menentukan jam lahir atau memprediksi peristiwa.",
+  "run": "Ekstrak ZIP dan buka terminal di folder tersebut. Gunakan Node.js 20 atau lebih baru untuk menjalankan satu contoh atau memeriksa semuanya. Tidak perlu memasang paket atau memakai kunci API.",
+  "enable": "Opsi pertama mengizinkan masukan lokal dan mengaktifkan tujuh alat dasar. Tambahkan grup sesuai kebutuhan. Untuk klien stdio, tentukan jalur absolut ke Node dan fatepal.mjs. Kirim setiap opsi sebagai argumen terpisah. Halaman ini hanya menyusun perintah.",
+  "verify": "Baca jalur mulai dari result.structuredContent. Jumlah menunjukkan panjang larik. Perintah menampilkan seluruh hasil terstruktur. Kolom asli mengikuti bahasa permintaan atau mesin. Ke-71 pemeriksaan berlaku untuk contoh ini.",
+  "credit": "Sertakan nama alat, baris masukan pada versi terkait, dan kolom hasil yang dipakai. Catat zona waktu dan batas hari saat membandingkan bagan. Versi paket ZIP adalah 1.0.0 dan versi aplikasi yang dilaporkan server adalah 1.5.0.",
+  "readme": "Alat MCP lokal untuk BaZi, Zi Wei Dou Shu, dan astrologi Barat",
+  "groups": [
+    "Alat dasar",
+    "Perbandingan pribadi",
+    "Kajian bagan",
+    "Siklus dan waktu",
+    "Jam lahir belum pasti"
+  ],
+  "download": "Unduh ZIP luring",
+  "demo": "10 kemungkinan waktu",
+  "start": "Mulai",
+  "setup": "Pilih alat",
+  "replay": "Jalankan satu contoh",
+  "commands": "Perintah server",
+  "copy": "Salin",
+  "copied": "Disalin",
+  "manual": "Pilih teks untuk menyalin",
+  "all": "Semua alat",
+  "clear": "Atur ulang",
+  "shown": "Alat aktif",
+  "schemas": "Skema masukan",
+  "input": "Permintaan",
+  "output": "Kolom yang diharapkan",
+  "count": "Jumlah",
+  "flag": "Perintah minimum",
+  "transcript": "Berkas pemutaran ulang",
+  "source": "Baris sumber",
+  "details": "Lihat permintaan dan pemeriksaan",
+  "share": "Salin tautan",
+  "privacy": "Privasi dan batasan",
+  "checks": "Periksa 18 contoh",
+  "guide": "Panduan alat",
+  "index": "Kumpulan data",
+  "developers": "Panduan pengembang",
+  "examples": "Contoh",
+  "language": "Bahasa",
+  "method": "Metode",
+  "license": "Sumber dan lisensi",
+  "cite": "Cara mengutip",
+  "srcHelp": "Kode dan data contoh",
+  "fallback": "Cari alat atau pertanyaan",
+  "items": [
+    [
+      "Pukul 01:30 di New York itu kapan?",
+      "Pada 7 November 2021, pukul 01:30 terjadi dua kali, yakni 05:30 dan 06:30 UTC. Pertahankan kedua kemungkinan sampai selisih waktunya diketahui."
+    ],
+    [
+      "Bisakah saya melihat bab Zi Wei tanpa data kelahiran?",
+      "Bisa. Katalog memuat 13 bab dan 83 ID aturan. ID bab pertama adalah life. Anda bisa memilih bab sebelum memasukkan data kelahiran."
+    ],
+    [
+      "Bagaimana jika saya memilih 01:30 yang pertama?",
+      "UTC−04:00 memilih waktu yang lebih awal. Empat pilarnya adalah 辛丑 戊戌 己未 乙丑, Istana Kehidupan berada di 戌 dan asendennya Virgo."
+    ],
+    [
+      "Mengapa bab pertama menyebut dua bintang?",
+      "Istana Kehidupan di 丑 memuat 太陽 dan 太陰. Periksa cabang, daftar bintang, dan ID aturan untuk melacak dasar penjelasan."
+    ],
+    [
+      "Apakah terbentuk Grand Trine?",
+      "Tidak ada kombinasi yang memenuhi syarat. Kandidat terdekat pun gagal dalam tiga pemeriksaan. Anda bisa melihat kondisi yang gagal satu per satu."
+    ],
+    [
+      "Cabang mana yang mendasari pertanyaan tentang hubungan?",
+      "Cabang hari 丑 berbenturan dengan cabang jam 未. Penunjuk mengarah ke interaksi dalam satu bagan. Hasil ini tidak mengukur kecocokan dua orang."
+    ],
+    [
+      "Bisakah dasarnya berubah tanpa mengubah teks?",
+      "Perubahan dari 09:37 ke 13:37 mengubah jalur dan nilai rujukan dalam bab hubungan BaZi berbahasa Inggris. Teksnya tetap sama."
+    ],
+    [
+      "Apa dampak pergantian hari pukul 23:00 alih-alih tengah malam?",
+      "Pada saat yang sama, 23:36, laporan pekerjaan memuat lima pengamatan yang tetap dan lima yang berubah. Batang hari beralih dari 壬 ke 癸."
+    ],
+    [
+      "Menit mana yang cocok dengan keempat pilar?",
+      "Dari 181 menit antara 08:30 dan 11:30, termasuk kedua ujungnya, 120 menit cocok. Jika mulai dari 0, posisi 30 hingga 149 berarti 09:00 hingga 10:59."
+    ],
+    [
+      "Apakah Istana Kehidupan dan Istana Tubuh berimpit?",
+      "Di sini indeks keduanya 4. Indeks pertama adalah 0, jadi lihat elemen kelima. Cabangnya 午 dan bintang utamanya 七殺."
+    ],
+    [
+      "Apakah Venus berpindah jika sistem rumah berubah?",
+      "Bujur Venus tetap sama. Whole Sign menempatkannya di rumah ketiga, sedangkan sistem rumah sama besar menempatkannya di rumah kedua karena titik awal berbeda."
+    ],
+    [
+      "Mengapa tahun 2002 terbagi menjadi tiga periode?",
+      "Tahun beralih dari 辛巳 ke 壬午 sebelum siklus peruntungan pertama, 癸未, dimulai. Kedua batas itu membagi tahun menjadi tiga bagian."
+    ],
+    [
+      "Bagaimana membaca lapisan bulanan pada 8 Agustus 2025?",
+      "Pada usia nominal 31 tahun, indeks bulanan adalah 9 dan pasangannya 癸未. Bedakan pasangan ini dari istana kelahiran pada indeks yang sama."
+    ],
+    [
+      "Apakah Matahari mendekati posisi Jupiter saat lahir?",
+      "Ya. Matahari sudah berada dalam batas toleransi konjungsi. Fase applying menunjukkan jarak sudut masih mengecil."
+    ],
+    [
+      "Apa yang tetap sama ketika jam lahir bergeser empat jam?",
+      "Pada 09:37 dan 13:37, empat pilar dan indeks bulanan Zi Wei berbeda. Siklus peruntungan pertama dan aspek terpilih tetap sama."
+    ],
+    [
+      "Adakah interaksi yang membutuhkan cabang siklus dan cabang tahunan sekaligus?",
+      "Dari sembilan interaksi pada enam posisi, satu memakai keduanya, yaitu indeks 5. Hitung setiap posisi meski karakter cabangnya sama."
+    ],
+    [
+      "Bisakah perbedaan satu detik mengubah awal siklus?",
+      "Selama 60 detik pada 09:37, keempat pilar tetap sama tetapi ada 60 waktu mulai siklus yang berbeda. Mengetahui menit saja belum cukup untuk memilih satu."
+    ],
+    [
+      "Seberapa stabil laporan dari 15:00 hingga 15:09?",
+      "Kalimat refleksi berubah pada 15:03 dan 15:06. Pertanyaan terakhir punya satu redaksi dengan sepuluh dasar berbeda. Durasi dan pengulangan tidak menentukan jam lahir."
+    ]
+  ],
+  "prompt": "Saat serah terima terakhir, langkah mana yang diperhatikan?",
+  "terms": [
+    "Membagi sumber daya yang terbatas",
+    "Memeriksa keputusan dengan panduan tepercaya",
+    "Membuat draf yang bisa dipakai orang lain",
+    "Berbagi tugas sama rata dengan rekan"
+  ],
+  "empty": "Tidak ada contoh yang cocok. Coba kata yang lebih pendek.",
+  "choose": "Pilih rentang waktu",
+  "contrast": "Bandingkan dua langkah dalam refleksi pekerjaan.",
+  "pillars": "Empat Pilar",
+  "jump": "Lihat contoh",
+  "city": {
+    "q": "Mengapa pukul 12:50 bisa masuk jam Kambing?",
+    "a": "Di titik A di Jakarta, waktu Matahari menjadi 12:44:55 dan pilar jam tetap 戊午. Di titik pembanding B pada 111° BT, waktu menjadi 13:01:32 sehingga pilarnya berganti ke 己未. Kedua titik memakai UTC+07:00.",
+    "label": "Catatan dan acuan",
+    "clock": "Jam BaZi",
+    "field": "Istana Kehidupan",
+    "try": "Uji contoh kota",
+    "full": "Lihat perhitungan"
+  }
+}

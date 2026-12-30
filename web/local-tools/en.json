@@ -1,0 +1,147 @@
+{
+  "title": "BaZi & Zi Wei tools for local MCP",
+  "lead": "Run 18 BaZi, Zi Wei Dou Shu and Western astrology tools with Node.js. Reproduce a sample and check each answer against the fields the server returned.",
+  "feature": "What changes in ten minutes?",
+  "result": "Use apparent solar time on 4 April 2024 at 120° E, UTC+08:00. The work prompt takes three forms across ten possible minutes. One follow-up question stays the same even as its supporting fields change every minute.",
+  "safety": "The examples use synthetic data. The server works offline. Your client may store or forward a request. Use a trusted client, get consent and leave out names. A chart cannot establish a birth time or predict an event.",
+  "run": "Unzip the download. From that folder, use Node.js 20 or newer to run one synthetic example or check the whole set. No package installation or API key is required.",
+  "enable": "The server starts with seven tools only when you pass the first flag. Choose extra groups below. For a stdio client, supply absolute paths to Node and fatepal.mjs. Pass each flag as a separate argument. This page never starts a process.",
+  "verify": "Read paths from result.structuredContent. A count gives the length of an array. The command prints the full structured result. Raw fields keep the language of the request or engine. The 71 checks apply to these examples.",
+  "credit": "Cite the tool, its versioned input line and the fields used. Record the time zone and day boundary with any comparison. The ZIP is version 1.0.0 and its server identifies the shared application as 1.5.0.",
+  "readme": "Local MCP for BaZi, Zi Wei Dou Shu and Western astrology",
+  "groups": [
+    "Core tools",
+    "Personal comparison",
+    "Chart studies",
+    "Timing",
+    "Uncertain birth time"
+  ],
+  "download": "Download offline ZIP",
+  "demo": "Ten possible minutes",
+  "start": "Get started",
+  "setup": "Choose tools",
+  "replay": "Run one example",
+  "commands": "Server command",
+  "copy": "Copy",
+  "copied": "Copied",
+  "manual": "Select the text to copy",
+  "all": "All tools",
+  "clear": "Reset",
+  "shown": "Tools enabled",
+  "schemas": "Input schemas",
+  "input": "Request",
+  "output": "Expected fields",
+  "count": "Count",
+  "flag": "Minimum command",
+  "transcript": "Replay file",
+  "source": "Source line",
+  "details": "Request and field checks",
+  "share": "Copy link",
+  "privacy": "Privacy and limits",
+  "checks": "Check all 18",
+  "guide": "Tool guide",
+  "index": "Datasets",
+  "developers": "Developer guide",
+  "examples": "Examples",
+  "language": "Language",
+  "method": "Method",
+  "license": "Credits",
+  "cite": "How to cite",
+  "srcHelp": "Code and sample data",
+  "fallback": "Find a tool or a question",
+  "items": [
+    [
+      "Which 01:30 occurred in New York?",
+      "On 7 November 2021 the clocks showed 01:30 twice, at 05:30 and 06:30 UTC. Keep both candidates until you have evidence for one offset."
+    ],
+    [
+      "Can I look up a Zi Wei chapter without birth data?",
+      "Yes. The Zi Wei catalog lists 13 chapters and 83 rule IDs. The first chapter has the ID life. Choose a chapter before you supply chart inputs."
+    ],
+    [
+      "What if I select the earlier occurrence?",
+      "With UTC−04:00 the chart uses the first instant. The four pillars are 辛丑 戊戌 己未 乙丑, the life palace sits in 戌 and the rising sign is Virgo."
+    ],
+    [
+      "Why does chapter one mention two stars?",
+      "The life palace at 丑 contains 太陽 and 太陰. The cited fields identify both stars and the branch. Check the rule ID before applying this explanation to another chart."
+    ],
+    [
+      "Did the chart form a Grand Trine?",
+      "No. There are zero matches and three failed checks for the closest candidate. Its proximity alone does not satisfy the rule."
+    ],
+    [
+      "Which branches led to the relationship prompt?",
+      "The selected interaction pairs the day branch 丑 with the hour branch 未. The pointer leads back to this clash within one chart. It does not measure a couple’s compatibility."
+    ],
+    [
+      "Can a chapter keep the same wording when a field changes?",
+      "Yes. Moving from 09:37 to 13:37 changes the evidence behind the English BaZi relationship chapter. Its wording stays the same."
+    ],
+    [
+      "What changes if the day starts at 23:00?",
+      "At 23:36, switch the day boundary from midnight to 23:00. Five observations in the work report stay fixed and five change. The day stem moves from 壬 to 癸."
+    ],
+    [
+      "Which minutes match all four pillars?",
+      "Of 181 minutes from 08:30 through 11:30, exactly 120 match. The zero-based offsets 30 through 149 correspond to 09:00 through 10:59 inclusive."
+    ],
+    [
+      "Do the life and body palaces coincide?",
+      "Here both have index 4. Read entry 4 in the zero-based array. Its branch is 午 and its principal star is 七殺."
+    ],
+    [
+      "Does Venus move when I change house systems?",
+      "Its longitude stays fixed. Whole Sign places Venus in the third house. Equal houses put it in the second because the starting cusp differs."
+    ],
+    [
+      "Why are there three periods in the 2002 calculation?",
+      "The year changes from 辛巳 to 壬午 before the first luck cycle, 癸未, begins. Those two transitions divide the year into three segments."
+    ],
+    [
+      "Which monthly layer applies on 8 August 2025?",
+      "At nominal age 31 the monthly layer has index 9 and the pair 癸未. Read its stem and branch separately from the natal palace at that index."
+    ],
+    [
+      "Is the Sun approaching the natal Jupiter position?",
+      "Yes. The transiting Sun is already within the allowed orb of conjunction. The phase is applying, so the angular separation is still narrowing."
+    ],
+    [
+      "Which results survive a four-hour shift?",
+      "The pillars and Zi Wei monthly index differ between 09:37 and 13:37. The first luck cycle and selected aspect agree. Compare each equality flag separately."
+    ],
+    [
+      "Does any relation require both extra branches?",
+      "One of nine interactions uses both the luck-cycle and annual branches. Its index is 5. Count roles separately even when two branches have the same character."
+    ],
+    [
+      "Can seconds change the start of a luck cycle?",
+      "The 60 seconds of 09:37 all give the same four pillars. The calculation returns 60 distinct start times. A minute alone cannot identify one of them."
+    ],
+    [
+      "How stable is a report between 15:00 and 15:09?",
+      "The finding changes at 15:03 and 15:06. The final question keeps one wording across ten different sets of supporting fields. Neither duration nor repetition identifies a birth time."
+    ]
+  ],
+  "prompt": "At your last handoff, which steps got noticed?",
+  "terms": [
+    "Allocating scarce resources",
+    "Checking a decision against a trusted guide",
+    "Preparing a draft others could reuse",
+    "Splitting a task evenly with a colleague"
+  ],
+  "empty": "No matching examples. Clear the search and try a shorter term.",
+  "choose": "Choose a time range",
+  "contrast": "Compare the two actions in the work prompt.",
+  "pillars": "Four Pillars",
+  "jump": "View this example",
+  "city": {
+    "q": "Can the same Four Pillars give two Midheaven angles?",
+    "a": "Both occurrences of 01:30 in New York give the same four pillars using civil time. The Midheaven moves from 57.4125° to 71.6983°. The two clock readings are an hour apart in UTC.",
+    "label": "Recorded time",
+    "clock": "BaZi clock",
+    "field": "Midheaven",
+    "try": "Compare this city",
+    "full": "View the full calculation"
+  }
+}

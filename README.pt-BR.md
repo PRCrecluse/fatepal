@@ -8,6 +8,10 @@ Imagine que a data seja **16 de fevereiro de 2019**. Em Cuiabá, o relógio marc
 
 O FatePal Chart Lab permite conferir como o mesmo registro entra nos cálculos do **BaZi (Quatro Pilares do Destino)**, do **Zi Wei Dou Shu** e da **astrologia ocidental**. A [tela de comparação](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) tem versões em inglês e em chinês simplificado e tradicional. O link abre outro caso de horário repetido, em Nova York.
 
+[**Ferramentas MCP locais para BaZi, Zi Wei Dou Shu e astrologia ocidental**](https://prcrecluse.github.io/fatepal/pt-br/local-tools/) · [Baixar ZIP offline](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Esquemas de entrada](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
+
+[Testar o exemplo local](https://prcrecluse.github.io/fatepal/pt-br/local-tools/#region) · `node check.mjs --city cuiaba` · [Verificar os 18 exemplos](https://prcrecluse.github.io/fatepal/pt-br/local-tools/#start)
+
 ### Confira primeiro o relógio
 
 Use Node.js 20 ou superior com dados de fuso horário e siga as [instruções de instalação](docs/places/README.md#run). Na pasta raiz do projeto, execute o comando abaixo.

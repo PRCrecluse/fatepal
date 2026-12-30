@@ -1,5 +1,11 @@
 # Changelog
 
+## FatePal Local Tools 1.0.0
+
+- Run a [local MCP server and synthetic client](web/local-tools/README.md) from one offline ZIP. Check 18 requests, including a birth time range, against 71 expected values and counts. The server requires explicit opt-in. Earlier downloads and the published-example server keep their original commands.
+- Trace answers to exact source lines in the [guide](https://prcrecluse.github.io/fatepal/local-tools/). The 12 editions share a case catalog, input schemas and offline HTML and Markdown. The language of each underlying tool is unchanged.
+- Reproduce [37 local time requests across twelve cities](web/local-tools/README.md#reproduce-a-local-time-problem) and check 249 additional fields or counts. A missing birth time and a skipped local minute use separate tools.
+
 ## Late Zi catalog · 2026-12-30
 
 - Restore the [Late Zi reproduction commands](experiments/late-zi/README.md) after the shared directory grew to seven datasets. The study now ships its [original six-collection catalog](experiments/late-zi/catalog.json). The pinned hashes, 1,841 observations and published summary are unchanged.

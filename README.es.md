@@ -8,6 +8,10 @@ Para el **31 de marzo de 2024** en Las Palmas de Gran Canaria, esa hora plantea 
 
 FatePal Chart Lab permite comprobar la hora civil y comparar los resultados del **BaZi (Cuatro Pilares del Destino)**, el **Zi Wei Dou Shu** y la **astrología occidental**. La interfaz de comparación admite inglés, chino simplificado y chino tradicional. Puedes seguir el ejemplo desde la terminal.
 
+[**Herramientas MCP locales de BaZi, Zi Wei Dou Shu y astrología occidental**](https://prcrecluse.github.io/fatepal/es/local-tools/) · [Descargar ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Esquemas de entrada](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
+
+[Probar el caso local](https://prcrecluse.github.io/fatepal/es/local-tools/#region) · `node check.mjs --city las-palmas` · [Comprobar los 18 ejemplos](https://prcrecluse.github.io/fatepal/es/local-tools/#start)
+
 ### ¿Cuánto tiempo pasó de las 00:59 a las 02:00?
 
 Con Node.js 20 o posterior y los datos de zonas horarias instalados, sigue la [guía de preparación](docs/places/README.md#run). Ejecuta estos comandos en el directorio raíz del proyecto.

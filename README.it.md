@@ -8,6 +8,10 @@ Supponiamo che di un atto di nascita di Napoli si legga solo la data, **2 marzo 
 
 FatePal Chart Lab confronta **BaZi (Quattro Pilastri del Destino)**, **Zi Wei Dou Shu** e **astrologia occidentale**. L’interfaccia di confronto è disponibile in inglese e in cinese semplificato e tradizionale. Per questo esercizio usiamo il [comando dedicato alla lettura delle relazioni nel BaZi](src/relationship.mjs).
 
+[**Strumenti MCP locali per BaZi, Zi Wei Dou Shu e astrologia occidentale**](https://prcrecluse.github.io/fatepal/it/local-tools/) · [Scarica lo ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Schemi di ingresso](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
+
+[Prova il caso locale](https://prcrecluse.github.io/fatepal/it/local-tools/#region) · `node check.mjs --city naples` · [Verifica i 18 esempi](https://prcrecluse.github.io/fatepal/it/local-tools/#start)
+
 ### Se conosci solo la data
 
 Usa Node.js 20 o successivo con i dati dei fusi orari. Dopo aver [installato le dipendenze](docs/places/README.md#run) del ramo `main`, esegui questo comando dalla cartella principale del progetto.

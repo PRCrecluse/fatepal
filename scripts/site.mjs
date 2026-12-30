@@ -15,6 +15,7 @@ import { buildLateZiSite } from './late-zi-site.mjs'
 import { buildDatasetSite, datasetNavigation, datasetReferences } from './dataset-site.mjs'
 import { buildDateStudySite } from './date-study-site.mjs'
 import { buildHouseLab } from './house-lab.mjs'
+import { buildLocalGuides, guideNavigation, guideReferences } from './local-tools-site.mjs'
 import { buildLocalSite } from './local-site.mjs'
 import { buildZiweiConstraints } from './ziwei-constraints.mjs'
 import { buildPatterns } from './patterns.mjs'
@@ -46,6 +47,7 @@ const paths = [root, ...buildReferences(out, root), ...buildVerification(out, ro
 paths.push(...buildLateZiSite(out, root))
 paths.push(...await buildPillarIndex(out, root))
 paths.push(...await buildTimeReport(out, root))
+paths.push(...buildLocalGuides(out))
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -184,6 +186,8 @@ const extra = `<section class="reference" id="examples" lang="en">
 <div lang="it" style="min-width:0;overflow-wrap:anywhere;border-top:1px solid #b4c8c0;padding-block:14px 0"><strong>Italiano</strong> · <a href="it/guides/">Napoli</a><ul style="padding-left:1.25rem;margin:.55rem 0 0"><li style="padding-block:.3rem"><a href="it/reverse-bazi/">Risali agli orari compatibili con i quattro pilastri</a></li><li style="padding-block:.3rem"><a href="it/palaces/">Esamina un palazzo dello Zi Wei Dou Shu</a></li><li style="padding-block:.3rem"><a href="it/houses/">Confronta due sistemi di case</a></li></ul></div>
 </nav>
 <h2 id="local-tools">How can a client check a custom chart?</h2>
+<p>Run <a href="local-tools/">18 local MCP tools</a> with one offline kit. Choose the tools a trusted client can use. The <a href="local-tools/#local_birth_time_report">ten-minute example</a> shows why an identical question can still cite different chart fields. Each example includes a request, expected fields and a link to its source.</p>
+${guideNavigation()}
 <p>The <a href="local-mcp/">optional local MCP server</a> runs seven tools for supplied times. Try two different UTC offsets for <a href="local-mcp/#fold">01:30 in New York</a>, or check the <a href="local-mcp/#cycle">first BaZi cycle</a> with its source fields. Use a trusted client, which may record or forward data. The twelve public tools above use published examples only.</p>
 <p><a href="zh-cn/local-mcp/" lang="zh-CN">在本机复算八字和紫微命盘</a> · <a href="zh-tw/local-mcp/" lang="zh-TW">在本機重算八字與紫微命盤</a></p>
 <h2 id="placement-checks">Why can two Zi Wei checks pass on different charts?</h2>
@@ -268,6 +272,8 @@ save(
   `# FatePal Chart Lab
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
+
+${guideReferences()}
 
 ## If a birth hour is unknown
 

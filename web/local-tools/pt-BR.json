@@ -1,0 +1,147 @@
+{
+  "title": "MCP local para BaZi e Zi Wei",
+  "lead": "Execute 18 ferramentas de BaZi, Zi Wei Dou Shu e astrologia ocidental com Node.js. Reproduza um exemplo e confira os campos que dão origem a cada interpretação.",
+  "feature": "O que muda de um minuto para outro?",
+  "result": "O exemplo usa a hora solar aparente em 4 de abril de 2024, a 120° L, UTC+08:00. Dez horários possíveis geram três versões de uma reflexão sobre trabalho. A pergunta final é a mesma, mas os dados que a sustentam mudam a cada minuto.",
+  "safety": "Os exemplos são fictícios. O servidor funciona offline, mas o cliente pode guardar ou encaminhar informações. Use um cliente de confiança, peça consentimento e omita nomes. Os mapas servem para estudo cultural. Eles não permitem determinar a hora de nascimento nem prever acontecimentos.",
+  "run": "Extraia o ZIP e abra o terminal nessa pasta. Use o Node.js 20 ou posterior para executar um exemplo ou verificar todos. Não é preciso instalar pacotes nem fornecer uma chave de API.",
+  "enable": "A primeira opção autoriza a entrada local e ativa sete ferramentas básicas. Selecione outros grupos conforme a necessidade. Em um cliente stdio, informe os caminhos absolutos do Node e de fatepal.mjs e passe cada opção como argumento separado. Esta página só monta o comando.",
+  "verify": "Leia os caminhos a partir de result.structuredContent. A contagem é o tamanho de uma lista. O comando exibe o resultado estruturado completo. Os campos originais mantêm o idioma da solicitação ou do mecanismo de cálculo. As 71 verificações valem para estes exemplos.",
+  "credit": "Ao citar, inclua o nome da ferramenta, a linha de entrada da versão utilizada e os campos consultados. Em comparações, indique também o fuso e a regra de mudança de dia. A versão do ZIP é 1.0.0. O servidor informa a versão 1.5.0 do aplicativo compartilhado.",
+  "readme": "Ferramentas MCP locais para BaZi, Zi Wei Dou Shu e astrologia ocidental",
+  "groups": [
+    "Ferramentas básicas",
+    "Comparação pessoal",
+    "Estudo dos mapas",
+    "Ciclos e horários",
+    "Hora de nascimento incerta"
+  ],
+  "download": "Baixar ZIP offline",
+  "demo": "10 horários possíveis",
+  "start": "Primeiros passos",
+  "setup": "Escolher ferramentas",
+  "replay": "Executar um exemplo",
+  "commands": "Comando do servidor",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "manual": "Selecione o texto para copiar",
+  "all": "Todas",
+  "clear": "Redefinir",
+  "shown": "Ferramentas ativas",
+  "schemas": "Esquemas de entrada",
+  "input": "Solicitação",
+  "output": "Campos esperados",
+  "count": "Contagem",
+  "flag": "Comando mínimo",
+  "transcript": "Arquivo para reprodução",
+  "source": "Linha de origem",
+  "details": "Ver solicitação e conferências",
+  "share": "Copiar link",
+  "privacy": "Privacidade e limites",
+  "checks": "Verificar os 18 exemplos",
+  "guide": "Guia de ferramentas",
+  "index": "Conjuntos de dados",
+  "developers": "Guia de desenvolvimento",
+  "examples": "Exemplos",
+  "language": "Idioma",
+  "method": "Método",
+  "license": "Fontes e licenças",
+  "cite": "Como citar",
+  "srcHelp": "Código e dados de exemplo",
+  "fallback": "Buscar ferramenta ou pergunta",
+  "items": [
+    [
+      "A qual 01:30 de Nova York o registro se refere?",
+      "Em 7 de novembro de 2021, o relógio marcou 01:30 duas vezes, às 05:30 e às 06:30 UTC. Mantenha as duas possibilidades até confirmar a diferença em relação ao UTC."
+    ],
+    [
+      "É possível consultar um capítulo de Zi Wei sem dados de nascimento?",
+      "Sim. O catálogo contém 13 capítulos e 83 códigos de regras. O primeiro capítulo tem o identificador life. É possível escolher o capítulo antes de fornecer dados pessoais."
+    ],
+    [
+      "O que aparece ao escolher a primeira ocorrência?",
+      "Com UTC−04:00, os quatro pilares são 辛丑 戊戌 己未 乙丑, o Palácio da Vida fica em 戌 e o ascendente é Virgem."
+    ],
+    [
+      "Por que o primeiro capítulo menciona duas estrelas?",
+      "O Palácio da Vida em 丑 contém 太陽 e 太陰. Os campos citados mostram o ramo e as duas estrelas. Consulte o identificador da regra para rastrear a leitura."
+    ],
+    [
+      "Há um grande trígono neste mapa?",
+      "Não há nenhuma combinação válida. Mesmo a mais próxima falha em três verificações. É possível examinar cada condição que faltou."
+    ],
+    [
+      "Quais ramos fundamentam a reflexão sobre relacionamentos?",
+      "O ramo do dia 丑 entra em choque com o da hora 未. O caminho aponta para essa interação em um único mapa. Ele não avalia a compatibilidade de um casal."
+    ],
+    [
+      "O texto pode se manter quando a base muda?",
+      "Ao trocar 09:37 por 13:37, mudam os caminhos e os valores citados no capítulo em inglês sobre relacionamentos no BaZi. A redação é a mesma."
+    ],
+    [
+      "O que muda se o dia começa às 23h em vez de à meia-noite?",
+      "Ao comparar o mesmo instante, 23:36, o relatório sobre trabalho mantém cinco observações e altera outras cinco. O tronco do dia passa de 壬 para 癸."
+    ],
+    [
+      "Quais minutos correspondem aos quatro pilares?",
+      "Dos 181 minutos de 08:30 a 11:30, incluindo as pontas, 120 correspondem. Contando a partir de 0, as posições 30 a 149 vão de 09:00 a 10:59, inclusive."
+    ],
+    [
+      "Os palácios da Vida e do Corpo coincidem?",
+      "Ambos têm índice 4. A lista começa em 0. O quinto item traz o ramo 午 e a estrela principal 七殺."
+    ],
+    [
+      "Vênus se desloca quando mudo o sistema de casas?",
+      "A longitude de Vênus permanece a mesma. Pelo sistema de signos inteiros, está na casa 3. Por casas iguais, está na casa 2 devido à mudança da cúspide inicial."
+    ],
+    [
+      "Por que o cálculo de 2002 tem três períodos?",
+      "O ano passa de 辛巳 para 壬午 antes do início do primeiro ciclo de sorte, 癸未. Os dois marcos dividem o ano em três períodos."
+    ],
+    [
+      "Qual é a camada mensal de 8 de agosto de 2025?",
+      "Aos 31 anos pela contagem tradicional, a camada mensal tem índice 9 e o par 癸未. Leia esse par separadamente do palácio natal com o mesmo índice."
+    ],
+    [
+      "O Sol em trânsito se aproxima de Júpiter natal?",
+      "Sim. O Sol já está dentro da orbe de conjunção. A fase applying indica que a distância angular ainda diminui."
+    ],
+    [
+      "O que permanece igual com uma diferença de quatro horas?",
+      "Entre 09:37 e 13:37, mudam os quatro pilares e o índice mensal de Zi Wei. O primeiro ciclo de sorte e o aspecto selecionado permanecem iguais."
+    ],
+    [
+      "Alguma interação exige tanto o ramo do ciclo quanto o anual?",
+      "Das nove interações em seis posições, uma usa os dois ramos, no índice 5. Conte cada posição mesmo que os caracteres se repitam."
+    ],
+    [
+      "Os segundos podem mudar o início de um ciclo?",
+      "Nos 60 segundos de 09:37 os quatro pilares são os mesmos, mas o cálculo fornece 60 horários de início distintos. O minuto por si só não identifica qual deles usar."
+    ],
+    [
+      "O que se mantém no relatório entre 15:00 e 15:09?",
+      "A reflexão muda às 15:03 e às 15:06. A pergunta final mantém uma única redação com dez conjuntos de dados diferentes. Duração e repetição não revelam a hora de nascimento."
+    ]
+  ],
+  "prompt": "Na última entrega, quais etapas chamaram a atenção?",
+  "terms": [
+    "Distribuir recursos limitados",
+    "Conferir uma decisão com um guia de confiança",
+    "Fazer um rascunho que outros possam aproveitar",
+    "Dividir uma tarefa igualmente com um colega"
+  ],
+  "empty": "Nenhum exemplo encontrado. Tente um termo mais curto.",
+  "choose": "Escolher intervalo",
+  "contrast": "Compare as duas ações da reflexão sobre trabalho.",
+  "pillars": "Quatro Pilares",
+  "jump": "Ver exemplo",
+  "city": {
+    "q": "Qual ascendente corresponde às 23h30 em Cuiabá?",
+    "a": "O relógio marcou 23h30 duas vezes. Com UTC−03:00 o ascendente é Escorpião e com UTC−04:00 é Sagitário. Os quatro pilares seguem iguais. O registro sem indicação do fuso não permite escolher uma das duas cartas.",
+    "label": "Registro e fuso",
+    "clock": "Hora do BaZi",
+    "field": "Ascendente",
+    "try": "Testar o exemplo local",
+    "full": "Ver o cálculo completo"
+  }
+}

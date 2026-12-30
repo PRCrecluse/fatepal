@@ -1,0 +1,147 @@
+{
+  "title": "MCP locale per BaZi e Zi Wei",
+  "lead": "Usa 18 strumenti di BaZi, Zi Wei Dou Shu e astrologia occidentale con Node.js. Ripeti un esempio e verifica nei risultati i campi su cui si basa ogni interpretazione.",
+  "feature": "Che cosa cambia di minuto in minuto?",
+  "result": "L’esempio usa il tempo solare vero del 4 aprile 2024 a 120° E, UTC+08:00. Dieci orari possibili danno tre versioni di uno spunto sul lavoro. L’ultima domanda resta uguale, ma i dati su cui si basa cambiano ogni minuto.",
+  "safety": "Gli esempi sono inventati. Il server funziona offline, ma il client può conservare o inoltrare i dati. Scegli un client affidabile, chiedi il consenso e ometti i nomi. I temi servono a esplorare una tradizione culturale. Non permettono di stabilire l’ora di nascita né di prevedere eventi.",
+  "run": "Estrai lo ZIP e apri il terminale nella cartella ottenuta. Con Node.js 20 o successivo puoi eseguire un esempio o verificarli tutti. Non occorrono pacchetti aggiuntivi né chiavi API.",
+  "enable": "La prima opzione autorizza l’inserimento locale e attiva sette strumenti di base. Aggiungi i gruppi che ti servono. Nel client stdio indica i percorsi assoluti di Node e fatepal.mjs e passa ogni opzione come argomento distinto. Questa pagina si limita a creare il comando.",
+  "verify": "I percorsi iniziano da result.structuredContent. Il conteggio indica la lunghezza di un array. Il comando restituisce il risultato strutturato completo. I campi originali mantengono la lingua della richiesta o del motore. Le 71 verifiche riguardano questi esempi.",
+  "credit": "Cita lo strumento, la riga di ingresso della versione usata e i campi consultati. Per i confronti annota anche il fuso orario e la regola di cambio del giorno. Lo ZIP ha versione 1.0.0. Il server indica la versione 1.5.0 dell’applicazione comune.",
+  "readme": "Strumenti MCP locali per BaZi, Zi Wei Dou Shu e astrologia occidentale",
+  "groups": [
+    "Strumenti di base",
+    "Confronto personale",
+    "Studio dei temi",
+    "Cicli e orari",
+    "Ora di nascita incerta"
+  ],
+  "download": "Scarica lo ZIP",
+  "demo": "10 orari possibili",
+  "start": "Per iniziare",
+  "setup": "Scegli gli strumenti",
+  "replay": "Esegui un esempio",
+  "commands": "Comando del server",
+  "copy": "Copia",
+  "copied": "Copiato",
+  "manual": "Seleziona il testo da copiare",
+  "all": "Tutti",
+  "clear": "Ripristina",
+  "shown": "Strumenti attivi",
+  "schemas": "Schemi di ingresso",
+  "input": "Richiesta",
+  "output": "Campi attesi",
+  "count": "Conteggio",
+  "flag": "Comando minimo",
+  "transcript": "File da riprodurre",
+  "source": "Riga di origine",
+  "details": "Vedi richiesta e verifiche",
+  "share": "Copia link",
+  "privacy": "Privacy e limiti",
+  "checks": "Verifica i 18 esempi",
+  "guide": "Guida agli strumenti",
+  "index": "Set di dati",
+  "developers": "Guida allo sviluppo",
+  "examples": "Esempi",
+  "language": "Lingua",
+  "method": "Metodo",
+  "license": "Fonti e licenze",
+  "cite": "Come citare",
+  "srcHelp": "Codice e dati di esempio",
+  "fallback": "Cerca uno strumento o una domanda",
+  "items": [
+    [
+      "A quale istante corrisponde l’01:30 a New York?",
+      "Il 7 novembre 2021 l’orologio ha segnato l’01:30 due volte, alle 05:30 e alle 06:30 UTC. Conserva entrambe le possibilità finché non conosci lo scarto rispetto a UTC."
+    ],
+    [
+      "Posso cercare un capitolo di Zi Wei senza dati di nascita?",
+      "Sì. Il catalogo contiene 13 capitoli e 83 identificativi di regole. Il primo capitolo ha l’ID life. Puoi sceglierlo prima di inserire i dati."
+    ],
+    [
+      "Che cosa mostra il primo dei due istanti?",
+      "Con UTC−04:00 scegli la prima occorrenza. I quattro pilastri sono 辛丑 戊戌 己未 乙丑, il Palazzo della Vita è in 戌 e l’ascendente è in Vergine."
+    ],
+    [
+      "Perché il primo capitolo cita due stelle?",
+      "Il Palazzo della Vita in 丑 contiene 太陽 e 太陰. I campi citati riportano il ramo e le due stelle. L’ID della regola permette di risalire alla lettura."
+    ],
+    [
+      "Il tema forma un grande trigono?",
+      "Nessuna combinazione soddisfa i requisiti. Anche quella più vicina non supera tre controlli. Puoi esaminare ogni condizione rimasta insoddisfatta."
+    ],
+    [
+      "Quali rami motivano la domanda sulle relazioni?",
+      "Il ramo del giorno 丑 è in conflitto con quello dell’ora 未. Il percorso rimanda a un’interazione in un singolo tema. Non misura la compatibilità di una coppia."
+    ],
+    [
+      "Il testo può restare uguale se cambiano le fonti?",
+      "Passando dalle 09:37 alle 13:37 cambiano i percorsi e i valori citati nel capitolo inglese del BaZi sulle relazioni. Il testo rimane identico."
+    ],
+    [
+      "Che cosa cambia se il giorno inizia alle 23 anziché a mezzanotte?",
+      "Per lo stesso istante, le 23:36, cinque osservazioni sul lavoro restano uguali e cinque cambiano. Il tronco del giorno passa da 壬 a 癸."
+    ],
+    [
+      "Quali minuti corrispondono ai quattro pilastri?",
+      "Tra le 08:30 e le 11:30, estremi inclusi, corrispondono 120 minuti su 181. Partendo da 0, le posizioni da 30 a 149 vanno dalle 09:00 alle 10:59 comprese."
+    ],
+    [
+      "I palazzi della Vita e del Corpo coincidono?",
+      "Entrambi hanno indice 4. L’array inizia da 0, quindi la quinta voce mostra il ramo 午 e la stella principale 七殺."
+    ],
+    [
+      "Venere si sposta se cambio il sistema di case?",
+      "La longitudine resta fissa. Con le case a segno intero Venere è in terza casa, con le case uguali è in seconda perché cambia la cuspide iniziale."
+    ],
+    [
+      "Perché il calcolo del 2002 distingue tre periodi?",
+      "L’anno passa da 辛巳 a 壬午 prima che cominci il primo ciclo della fortuna, 癸未. Questi due passaggi dividono l’anno in tre intervalli."
+    ],
+    [
+      "Quale livello mensile vale per l’8 agosto 2025?",
+      "All’età tradizionale di 31 anni il livello mensile ha indice 9 e coppia 癸未. Leggi la coppia separatamente dal palazzo natale con lo stesso indice."
+    ],
+    [
+      "Il Sole in transito si avvicina a Giove natale?",
+      "Sì. È già entro il margine di tolleranza della congiunzione. La fase applying indica che la distanza angolare sta ancora diminuendo."
+    ],
+    [
+      "Che cosa resta uguale spostando la nascita di quattro ore?",
+      "Alle 09:37 e alle 13:37 i pilastri e l’indice mensile di Zi Wei sono diversi. Il primo ciclo della fortuna e l’aspetto scelto coincidono."
+    ],
+    [
+      "Esiste un’interazione che richiede sia il ramo del ciclo sia quello dell’anno?",
+      "Delle nove interazioni in sei posizioni, una usa entrambi i rami, all’indice 5. Conta le posizioni separatamente anche quando i caratteri si ripetono."
+    ],
+    [
+      "I secondi possono cambiare l’inizio del ciclo?",
+      "Nei 60 secondi delle 09:37 i quattro pilastri restano gli stessi, ma il calcolo restituisce 60 inizi diversi. Il solo minuto non permette di sceglierne uno."
+    ],
+    [
+      "Che cosa resta invariato nel rapporto dalle 15:00 alle 15:09?",
+      "Lo spunto cambia alle 15:03 e alle 15:06. L’ultima domanda ha una sola formulazione con dieci basi diverse. Durata e frequenza non rivelano l’ora di nascita."
+    ]
+  ],
+  "prompt": "Quali passaggi si sono notati durante l’ultima consegna?",
+  "terms": [
+    "Distribuire risorse limitate",
+    "Verificare una decisione con una guida affidabile",
+    "Preparare una bozza riutilizzabile",
+    "Dividere un compito a metà con un collega"
+  ],
+  "empty": "Nessun esempio corrisponde. Prova un termine più breve.",
+  "choose": "Scegli intervallo",
+  "contrast": "Confronta le due azioni citate nella riflessione sul lavoro.",
+  "pillars": "Quattro pilastri",
+  "jump": "Vedi esempio",
+  "city": {
+    "q": "A Napoli posso usare le 00:00 se l’ora è sconosciuta?",
+    "a": "Se manca l’ora, la regola ha il codice hour-unknown. Le 00:00 producono invece il pilastro orario 丙子. Con le 23:50 il pilastro del giorno cambia da 乙丑 a 丙寅 se il giorno inizia alle 23. Sono ipotesi distinte.",
+    "label": "Ora e impostazione",
+    "clock": "Ora del BaZi",
+    "field": "Palazzo della Vita",
+    "try": "Prova il caso locale",
+    "full": "Vedi il calcolo completo"
+  }
+}

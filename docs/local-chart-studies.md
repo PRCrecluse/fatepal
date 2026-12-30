@@ -1,5 +1,7 @@
 # Three chart studies over local MCP
 
+For one offline kit with all 18 opt-in tools, use [FatePal Local Tools](../web/local-tools/README.md). After extracting the ZIP, run `node check.mjs local_reverse_pillars` to [verify this example](https://prcrecluse.github.io/fatepal/local-tools/#local_reverse_pillars). The commands below retain their original filenames and scope.
+
 [简体中文](#本机核对) · [繁體中文](#本機核對) · [Nine synthetic calls](../examples/local-chart-studies.jsonl) · [Tests](../test/local-chart-studies.test.mjs) · [Local settings](local-mcp.md) · [Personal report](local-personal-report.md)
 
 The [portable Timing MCP kit](local-timing.md) accepts these switches too. Its six date and branch tools are independent of the two groups below.

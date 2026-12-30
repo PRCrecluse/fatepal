@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the tool, source line, flags and result pointers. Keep the notices for upstream software and readings."
+title: "FatePal Local Tools"
+type: software
+authors:
+  - name: "FatePal contributors"
+    website: "https://fatepal.ai"
+version: "1.0.0"
+repository-code: "https://github.com/PRCrecluse/fatepal"
+url: "https://github.com/PRCrecluse/fatepal/releases/tag/local-guide-v1.0.0"
+license: MIT
+abstract: "Offline stdio server and synthetic MCP client for BaZi, Zi Wei Dou Shu and Western chart comparisons. Eighteen checked requests link multilingual explanations to their source fields."
+keywords:
+  - Model Context Protocol
+  - Four Pillars
+  - BaZi
+  - Zi Wei Dou Shu
+  - Western astrology
+  - local time
+  - synthetic examples

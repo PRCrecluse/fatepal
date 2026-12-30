@@ -6,6 +6,10 @@
 
 FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对照工具。固定出生时间、时差和坐标，每次只改一个条件，就能看到哪些字段变化。比较结果可以下载成 JSON，三套中文解读各有 13 章，每章都能展开核对依据。
 
+[**八字、紫微斗数与西洋占星的本机 MCP 工具**](https://prcrecluse.github.io/fatepal/zh-cn/local-tools/) · [下载离线包](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [输入规范](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
+
+[北京立春前后，哪两柱变了？](https://prcrecluse.github.io/fatepal/zh-cn/local-tools/#region) 按北京时间排盘，16:26 到 16:30 之间，年柱从癸卯换成甲辰，月柱从乙丑换成丙寅。两次的日柱都是戊戌，时柱都是庚申，命宫也都在巳。 `node check.mjs --city beijing` · [验证全部 18 例](https://prcrecluse.github.io/fatepal/zh-cn/local-tools/#start)
+
 [**生成个人命盘报告**](https://prcrecluse.github.io/fatepal/zh-cn/personal-report/) · [输入时间和地点排三盘](https://prcrecluse.github.io/fatepal/#view=reader&lang=zh-CN) · [从源码复算](docs/personal-report.md)
 
 选一次工作交接、一份约定或一天里的空闲时间。报告会从三张盘分别提问，给出另一种可能，并列出引用字段。可以只填一种时间，也可保留两套条件做对照。资料在本机计算，还可以[用本机 MCP 读取报告](docs/local-personal-report.md)。

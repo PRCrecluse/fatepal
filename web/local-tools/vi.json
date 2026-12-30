@@ -1,0 +1,147 @@
+{
+  "title": "MCP cho Bát tự và Tử vi trên máy bạn",
+  "lead": "Dùng Node.js để chạy 18 công cụ Bát tự, Tử vi Đẩu số và chiêm tinh phương Tây. Chạy lại từng ví dụ rồi đối chiếu lời giải với các trường mà máy chủ trả về.",
+  "feature": "Điều gì thay đổi sau mỗi phút?",
+  "result": "Ví dụ dùng giờ Mặt Trời biểu kiến ngày 04/04/2024 tại kinh độ 120° Đông, UTC+08:00. Mười thời điểm cho ba cách gợi ý nhìn lại công việc. Câu hỏi cuối giữ nguyên lời văn dù căn cứ thay đổi từng phút.",
+  "safety": "Dữ liệu mẫu đều là giả lập. Máy chủ chạy ngoại tuyến nhưng ứng dụng khách có thể lưu hoặc chuyển tiếp nội dung. Hãy dùng ứng dụng đáng tin cậy, xin phép người liên quan và bỏ tên riêng. Lá số chỉ phục vụ tìm hiểu văn hóa, không xác định giờ sinh hay dự báo sự kiện.",
+  "run": "Giải nén tệp ZIP rồi mở dòng lệnh trong thư mục đó. Với Node.js 20 trở lên, bạn có thể chạy một ví dụ hoặc kiểm tra toàn bộ mà không cần cài thêm gói hay dùng khóa API.",
+  "enable": "Cờ đầu tiên cho phép nhận dữ liệu cục bộ và bật 7 công cụ cơ bản. Chọn thêm nhóm cần dùng. Với ứng dụng khách stdio, nhập đường dẫn tuyệt đối tới Node và fatepal.mjs, rồi truyền từng cờ dưới dạng một đối số riêng. Trang này chỉ tạo lệnh.",
+  "verify": "Đọc đường dẫn từ result.structuredContent. Số lượng là độ dài mảng. Lệnh trả về toàn bộ kết quả có cấu trúc. Ngôn ngữ của các trường gốc tùy theo yêu cầu hoặc bộ máy tính toán. 71 phép kiểm tra áp dụng cho những ví dụ này.",
+  "credit": "Khi trích dẫn, ghi tên công cụ, dòng dữ liệu có phiên bản và các trường đã dùng. Khi so sánh, ghi cả múi giờ và mốc đổi ngày. Gói tải về có phiên bản 1.0.0. Máy chủ trả về phiên bản 1.5.0 của ứng dụng dùng chung.",
+  "readme": "Công cụ MCP cục bộ cho Bát tự, Tử vi và chiêm tinh phương Tây",
+  "groups": [
+    "Công cụ cơ bản",
+    "So sánh cá nhân",
+    "Khảo sát lá số",
+    "Vận hạn và thời gian",
+    "Chưa rõ giờ sinh"
+  ],
+  "download": "Tải ZIP ngoại tuyến",
+  "demo": "10 thời điểm có thể",
+  "start": "Bắt đầu",
+  "setup": "Chọn công cụ",
+  "replay": "Chạy một ví dụ",
+  "commands": "Lệnh khởi động",
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "manual": "Hãy chọn văn bản để sao chép",
+  "all": "Tất cả",
+  "clear": "Đặt lại",
+  "shown": "Công cụ đã bật",
+  "schemas": "Lược đồ đầu vào",
+  "input": "Yêu cầu",
+  "output": "Trường cần kiểm tra",
+  "count": "Số lượng",
+  "flag": "Lệnh tối thiểu",
+  "transcript": "Tệp chạy lại",
+  "source": "Dòng dữ liệu gốc",
+  "details": "Xem yêu cầu và các trường",
+  "share": "Sao chép liên kết",
+  "privacy": "Quyền riêng tư và giới hạn",
+  "checks": "Kiểm tra cả 18 ví dụ",
+  "guide": "Hướng dẫn công cụ",
+  "index": "Bộ dữ liệu",
+  "developers": "Hướng dẫn lập trình",
+  "examples": "Ví dụ",
+  "language": "Ngôn ngữ",
+  "method": "Phương pháp",
+  "license": "Nguồn và giấy phép",
+  "cite": "Cách trích dẫn",
+  "srcHelp": "Mã nguồn và dữ liệu mẫu",
+  "fallback": "Tìm công cụ hoặc câu hỏi",
+  "items": [
+    [
+      "01:30 ở New York ứng với lúc nào?",
+      "Ngày 07/11/2021, đồng hồ chỉ 01:30 hai lần, tương ứng 05:30 và 06:30 UTC. Giữ cả hai khả năng cho tới khi xác định được độ lệch giờ."
+    ],
+    [
+      "Có thể tra mục lục Tử vi mà chưa biết giờ sinh không?",
+      "Có. Mục lục liệt kê 13 chương và 83 mã quy tắc. Chương đầu có mã life. Bạn chưa cần nhập thông tin sinh để chọn chương."
+    ],
+    [
+      "Nếu chọn lần 01:30 đầu tiên thì sao?",
+      "Với UTC−04:00, bốn trụ là 辛丑 戊戌 己未 乙丑. Cung Mệnh ở Tuất (戌) và cung Mọc là Xử Nữ."
+    ],
+    [
+      "Vì sao chương một nhắc đến hai sao?",
+      "Cung Mệnh ở Sửu (丑) có cả Thái Dương (太陽) và Thái Âm (太陰). Đối chiếu địa chi, danh sách sao và mã quy tắc để thấy căn cứ của lời giải."
+    ],
+    [
+      "Lá số có Đại Tam Hợp không?",
+      "Không có tổ hợp nào đạt yêu cầu. Ngay cả tổ hợp gần nhất cũng trượt ba phép kiểm tra. Có thể xem riêng từng điều kiện chưa đạt."
+    ],
+    [
+      "Gợi ý về quan hệ dựa vào những chi nào?",
+      "Chi ngày Sửu (丑) xung chi giờ Mùi (未). Đường dẫn chỉ đến tương tác trong một lá số. Kết quả không đo mức độ hòa hợp của hai người."
+    ],
+    [
+      "Căn cứ có thể đổi dù lời văn giữ nguyên không?",
+      "Khi đổi 09:37 thành 13:37, chương tình cảm Bát tự bằng tiếng Anh giữ nguyên câu chữ. Cả đường dẫn lẫn giá trị được trích đều thay đổi."
+    ],
+    [
+      "Đổi ngày lúc 23 giờ thay vì nửa đêm có ảnh hưởng gì?",
+      "Với cùng thời điểm 23:36, báo cáo công việc giữ nguyên năm nhận xét và thay đổi năm nhận xét khác. Can ngày chuyển từ Nhâm (壬) sang Quý (癸)."
+    ],
+    [
+      "Những phút nào khớp cả bốn trụ?",
+      "Trong 181 phút từ 08:30 đến hết 11:30 có 120 phút khớp. Tính từ 0, các vị trí 30 đến 149 ứng với 09:00 đến hết 10:59."
+    ],
+    [
+      "Mệnh và Thân có cùng cung không?",
+      "Cả hai có chỉ số 4. Mảng bắt đầu từ 0 nên phần tử thứ năm cho biết chi Ngọ (午) và chính tinh Thất Sát (七殺)."
+    ],
+    [
+      "Đổi cách chia nhà có làm sao Kim di chuyển không?",
+      "Kinh độ của sao Kim giữ nguyên. Hệ nguyên cung đặt sao Kim ở nhà 3, hệ nhà đều ở nhà 2 vì điểm bắt đầu nhà thứ nhất khác nhau."
+    ],
+    [
+      "Vì sao năm 2002 được chia thành ba đoạn?",
+      "Lưu niên chuyển từ 辛巳 sang 壬午 trước khi đại vận 癸未 đầu tiên bắt đầu. Hai mốc này chia năm thành ba đoạn để đối chiếu."
+    ],
+    [
+      "Đọc lưu nguyệt ngày 08/08/2025 ở đâu?",
+      "Ở tuổi mụ 31, lưu nguyệt có chỉ số 9 và can chi 癸未. Hãy đọc can chi này riêng với cung cùng chỉ số trên lá số gốc."
+    ],
+    [
+      "Mặt Trời đang tiến gần vị trí sao Mộc lúc sinh không?",
+      "Có. Mặt Trời đã nằm trong dung sai của góc trùng tụ. Trạng thái applying cho biết khoảng cách góc vẫn đang giảm."
+    ],
+    [
+      "Khi giờ sinh lệch bốn tiếng, kết quả nào vẫn giống nhau?",
+      "Hai giờ 09:37 và 13:37 cho tứ trụ và chỉ số lưu nguyệt khác nhau. Đại vận đầu tiên và góc chiếu đã chọn vẫn trùng nhau."
+    ],
+    [
+      "Có tương tác nào cần cả đại vận và lưu niên không?",
+      "Trong chín tương tác từ sáu vị trí, có một tương tác dùng cả hai, ở chỉ số 5. Các chi trùng tên vẫn được tính riêng theo vị trí."
+    ],
+    [
+      "Từng giây có thể làm đổi lúc khởi vận không?",
+      "Trong 60 giây của phút 09:37, bốn trụ không đổi nhưng có 60 thời điểm khởi vận khác nhau. Biết đến phút vẫn chưa đủ để chọn một thời điểm."
+    ],
+    [
+      "Nếu chỉ biết sinh từ 15:00 đến 15:09, câu nào ổn định?",
+      "Gợi ý thay đổi lúc 15:03 và 15:06. Câu hỏi cuối có một cách diễn đạt với mười nhóm căn cứ khác nhau. Tần suất hay thời lượng không xác định giờ sinh."
+    ]
+  ],
+  "prompt": "Trong lần bàn giao gần nhất, bước nào được chú ý?",
+  "terms": [
+    "Phân bổ nguồn lực có hạn",
+    "Đối chiếu quyết định với hướng dẫn đáng tin cậy",
+    "Soạn bản nháp để người khác dùng tiếp",
+    "Chia đều một việc với đồng nghiệp"
+  ],
+  "empty": "Không tìm thấy ví dụ. Hãy thử cụm từ ngắn hơn.",
+  "choose": "Chọn khoảng thời gian",
+  "contrast": "So sánh hai bước trong gợi ý về công việc.",
+  "pillars": "Tứ trụ",
+  "jump": "Xem ví dụ",
+  "city": {
+    "q": "Điểm Mọc và Thiên Đỉnh ở TP.HCM có đổi cung cùng phút không?",
+    "a": "Điểm Mọc chuyển từ Bọ Cạp sang Nhân Mã lúc 23:25. Đến 23:26, Thiên Đỉnh mới vượt 150°, từ 149,7585° lên 150,0208°. Bốn trụ giữ nguyên cả ba phút.",
+    "label": "Giờ ghi nhận",
+    "clock": "Giờ Bát tự",
+    "field": "Cung Mọc · Thiên Đỉnh",
+    "try": "Thử ví dụ của thành phố",
+    "full": "Xem cách tính"
+  }
+}

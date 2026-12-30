@@ -8,6 +8,10 @@ Il faut distinguer l’heure retenue pour dresser le thème et le moment où com
 
 FatePal Chart Lab compare le **BaZi (les Quatre Piliers du destin)**, le **Zi Wei Dou Shu** et l’**astrologie occidentale**. L’interface de comparaison est disponible en anglais, en chinois simplifié et en chinois traditionnel. Voici comment isoler les deux réglages sur votre ordinateur.
 
+[**Outils MCP locaux pour le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale**](https://prcrecluse.github.io/fatepal/fr/local-tools/) · [Télécharger le ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Schémas d’entrée](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
+
+[Rejouer ce cas local](https://prcrecluse.github.io/fatepal/fr/local-tools/#region) · `node check.mjs --city brest` · [Vérifier les 18 exemples](https://prcrecluse.github.io/fatepal/fr/local-tools/#start)
+
 ### Partir de l’heure inscrite sur le document
 
 Après [installation des dépendances](docs/places/README.md#run), placez-vous à la racine du projet. Utilisez Node.js 20 ou une version ultérieure, avec les données de fuseaux horaires.

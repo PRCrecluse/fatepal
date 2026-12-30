@@ -86,6 +86,8 @@ Use [the field guide](METHOD.md) for the full input contract, how candidate time
 
 ## Use an opt-in local MCP client
 
+To run this tool offline without npm, extract [FatePal Local Tools](../../web/local-tools/README.md). Try `node check.mjs local_birth_time_report` and compare the [three spans and supporting fields](https://prcrecluse.github.io/fatepal/local-tools/#local_birth_time_report). The original download for this report remains independent.
+
 The example-only MCP and the seven-tool offline download stay separate. The source server adds `local_birth_time_report` only with both switches. Use the [synthetic transcript](../../examples/local-birth-time-report.jsonl) with a trusted local client.
 
 ```sh

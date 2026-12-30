@@ -1,0 +1,147 @@
+{
+  "title": "Lokales MCP für BaZi und Zi Wei",
+  "lead": "Mit Node.js lassen sich 18 Werkzeuge für BaZi, Zi Wei Dou Shu und westliche Astrologie ausführen. Rechnen Sie ein Beispiel nach und prüfen Sie die Felder, auf die sich die Deutung stützt.",
+  "feature": "Was ändert sich von Minute zu Minute?",
+  "result": "Das Beispiel nutzt die wahre Sonnenzeit am 4. April 2024 bei 120° Ost und UTC+08:00. Zehn mögliche Zeitpunkte ergeben drei Formulierungen zur Arbeit. Die letzte Frage bleibt gleich, die zugrunde liegenden Werte ändern sich jede Minute.",
+  "safety": "Die Beispiele sind erfunden. Der Server läuft offline. Ihr Client kann Inhalte speichern oder weiterleiten. Wählen Sie einen vertrauenswürdigen Client, holen Sie die Zustimmung ein und lassen Sie Namen weg. Die Beispiele dienen der kulturellen Einordnung. Aus einem Horoskop lassen sich weder Geburtszeiten noch künftige Ereignisse ableiten.",
+  "run": "Öffnen Sie nach dem Entpacken ein Terminal im Ordner. Mit Node.js ab Version 20 können Sie ein Beispiel ausführen oder alle prüfen. Zusätzliche Pakete und API-Schlüssel sind überflüssig.",
+  "enable": "Die erste Option erlaubt lokale Eingaben und aktiviert sieben Grundfunktionen. Wählen Sie weitere Gruppen nach Bedarf. Geben Sie im stdio-Client die absoluten Pfade zu Node und fatepal.mjs an und übergeben Sie jede Option als eigenes Argument. Diese Seite erzeugt nur den Befehl.",
+  "verify": "Pfade beginnen bei result.structuredContent. Die Anzahl entspricht der Länge eines Arrays. Der Befehl gibt das vollständige strukturierte Ergebnis aus. Die Sprache der Rohdaten hängt von der Anfrage und der Berechnung ab. Die 71 Prüfungen beziehen sich auf diese Beispiele.",
+  "credit": "Nennen Sie Werkzeug, Eingabezeile mit Version und verwendete Ausgabefelder. Ergänzen Sie bei Vergleichen die Zeitzone und die Regel für den Tageswechsel. Das ZIP trägt die Version 1.0.0. Der Server meldet die gemeinsame Anwendungsversion 1.5.0.",
+  "readme": "Lokale MCP-Werkzeuge für BaZi, Zi Wei Dou Shu und westliche Astrologie",
+  "groups": [
+    "Grundfunktionen",
+    "Persönlicher Vergleich",
+    "Horoskopvergleich",
+    "Zyklen und Zeit",
+    "Unbekannte Geburtszeit"
+  ],
+  "download": "ZIP herunterladen",
+  "demo": "10 mögliche Zeitpunkte",
+  "start": "Einstieg",
+  "setup": "Werkzeuge auswählen",
+  "replay": "Ein Beispiel ausführen",
+  "commands": "Startbefehl",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "manual": "Zum Kopieren Text auswählen",
+  "all": "Alle Werkzeuge",
+  "clear": "Zurücksetzen",
+  "shown": "Aktive Werkzeuge",
+  "schemas": "Eingabeschemata",
+  "input": "Anfrage",
+  "output": "Erwartete Felder",
+  "count": "Anzahl",
+  "flag": "Minimaler Startbefehl",
+  "transcript": "Datei zur Wiedergabe",
+  "source": "Quellzeile",
+  "details": "Anfrage und Feldprüfungen",
+  "share": "Link kopieren",
+  "privacy": "Datenschutz und Grenzen",
+  "checks": "Alle 18 prüfen",
+  "guide": "Werkzeugübersicht",
+  "index": "Datensätze",
+  "developers": "Entwicklerhandbuch",
+  "examples": "Beispiele",
+  "language": "Sprache",
+  "method": "Methode",
+  "license": "Quellen und Lizenzen",
+  "cite": "Zitierweise",
+  "srcHelp": "Code und Beispieldaten",
+  "fallback": "Werkzeug oder Frage suchen",
+  "items": [
+    [
+      "Welcher Zeitpunkt ist in New York um 01:30 Uhr gemeint?",
+      "Am 7. November 2021 zeigte die Uhr zweimal 01:30 Uhr an, um 05:30 und 06:30 UTC. Behalten Sie beide Möglichkeiten, bis der Zeitversatz belegt ist."
+    ],
+    [
+      "Kann ich ein Zi-Wei-Kapitel ohne Geburtsdaten nachschlagen?",
+      "Ja. Der Katalog enthält 13 Kapitel und 83 Regel-IDs. Das erste Kapitel trägt die ID life. Für die Auswahl brauchen Sie keine Geburtsdaten."
+    ],
+    [
+      "Was ergibt der frühere der beiden Zeitpunkte?",
+      "UTC−04:00 wählt den ersten Zeitpunkt. Die vier Säulen lauten 辛丑 戊戌 己未 乙丑. Der Lebenspalast liegt in 戌 und der Aszendent in der Jungfrau."
+    ],
+    [
+      "Warum nennt das erste Kapitel zwei Sterne?",
+      "Der Lebenspalast in 丑 enthält 太陽 und 太陰. Der Erdzweig und die Sternliste stehen in den zitierten Feldern. Die Regel-ID führt zur passenden Deutung."
+    ],
+    [
+      "Ergibt sich ein großes Trigon?",
+      "Es gibt keinen Treffer. Selbst der nächstliegende Kandidat verfehlt drei Bedingungen. In den fehlgeschlagenen Prüfungen sehen Sie, welche es sind."
+    ],
+    [
+      "Welche Erdzweige begründen die Frage zur Beziehung?",
+      "Der Tageszweig 丑 steht dem Stundenzweig 未 gegenüber. Der Pfad führt zu dieser Konstellation in einem einzelnen Horoskop. Er bewertet keine Partnerschaft."
+    ],
+    [
+      "Kann der Wortlaut trotz anderer Belege gleich bleiben?",
+      "Beim Wechsel von 09:37 auf 13:37 Uhr ändern sich Pfade und Werte im englischen BaZi-Kapitel über Beziehungen. Der Text bleibt gleich."
+    ],
+    [
+      "Was bewirkt ein Tageswechsel um 23 Uhr statt um Mitternacht?",
+      "Für denselben Zeitpunkt um 23:36 Uhr bleiben im Bericht zur Arbeit fünf Beobachtungen gleich und fünf ändern sich. Der Tagesstamm wechselt von 壬 zu 癸."
+    ],
+    [
+      "Zu welchen Minuten passen alle vier Säulen?",
+      "Von 08:30 bis einschließlich 11:30 Uhr passen 120 von 181 Minuten. Bei Zählung ab 0 entsprechen die Positionen 30 bis 149 dem Zeitraum 09:00 bis einschließlich 10:59 Uhr."
+    ],
+    [
+      "Fallen Lebens- und Körperpalast zusammen?",
+      "Beide haben den Index 4. Das Array beginnt bei 0. Der fünfte Eintrag zeigt den Zweig 午 und den Hauptstern 七殺."
+    ],
+    [
+      "Verschiebt sich Venus beim Wechsel des Häusersystems?",
+      "Die ekliptikale Länge bleibt gleich. Bei Ganzzeichenhäusern steht Venus im dritten, bei äqualen Häusern im zweiten Haus. Entscheidend ist der Anfang des ersten Hauses."
+    ],
+    [
+      "Warum gibt es im Jahr 2002 drei Abschnitte?",
+      "Auf das Jahr 辛巳 folgt 壬午. Erst danach beginnt der erste Glückszyklus 癸未. Diese beiden Übergänge teilen das Jahr in drei Abschnitte."
+    ],
+    [
+      "Welche Monatsebene gilt am 8. August 2025?",
+      "Im traditionellen Zählalter von 31 Jahren hat die Monatsebene den Index 9 und das Paar 癸未. Lesen Sie dieses Paar getrennt vom Geburtspalast am selben Index."
+    ],
+    [
+      "Nähert sich die laufende Sonne dem Geburtsjupiter?",
+      "Ja. Sie befindet sich bereits im Orbis der Konjunktion. Die Phase applying zeigt, dass der Winkelabstand weiter abnimmt."
+    ],
+    [
+      "Was bleibt bei vier Stunden Unterschied gleich?",
+      "Um 09:37 und 13:37 Uhr unterscheiden sich die vier Säulen und der Zi-Wei-Monatsindex. Der erste Glückszyklus und der gewählte Aspekt stimmen überein."
+    ],
+    [
+      "Braucht eine Wechselwirkung sowohl den Zyklus- als auch den Jahreszweig?",
+      "Bei sechs Positionen entstehen neun Wechselwirkungen. Genau eine, am Index 5, nutzt beide Zweige. Gleiche Zeichen zählen je nach Position getrennt."
+    ],
+    [
+      "Kann eine Sekunde den Beginn des Glückszyklus verändern?",
+      "In den 60 Sekunden ab 09:37 Uhr bleiben die vier Säulen gleich. Die Berechnung ergibt 60 verschiedene Startzeiten. Die Minute allein reicht zur Auswahl nicht aus."
+    ],
+    [
+      "Wie stabil ist der Bericht von 15:00 bis 15:09 Uhr?",
+      "Der Impuls ändert sich um 15:03 und 15:06 Uhr. Die letzte Frage hat einen Wortlaut mit zehn verschiedenen Beleggruppen. Dauer und Häufigkeit verraten keine Geburtszeit."
+    ]
+  ],
+  "prompt": "Welche Schritte fielen bei der letzten Übergabe auf?",
+  "terms": [
+    "Knappe Ressourcen verteilen",
+    "Eine Entscheidung anhand eines verlässlichen Leitfadens prüfen",
+    "Einen Entwurf zur Weiterverwendung erstellen",
+    "Eine Aufgabe zu gleichen Teilen aufteilen"
+  ],
+  "empty": "Keine passenden Beispiele. Versuchen Sie es mit einem kürzeren Suchbegriff.",
+  "choose": "Zeitraum auswählen",
+  "contrast": "Vergleichen Sie die beiden Arbeitsschritte aus der Frage.",
+  "pillars": "Vier Säulen",
+  "jump": "Beispiel ansehen",
+  "city": {
+    "q": "Gilt für beide Berliner Uhrzeiten dieselbe Stundensäule?",
+    "a": "Bei Ortszeit ergibt 02:55 Uhr in beiden Fällen 癸丑. Mit wahrer Sonnenzeit liegen 02:04:40 und 03:04:40 auf verschiedenen Seiten der 3-Uhr-Grenze. Nur die spätere Variante wechselt zu 甲寅.",
+    "label": "Zeit und Einstellung",
+    "clock": "BaZi-Zeit",
+    "field": "Lebenspalast",
+    "try": "Stadtbeispiel prüfen",
+    "full": "Rechenweg ansehen"
+  }
+}
