@@ -26,9 +26,11 @@ FatePal Chart Lab では、時刻の設定を一つずつ変えて、**四柱推
 
 西洋占星術のアセンダント（上昇点）も確認しましょう。黄経を表す `ascendant` の値は、最初の例で **132.5744°**、次の例で **144.0899°** です。それぞれの例で補正前後の値は一致します。[計算コード](https://github.com/PRCrecluse/fatepal/blob/main/src/engines.mjs)をたどると、西洋占星術には補正前の日時と時差、同じ座標が渡されることが分かります。
 
-**[主星のない宮にも四化はある？](https://prcrecluse.github.io/fatepal/ja/datasets/#ziwei_borrowing)** 夫妻宮を二つの命盤で比べ、借りた主星と、その宮にある四化を区別します。 [7 つのデータセットと 15 の表から選ぶ](https://prcrecluse.github.io/fatepal/ja/datasets/)。
+**[主星のない宮にも四化はある？](https://prcrecluse.github.io/fatepal/ja/datasets/#ziwei_borrowing)** 夫妻宮を二つの命盤で比べ、借りた主星と、その宮にある四化を区別します。 [10 組のデータセットと 31 の表から選ぶ](https://prcrecluse.github.io/fatepal/ja/datasets/)。
 
 [**一つの命盤から元の 10 表を調べるには？**](https://prcrecluse.github.io/fatepal/ja/case-rows/#FPX-025-B) FPX-025-B は紫微斗数で `FPX-001-A`、ハウスで `FPX-025-A` を参照します。別名をたどって 10 表の行番号を確認できます。
+
+[**八字の時柱で紫微斗数の候補を絞れるのはいつ？**](https://prcrecluse.github.io/fatepal/ja/datasets/#mcp_checks) 命宮が丑、身宮が卯で、時柱が壬子の例です。時辰の区切りが未確認（[FPH-646](https://prcrecluse.github.io/fatepal/ja/datasets/#FPH-646)）または異なる場合（[FPH-074](https://prcrecluse.github.io/fatepal/ja/datasets/#FPH-074)）は、候補が2通り残ります。区切りが同じと仮定すると（[FPH-360](https://prcrecluse.github.io/fatepal/ja/datasets/#FPH-360)）、どちらも一致しません。 [ツールへのリクエストから元の命盤をたどる](https://prcrecluse.github.io/fatepal/ja/datasets/#trace=FPX-025-A-2-swap-shared) · [858件のリクエストを採点](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-Clock-Scoring-1.0.0.zip) · [全10組のデータをダウンロード](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
 
 [**時計を戻す日に生まれると、命盤はどう変わる？**](https://prcrecluse.github.io/fatepal/ja/repeated-time/#repeat=FPX-050-0130-solar_00) 24回の時計の巻き戻しで、計1,320分が2回現れました。現地の時計では時柱に差がなく、真太陽時では624分で時柱が分かれました。時刻を選ぶと該当する章を読み比べられます。 [方法とデータ](https://github.com/PRCrecluse/fatepal/blob/main/experiments/repeated-time/README.md) · [オフライン版](https://github.com/PRCrecluse/fatepal/releases/download/repeated-time-v1.0.0/FatePal-Repeated-Time-1.0.0.zip)
 

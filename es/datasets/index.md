@@ -1,20 +1,22 @@
 # ¿Qué conjunto de datos de FatePal responde a mi pregunta?
 
-Compara siete conjuntos de datos abiertos sobre BaZi, Zi Wei Dou Shu y astrología occidental. Comprueba una fila concreta antes de descargar la tabla completa.
+Compara diez conjuntos de datos abiertos sobre BaZi, Zi Wei Dou Shu y astrología occidental. Comprueba una fila concreta antes de descargar la tabla completa.
 
 Elige un cálculo, revisa las filas de origen y ejecuta el ejemplo con Python o Hugging Face Datasets. Todos los ejemplos usan datos sintéticos.
 
-[Guía de conjuntos de datos](https://prcrecluse.github.io/fatepal/es/datasets/) · [Código fuente](https://github.com/PRCrecluse/fatepal) · [Descargar las referencias de todas las tablas](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [Versión anterior con seis conjuntos](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
+[Guía de conjuntos de datos](https://prcrecluse.github.io/fatepal/es/datasets/) · [Código fuente](https://github.com/PRCrecluse/fatepal) · [Descargar las referencias de todas las tablas](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [Edición anterior con siete conjuntos](https://github.com/PRCrecluse/fatepal/blob/repeated-time-v1.0.0/web/datasets/catalog.json) · [Versión anterior con seis conjuntos](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
 
 [English](https://prcrecluse.github.io/fatepal/datasets/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/datasets/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/datasets/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/datasets/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/datasets/index.md)
 
-7 conjuntos de datos · 15 tablas de prueba · 1.990.194 filas en total
+10 conjuntos de datos · 31 tablas de prueba · 2.008.589 filas en total
 
 Una misma carta puede aparecer en varias tablas. El total incluye todas las filas, también las que corresponden a cartas repetidas. Estos datos sirven para probar el software y no permiten determinar la precisión de las predicciones.
 
 [¿Cómo encontrar una carta en las diez tablas de origen?](https://prcrecluse.github.io/fatepal/es/case-rows/) · FPX-025-B
 
 FatePal Pillar Index · [Buscar fechas por los Cuatro Pilares del BaZi, 1900–2099 · 120° E · UTC+08:00 · Sin horario de verano](https://prcrecluse.github.io/fatepal/es/pillar-index/) · [Comprobar las cinco filas originales](https://prcrecluse.github.io/fatepal/es/datasets/#intervals)
+
+[¿Por qué el mismo pilar de la hora puede dejar dos opciones o ninguna?](https://prcrecluse.github.io/fatepal/es/datasets/#mcp_checks) · [Descargar los diez conjuntos · ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [dataset-guide-v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/dataset-guide-v1.0.0)
 
 ## Explorar por pregunta
 
@@ -33,12 +35,34 @@ FatePal Pillar Index · [Buscar fechas por los Cuatro Pilares del BaZi, 1900–2
 - [¿Lleva una estrella la misma transformación en todos los niveles temporales?](https://prcrecluse.github.io/fatepal/es/datasets/#ziwei_layers) · `ziwei_layers`
 - [¿Está Venus dentro del límite de 6°?](https://prcrecluse.github.io/fatepal/es/datasets/#transit_aspects) · `transit_aspects`
 - [Si cada búsqueda da 123 minutos, ¿cuántos coinciden?](https://prcrecluse.github.io/fatepal/es/datasets/#intervals) · `intervals`
+- [¿Pueden coincidir los palacios de la Vida y del Cuerpo aunque cambie la hora?](https://prcrecluse.github.io/fatepal/es/datasets/#hours) · `hours`
+- [¿Qué ocurre si se intercambian los pilares de la hora de dos cartas?](https://prcrecluse.github.io/fatepal/es/datasets/#side_checks) · `side_checks`
+- [¿Cuándo permite el pilar de la hora de BaZi descartar una opción de Zi Wei?](https://prcrecluse.github.io/fatepal/es/datasets/#mcp_checks) · `mcp_checks`
+- [¿BaZi y Zi Wei usan el mismo segundo?](https://prcrecluse.github.io/fatepal/es/datasets/#clock_settings) · `clock_settings`
+- [¿Cómo encuentro el perfil horario de una de las cartas del par?](https://prcrecluse.github.io/fatepal/es/datasets/#clock_references) · `clock_references`
+- [¿Cambian las tres cartas cuando se atrasa el reloj?](https://prcrecluse.github.io/fatepal/es/datasets/#repeat_comparisons) · `repeat_comparisons`
+- [¿Qué minutos aparecen dos veces cuando se atrasa el reloj?](https://prcrecluse.github.io/fatepal/es/datasets/#repeat_windows) · `repeat_windows`
+- [¿Cuál de las dos lecturas de las 01:00 se usó para la carta?](https://prcrecluse.github.io/fatepal/es/datasets/#repeat_readings) · `repeat_readings`
+- [¿Por qué cambia el ascendente si el reloj marca la misma hora?](https://prcrecluse.github.io/fatepal/es/datasets/#repeat_reference) · `repeat_reference`
+- [¿Dónde está Wen Chang para un mes y una rama horaria dados?](https://prcrecluse.github.io/fatepal/es/datasets/#placements) · `placements`
+- [¿Bastan los palacios de la Vida y del Cuerpo para identificar la hora?](https://prcrecluse.github.io/fatepal/es/datasets/#life_body) · `life_body`
+- [¿Qué opción queda al añadir la posición de Wen Chang?](https://prcrecluse.github.io/fatepal/es/datasets/#triplets) · `triplets`
+- [¿Qué dos campos permiten distinguir las 144 disposiciones?](https://prcrecluse.github.io/fatepal/es/datasets/#observation_pairs) · `observation_pairs`
+- [¿Cuándo hacen falta las tres pistas?](https://prcrecluse.github.io/fatepal/es/datasets/#minimal_triples) · `minimal_triples`
+- [¿Puede cambiar el mes de cálculo si la rama de la hora sigue igual?](https://prcrecluse.github.io/fatepal/es/datasets/#palace_reference) · `palace_reference`
+- [¿Qué cambio desplaza a Wen Chang?](https://prcrecluse.github.io/fatepal/es/datasets/#palace_charts) · `palace_charts`
 
 ## FatePal Chart Pairs · Pares de cartas
 
-Versión `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Consultar la guía de campos](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/huggingface/cards/fatepal-chart-pairs.md.in) · [Código fuente](https://github.com/PRCrecluse/fatepal/tree/v1.5.0/huggingface)
+Versión `1.2.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Consultar la guía de campos](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/HOURS.md) · [Código fuente](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/huggingface/catalog)
 
-[Descargar ZIP](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-HuggingFace.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS)
+[Descargar ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
+SHA-256 · `d81a90a91d3d6c9ea8cbf759fcd03302d62f367d55b44af319a4dd8cd53a8827`
+
+Descomprime primero el archivo completo. Cada carpeta contiene la descripción de los datos, la información de la licencia y las sumas de comprobación.
+
+[Pares de cartas originales · 1.0.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-HuggingFace.zip) · [Consultar la guía de campos](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/huggingface/cards/fatepal-chart-pairs.md.in) · [Código fuente](https://github.com/PRCrecluse/fatepal/tree/v1.5.0/huggingface) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS)
 
 SHA-256 · `79ec0521a9775684b96808d72e43637c6577b60f5a3678ec0c2d944d86a28669`
 
@@ -95,6 +119,295 @@ fields = [
     "right.ziweiDate",
 ]
 for i in [0]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Pueden coincidir los palacios de la Vida y del Cuerpo aunque cambie la hora?
+
+Con la Vida en 丑 y el Cuerpo en 卯, la rama 丑 selecciona ZW-01-01 y la rama 未 selecciona ZW-07-07. Si Wen Chang está en 酉, se descarta la segunda opción.
+
+Una disposición conocida que se contrasta con una de las doce ramas horarias.
+
+[hours](https://prcrecluse.github.io/fatepal/es/datasets/#hours) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-mcp/es/#FPX-025-A) · [Notebook](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/hour_checks.ipynb)
+
+- Archivo · `fatepal-chart-pairs/hours.parquet`
+- Filas 1728 · Partición `test` · Configuración `hours`
+- Campos de búsqueda · `id`
+- Nombres de las columnas · `id`, `placement`, `month`, `hour`, `life`, `body`, `wenchang`, `probePillar`, `probeBranch`, `offset`, `result`, `selected`, `withWenchang`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 14**
+
+- `id` = `ZW-01-01-01`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `probePillar` = `乙丑`
+- `result` = `original`
+- `selected` = `ZW-01-01`
+- `withWenchang` = `ZW-01-01`
+
+**Fila 20**
+
+- `id` = `ZW-01-01-07`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `probePillar` = `辛未`
+- `result` = `alternative`
+- `selected` = `ZW-07-07`
+- `withWenchang` = `null`
+
+**Fila 15**
+
+- `id` = `ZW-01-01-02`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `probePillar` = `丙寅`
+- `result` = `none`
+- `selected` = `null`
+- `withWenchang` = `null`
+
+**Qué conviene comprobar** · El tronco celeste del pilar de prueba es ilustrativo. La prueba solo comprueba la rama y no valida el tronco del día.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("hours.parquet").resolve(strict=True)
+digest = "350d7654f1a91ea876c27063a058ec9659002e59ed9ae2a74960ff7dbe967b1a"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1728
+fields = [
+    "id",
+    "life",
+    "body",
+    "wenchang",
+    "probePillar",
+    "result",
+    "selected",
+    "withWenchang",
+]
+for i in [13, 19, 14]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Qué ocurre si se intercambian los pilares de la hora de dos cartas?
+
+En FPX-025, las 01:04 del reloj pasan a ser las 00:31:26 en hora solar aparente. El pilar cambia de 癸丑 a 壬子. Si se presuponen límites iguales, al intercambiarlos ninguno encaja.
+
+Una de las cartas de un par, contrastada con su propio pilar de la hora y con el de la otra.
+
+[side_checks](https://prcrecluse.github.io/fatepal/es/datasets/#side_checks) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-mcp/es/#FPX-025-A) · [Notebook](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/hour_checks.ipynb) · [FPX-025-B](https://prcrecluse.github.io/fatepal-mcp/es/#FPX-025-B)
+
+- Archivo · `fatepal-chart-pairs/side_checks.parquet`
+- Filas 336 · Partición `test` · Configuración `side_checks`
+- Campos de búsqueda · `id`
+- Nombres de las columnas · `id`, `pair`, `side`, `topic`, `solar`, `dayBoundary`, `baziClock`, `ziweiClock`, `deltaSeconds`, `ziweiDate`, `pillars`, `hourPillar`, `printedOK`, `clockOK`, `placement`, `month`, `hour`, `life`, `body`, `wenchang`, `aligned`, `crossPillar`, `crossed`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 49**
+
+- `id` = `FPX-025-A`
+- `baziClock` = `2024-02-29T01:04:00`
+- `ziweiClock` = `2024-02-29T01:04:00`
+- `hourPillar` = `癸丑`
+- `crossPillar` = `壬子`
+- `aligned` = `ZW-01-01`
+- `crossed` = `null`
+
+**Fila 50**
+
+- `id` = `FPX-025-B`
+- `baziClock` = `2024-02-29T00:31:26`
+- `ziweiClock` = `2024-02-29T00:31:26`
+- `hourPillar` = `壬子`
+- `crossPillar` = `癸丑`
+- `aligned` = `ZW-01-00`
+- `crossed` = `null`
+
+**Qué conviene comprobar** · Si crossed está vacío, ninguna disposición es compatible con ese supuesto. Se conservan las dos cartas originales.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("side_checks.parquet").resolve(strict=True)
+digest = "671d372eaba5f32389e9b7e7c18b8f650cec655afe7063ac1a13d958c26ca461"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 336
+fields = [
+    "id",
+    "baziClock",
+    "ziweiClock",
+    "hourPillar",
+    "crossPillar",
+    "aligned",
+    "crossed",
+]
+for i in [48, 49]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Cuándo permite el pilar de la hora de BaZi descartar una opción de Zi Wei?
+
+Con el palacio de la Vida en 丑, el del Cuerpo en 卯 y el pilar de la hora 壬子, se conservan ambas opciones si los límites horarios se desconocen (FPH-646) o son distintos (FPH-074). Si coinciden (FPH-360), ninguna encaja.
+
+Una combinación única de argumentos para la herramienta y las disposiciones previstas.
+
+[mcp_checks](https://prcrecluse.github.io/fatepal/es/datasets/#mcp_checks) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-mcp/es/#FPX-025-A) · [Notebook](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/hour_checks.ipynb)
+
+- Archivo · `fatepal-chart-pairs/mcp_checks.parquet`
+- Filas 858 · Partición `test` · Configuración `mcp_checks`
+- Campos de búsqueda · `id`
+- Nombres de las columnas · `id`, `group`, `pair_ids`, `source_calls`, `frequency`, `arguments_json`, `basis`, `life`, `body`, `wenchang`, `hour_pillar`, `status`, `applied`, `matches`, `same_branch`, `prior_count`, `count`
+
+#### ¿Por qué el mismo pilar de la hora puede dejar dos opciones o ninguna?
+
+Palacio de la Vida en 丑, palacio del Cuerpo en 卯 y pilar de la hora 壬子 · [丑 + 卯](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#pair)
+
+Límites de las horas dobles en ambas cartas
+
+- Sin confirmar · [`FPH-646`](https://prcrecluse.github.io/fatepal/es/datasets/#FPH-646) · Combinaciones que quedan 2 · [ZW-01-01](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#ZW-01-01), [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#ZW-07-07)
+- Distintos · [`FPH-074`](https://prcrecluse.github.io/fatepal/es/datasets/#FPH-074) · Combinaciones que quedan 2 · [ZW-01-01](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#ZW-01-01), [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#ZW-07-07)
+- Iguales · [`FPH-360`](https://prcrecluse.github.io/fatepal/es/datasets/#FPH-360) · Combinaciones que quedan 0 · Ninguna combinación encaja
+
+Se conservan ambas opciones. Para descartar una por la rama horaria hay que confirmar que las dos cartas usan los mismos límites.
+
+Las ramas posibles son 丑 y 未. Si los límites coinciden, 子 no encaja con ninguna.
+
+Al filtrar siempre por la rama horaria se obtiene una selección incorrecta en 382 de 858 entradas distintas. La comparación usa ejemplos sintéticos.
+
+[Evaluar 858 solicitudes · ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-Clock-Scoring-1.0.0.zip) · [Python](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/experiments/hour-policy)
+
+#### Rastrear una solicitud hasta la carta original
+
+Elige una de las 336 cartas sintéticas. Cambia las pistas, el origen del pilar de la hora o los límites horarios. Los resultados proceden de las pruebas registradas.
+
+- [FPX-025-A](https://prcrecluse.github.io/fatepal/es/datasets/#trace=FPX-025-A-2-swap-shared)
+- [FPX-009-B](https://prcrecluse.github.io/fatepal/es/datasets/#trace=FPX-009-B-2-swap-shared)
+- [FPX-049-A](https://prcrecluse.github.io/fatepal/es/datasets/#trace=FPX-049-A-2-swap-shared)
+
+Aquí se supone que los límites coinciden. También debe coincidir la rama de la hora.
+
+Si los límites se desconocen o son distintos, se conservan todas las opciones que concuerdan con las pistas.
+
+La numeración empieza en 1. El nombre de la tabla abre la guía. El archivo JSON indica las filas exactas.
+
+[Descargar los registros de las 336 cartas · JSON](https://prcrecluse.github.io/fatepal/datasets/case-traces.json) · [Consultar la guía de campos](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/TRACE.md)
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 646**
+
+- `id` = `FPH-646`
+- `basis` = `unknown`
+- `life` = `丑`
+- `body` = `卯`
+- `hour_pillar` = `壬子`
+- `prior_count` = `2`
+- `matches` = `["ZW-01-01","ZW-07-07"]`
+- `status` = `keep-separate`
+- `group` = `FPX-001`
+- `frequency` = `2`
+
+**Fila 74**
+
+- `id` = `FPH-074`
+- `basis` = `separate`
+- `life` = `丑`
+- `body` = `卯`
+- `hour_pillar` = `壬子`
+- `prior_count` = `2`
+- `matches` = `["ZW-01-01","ZW-07-07"]`
+- `status` = `keep-separate`
+- `group` = `FPX-001`
+- `frequency` = `2`
+
+**Fila 360**
+
+- `id` = `FPH-360`
+- `basis` = `shared`
+- `life` = `丑`
+- `body` = `卯`
+- `hour_pillar` = `壬子`
+- `prior_count` = `2`
+- `matches` = `[]`
+- `status` = `incompatible-hour`
+- `group` = `FPX-001`
+- `frequency` = `2`
+
+**Qué conviene comprobar** · Las 4.032 llamadas originales incluyen argumentos repetidos. Para evaluar por grupos, mantén juntas las filas con el mismo valor de group.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("mcp_checks.parquet").resolve(strict=True)
+digest = "153f69d732c29f6d6f55c81d0d9096bb0008e078c73a137ec34097d4a308a248"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 858
+fields = [
+    "id",
+    "basis",
+    "life",
+    "body",
+    "hour_pillar",
+    "prior_count",
+    "matches",
+    "status",
+    "group",
+    "frequency",
+]
+for i in [645, 73, 359]:
     record = ds[i]
     result = {}
     for field in fields:
@@ -1187,6 +1500,1005 @@ counts = [
 ]
 assert counts == [123, 123, 112, 134, 22]
 print(counts)
+```
+
+## FatePal MCP Clock Settings for BaZi and Zi Wei · Perfiles horarios
+
+Versión `1.1.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Consultar la guía de campos](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/CLOCKS.md) · [Código fuente](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/huggingface/catalog)
+
+[Descargar ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
+SHA-256 · `d81a90a91d3d6c9ea8cbf759fcd03302d62f367d55b44af319a4dd8cd53a8827`
+
+Descomprime primero el archivo completo. Cada carpeta contiene la descripción de los datos, la información de la licencia y las sumas de comprobación.
+
+### ¿BaZi y Zi Wei usan el mismo segundo?
+
+En FPX-001-A con solar_23, BaZi usa las 23:42:36 y Zi Wei las 23:42:37. Ambos instantes pertenecen a la hora 子. Mover el cambio de día a medianoche modifica el pilar del día.
+
+Una entrada fija calculada con uno de los cuatro perfiles horarios.
+
+[clock_settings](https://prcrecluse.github.io/fatepal/es/datasets/#clock_settings) · [Abrir el programa correspondiente (EN)](https://prcrecluse.github.io/fatepal-devkit/#FPX-001-A)
+
+- Archivo · `fatepal-mcp-clock-settings/settings.parquet`
+- Filas 1236 · Partición `test` · Configuración `settings`
+- Campos de búsqueda · `input_id + profile`
+- Nombres de las columnas · `input_id`, `example`, `profile`, `date`, `time`, `offset`, `longitude`, `latitude`, `gender`, `utc`, `bazi_clock`, `ziwei_clock`, `ziwei_date`, `pillars`, `life`, `body`, `onset_status`, `ziwei_sha256`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 1**
+
+- `input_id` = `da9caf5ac504`
+- `profile` = `civil_00`
+- `example` = `FPX-001-A`
+- `bazi_clock` = `2024-02-29T23:55:00`
+- `ziwei_clock` = `2024-02-29T23:55:00`
+- `pillars` = `甲辰 丙寅 癸亥 甲子`
+- `life` = `寅`
+- `body` = `寅`
+
+**Fila 2**
+
+- `input_id` = `da9caf5ac504`
+- `profile` = `civil_23`
+- `example` = `FPX-001-A`
+- `bazi_clock` = `2024-02-29T23:55:00`
+- `ziwei_clock` = `2024-02-29T23:55:00`
+- `pillars` = `甲辰 丙寅 甲子 甲子`
+- `life` = `寅`
+- `body` = `寅`
+
+**Fila 3**
+
+- `input_id` = `da9caf5ac504`
+- `profile` = `solar_00`
+- `example` = `FPX-001-A`
+- `bazi_clock` = `2024-02-29T23:42:36`
+- `ziwei_clock` = `2024-02-29T23:42:37`
+- `pillars` = `甲辰 丙寅 癸亥 甲子`
+- `life` = `寅`
+- `body` = `寅`
+
+**Fila 4**
+
+- `input_id` = `da9caf5ac504`
+- `profile` = `solar_23`
+- `example` = `FPX-001-A`
+- `bazi_clock` = `2024-02-29T23:42:36`
+- `ziwei_clock` = `2024-02-29T23:42:37`
+- `pillars` = `甲辰 丙寅 甲子 甲子`
+- `life` = `寅`
+- `body` = `寅`
+
+**Qué conviene comprobar** · Comprueba los segundos antes de agrupar por horas. Una misma rama puede ocultar una diferencia de un segundo.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("settings.parquet").resolve(strict=True)
+digest = "d23f8fe9595b74c810854cf134e432a93c27b8a5e1c268bf8c11794d958eb0b8"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1236
+fields = [
+    "input_id",
+    "profile",
+    "example",
+    "bazi_clock",
+    "ziwei_clock",
+    "pillars",
+    "life",
+    "body",
+]
+for i in [0, 1, 2, 3]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Cómo encuentro el perfil horario de una de las cartas del par?
+
+FPX-001-A y FPX-001-B comparten el identificador de entrada. A usa civil_00 y B usa civil_23. Para enlazar con la tabla de perfiles, combina input_id y profile.
+
+La relación de un caso con su identificador de entrada y su perfil horario.
+
+[clock_references](https://prcrecluse.github.io/fatepal/es/datasets/#clock_references) · [Abrir el programa correspondiente (EN)](https://prcrecluse.github.io/fatepal-devkit/#FPX-001-A)
+
+- Archivo · `fatepal-mcp-clock-settings/references.parquet`
+- Filas 371 · Partición `test` · Configuración `references`
+- Campos de búsqueda · `case`
+- Nombres de las columnas · `case`, `input_id`, `profile`, `zone`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 1**
+
+- `case` = `FPX-001-A`
+- `input_id` = `da9caf5ac504`
+- `profile` = `civil_00`
+- `zone` = `null`
+
+**Fila 2**
+
+- `case` = `FPX-001-B`
+- `input_id` = `da9caf5ac504`
+- `profile` = `civil_23`
+- `zone` = `null`
+
+**Qué conviene comprobar** · Un campo zone vacío no implica que se use UTC. Consulta el desfase respecto a UTC en la tabla de perfiles.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("references.parquet").resolve(strict=True)
+digest = "fcd15f1b7a9b0ffbbe56650b8da0f867be9eba52bcae0ec0bb7fa45b19e2d8a2"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 371
+fields = [
+    "case",
+    "input_id",
+    "profile",
+    "zone",
+]
+for i in [0, 1]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+## FatePal Repeated Birth Times for BaZi, Zi Wei and Western Astrology · Horas locales repetidas
+
+Versión `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Consultar la guía de campos](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/REPEATED.md) · [Código fuente](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/huggingface/catalog)
+
+[Descargar ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
+SHA-256 · `d81a90a91d3d6c9ea8cbf759fcd03302d62f367d55b44af319a4dd8cd53a8827`
+
+Descomprime primero el archivo completo. Cada carpeta contiene la descripción de los datos, la información de la licencia y las sumas de comprobación.
+
+### ¿Cambian las tres cartas cuando se atrasa el reloj?
+
+En las dos lecturas de las 01:00 de FPX-049, según la hora civil, coinciden los Cuatro Pilares y los palacios de la Vida y del Cuerpo. Cambia el signo ascendente. Tanto en inglés como en chino cambian 13 capítulos.
+
+Comparación de las dos apariciones de un mismo minuto local con el mismo perfil.
+
+[repeat_comparisons](https://prcrecluse.github.io/fatepal/es/datasets/#repeat_comparisons) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal/es/repeated-time/#repeat=FPX-049-0100-civil_00)
+
+- Archivo · `fatepal-repeated-birth-times/comparisons.parquet`
+- Filas 2640 · Partición `test` · Configuración `comparisons`
+- Campos de búsqueda · `id + time + profile`
+- Nombres de las columnas · `id`, `time`, `profile`, `sample`, `pillars`, `life`, `body`, `rising`, `placement`, `angle`, `meridian`, `en_text`, `en_cited`, `en_evidence_only`, `en_chapters`, `zh_text`, `zh_cited`, `zh_evidence_only`, `zh_chapters`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 1**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `profile` = `civil_00`
+- `pillars` = `false`
+- `life` = `false`
+- `body` = `false`
+- `rising` = `true`
+- `zh_text` = `13`
+- `en_text` = `13`
+
+**Fila 2**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `profile` = `solar_00`
+- `pillars` = `true`
+- `life` = `true`
+- `body` = `true`
+- `rising` = `true`
+- `zh_text` = `39`
+- `en_text` = `37`
+
+**Qué conviene comprobar** · En las columnas de diferencias, false indica que los valores coinciden. Cuenta los capítulos por separado para cada idioma.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("comparisons.parquet").resolve(strict=True)
+digest = "54bb6683d7a0605f989ef3baec4283191157718627a8a9ffa54cefe4b42a7f05"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 2640
+fields = [
+    "id",
+    "time",
+    "profile",
+    "pillars",
+    "life",
+    "body",
+    "rising",
+    "zh_text",
+    "en_text",
+]
+for i in [0, 1]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Qué minutos aparecen dos veces cuando se atrasa el reloj?
+
+En Nueva York se repitió la franja de 01:00 a 01:59 el 7 de noviembre de 2021. En Auckland se repitió la de 02:00 a 02:59 el 7 de abril de 2024. Cada franja incluye 60 minutos.
+
+Una franja que se repite en una fecha y zona horaria concretas.
+
+[repeat_windows](https://prcrecluse.github.io/fatepal/es/datasets/#repeat_windows) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal/es/repeated-time/#repeat=FPX-049-0100-civil_00) · [FPX-072 · 02:53](https://prcrecluse.github.io/fatepal/es/repeated-time/#repeat=FPX-072-0253-solar_00)
+
+- Archivo · `fatepal-repeated-birth-times/windows.parquet`
+- Filas 24 · Partición `test` · Configuración `windows`
+- Campos de búsqueda · `id`
+- Nombres de las columnas · `id`, `zone`, `date`, `latitude`, `longitude`, `gender`, `sample`, `first`, `last`, `minutes`, `earlier_offset`, `later_offset`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 1**
+
+- `id` = `FPX-049`
+- `zone` = `America/New_York`
+- `date` = `2021-11-07`
+- `first` = `01:00`
+- `last` = `01:59`
+- `minutes` = `60`
+- `earlier_offset` = `-4`
+- `later_offset` = `-5`
+
+**Fila 24**
+
+- `id` = `FPX-072`
+- `zone` = `Pacific/Auckland`
+- `date` = `2024-04-07`
+- `first` = `02:00`
+- `last` = `02:59`
+- `minutes` = `60`
+- `earlier_offset` = `13`
+- `later_offset` = `12`
+
+**Qué conviene comprobar** · El recuento incluye el primer minuto y el último. Usa el desfase horario vigente en ese lugar en la fecha indicada.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("windows.parquet").resolve(strict=True)
+digest = "6ce67fb5ad6cd2d3975ca445c06c328defc5ad8d2df44a6e19898bd08f8ad8f9"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 24
+fields = [
+    "id",
+    "zone",
+    "date",
+    "first",
+    "last",
+    "minutes",
+    "earlier_offset",
+    "later_offset",
+]
+for i in [0, 23]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Cuál de las dos lecturas de las 01:00 se usó para la carta?
+
+En FPX-049, las primeras 01:00 equivalen a las 05:00 UTC, con ascendente en Leo. Las segundas equivalen a las 06:00 UTC, con ascendente en Virgo. El pilar de la hora es 乙丑 en ambos casos.
+
+Una aparición de la hora local, su perfil y los resultados de la carta.
+
+[repeat_readings](https://prcrecluse.github.io/fatepal/es/datasets/#repeat_readings) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal/es/repeated-time/#repeat=FPX-049-0100-civil_00)
+
+- Archivo · `fatepal-repeated-birth-times/readings.parquet`
+- Filas 5280 · Partición `test` · Configuración `readings`
+- Campos de búsqueda · `id + time + profile + side`
+- Nombres de las columnas · `id`, `time`, `profile`, `side`, `zone`, `date`, `offset`, `utc`, `bazi_clock`, `ziwei_clock`, `placement_date`, `pillars`, `life`, `body`, `ascendant`, `rising`, `midheaven`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 1**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `profile` = `civil_00`
+- `side` = `A`
+- `offset` = `-4`
+- `utc` = `2021-11-07T05:00:00Z`
+- `rising` = `Leo`
+- `pillars` = `辛丑 戊戌 己未 乙丑`
+
+**Fila 2**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `profile` = `civil_00`
+- `side` = `B`
+- `offset` = `-5`
+- `utc` = `2021-11-07T06:00:00Z`
+- `rising` = `Virgo`
+- `pillars` = `辛丑 戊戌 己未 乙丑`
+
+**Qué conviene comprobar** · Distingue las dos lecturas con A y B y conserva el desfase horario. La hora local por sí sola coincide con dos filas.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("readings.parquet").resolve(strict=True)
+digest = "0e1cd3dfe5f72475f271b6a03d5c45e2cf1d6ef643e2b34a5d51d1f652100467"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 5280
+fields = [
+    "id",
+    "time",
+    "profile",
+    "side",
+    "offset",
+    "utc",
+    "rising",
+    "pillars",
+]
+for i in [0, 1]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Por qué cambia el ascendente si el reloj marca la misma hora?
+
+Las dos lecturas de las 01:00 de FPX-049 dan longitudes eclípticas del ascendente de unos 146,54° y 158,35°. Quedan a ambos lados del límite de signo de 150°.
+
+Un cálculo de referencia independiente para uno de los dos instantes.
+
+[repeat_reference](https://prcrecluse.github.io/fatepal/es/datasets/#repeat_reference) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal/es/repeated-time/#repeat=FPX-049-0100-civil_00)
+
+- Archivo · `fatepal-repeated-birth-times/reference.parquet`
+- Filas 2640 · Partición `test` · Configuración `reference`
+- Campos de búsqueda · `id + time + side`
+- Nombres de las columnas · `id`, `time`, `side`, `date`, `zone`, `offset`, `utc`, `solar_clock`, `sun_deg`, `asc_deg`, `mc_deg`, `rising`, `civil_pillars`, `solar_pillars`, `civil_date`, `solar_date`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 1**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `side` = `A`
+- `utc` = `2021-11-07T05:00:00Z`
+- `solar_clock` = `2021-11-07T00:20:18.497`
+- `asc_deg` = `146.5379791`
+- `rising` = `Leo`
+
+**Fila 2**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `side` = `B`
+- `utc` = `2021-11-07T06:00:00Z`
+- `solar_clock` = `2021-11-07T01:20:18.352`
+- `asc_deg` = `158.3503945`
+- `rising` = `Virgo`
+
+**Qué conviene comprobar** · Comprueba los dos instantes en UTC antes de interpretar los ángulos redondeados. La referencia y la carta se calculan por separado.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("reference.parquet").resolve(strict=True)
+digest = "ba78bea97854b3b94cadf69f8599db39f4478542060f5877f02d440727bec825"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 2640
+fields = [
+    "id",
+    "time",
+    "side",
+    "utc",
+    "solar_clock",
+    "asc_deg",
+    "rising",
+]
+for i in [0, 1]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+## FatePal Zi Wei Dou Shu Palaces and Star Placements · Palacios y estrellas de Zi Wei
+
+Versión `1.1.0` · [MIT](https://opensource.org/license/mit) · [Consultar la guía de campos](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/PALACES.md) · [Código fuente](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/huggingface/catalog)
+
+[Descargar ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
+SHA-256 · `d81a90a91d3d6c9ea8cbf759fcd03302d62f367d55b44af319a4dd8cd53a8827`
+
+Descomprime primero el archivo completo. Cada carpeta contiene la descripción de los datos, la información de la licencia y las sumas de comprobación.
+
+### ¿Dónde está Wen Chang para un mes y una rama horaria dados?
+
+En el primer mes, a la hora 丑, Wen Chang está en 酉. En el séptimo mes, a la hora 未, está en 卯. En ambos casos el palacio de la Riqueza está en 酉.
+
+Una de las 144 combinaciones de mes y rama horaria usadas para situar las estrellas.
+
+[placements](https://prcrecluse.github.io/fatepal/es/datasets/#placements) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#ZW-01-01) · [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#ZW-07-07)
+
+- Archivo · `fatepal-ziwei-palaces/placements.parquet`
+- Filas 144 · Partición `test` · Configuración `placements`
+- Campos de búsqueda · `id`
+- Nombres de las columnas · `id`, `month`, `hour`, `life`, `siblings`, `spouse`, `children`, `wealth`, `health`, `travel`, `friends`, `career`, `home`, `fortune`, `parents`, `body`, `zuofu`, `youbi`, `wenchang`, `wenqu`, `dikong`, `dijie`, `bodyIn`, `zuofuIn`, `youbiIn`, `wenchangIn`, `wenquIn`, `dikongIn`, `dijieIn`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 2**
+
+- `id` = `ZW-01-01`
+- `month` = `1`
+- `hour` = `丑`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `wealth` = `酉`
+
+**Fila 80**
+
+- `id` = `ZW-07-07`
+- `month` = `7`
+- `hour` = `未`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `卯`
+- `wealth` = `酉`
+
+**Qué conviene comprobar** · Determina el mes según la convención lunar de la carta. El número del mes gregoriano no basta.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("placements.parquet").resolve(strict=True)
+digest = "7625496e74de7d28b00a204f757407dd494a7718ced28af629c0b3e9dba65ca1"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 144
+fields = [
+    "id",
+    "month",
+    "hour",
+    "life",
+    "body",
+    "wenchang",
+    "wealth",
+]
+for i in [1, 79]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Bastan los palacios de la Vida y del Cuerpo para identificar la hora?
+
+Con la Vida en 丑 y el Cuerpo en 卯 quedan dos opciones. Si el Cuerpo pasa a 辰, ninguna disposición encaja en este modelo.
+
+Un par de ramas ordenado por Vida y Cuerpo.
+
+[life_body](https://prcrecluse.github.io/fatepal/es/datasets/#life_body) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#pair) · [ZW-01-01](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#ZW-01-01) · [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#ZW-07-07)
+
+- Archivo · `fatepal-ziwei-palaces/life_body.parquet`
+- Filas 144 · Partición `test` · Configuración `life_body`
+- Campos de búsqueda · `life + body`
+- Nombres de las columnas · `life`, `body`, `count`, `first`, `second`, `firstWenchang`, `secondWenchang`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 16**
+
+- `life` = `丑`
+- `body` = `卯`
+- `count` = `2`
+- `first` = `ZW-01-01`
+- `second` = `ZW-07-07`
+- `firstWenchang` = `酉`
+- `secondWenchang` = `卯`
+
+**Fila 17**
+
+- `life` = `丑`
+- `body` = `辰`
+- `count` = `0`
+- `first` = `null`
+- `second` = `null`
+- `firstWenchang` = `null`
+- `secondWenchang` = `null`
+
+**Qué conviene comprobar** · El valor cero indica datos incompatibles. Que los campos de candidatos estén vacíos también es un resultado válido.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("life_body.parquet").resolve(strict=True)
+digest = "fdb2e49fb1bbd6cf98b3b0741df87fa87dcb5ea51a44324ee9d472ce72e44311"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 144
+fields = [
+    "life",
+    "body",
+    "count",
+    "first",
+    "second",
+    "firstWenchang",
+    "secondWenchang",
+]
+for i in [15, 16]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Qué opción queda al añadir la posición de Wen Chang?
+
+Con la Vida en 丑 y el Cuerpo en 卯, Wen Chang en 酉 apunta a ZW-01-01 y en 卯 a ZW-07-07. En 未 quedan descartadas ambas.
+
+Una combinación de las ramas de la Vida, el Cuerpo y Wen Chang.
+
+[triplets](https://prcrecluse.github.io/fatepal/es/datasets/#triplets) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#resolved) · [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#ZW-07-07)
+
+- Archivo · `fatepal-ziwei-palaces/triplets.parquet`
+- Filas 1728 · Partición `test` · Configuración `triplets`
+- Campos de búsqueda · `life + body + wenchang`
+- Nombres de las columnas · `life`, `body`, `wenchang`, `status`, `id`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 190**
+
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `status` = `unique`
+- `id` = `ZW-01-01`
+
+**Fila 184**
+
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `卯`
+- `status` = `unique`
+- `id` = `ZW-07-07`
+
+**Fila 188**
+
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `未`
+- `status` = `wenchang-conflict`
+- `id` = `null`
+
+**Qué conviene comprobar** · Wen Chang es una estrella. Distingue la rama en la que se encuentra del nombre del palacio que la contiene.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("triplets.parquet").resolve(strict=True)
+digest = "dad19707b92e4fc224fd93081d24211add9b16448d0509feb2f63f10700743f3"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1728
+fields = [
+    "life",
+    "body",
+    "wenchang",
+    "status",
+    "id",
+]
+for i in [189, 183, 187]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Qué dos campos permiten distinguir las 144 disposiciones?
+
+Los palacios de la Vida y de los Hermanos dan 12 patrones con 12 candidatos por patrón. El palacio de la Vida y Zuo Fu dan 144 patrones con un candidato cada uno.
+
+Dos campos observables y el número de candidatos que queda para cada lectura.
+
+[observation_pairs](https://prcrecluse.github.io/fatepal/es/datasets/#observation_pairs) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#pair)
+
+- Archivo · `fatepal-ziwei-palaces/observation_pairs.parquet`
+- Filas 325 · Partición `test` · Configuración `observation_pairs`
+- Campos de búsqueda · `a + b`
+- Nombres de las columnas · `a`, `b`, `patterns`, `remaining`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 1**
+
+- `a` = `life`
+- `b` = `siblings`
+- `patterns` = `12`
+- `remaining` = `12`
+
+**Fila 13**
+
+- `a` = `life`
+- `b` = `zuofu`
+- `patterns` = `144`
+- `remaining` = `1`
+
+**Qué conviene comprobar** · El número de patrones mide la capacidad de distinguir casos en el modelo. No indica su frecuencia en la población.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("observation_pairs.parquet").resolve(strict=True)
+digest = "7dce08e0846f2bbd7632047fe37ab8be7c753af372f804245a2de7818381fb7b"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 325
+fields = [
+    "a",
+    "b",
+    "patterns",
+    "remaining",
+]
+for i in [0, 12]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Cuándo hacen falta las tres pistas?
+
+Al elegir dos de los campos body, bodyIn y youbiIn, quedan 2, 3 o 4 candidatos según el par. Con los tres queda uno.
+
+Tres campos que solo distinguen todas las disposiciones si se usan juntos.
+
+[minimal_triples](https://prcrecluse.github.io/fatepal/es/datasets/#minimal_triples) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-ziwei-palaces/es/#triple)
+
+- Archivo · `fatepal-ziwei-palaces/minimal_triples.parquet`
+- Filas 5 · Partición `test` · Configuración `minimal_triples`
+- Campos de búsqueda · `a + b + c`
+- Nombres de las columnas · `a`, `b`, `c`, `ab`, `ac`, `bc`, `abc`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 1**
+
+- `a` = `body`
+- `b` = `bodyIn`
+- `c` = `youbiIn`
+- `ab` = `2`
+- `ac` = `3`
+- `bc` = `4`
+- `abc` = `1`
+
+**Qué conviene comprobar** · body indica una rama. bodyIn y youbiIn indican los nombres de los palacios en los que se encuentran el Cuerpo y You Bi.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("minimal_triples.parquet").resolve(strict=True)
+digest = "b6d0aa3f4ef471e9820c4c29aa663b343f46d041c6f14db230d44d8079ca5786"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 5
+fields = [
+    "a",
+    "b",
+    "c",
+    "ab",
+    "ac",
+    "bc",
+    "abc",
+]
+for i in [0]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Puede cambiar el mes de cálculo si la rama de la hora sigue igual?
+
+Ambas cartas de FPX-009 usan la hora 子. La fecha para Zi Wei pasa del 10 al 11 de septiembre de 2007. El mes usado para situar las estrellas pasa del 7 al 8.
+
+Un ejemplo fechado vinculado a la disposición correspondiente.
+
+[palace_reference](https://prcrecluse.github.io/fatepal/es/datasets/#palace_reference) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-mcp/es/#FPX-009-A)
+
+- Archivo · `fatepal-ziwei-palaces/reference.parquet`
+- Filas 768 · Partición `test` · Configuración `reference`
+- Campos de búsqueda · `sample`
+- Nombres de las columnas · `sample`, `id`, `placementDate`, `hourIndex`, `rolledDate`, `lunarMonth`, `lunarDay`, `isLeap`, `leapRule`, `month`, `hour`, `life`, `body`, `wenchang`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 449**
+
+- `sample` = `FPX-009-A`
+- `id` = `ZW-07-00`
+- `placementDate` = `2007-09-10`
+- `month` = `7`
+- `hour` = `子`
+- `life` = `申`
+- `body` = `申`
+- `wenchang` = `戌`
+
+**Fila 450**
+
+- `sample` = `FPX-009-B`
+- `id` = `ZW-08-00`
+- `placementDate` = `2007-09-11`
+- `month` = `8`
+- `hour` = `子`
+- `life` = `酉`
+- `body` = `酉`
+- `wenchang` = `戌`
+
+**Qué conviene comprobar** · Comprueba el cambio de día antes de convertir la fecha al calendario lunar. El reloj marca la misma hora en ambas cartas.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("reference.parquet").resolve(strict=True)
+digest = "bda7163e93a067f6c8dd9b7e73ede7d3ded6e2fcf3edb0d89e081d19d7a1207c"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 768
+fields = [
+    "sample",
+    "id",
+    "placementDate",
+    "month",
+    "hour",
+    "life",
+    "body",
+    "wenchang",
+]
+for i in [448, 449]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### ¿Qué cambio desplaza a Wen Chang?
+
+En FPX-009 cambia el mes y se desplazan la Vida y el Cuerpo, mientras que Wen Chang conserva su posición. En FPX-025 cambia la hora y se desplazan los tres.
+
+Un par de casos con los dos identificadores de disposición y las posiciones que cambian.
+
+[palace_charts](https://prcrecluse.github.io/fatepal/es/datasets/#palace_charts) · [Abrir el programa correspondiente](https://prcrecluse.github.io/fatepal-mcp/es/#FPX-009-A) · [FPX-025-A](https://prcrecluse.github.io/fatepal-mcp/es/#FPX-025-A)
+
+- Archivo · `fatepal-ziwei-palaces/chart_pairs.parquet`
+- Filas 168 · Partición `test` · Configuración `chart_pairs`
+- Campos de búsqueda · `case`
+- Nombres de las columnas · `case`, `a_ref`, `b_ref`, `a_id`, `b_id`, `change`, `life_changed`, `body_changed`, `wenchang_changed`
+
+Solo se muestran algunos campos. Las filas se numeran a partir de 1 según su orden en el archivo Parquet del ZIP.
+
+**Fila 9**
+
+- `case` = `FPX-009`
+- `a_ref` = `449`
+- `b_ref` = `450`
+- `a_id` = `ZW-07-00`
+- `b_id` = `ZW-08-00`
+- `change` = `month`
+- `life_changed` = `true`
+- `body_changed` = `true`
+- `wenchang_changed` = `false`
+
+**Fila 25**
+
+- `case` = `FPX-025`
+- `a_ref` = `481`
+- `b_ref` = `482`
+- `a_id` = `ZW-01-01`
+- `b_id` = `ZW-01-00`
+- `change` = `hour`
+- `life_changed` = `true`
+- `body_changed` = `true`
+- `wenchang_changed` = `true`
+
+**Qué conviene comprobar** · a_ref y b_ref son números de fila que empiezan en 1 en la tabla de referencia con fechas. Resta 1 para obtener el índice de Python.
+
+#### Reproducir el ejemplo
+
+Descomprime el ZIP. Con el paquete datasets de Python instalado, ejecuta el código en la carpeta donde está el archivo Parquet elegido. El código lee el archivo local y cuenta desde cero.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("chart_pairs.parquet").resolve(strict=True)
+digest = "c8687f728f10500dc71b8dbed4d7f4ffa3945d912174e3983ca98be3a20376c7"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 168
+fields = [
+    "case",
+    "a_ref",
+    "b_ref",
+    "a_id",
+    "b_id",
+    "change",
+    "life_changed",
+    "body_changed",
+    "wenchang_changed",
+]
+for i in [8, 24]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
 ```
 
 ## Cómo combinar las tablas

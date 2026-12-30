@@ -1,14 +1,14 @@
 # 查命盘差异，该用哪份数据？ · FatePal
 
-用八字、紫微斗数和西洋占星的七份开放数据集核对计算结果。先看原表中的具体记录，再决定下载哪一份。
+用八字、紫微斗数和西洋占星的十套开放数据集核对计算结果。先看原表中的具体记录，再决定下载哪一份。
 
 从你要核对的问题开始，查看原始记录，再用 Python 和 Hugging Face Datasets 复算。所有示例均为合成数据。
 
-[数据集指南](https://prcrecluse.github.io/fatepal/zh-cn/datasets/) · [源代码](https://github.com/PRCrecluse/fatepal) · [下载全部表格索引](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [旧版六份数据集](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
+[数据集指南](https://prcrecluse.github.io/fatepal/zh-cn/datasets/) · [源代码](https://github.com/PRCrecluse/fatepal) · [下载全部表格索引](https://prcrecluse.github.io/fatepal/datasets/catalog.json) · [旧版七套数据](https://github.com/PRCrecluse/fatepal/blob/repeated-time-v1.0.0/web/datasets/catalog.json) · [旧版六份数据集](https://github.com/PRCrecluse/fatepal/raw/timing-data-v1.0.0/web/datasets/catalog.json)
 
 [English](https://prcrecluse.github.io/fatepal/datasets/index.md) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/index.md) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/index.md) · [日本語](https://prcrecluse.github.io/fatepal/ja/datasets/index.md) · [한국어](https://prcrecluse.github.io/fatepal/ko/datasets/index.md) · [Tiếng Việt](https://prcrecluse.github.io/fatepal/vi/datasets/index.md) · [Bahasa Indonesia](https://prcrecluse.github.io/fatepal/id/datasets/index.md) · [Deutsch](https://prcrecluse.github.io/fatepal/de/datasets/index.md) · [Português (Brasil)](https://prcrecluse.github.io/fatepal/pt-br/datasets/index.md) · [Español](https://prcrecluse.github.io/fatepal/es/datasets/index.md) · [Français](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) · [Italiano](https://prcrecluse.github.io/fatepal/it/datasets/index.md)
 
-7 份数据集 · 15 张测试表 · 1,990,194 行表格记录
+10 份数据集 · 31 张测试表 · 2,008,589 行表格记录
 
 [六套数据交叉复算，93 条时柱提示为何只对应 61 个瞬间？](https://prcrecluse.github.io/fatepal/zh-cn/late-zi/)
 
@@ -17,6 +17,8 @@
 [怎样从一张命盘查回十张原表？](https://prcrecluse.github.io/fatepal/zh-cn/case-rows/) · FPX-025-B
 
 FatePal Pillar Index · [八字反查出生日期与时段，1900–2099 年四柱对照 · 东经 120° · UTC+08:00 · 不计夏令时](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/) · [核对原表中的 5 行](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#intervals)
+
+[同一个时柱，为什么有时留下两组，有时一组也不剩？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#mcp_checks) · [下载全部十套数据 · ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [dataset-guide-v1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/dataset-guide-v1.0.0)
 
 ## 按问题浏览
 
@@ -35,12 +37,34 @@ FatePal Pillar Index · [八字反查出生日期与时段，1900–2099 年四�
 - [同一颗星在本命盘和流月盘的四化相同吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#ziwei_layers) · `ziwei_layers`
 - [行运金星与本命土星的偏差在 6° 以内吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#transit_aspects) · `transit_aspects`
 - [两种计时各查到 123 分钟，有多少分钟重合？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#intervals) · `intervals`
+- [换一个时辰，命宫和身宫还能相同吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#hours) · `hours`
+- [互换两张盘的时柱，还能对上吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#side_checks) · `side_checks`
+- [什么时候可以用八字时柱排除紫微命盘的候选？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#mcp_checks) · `mcp_checks`
+- [八字和紫微用的是同一秒吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#clock_settings) · `clock_settings`
+- [怎样查出对照样例某一侧的计时设置？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#clock_references) · `clock_references`
+- [回拨后，同一个钟点会让三张盘都变吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#repeat_comparisons) · `repeat_comparisons`
+- [时钟回拨时，哪些分钟会出现两次？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#repeat_windows) · `repeat_windows`
+- [排盘用的是第一次还是第二次 01:00？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#repeat_readings) · `repeat_readings`
+- [钟点相同，上升星座为什么不同？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#repeat_reference) · `repeat_reference`
+- [知道安星月和时支，怎样查文昌的位置？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#placements) · `placements`
+- [只看命宫和身宫，能确定时辰吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#life_body) · `life_body`
+- [加上文昌位置，哪一组会留下？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#triplets) · `triplets`
+- [哪两个盘面字段能区分全部 144 种组合？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#observation_pairs) · `observation_pairs`
+- [什么情况下三条线索缺一不可？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#minimal_triples) · `minimal_triples`
+- [时支相同，安星月还能变化吗？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#palace_reference) · `palace_reference`
+- [改变月份或时辰，哪一种会让文昌移位？](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#palace_charts) · `palace_charts`
 
 ## FatePal Chart Pairs · 命盘对照
 
-版本 `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [字段说明](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/huggingface/cards/fatepal-chart-pairs.md.in) · [源代码](https://github.com/PRCrecluse/fatepal/tree/v1.5.0/huggingface)
+版本 `1.2.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [字段说明](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/HOURS.md) · [源代码](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/huggingface/catalog)
 
-[下载 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-HuggingFace.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS)
+[下载 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
+SHA-256 · `d81a90a91d3d6c9ea8cbf759fcd03302d62f367d55b44af319a4dd8cd53a8827`
+
+先解压完整数据包。各数据集的文件夹里都有说明、许可信息和文件校验值。
+
+[原版命盘对照表 · 1.0.0](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/FatePal-HuggingFace.zip) · [字段说明](https://github.com/PRCrecluse/fatepal/blob/v1.5.0/huggingface/cards/fatepal-chart-pairs.md.in) · [源代码](https://github.com/PRCrecluse/fatepal/tree/v1.5.0/huggingface) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/v1.5.0/SHA256SUMS)
 
 SHA-256 · `79ec0521a9775684b96808d72e43637c6577b60f5a3678ec0c2d944d86a28669`
 
@@ -97,6 +121,295 @@ fields = [
     "right.ziweiDate",
 ]
 for i in [0]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 换一个时辰，命宫和身宫还能相同吗？
+
+命宫丑、身宫卯，试用丑时会留下 ZW-01-01。换成未时，留下 ZW-07-07。若已知文昌在酉，就能排除后一组。
+
+一个已知安星组合与一个待核对的时支。
+
+[hours](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#hours) · [打开对应工具](https://prcrecluse.github.io/fatepal-mcp/zh-cn/#FPX-025-A) · [示例笔记本](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/hour_checks.ipynb)
+
+- 文件 · `fatepal-chart-pairs/hours.parquet`
+- 行数 1,728 · 数据划分 `test` · 配置名 `hours`
+- 定位字段 · `id`
+- 列名 · `id`, `placement`, `month`, `hour`, `life`, `body`, `wenchang`, `probePillar`, `probeBranch`, `offset`, `result`, `selected`, `withWenchang`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 14**
+
+- `id` = `ZW-01-01-01`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `probePillar` = `乙丑`
+- `result` = `original`
+- `selected` = `ZW-01-01`
+- `withWenchang` = `ZW-01-01`
+
+**行号 20**
+
+- `id` = `ZW-01-01-07`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `probePillar` = `辛未`
+- `result` = `alternative`
+- `selected` = `ZW-07-07`
+- `withWenchang` = `null`
+
+**行号 15**
+
+- `id` = `ZW-01-01-02`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `probePillar` = `丙寅`
+- `result` = `none`
+- `selected` = `null`
+- `withWenchang` = `null`
+
+**容易看错的地方** · 测试时柱的天干只为配成完整干支。这里只核对时支，不能据此验证日干。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("hours.parquet").resolve(strict=True)
+digest = "350d7654f1a91ea876c27063a058ec9659002e59ed9ae2a74960ff7dbe967b1a"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1728
+fields = [
+    "id",
+    "life",
+    "body",
+    "wenchang",
+    "probePillar",
+    "result",
+    "selected",
+    "withWenchang",
+]
+for i in [13, 19, 14]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 互换两张盘的时柱，还能对上吗？
+
+FPX-025 从钟表时间 01:04 调整到真太阳时 00:31:26，时柱从癸丑变为壬子。假设时辰分界相同，互换时柱后两侧都对不上。
+
+同一对样例中的一侧，分别试用本侧与另一侧的时柱。
+
+[side_checks](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#side_checks) · [打开对应工具](https://prcrecluse.github.io/fatepal-mcp/zh-cn/#FPX-025-A) · [示例笔记本](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/hour_checks.ipynb) · [FPX-025-B](https://prcrecluse.github.io/fatepal-mcp/zh-cn/#FPX-025-B)
+
+- 文件 · `fatepal-chart-pairs/side_checks.parquet`
+- 行数 336 · 数据划分 `test` · 配置名 `side_checks`
+- 定位字段 · `id`
+- 列名 · `id`, `pair`, `side`, `topic`, `solar`, `dayBoundary`, `baziClock`, `ziweiClock`, `deltaSeconds`, `ziweiDate`, `pillars`, `hourPillar`, `printedOK`, `clockOK`, `placement`, `month`, `hour`, `life`, `body`, `wenchang`, `aligned`, `crossPillar`, `crossed`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 49**
+
+- `id` = `FPX-025-A`
+- `baziClock` = `2024-02-29T01:04:00`
+- `ziweiClock` = `2024-02-29T01:04:00`
+- `hourPillar` = `癸丑`
+- `crossPillar` = `壬子`
+- `aligned` = `ZW-01-01`
+- `crossed` = `null`
+
+**行号 50**
+
+- `id` = `FPX-025-B`
+- `baziClock` = `2024-02-29T00:31:26`
+- `ziweiClock` = `2024-02-29T00:31:26`
+- `hourPillar` = `壬子`
+- `crossPillar` = `癸丑`
+- `aligned` = `ZW-01-00`
+- `crossed` = `null`
+
+**容易看错的地方** · crossed 为空，表示按这项假设没有相符的组合。两张原盘仍有完整记录。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("side_checks.parquet").resolve(strict=True)
+digest = "671d372eaba5f32389e9b7e7c18b8f650cec655afe7063ac1a13d958c26ca461"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 336
+fields = [
+    "id",
+    "baziClock",
+    "ziweiClock",
+    "hourPillar",
+    "crossPillar",
+    "aligned",
+    "crossed",
+]
+for i in [48, 49]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 什么时候可以用八字时柱排除紫微命盘的候选？
+
+命宫在丑、身宫在卯，用壬子时核对。分界未确认（FPH-646）或不同（FPH-074），两组都保留。假设分界相同（FPH-360），两组都不符。
+
+一次核对工具的完整参数和预期保留的组合。
+
+[mcp_checks](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#mcp_checks) · [打开对应工具](https://prcrecluse.github.io/fatepal-mcp/zh-cn/#FPX-025-A) · [示例笔记本](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/hour_checks.ipynb)
+
+- 文件 · `fatepal-chart-pairs/mcp_checks.parquet`
+- 行数 858 · 数据划分 `test` · 配置名 `mcp_checks`
+- 定位字段 · `id`
+- 列名 · `id`, `group`, `pair_ids`, `source_calls`, `frequency`, `arguments_json`, `basis`, `life`, `body`, `wenchang`, `hour_pillar`, `status`, `applied`, `matches`, `same_branch`, `prior_count`, `count`
+
+#### 同一个时柱，为什么有时留下两组，有时一组也不剩？
+
+命宫丑、身宫卯，用壬子时核对 · [丑 + 卯](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#pair)
+
+两盘的时辰分界
+
+- 尚未确认 · [`FPH-646`](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#FPH-646) · 保留的组合 2 · [ZW-01-01](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#ZW-01-01), [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#ZW-07-07)
+- 不同 · [`FPH-074`](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#FPH-074) · 保留的组合 2 · [ZW-01-01](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#ZW-01-01), [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#ZW-07-07)
+- 相同 · [`FPH-360`](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#FPH-360) · 保留的组合 0 · 没有相符的组合
+
+保留两种可能。只有确认两张盘的时辰分界相同，才能按时支排除候选。
+
+两组可能的时支分别是丑、未。按相同分界核对，子时与两组都不符。
+
+在 858 组不同参数中，一律用时支筛选会有 382 组结果出错。这里用合成样例比较两种规则。
+
+[核对 858 条工具请求 · ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-Clock-Scoring-1.0.0.zip) · [Python](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/experiments/hour-policy)
+
+#### 从一次工具调用查回原盘
+
+从 336 张合成命盘中选一张，调整盘面线索、时柱来源或时辰分界。结果来自实际测试记录。
+
+- [FPX-025-A](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#trace=FPX-025-A-2-swap-shared)
+- [FPX-009-B](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#trace=FPX-009-B-2-swap-shared)
+- [FPX-049-A](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#trace=FPX-049-A-2-swap-shared)
+
+这里假设时辰分界相同，时支也要相符。
+
+时辰分界未确认或不同，保留所有符合盘面线索的组合。
+
+行号从 1 开始。点表名可看字段说明，在 JSON 文件中可查到准确行号。
+
+[下载全部 336 张盘的核对记录 · JSON](https://prcrecluse.github.io/fatepal/datasets/case-traces.json) · [字段说明](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/TRACE.md)
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 646**
+
+- `id` = `FPH-646`
+- `basis` = `unknown`
+- `life` = `丑`
+- `body` = `卯`
+- `hour_pillar` = `壬子`
+- `prior_count` = `2`
+- `matches` = `["ZW-01-01","ZW-07-07"]`
+- `status` = `keep-separate`
+- `group` = `FPX-001`
+- `frequency` = `2`
+
+**行号 74**
+
+- `id` = `FPH-074`
+- `basis` = `separate`
+- `life` = `丑`
+- `body` = `卯`
+- `hour_pillar` = `壬子`
+- `prior_count` = `2`
+- `matches` = `["ZW-01-01","ZW-07-07"]`
+- `status` = `keep-separate`
+- `group` = `FPX-001`
+- `frequency` = `2`
+
+**行号 360**
+
+- `id` = `FPH-360`
+- `basis` = `shared`
+- `life` = `丑`
+- `body` = `卯`
+- `hour_pillar` = `壬子`
+- `prior_count` = `2`
+- `matches` = `[]`
+- `status` = `incompatible-hour`
+- `group` = `FPX-001`
+- `frequency` = `2`
+
+**容易看错的地方** · 4,032 次来源调用中有重复参数。分组评测时，同一个 group 下的记录要放在一起。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("mcp_checks.parquet").resolve(strict=True)
+digest = "153f69d732c29f6d6f55c81d0d9096bb0008e078c73a137ec34097d4a308a248"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 858
+fields = [
+    "id",
+    "basis",
+    "life",
+    "body",
+    "hour_pillar",
+    "prior_count",
+    "matches",
+    "status",
+    "group",
+    "frequency",
+]
+for i in [645, 73, 359]:
     record = ds[i]
     result = {}
     for field in fields:
@@ -1189,6 +1502,1005 @@ counts = [
 ]
 assert counts == [123, 123, 112, 134, 22]
 print(counts)
+```
+
+## FatePal MCP Clock Settings for BaZi and Zi Wei · 排盘计时设置
+
+版本 `1.1.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [字段说明](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/CLOCKS.md) · [源代码](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/huggingface/catalog)
+
+[下载 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
+SHA-256 · `d81a90a91d3d6c9ea8cbf759fcd03302d62f367d55b44af319a4dd8cd53a8827`
+
+先解压完整数据包。各数据集的文件夹里都有说明、许可信息和文件校验值。
+
+### 八字和紫微用的是同一秒吗？
+
+FPX-001-A 采用 solar_23 时，八字用 23:42:36，紫微用 23:42:37，都在子时。换日时间改为午夜，八字日柱也会变。
+
+一组固定输入在四种计时设置之一的排盘结果。
+
+[clock_settings](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#clock_settings) · [打开对应工具](https://prcrecluse.github.io/fatepal-devkit/zh-cn/#FPX-001-A)
+
+- 文件 · `fatepal-mcp-clock-settings/settings.parquet`
+- 行数 1,236 · 数据划分 `test` · 配置名 `settings`
+- 定位字段 · `input_id + profile`
+- 列名 · `input_id`, `example`, `profile`, `date`, `time`, `offset`, `longitude`, `latitude`, `gender`, `utc`, `bazi_clock`, `ziwei_clock`, `ziwei_date`, `pillars`, `life`, `body`, `onset_status`, `ziwei_sha256`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 1**
+
+- `input_id` = `da9caf5ac504`
+- `profile` = `civil_00`
+- `example` = `FPX-001-A`
+- `bazi_clock` = `2024-02-29T23:55:00`
+- `ziwei_clock` = `2024-02-29T23:55:00`
+- `pillars` = `甲辰 丙寅 癸亥 甲子`
+- `life` = `寅`
+- `body` = `寅`
+
+**行号 2**
+
+- `input_id` = `da9caf5ac504`
+- `profile` = `civil_23`
+- `example` = `FPX-001-A`
+- `bazi_clock` = `2024-02-29T23:55:00`
+- `ziwei_clock` = `2024-02-29T23:55:00`
+- `pillars` = `甲辰 丙寅 甲子 甲子`
+- `life` = `寅`
+- `body` = `寅`
+
+**行号 3**
+
+- `input_id` = `da9caf5ac504`
+- `profile` = `solar_00`
+- `example` = `FPX-001-A`
+- `bazi_clock` = `2024-02-29T23:42:36`
+- `ziwei_clock` = `2024-02-29T23:42:37`
+- `pillars` = `甲辰 丙寅 癸亥 甲子`
+- `life` = `寅`
+- `body` = `寅`
+
+**行号 4**
+
+- `input_id` = `da9caf5ac504`
+- `profile` = `solar_23`
+- `example` = `FPX-001-A`
+- `bazi_clock` = `2024-02-29T23:42:36`
+- `ziwei_clock` = `2024-02-29T23:42:37`
+- `pillars` = `甲辰 丙寅 甲子 甲子`
+- `life` = `寅`
+- `body` = `寅`
+
+**容易看错的地方** · 按时辰归类前先核对完整时间。同一时支可能掩盖秒数差异。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("settings.parquet").resolve(strict=True)
+digest = "d23f8fe9595b74c810854cf134e432a93c27b8a5e1c268bf8c11794d958eb0b8"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1236
+fields = [
+    "input_id",
+    "profile",
+    "example",
+    "bazi_clock",
+    "ziwei_clock",
+    "pillars",
+    "life",
+    "body",
+]
+for i in [0, 1, 2, 3]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 怎样查出对照样例某一侧的计时设置？
+
+FPX-001-A 和 FPX-001-B 的输入编号相同，A 用 civil_00，B 用 civil_23。关联设置表时，input_id 和 profile 两列都要对应。
+
+从样例编号到输入编号和计时设置的对应关系。
+
+[clock_references](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#clock_references) · [打开对应工具](https://prcrecluse.github.io/fatepal-devkit/zh-cn/#FPX-001-A)
+
+- 文件 · `fatepal-mcp-clock-settings/references.parquet`
+- 行数 371 · 数据划分 `test` · 配置名 `references`
+- 定位字段 · `case`
+- 列名 · `case`, `input_id`, `profile`, `zone`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 1**
+
+- `case` = `FPX-001-A`
+- `input_id` = `da9caf5ac504`
+- `profile` = `civil_00`
+- `zone` = `null`
+
+**行号 2**
+
+- `case` = `FPX-001-B`
+- `input_id` = `da9caf5ac504`
+- `profile` = `civil_23`
+- `zone` = `null`
+
+**容易看错的地方** · zone 为空不代表采用 UTC。请查设置表里的数字时差。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("references.parquet").resolve(strict=True)
+digest = "fcd15f1b7a9b0ffbbe56650b8da0f867be9eba52bcae0ec0bb7fa45b19e2d8a2"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 371
+fields = [
+    "case",
+    "input_id",
+    "profile",
+    "zone",
+]
+for i in [0, 1]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+## FatePal Repeated Birth Times for BaZi, Zi Wei and Western Astrology · 夏令时回拨
+
+版本 `1.0.0` · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [字段说明](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/REPEATED.md) · [源代码](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/huggingface/catalog)
+
+[下载 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
+SHA-256 · `d81a90a91d3d6c9ea8cbf759fcd03302d62f367d55b44af319a4dd8cd53a8827`
+
+先解压完整数据包。各数据集的文件夹里都有说明、许可信息和文件校验值。
+
+### 回拨后，同一个钟点会让三张盘都变吗？
+
+FPX-049 的两次 01:00 按钟表时间排盘，四柱、命宫和身宫都一样，上升星座却变了。英文和中文解读各有 13 章不同。
+
+同一种设置下，比较同一分钟的两次读数。
+
+[repeat_comparisons](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#repeat_comparisons) · [打开对应工具](https://prcrecluse.github.io/fatepal/zh-cn/repeated-time/#repeat=FPX-049-0100-civil_00)
+
+- 文件 · `fatepal-repeated-birth-times/comparisons.parquet`
+- 行数 2,640 · 数据划分 `test` · 配置名 `comparisons`
+- 定位字段 · `id + time + profile`
+- 列名 · `id`, `time`, `profile`, `sample`, `pillars`, `life`, `body`, `rising`, `placement`, `angle`, `meridian`, `en_text`, `en_cited`, `en_evidence_only`, `en_chapters`, `zh_text`, `zh_cited`, `zh_evidence_only`, `zh_chapters`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 1**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `profile` = `civil_00`
+- `pillars` = `false`
+- `life` = `false`
+- `body` = `false`
+- `rising` = `true`
+- `zh_text` = `13`
+- `en_text` = `13`
+
+**行号 2**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `profile` = `solar_00`
+- `pillars` = `true`
+- `life` = `true`
+- `body` = `true`
+- `rising` = `true`
+- `zh_text` = `39`
+- `en_text` = `37`
+
+**容易看错的地方** · 差异列里的 false 表示两侧相同。统计解读变化时，须区分语言。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("comparisons.parquet").resolve(strict=True)
+digest = "54bb6683d7a0605f989ef3baec4283191157718627a8a9ffa54cefe4b42a7f05"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 2640
+fields = [
+    "id",
+    "time",
+    "profile",
+    "pillars",
+    "life",
+    "body",
+    "rising",
+    "zh_text",
+    "en_text",
+]
+for i in [0, 1]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 时钟回拨时，哪些分钟会出现两次？
+
+纽约在 2021 年 11 月 7 日重复了 01:00 至 01:59。奥克兰在 2024 年 4 月 7 日重复了 02:00 至 02:59。两段各有 60 个分钟刻度。
+
+一个时区在指定日期的重复时段。
+
+[repeat_windows](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#repeat_windows) · [打开对应工具](https://prcrecluse.github.io/fatepal/zh-cn/repeated-time/#repeat=FPX-049-0100-civil_00) · [FPX-072 · 02:53](https://prcrecluse.github.io/fatepal/zh-cn/repeated-time/#repeat=FPX-072-0253-solar_00)
+
+- 文件 · `fatepal-repeated-birth-times/windows.parquet`
+- 行数 24 · 数据划分 `test` · 配置名 `windows`
+- 定位字段 · `id`
+- 列名 · `id`, `zone`, `date`, `latitude`, `longitude`, `gender`, `sample`, `first`, `last`, `minutes`, `earlier_offset`, `later_offset`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 1**
+
+- `id` = `FPX-049`
+- `zone` = `America/New_York`
+- `date` = `2021-11-07`
+- `first` = `01:00`
+- `last` = `01:59`
+- `minutes` = `60`
+- `earlier_offset` = `-4`
+- `later_offset` = `-5`
+
+**行号 24**
+
+- `id` = `FPX-072`
+- `zone` = `Pacific/Auckland`
+- `date` = `2024-04-07`
+- `first` = `02:00`
+- `last` = `02:59`
+- `minutes` = `60`
+- `earlier_offset` = `13`
+- `later_offset` = `12`
+
+**容易看错的地方** · 这里包含首尾两个分钟刻度。应使用当天当地的历史时差。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("windows.parquet").resolve(strict=True)
+digest = "6ce67fb5ad6cd2d3975ca445c06c328defc5ad8d2df44a6e19898bd08f8ad8f9"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 24
+fields = [
+    "id",
+    "zone",
+    "date",
+    "first",
+    "last",
+    "minutes",
+    "earlier_offset",
+    "later_offset",
+]
+for i in [0, 23]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 排盘用的是第一次还是第二次 01:00？
+
+FPX-049 第一次 01:00 对应 05:00 UTC，上升狮子座。第二次对应 06:00 UTC，上升处女座。两次时柱都是乙丑。
+
+同一钟点的一次读数、计时设置和排盘结果。
+
+[repeat_readings](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#repeat_readings) · [打开对应工具](https://prcrecluse.github.io/fatepal/zh-cn/repeated-time/#repeat=FPX-049-0100-civil_00)
+
+- 文件 · `fatepal-repeated-birth-times/readings.parquet`
+- 行数 5,280 · 数据划分 `test` · 配置名 `readings`
+- 定位字段 · `id + time + profile + side`
+- 列名 · `id`, `time`, `profile`, `side`, `zone`, `date`, `offset`, `utc`, `bazi_clock`, `ziwei_clock`, `placement_date`, `pillars`, `life`, `body`, `ascendant`, `rising`, `midheaven`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 1**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `profile` = `civil_00`
+- `side` = `A`
+- `offset` = `-4`
+- `utc` = `2021-11-07T05:00:00Z`
+- `rising` = `Leo`
+- `pillars` = `辛丑 戊戌 己未 乙丑`
+
+**行号 2**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `profile` = `civil_00`
+- `side` = `B`
+- `offset` = `-5`
+- `utc` = `2021-11-07T06:00:00Z`
+- `rising` = `Virgo`
+- `pillars` = `辛丑 戊戌 己未 乙丑`
+
+**容易看错的地方** · 用 A、B 区分两次读数，并保留 UTC 时差。只看当地时间会找到两行。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("readings.parquet").resolve(strict=True)
+digest = "0e1cd3dfe5f72475f271b6a03d5c45e2cf1d6ef643e2b34a5d51d1f652100467"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 5280
+fields = [
+    "id",
+    "time",
+    "profile",
+    "side",
+    "offset",
+    "utc",
+    "rising",
+    "pillars",
+]
+for i in [0, 1]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 钟点相同，上升星座为什么不同？
+
+FPX-049 的两次 01:00，上升点黄经约为 146.54° 和 158.35°，分处 150° 星座分界线的两边。
+
+针对一次实际读数独立计算的参考值。
+
+[repeat_reference](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#repeat_reference) · [打开对应工具](https://prcrecluse.github.io/fatepal/zh-cn/repeated-time/#repeat=FPX-049-0100-civil_00)
+
+- 文件 · `fatepal-repeated-birth-times/reference.parquet`
+- 行数 2,640 · 数据划分 `test` · 配置名 `reference`
+- 定位字段 · `id + time + side`
+- 列名 · `id`, `time`, `side`, `date`, `zone`, `offset`, `utc`, `solar_clock`, `sun_deg`, `asc_deg`, `mc_deg`, `rising`, `civil_pillars`, `solar_pillars`, `civil_date`, `solar_date`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 1**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `side` = `A`
+- `utc` = `2021-11-07T05:00:00Z`
+- `solar_clock` = `2021-11-07T00:20:18.497`
+- `asc_deg` = `146.5379791`
+- `rising` = `Leo`
+
+**行号 2**
+
+- `id` = `FPX-049`
+- `time` = `01:00`
+- `side` = `B`
+- `utc` = `2021-11-07T06:00:00Z`
+- `solar_clock` = `2021-11-07T01:20:18.352`
+- `asc_deg` = `158.3503945`
+- `rising` = `Virgo`
+
+**容易看错的地方** · 先核对两个 UTC 时刻，再看四舍五入后的角度。参考值与原盘分别计算。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("reference.parquet").resolve(strict=True)
+digest = "ba78bea97854b3b94cadf69f8599db39f4478542060f5877f02d440727bec825"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 2640
+fields = [
+    "id",
+    "time",
+    "side",
+    "utc",
+    "solar_clock",
+    "asc_deg",
+    "rising",
+]
+for i in [0, 1]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+## FatePal Zi Wei Dou Shu Palaces and Star Placements · 紫微宫位与星曜
+
+版本 `1.1.0` · [MIT](https://opensource.org/license/mit) · [字段说明](https://github.com/PRCrecluse/fatepal/blob/dataset-guide-v1.0.0/huggingface/catalog/PALACES.md) · [源代码](https://github.com/PRCrecluse/fatepal/tree/dataset-guide-v1.0.0/huggingface/catalog)
+
+[下载 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/FatePal-HuggingFace-10-Datasets-and-Space.zip) · [SHA256SUMS](https://github.com/PRCrecluse/fatepal/releases/download/dataset-guide-v1.0.0/SHA256SUMS)
+
+SHA-256 · `d81a90a91d3d6c9ea8cbf759fcd03302d62f367d55b44af319a4dd8cd53a8827`
+
+先解压完整数据包。各数据集的文件夹里都有说明、许可信息和文件校验值。
+
+### 知道安星月和时支，怎样查文昌的位置？
+
+正月丑时文昌在酉，七月未时文昌在卯。两组的财帛宫都在酉。
+
+144 种安星组合中的一个月份和时辰。
+
+[placements](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#placements) · [打开对应工具](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#ZW-01-01) · [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#ZW-07-07)
+
+- 文件 · `fatepal-ziwei-palaces/placements.parquet`
+- 行数 144 · 数据划分 `test` · 配置名 `placements`
+- 定位字段 · `id`
+- 列名 · `id`, `month`, `hour`, `life`, `siblings`, `spouse`, `children`, `wealth`, `health`, `travel`, `friends`, `career`, `home`, `fortune`, `parents`, `body`, `zuofu`, `youbi`, `wenchang`, `wenqu`, `dikong`, `dijie`, `bodyIn`, `zuofuIn`, `youbiIn`, `wenchangIn`, `wenquIn`, `dikongIn`, `dijieIn`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 2**
+
+- `id` = `ZW-01-01`
+- `month` = `1`
+- `hour` = `丑`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `wealth` = `酉`
+
+**行号 80**
+
+- `id` = `ZW-07-07`
+- `month` = `7`
+- `hour` = `未`
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `卯`
+- `wealth` = `酉`
+
+**容易看错的地方** · 请按原盘的农历规则确定安星月。只看公历月份无法查表。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("placements.parquet").resolve(strict=True)
+digest = "7625496e74de7d28b00a204f757407dd494a7718ced28af629c0b3e9dba65ca1"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 144
+fields = [
+    "id",
+    "month",
+    "hour",
+    "life",
+    "body",
+    "wenchang",
+    "wealth",
+]
+for i in [1, 79]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 只看命宫和身宫，能确定时辰吗？
+
+命宫丑、身宫卯，能找到两种组合。把身宫改成辰，这套规则下就没有相符的组合。
+
+按顺序给定的命宫与身宫地支。
+
+[life_body](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#life_body) · [打开对应工具](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#pair) · [ZW-01-01](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#ZW-01-01) · [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#ZW-07-07)
+
+- 文件 · `fatepal-ziwei-palaces/life_body.parquet`
+- 行数 144 · 数据划分 `test` · 配置名 `life_body`
+- 定位字段 · `life + body`
+- 列名 · `life`, `body`, `count`, `first`, `second`, `firstWenchang`, `secondWenchang`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 16**
+
+- `life` = `丑`
+- `body` = `卯`
+- `count` = `2`
+- `first` = `ZW-01-01`
+- `second` = `ZW-07-07`
+- `firstWenchang` = `酉`
+- `secondWenchang` = `卯`
+
+**行号 17**
+
+- `life` = `丑`
+- `body` = `辰`
+- `count` = `0`
+- `first` = `null`
+- `second` = `null`
+- `firstWenchang` = `null`
+- `secondWenchang` = `null`
+
+**容易看错的地方** · 数量为零表示线索互相冲突。候选栏为空仍是有意义的核对结果。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("life_body.parquet").resolve(strict=True)
+digest = "fdb2e49fb1bbd6cf98b3b0741df87fa87dcb5ea51a44324ee9d472ce72e44311"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 144
+fields = [
+    "life",
+    "body",
+    "count",
+    "first",
+    "second",
+    "firstWenchang",
+    "secondWenchang",
+]
+for i in [15, 16]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 加上文昌位置，哪一组会留下？
+
+命宫丑、身宫卯，文昌在酉时留下 ZW-01-01，在卯时留下 ZW-07-07。若文昌在未，两组都要排除。
+
+命宫、身宫和文昌各自所在的地支。
+
+[triplets](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#triplets) · [打开对应工具](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#resolved) · [ZW-07-07](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#ZW-07-07)
+
+- 文件 · `fatepal-ziwei-palaces/triplets.parquet`
+- 行数 1,728 · 数据划分 `test` · 配置名 `triplets`
+- 定位字段 · `life + body + wenchang`
+- 列名 · `life`, `body`, `wenchang`, `status`, `id`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 190**
+
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `酉`
+- `status` = `unique`
+- `id` = `ZW-01-01`
+
+**行号 184**
+
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `卯`
+- `status` = `unique`
+- `id` = `ZW-07-07`
+
+**行号 188**
+
+- `life` = `丑`
+- `body` = `卯`
+- `wenchang` = `未`
+- `status` = `wenchang-conflict`
+- `id` = `null`
+
+**容易看错的地方** · 文昌是星曜。记录线索时要分清它所在的地支与宫名。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("triplets.parquet").resolve(strict=True)
+digest = "dad19707b92e4fc224fd93081d24211add9b16448d0509feb2f63f10700743f3"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 1728
+fields = [
+    "life",
+    "body",
+    "wenchang",
+    "status",
+    "id",
+]
+for i in [189, 183, 187]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 哪两个盘面字段能区分全部 144 种组合？
+
+命宫与兄弟宫只有 12 种排列，每种留下 12 个候选。命宫与左辅有 144 种排列，每种只留一个。
+
+两项可见线索，以及每种观测结果还对应几种组合。
+
+[observation_pairs](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#observation_pairs) · [打开对应工具](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#pair)
+
+- 文件 · `fatepal-ziwei-palaces/observation_pairs.parquet`
+- 行数 325 · 数据划分 `test` · 配置名 `observation_pairs`
+- 定位字段 · `a + b`
+- 列名 · `a`, `b`, `patterns`, `remaining`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 1**
+
+- `a` = `life`
+- `b` = `siblings`
+- `patterns` = `12`
+- `remaining` = `12`
+
+**行号 13**
+
+- `a` = `life`
+- `b` = `zuofu`
+- `patterns` = `144`
+- `remaining` = `1`
+
+**容易看错的地方** · 排列数表示这套规则区分组合的能力，不能用来推算现实中的出现频率。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("observation_pairs.parquet").resolve(strict=True)
+digest = "7dce08e0846f2bbd7632047fe37ab8be7c753af372f804245a2de7818381fb7b"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 325
+fields = [
+    "a",
+    "b",
+    "patterns",
+    "remaining",
+]
+for i in [0, 12]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 什么情况下三条线索缺一不可？
+
+取 body、bodyIn、youbiIn，任取两项会分别留下 2、3 或 4 种组合。三项合用只剩一种。
+
+能区分全部组合、删去任一项就不够用的三项字段。
+
+[minimal_triples](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#minimal_triples) · [打开对应工具](https://prcrecluse.github.io/fatepal-ziwei-palaces/zh-cn/#triple)
+
+- 文件 · `fatepal-ziwei-palaces/minimal_triples.parquet`
+- 行数 5 · 数据划分 `test` · 配置名 `minimal_triples`
+- 定位字段 · `a + b + c`
+- 列名 · `a`, `b`, `c`, `ab`, `ac`, `bc`, `abc`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 1**
+
+- `a` = `body`
+- `b` = `bodyIn`
+- `c` = `youbiIn`
+- `ab` = `2`
+- `ac` = `3`
+- `bc` = `4`
+- `abc` = `1`
+
+**容易看错的地方** · body 记身宫的地支，bodyIn 和 youbiIn 分别记身宫与右弼所落的宫名。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("minimal_triples.parquet").resolve(strict=True)
+digest = "b6d0aa3f4ef471e9820c4c29aa663b343f46d041c6f14db230d44d8079ca5786"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 5
+fields = [
+    "a",
+    "b",
+    "c",
+    "ab",
+    "ac",
+    "bc",
+    "abc",
+]
+for i in [0]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 时支相同，安星月还能变化吗？
+
+FPX-009 两侧都是子时。紫微排盘采用的日期从 2007 年 9 月 10 日变为 11 日，安星月从七月变为八月。
+
+一条带日期的样例与对应的安星组合。
+
+[palace_reference](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#palace_reference) · [打开对应工具](https://prcrecluse.github.io/fatepal-mcp/zh-cn/#FPX-009-A)
+
+- 文件 · `fatepal-ziwei-palaces/reference.parquet`
+- 行数 768 · 数据划分 `test` · 配置名 `reference`
+- 定位字段 · `sample`
+- 列名 · `sample`, `id`, `placementDate`, `hourIndex`, `rolledDate`, `lunarMonth`, `lunarDay`, `isLeap`, `leapRule`, `month`, `hour`, `life`, `body`, `wenchang`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 449**
+
+- `sample` = `FPX-009-A`
+- `id` = `ZW-07-00`
+- `placementDate` = `2007-09-10`
+- `month` = `7`
+- `hour` = `子`
+- `life` = `申`
+- `body` = `申`
+- `wenchang` = `戌`
+
+**行号 450**
+
+- `sample` = `FPX-009-B`
+- `id` = `ZW-08-00`
+- `placementDate` = `2007-09-11`
+- `month` = `8`
+- `hour` = `子`
+- `life` = `酉`
+- `body` = `酉`
+- `wenchang` = `戌`
+
+**容易看错的地方** · 转农历前先看换日时间。本例中钟表读数没有变化。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("reference.parquet").resolve(strict=True)
+digest = "bda7163e93a067f6c8dd9b7e73ede7d3ded6e2fcf3edb0d89e081d19d7a1207c"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 768
+fields = [
+    "sample",
+    "id",
+    "placementDate",
+    "month",
+    "hour",
+    "life",
+    "body",
+    "wenchang",
+]
+for i in [448, 449]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
+```
+
+### 改变月份或时辰，哪一种会让文昌移位？
+
+FPX-009 改变月份，命宫、身宫移位，文昌不动。FPX-025 改变时辰，三者都移位。
+
+一对原始样例的两组安星编号与位置变化。
+
+[palace_charts](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#palace_charts) · [打开对应工具](https://prcrecluse.github.io/fatepal-mcp/zh-cn/#FPX-009-A) · [FPX-025-A](https://prcrecluse.github.io/fatepal-mcp/zh-cn/#FPX-025-A)
+
+- 文件 · `fatepal-ziwei-palaces/chart_pairs.parquet`
+- 行数 168 · 数据划分 `test` · 配置名 `chart_pairs`
+- 定位字段 · `case`
+- 列名 · `case`, `a_ref`, `b_ref`, `a_id`, `b_id`, `change`, `life_changed`, `body_changed`, `wenchang_changed`
+
+下表仅列出部分字段。行号对应压缩包内的 Parquet 文件，从 1 开始。
+
+**行号 9**
+
+- `case` = `FPX-009`
+- `a_ref` = `449`
+- `b_ref` = `450`
+- `a_id` = `ZW-07-00`
+- `b_id` = `ZW-08-00`
+- `change` = `month`
+- `life_changed` = `true`
+- `body_changed` = `true`
+- `wenchang_changed` = `false`
+
+**行号 25**
+
+- `case` = `FPX-025`
+- `a_ref` = `481`
+- `b_ref` = `482`
+- `a_id` = `ZW-01-01`
+- `b_id` = `ZW-01-00`
+- `change` = `hour`
+- `life_changed` = `true`
+- `body_changed` = `true`
+- `wenchang_changed` = `true`
+
+**容易看错的地方** · a_ref 和 b_ref 从 1 开始，指向带日期的参考表。用 Python 读取要先减 1。
+
+#### 复现示例
+
+先安装 Python 的 datasets 包，解压 ZIP 后进入所选 Parquet 文件所在目录，再运行以下代码。读取本地文件时，行索引从 0 开始。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+from datasets import load_dataset
+
+path = Path("chart_pairs.parquet").resolve(strict=True)
+digest = "c8687f728f10500dc71b8dbed4d7f4ffa3945d912174e3983ca98be3a20376c7"
+assert sha256(path.read_bytes()).hexdigest() == digest
+ds = load_dataset(
+    "parquet", data_files={"test": str(path)}, split="test"
+)
+assert len(ds) == 168
+fields = [
+    "case",
+    "a_ref",
+    "b_ref",
+    "a_id",
+    "b_id",
+    "change",
+    "life_changed",
+    "body_changed",
+    "wenchang_changed",
+]
+for i in [8, 24]:
+    record = ds[i]
+    result = {}
+    for field in fields:
+        value = record
+        for part in field.split("."):
+            value = value[part]
+        result[field] = value
+    print(i + 1, result)
 ```
 
 ## 怎样关联多张表
