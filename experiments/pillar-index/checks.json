@@ -1,0 +1,486 @@
+{
+  "version": "1.0.0",
+  "rowStreamSha256": "0b8aa2a45e13aed2423bcf723e007d36e9ca7283bad409b661852b4431bdb11a",
+  "roundtrip": {
+    "solar_23": {
+      "distinct": 515287,
+      "windows": 878976,
+      "maxWindowsPerSignature": 3,
+      "minutes": 105190560
+    },
+    "solar_00": {
+      "distinct": 558202,
+      "windows": 952024,
+      "maxWindowsPerSignature": 3,
+      "minutes": 105190560
+    },
+    "civil_23": {
+      "distinct": 515289,
+      "windows": 878977,
+      "maxWindowsPerSignature": 3,
+      "minutes": 105190560
+    },
+    "civil_00": {
+      "distinct": 558204,
+      "windows": 952025,
+      "maxWindowsPerSignature": 3,
+      "minutes": 105190560
+    }
+  },
+  "endpoints": [
+    {
+      "start": "1900-01-01T00:00",
+      "stop": "1950-01-01T00:00",
+      "all": false,
+      "minutes": 26297280,
+      "spans": 466616,
+      "probes": 913969,
+      "checks": 3655876,
+      "sha256": "a1136521be9d639ba97646c3c7a2e8c593ae2974921f0337fc86b02c02298ccc"
+    },
+    {
+      "start": "1950-01-01T00:00",
+      "stop": "2000-01-01T00:00",
+      "all": false,
+      "minutes": 26297280,
+      "spans": 466581,
+      "probes": 913793,
+      "checks": 3655172,
+      "sha256": "9cbbf97cfb2c3e2e4bb1ef2acb5b76728fa3e2bbdd820c21cf81283c59d75b2c"
+    },
+    {
+      "start": "2000-01-01T00:00",
+      "stop": "2050-01-01T00:00",
+      "all": false,
+      "minutes": 26298720,
+      "spans": 466568,
+      "probes": 913632,
+      "checks": 3654528,
+      "sha256": "34fe4e6674742dfe266ef78e2b88a3d1c95ae25ea43a9398612dba29742ca1d3"
+    },
+    {
+      "start": "2050-01-01T00:00",
+      "stop": "2100-01-01T00:00",
+      "all": false,
+      "minutes": 26297280,
+      "spans": 466491,
+      "probes": 913376,
+      "checks": 3653504,
+      "sha256": "4cf362699c8aa0d829fd55e4a2e2e044b52680261c7796f39f4f86b99276bc13"
+    }
+  ],
+  "perMinute": [
+    {
+      "start": "1900-01-01T00:00",
+      "stop": "1905-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46660,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "08bd57cfa00f83d457c02fe3953be42dd810dbadbb62bc25b933165df59732bf"
+    },
+    {
+      "start": "1905-01-01T00:00",
+      "stop": "1910-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46655,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "b8468f4119cd973572e96d65a53e6297ce0f3372234fd3cd5aef2f7f708d7a25"
+    },
+    {
+      "start": "1910-01-01T00:00",
+      "stop": "1915-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46657,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "024ab08917810f569909d63e6741596cd8cc40d1af10c69c8e83215e98a18359"
+    },
+    {
+      "start": "1915-01-01T00:00",
+      "stop": "1920-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46660,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "ddf228ebee4d450f9dad2846852d9e8406512bf9d8f65df79f8968fb28bbe2b7"
+    },
+    {
+      "start": "1920-01-01T00:00",
+      "stop": "1925-01-01T00:00",
+      "all": true,
+      "minutes": 2630880,
+      "spans": 46685,
+      "probes": 2630880,
+      "checks": 10523520,
+      "sha256": "6954b52af45f38eed91fb6668427898bc8d6263d9b551cadb699d850369067e3"
+    },
+    {
+      "start": "1925-01-01T00:00",
+      "stop": "1930-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46658,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "06110c62b4b3c4f694f3af362fdaa0dbcfaa727bdc13c47f1033ef3fd5e83639"
+    },
+    {
+      "start": "1930-01-01T00:00",
+      "stop": "1935-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46654,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "d2edc35f7371cc276f8475517746b59427faaaf8b09f85168e16b7de1e8099a1"
+    },
+    {
+      "start": "1935-01-01T00:00",
+      "stop": "1940-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46655,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "281a86a08bed95d3385e1671d2051537857f5f7a28845704f088659f79ed58fe"
+    },
+    {
+      "start": "1940-01-01T00:00",
+      "stop": "1945-01-01T00:00",
+      "all": true,
+      "minutes": 2630880,
+      "spans": 46684,
+      "probes": 2630880,
+      "checks": 10523520,
+      "sha256": "9b6c0d12d4147c3618af89c53a3f90f92d006f20f0da4e11b1f6bb9ef67a9686"
+    },
+    {
+      "start": "1945-01-01T00:00",
+      "stop": "1950-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46648,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "6bfb4301a5d4e7043669a00f80b03e1ec7e8add1fb79ed7d4fb222aeea622167"
+    },
+    {
+      "start": "1950-01-01T00:00",
+      "stop": "1955-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46657,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "fe94a71a314fa57d6fee9084ec47d22d1cf4876337464f3020e0b3bdcdf177da"
+    },
+    {
+      "start": "1955-01-01T00:00",
+      "stop": "1960-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46657,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "3432c8b4d9662000ad0c51b4a79b17ed0c6b131bd9380d4ac29c058c67f68d15"
+    },
+    {
+      "start": "1960-01-01T00:00",
+      "stop": "1965-01-01T00:00",
+      "all": true,
+      "minutes": 2630880,
+      "spans": 46676,
+      "probes": 2630880,
+      "checks": 10523520,
+      "sha256": "f5725e0a99c6ad99010cec714f2517701af5252c829ff15340b62650502c0145"
+    },
+    {
+      "start": "1965-01-01T00:00",
+      "stop": "1970-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46651,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "8c7cc3b2f1510f9b47587324ced60e2246f88880da8052af4ceeaac29d1d60d3"
+    },
+    {
+      "start": "1970-01-01T00:00",
+      "stop": "1975-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46651,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "25aa517af743e9f04c6545d61817368b1989810ed9fa8aeec4440f0145a47126"
+    },
+    {
+      "start": "1975-01-01T00:00",
+      "stop": "1980-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46653,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "277500c2f6d61fc2df2e230a4de086d1de5398b8bd007750f5cb617570e78fcc"
+    },
+    {
+      "start": "1980-01-01T00:00",
+      "stop": "1985-01-01T00:00",
+      "all": true,
+      "minutes": 2630880,
+      "spans": 46681,
+      "probes": 2630880,
+      "checks": 10523520,
+      "sha256": "e1daee9dc56563ac9734886be74faf61b0cdd70cdcdb6725016411973f9cc215"
+    },
+    {
+      "start": "1985-01-01T00:00",
+      "stop": "1990-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46654,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "e58dba0b7c2b880c6cf8b78686c0e87a8d233bdcc37c212b372d97cc212e36f8"
+    },
+    {
+      "start": "1990-01-01T00:00",
+      "stop": "1995-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46653,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "6de7f9947d0a8f3dce3d34b4348a9aac1125ecd620af2e1340b21d7245bb58e5"
+    },
+    {
+      "start": "1995-01-01T00:00",
+      "stop": "2000-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46648,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "f2ca31d6473a6859477b43f7e5a48c53eb7a5faea00440c5e2f09ebf93d82252"
+    },
+    {
+      "start": "2000-01-01T00:00",
+      "stop": "2005-01-01T00:00",
+      "all": true,
+      "minutes": 2630880,
+      "spans": 46679,
+      "probes": 2630880,
+      "checks": 10523520,
+      "sha256": "444c0238dbe5f1db85fec0e111ad6faec22cd5d54f23f53c2e39312e76b066d4"
+    },
+    {
+      "start": "2005-01-01T00:00",
+      "stop": "2010-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46650,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "6dcc272388a000bb6e9418e1deca8207dfde2aba6d03011f11c60f61e587be1f"
+    },
+    {
+      "start": "2010-01-01T00:00",
+      "stop": "2015-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46639,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "045f08cb05dd07c1edbc9d463f5bfabeb0f617b9f2316ecbf7f9ea1594f215da"
+    },
+    {
+      "start": "2015-01-01T00:00",
+      "stop": "2020-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46651,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "df2d006bdc44f01803d7ccd5bbae8f0ae64587271d412cccddb32f1db32a9fd7"
+    },
+    {
+      "start": "2020-01-01T00:00",
+      "stop": "2025-01-01T00:00",
+      "all": true,
+      "minutes": 2630880,
+      "spans": 46670,
+      "probes": 2630880,
+      "checks": 10523520,
+      "sha256": "4cb75f23e0b16e7bd6e34bef850d883fe653d9d27d502750adde3998f8e4b8ef"
+    },
+    {
+      "start": "2025-01-01T00:00",
+      "stop": "2030-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46646,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "158cd145f249b61543c170286c5f18cc44093b71b0b70907e1e266e19b52c14b"
+    },
+    {
+      "start": "2030-01-01T00:00",
+      "stop": "2035-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46653,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "668079440b031e104f351fba9c3e44ae014637934713b8ed80ba78439c0d0555"
+    },
+    {
+      "start": "2035-01-01T00:00",
+      "stop": "2040-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46651,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "7c20efa78d0cbc574b5a566701611d074e0486a9a5c0d6973092bf5ad9414636"
+    },
+    {
+      "start": "2040-01-01T00:00",
+      "stop": "2045-01-01T00:00",
+      "all": true,
+      "minutes": 2630880,
+      "spans": 46675,
+      "probes": 2630880,
+      "checks": 10523520,
+      "sha256": "26d6757276ae7bfca8afab70b7d06478d8c830bff39e00d00d3b3b7d8d949253"
+    },
+    {
+      "start": "2045-01-01T00:00",
+      "stop": "2050-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46654,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "88c6d3fd791dcd4c88440473437b3a474b59dad56cf387394ae9e6f1b523e4e0"
+    },
+    {
+      "start": "2050-01-01T00:00",
+      "stop": "2055-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46644,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "c5c4f836731c6adf143c26463886a65e678ce5582d9ccdbf8d33f6b8ece1b542"
+    },
+    {
+      "start": "2055-01-01T00:00",
+      "stop": "2060-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46644,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "fafb2bd111614632f5807778af0e94ae0fcf6b823dcc1b7699a9e4158202fc7f"
+    },
+    {
+      "start": "2060-01-01T00:00",
+      "stop": "2065-01-01T00:00",
+      "all": true,
+      "minutes": 2630880,
+      "spans": 46672,
+      "probes": 2630880,
+      "checks": 10523520,
+      "sha256": "a1a1014ebdc343dab00f8ff7848f7aba4134a35439c9a75484fc6e689a79b991"
+    },
+    {
+      "start": "2065-01-01T00:00",
+      "stop": "2070-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46647,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "fdd44520b484451fc1af292c444a8c729ebf2171efe71e3dfe59cad014a70eee"
+    },
+    {
+      "start": "2070-01-01T00:00",
+      "stop": "2075-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46647,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "77b4ad597e2ad8a013e80903807b66dc4b10ddf2abd26bfa33e492d5c70ed54e"
+    },
+    {
+      "start": "2075-01-01T00:00",
+      "stop": "2080-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46643,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "290d8795d356138de04a6106d958b48dd7a00f9516f34994a79b896f3f806374"
+    },
+    {
+      "start": "2080-01-01T00:00",
+      "stop": "2085-01-01T00:00",
+      "all": true,
+      "minutes": 2630880,
+      "spans": 46664,
+      "probes": 2630880,
+      "checks": 10523520,
+      "sha256": "afc448e4c85004710f0de9257de3697bc38e82ae76ac7961d965229b795a4867"
+    },
+    {
+      "start": "2085-01-01T00:00",
+      "stop": "2090-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46642,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "3c0409df0849ae2d39ea5dd83a5d49a0fab58e9c6a13c4af5a626caeccf7196b"
+    },
+    {
+      "start": "2090-01-01T00:00",
+      "stop": "2095-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46645,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "b6caaa42d32a77498e2b290c3a4c43aafa743772e6946ba913e0ad771d83a972"
+    },
+    {
+      "start": "2095-01-01T00:00",
+      "stop": "2100-01-01T00:00",
+      "all": true,
+      "minutes": 2629440,
+      "spans": 46643,
+      "probes": 2629440,
+      "checks": 10517760,
+      "sha256": "29f62312abb7ed77e5241d0d2b5005ddb69188808a7e02e8fa6ac22903c8404e"
+    }
+  ],
+  "endpointsTotals": {
+    "minutes": 105190560,
+    "spans": 1866256,
+    "probes": 3654770,
+    "checks": 14619080
+  },
+  "perMinuteTotals": {
+    "minutes": 105190560,
+    "spans": 1866256,
+    "probes": 105190560,
+    "checks": 420762240
+  }
+}

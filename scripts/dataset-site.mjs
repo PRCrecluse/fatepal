@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { indexLink } from '../web/pillar-index/links.mjs'
 import { createHash } from 'node:crypto'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -215,6 +216,7 @@ ${headLink('x-default', site + locales[0].dir)}
   ${countPanel(L, code)}
  </section>
 ${example ? ' <p class="scope">' + anchor(...example) + '</p>\n' : ''} <p class="scope">${esc(L.scope)}</p>
+ <p class="scope" data-index-link>FatePal Pillar Index · ${anchor(...indexLink(site, code))}</p>
  <div class="work">
  ${finder(locale)}
  <section id="result" aria-label="${esc(L.lookup)}">
@@ -239,6 +241,7 @@ function markdown(site, locale) {
   const url = site + dir
   const link = (text, target) => '[' + text + '](' + target + ')'
   const line = (...parts) => parts.filter(Boolean).join(' · ')
+  const [indexUrl, indexLabel] = indexLink(site, code)
   const tick = (s) => '\x60' + String(s).replaceAll('\x60', '') + '\x60'
   const md = [
     `# ${label(locale)}`,
@@ -255,6 +258,8 @@ function markdown(site, locale) {
     '',
     ...(example ? [link(example[1], example[0]), ''] : []),
     L.scope,
+    '',
+    'FatePal Pillar Index · ' + link(indexLabel, indexUrl),
     '',
     '## ' + L.browse,
     '',

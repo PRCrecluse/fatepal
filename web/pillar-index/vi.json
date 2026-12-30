@@ -1,0 +1,101 @@
+{
+  "meta": [
+    "Tra ngược ngày giờ theo Tứ trụ, 1900–2099",
+    "Lịch Bát tự",
+    "Tra từng phút khớp với Bát tự ở kinh độ 120° Đông, UTC+08:00. So sánh giờ mặt trời thật với giờ đồng hồ và hai mốc đổi ngày lúc 23 giờ hoặc nửa đêm.",
+    "Ngày giờ nào khớp với bốn trụ này?",
+    "Nhập can chi theo thứ tự năm, tháng, ngày, giờ. Đổi cách tính giờ hoặc mốc sang ngày để xem những phút còn khớp."
+  ],
+  "nav": [
+    "Ngôn ngữ",
+    "Đến ô tra cứu",
+    "Địa điểm khác",
+    "Dữ liệu và phương pháp",
+    "Ví dụ"
+  ],
+  "form": [
+    "Tứ trụ",
+    "Dán tám chữ Hán",
+    "Chọn can chi từng trụ",
+    "Cách tính giờ",
+    "Bắt đầu ngày mới",
+    "Tìm khoảng giờ khớp",
+    "120° Đông · UTC+08:00 · Không dùng giờ mùa hè",
+    "Phép tính chạy trong trình duyệt. Chỉ dùng dữ liệu mẫu khi chia sẻ tệp."
+  ],
+  "pair": [
+    "Năm",
+    "Tháng",
+    "Ngày",
+    "Giờ"
+  ],
+  "choice": [
+    "Giờ mặt trời thật",
+    "Giờ đồng hồ",
+    "23:00",
+    "00:00"
+  ],
+  "example": [
+    "Thanh minh · 3 phút",
+    "Lập xuân · 1 phút",
+    "Giờ Tý muộn",
+    "Tháng 6 · 2 giờ"
+  ],
+  "results": [
+    "Khoảng giờ khớp",
+    "Tổng số phút",
+    "Hiển thị giờ đồng hồ, tính cả phút đầu và phút cuối.",
+    "Kiểm tra khoảng này",
+    "Tải kết quả",
+    "Không có phút nào khớp với thiết lập này.",
+    "Kiểm tra thứ tự các trụ hoặc thử đổi mốc sang ngày.",
+    "phút"
+  ],
+  "errors": [
+    "Nhập bốn cặp can chi hợp lệ hoặc dùng các ô chọn.",
+    "Nhập ngày trong giai đoạn 1900–2099 cùng giờ và phút.",
+    "Dữ liệu đã thay đổi. Hãy tra lại."
+  ],
+  "inspect": [
+    "Kiểm tra từng phút",
+    "Ngày dương lịch",
+    "Giờ đồng hồ",
+    "Xem Tứ trụ",
+    "Lùi một phút",
+    "Tiến một phút",
+    "Các cặp gạch chân khác với dữ liệu đã nhập. Chọn một dòng để tra ngược theo dòng đó."
+  ],
+  "more": [
+    "Xem một trường hợp khác",
+    "Mọi khoảng bổ sung",
+    "Chỉ một phút",
+    "Bắt đầu khi giao tiết",
+    "Kết thúc khi giao tiết",
+    "Cuối kỳ đối chiếu",
+    "Mở ví dụ",
+    "Danh sách chỉ tính đến hết ngày 22 tháng 11 năm 2026. Khi mở ví dụ, công cụ tra đến hết năm 2099 nên có thể thấy khoảng dài hơn hoặc ngày khác."
+  ],
+  "qa": [
+    "Vì sao ngày 4 tháng 4 năm 2024 chỉ có ba phút khớp?",
+    "Theo lịch này, tiết Thanh minh bắt đầu lúc 15:02:17. Khi đồng hồ chỉ 15:03, giờ mặt trời thật là 15:00:07. Đã sang giờ Thân nhưng trụ tháng vẫn là 丁卯. Lúc 15:05, giờ mặt trời thật là 15:02:07, còn 10 giây mới giao tiết. Đến 15:06, trụ tháng đổi thành 戊辰. Bốn trụ này lặp lại vào ngày 20 tháng 3 năm 2084.",
+    "Lấy mẫu 12 lần mỗi ngày bỏ sót những gì?",
+    "Từ ngày 1 tháng 1 năm 1900 đến ngày 22 tháng 11 năm 2026, chúng tôi đối chiếu dữ liệu mở của OpenFate ở 120° Đông, đổi ngày lúc 23 giờ mặt trời thật. Có 402.736 bộ Tứ trụ khác nhau tại 556.164 thời điểm mẫu. Kiểm tra đủ 66.739.680 phút cho 403.429 bộ. Trong 693 bộ bổ sung, 692 bộ nằm sát lúc giao tiết và một bộ ở cuối kỳ đối chiếu. Phép so sánh chỉ xét độ bao phủ của lịch lấy mẫu.",
+    "Bốn trụ có xác định được giờ sinh không?",
+    "Cùng một bộ Tứ trụ có thể xuất hiện lại sau vài chục năm. Tra cứu này cố định độ lệch giờ và lấy giây thứ 0 mỗi phút. Mốc giao tiết được đối chiếu theo cách tính giờ đã chọn. Kinh độ khác, thay đổi múi giờ trong lịch sử và diễn biến trong một phút cần phép tính riêng. Kết quả không xác nhận danh tính hay giờ sinh thực tế."
+  ],
+  "table": [
+    "Đồng hồ",
+    "Mặt trời thật",
+    "Trụ tháng đã chỉnh",
+    "Trụ giờ đã chỉnh"
+  ],
+  "refs": [
+    "Đối chiếu",
+    "Mã nguồn và kiểm thử",
+    "Tải bảng dữ liệu",
+    "693 khoảng bổ sung",
+    "Nguồn và giấy phép",
+    "Bốn thiết lập dùng chung bảng 1.866.256 dòng cho 105.190.560 phút. Khi xét một cột, hãy gộp các khoảng khớp liền nhau trước khi đếm.",
+    "Đối chiếu giờ sinh trên FatePal"
+  ]
+}

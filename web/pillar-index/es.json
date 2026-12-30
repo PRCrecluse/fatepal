@@ -1,0 +1,101 @@
+{
+  "meta": [
+    "Buscar fechas por los Cuatro Pilares del BaZi, 1900–2099",
+    "Calendario BaZi",
+    "Encuentra los minutos que coinciden con los Cuatro Pilares a 120° E, UTC+08:00. Compara la hora solar aparente y la civil, con cambio de día a las 23:00 o a medianoche.",
+    "¿Qué fechas coinciden con estos cuatro pilares?",
+    "Introduce los pares en orden de año, mes, día y hora. Cambia el reloj o la hora de inicio del día para ver qué minutos siguen coincidiendo."
+  ],
+  "nav": [
+    "Idioma",
+    "Ir a la búsqueda",
+    "Otras ubicaciones",
+    "Datos y método",
+    "Ejemplos"
+  ],
+  "form": [
+    "Cuatro pilares",
+    "Pega los ocho caracteres",
+    "Elige cada par",
+    "Reloj de referencia",
+    "El día empieza a las",
+    "Buscar intervalos",
+    "120° E · UTC+08:00 · Sin horario de verano",
+    "Los cálculos se hacen en el navegador. Comparte archivos solo con datos de ejemplo."
+  ],
+  "pair": [
+    "Año",
+    "Mes",
+    "Día",
+    "Hora"
+  ],
+  "choice": [
+    "Hora solar aparente",
+    "Hora civil",
+    "23:00",
+    "00:00"
+  ],
+  "example": [
+    "Qingming · 3 min",
+    "Inicio de primavera · 1 min",
+    "Hora Zi tardía",
+    "Junio · 2 h"
+  ],
+  "results": [
+    "Intervalos",
+    "Minutos en total",
+    "Hora civil, con el primer y el último minuto incluidos.",
+    "Ver este intervalo",
+    "Descargar",
+    "No hay minutos que coincidan con estos ajustes.",
+    "Revisa el orden de los pilares o cambia la hora de inicio del día.",
+    "min"
+  ],
+  "errors": [
+    "Introduce cuatro pares válidos o elígelos en los menús.",
+    "Elige una fecha entre 1900 y 2099 e indica la hora y los minutos.",
+    "Los datos han cambiado. Repite la búsqueda."
+  ],
+  "inspect": [
+    "Comprobar un minuto",
+    "Fecha civil",
+    "Hora civil",
+    "Ver pilares",
+    "Minuto anterior",
+    "Minuto siguiente",
+    "El subrayado indica qué pares difieren de la consulta. Elige una fila para buscar sus cuatro pilares."
+  ],
+  "more": [
+    "Explorar otro límite",
+    "Todos los intervalos añadidos",
+    "Solo un minuto",
+    "Empieza al cambiar el mes solar",
+    "Acaba al cambiar el mes solar",
+    "Fin del estudio",
+    "Abrir ejemplo",
+    "La lista termina el 22 de noviembre de 2026. Al abrir un ejemplo se busca hasta 2099, por lo que pueden aparecer intervalos más largos u otras fechas."
+  ],
+  "qa": [
+    "¿Por qué solo coinciden tres minutos el 4 de abril de 2024?",
+    "En este calendario, Qingming empieza a las 15:02:17. A las 15:03 civiles, el reloj solar marca las 15:00:07. Ya es la hora Shen, pero el pilar del mes sigue siendo 丁卯. A las 15:05 civiles son las 15:02:07 solares. Faltan diez segundos para el cambio. A las 15:06 el mes ya es 戊辰. Los cuatro pilares se repiten el 20 de marzo de 2084.",
+    "¿Qué se pierde al tomar doce muestras al día?",
+    "Comparamos las muestras públicas de OpenFate del 1 de enero de 1900 al 22 de noviembre de 2026 a 120° E, con cambio de día a las 23:00 solares. Los 556.164 instantes de la muestra dan 402.736 combinaciones distintas. Al revisar los 66.739.680 minutos obtenemos 403.429. De las 693 adicionales, 692 lindan con un cambio de mes solar y una con el final del período. La comparación mide únicamente la cobertura del muestreo.",
+    "¿Los pilares permiten saber la hora exacta de nacimiento?",
+    "La misma combinación puede repetirse décadas después. El índice usa un desfase fijo y el segundo cero de cada minuto. El reloj elegido también determina cuándo cambia el mes solar. Otras longitudes, los cambios históricos de huso y las transiciones dentro de un minuto requieren cálculos aparte. Una coincidencia no confirma una identidad ni la hora real de nacimiento."
+  ],
+  "table": [
+    "Hora civil",
+    "Hora solar",
+    "Mes solar",
+    "Hora ajustada"
+  ],
+  "refs": [
+    "Estudio",
+    "Código y pruebas",
+    "Descargar tabla",
+    "693 intervalos adicionales",
+    "Créditos y licencia",
+    "Las cuatro opciones cubren 105.190.560 minutos en 1.866.256 filas. Para contar los intervalos de una columna, une las coincidencias contiguas.",
+    "Comparar horas de nacimiento en FatePal"
+  ]
+}

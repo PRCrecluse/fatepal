@@ -1,0 +1,101 @@
+{
+  "meta": [
+    "BaZi-Rückwärtssuche für die vier Säulen, 1900–2099",
+    "BaZi-Kalender",
+    "Passende Tage und Minuten zu vier BaZi-Säulen bei 120° Ost und UTC+08:00 finden. Wahre Sonnenzeit und Uhrzeit mit Tageswechsel um 23 Uhr oder um Mitternacht vergleichen.",
+    "Zu welchen Zeiten passen diese vier Säulen?",
+    "Gib die Zeichenpaare für Jahr, Monat, Tag und Stunde in dieser Reihenfolge ein. Wechsle die Zeitbasis oder den Tagesbeginn und vergleiche die Treffer."
+  ],
+  "nav": [
+    "Sprache",
+    "Zur Suche",
+    "Andere Orte",
+    "Daten und Methode",
+    "Beispiele"
+  ],
+  "form": [
+    "Vier Säulen",
+    "Acht Zeichen einfügen",
+    "Zeichenpaare auswählen",
+    "Zeitbasis",
+    "Tagesbeginn",
+    "Zeiträume suchen",
+    "120° Ost · UTC+08:00 · Keine Sommerzeit",
+    "Die Berechnung läuft im Browser. Teile nur Dateien mit Beispieldaten."
+  ],
+  "pair": [
+    "Jahr",
+    "Monat",
+    "Tag",
+    "Stunde"
+  ],
+  "choice": [
+    "Wahre Sonnenzeit",
+    "Uhrzeit",
+    "23:00",
+    "00:00"
+  ],
+  "example": [
+    "Qingming · 3 Min.",
+    "Frühlingsbeginn · 1 Min.",
+    "Späte Zi-Stunde",
+    "Juni · 2 Std."
+  ],
+  "results": [
+    "Zeiträume",
+    "Minuten insgesamt",
+    "Uhrzeit einschließlich der ersten und letzten Minute.",
+    "Zeitraum prüfen",
+    "Herunterladen",
+    "Für diese Einstellungen gibt es keine Treffer.",
+    "Prüfe die Reihenfolge der Säulen oder ändere den Tagesbeginn.",
+    "Min."
+  ],
+  "errors": [
+    "Gib vier gültige Zeichenpaare ein oder wähle sie einzeln aus.",
+    "Wähle ein Datum von 1900 bis 2099 und gib Stunde und Minute an.",
+    "Die Eingabe hat sich geändert. Bitte erneut suchen."
+  ],
+  "inspect": [
+    "Einzelne Minute prüfen",
+    "Datum",
+    "Uhrzeit",
+    "Säulen anzeigen",
+    "Eine Minute zurück",
+    "Eine Minute weiter",
+    "Unterstrichene Paare weichen von der Eingabe ab. Wähle eine Zeile, um nach ihren vier Säulen zu suchen."
+  ],
+  "more": [
+    "Weitere Grenzfälle",
+    "Alle zusätzlichen Zeiträume",
+    "Nur eine Minute",
+    "Beginn am Monatswechsel",
+    "Ende am Monatswechsel",
+    "Ende des Vergleichs",
+    "Beispiel laden",
+    "Die Liste endet am 22. November 2026. Beim Öffnen eines Beispiels läuft die Suche bis 2099. Dadurch können längere Zeiträume oder weitere Daten erscheinen."
+  ],
+  "qa": [
+    "Warum passen am 4. April 2024 nur drei Minuten?",
+    "In diesem Kalender beginnt Qingming um 15:02:17 Uhr. Um 15:03 Uhr zeigt die wahre Sonnenzeit 15:00:07. Die Shen-Stunde hat begonnen, die Monatssäule ist noch 丁卯. Um 15:05 Uhr liegt die Sonnenzeit mit 15:02:07 noch zehn Sekunden vor dem Wechsel. Um 15:06 Uhr lautet die Monatssäule 戊辰. Am 20. März 2084 kehren dieselben vier Säulen wieder.",
+    "Was übersehen zwölf Stichproben pro Tag?",
+    "Für den Zeitraum vom 1. Januar 1900 bis 22. November 2026 haben wir die öffentlichen OpenFate-Daten bei 120° Ost mit Tagesbeginn um 23 Uhr Sonnenzeit geprüft. Die 556.164 Stichproben ergeben 402.736 verschiedene Kombinationen. Über alle 66.739.680 Minuten sind es 403.429. Von den 693 zusätzlichen Kombinationen grenzen 692 an einen solaren Monatswechsel und eine an das Ende des Vergleichszeitraums. Der Vergleich erfasst nur die Abdeckung durch die Stichproben.",
+    "Lässt sich die Geburtszeit eindeutig bestimmen?",
+    "Dieselben vier Säulen können Jahrzehnte später wiederkehren. Der Index verwendet einen festen UTC-Versatz und die Sekunde null jeder Minute. Die gewählte Uhr bestimmt auch den solaren Monatswechsel. Andere Längengrade, historische Zeitumstellungen und Wechsel innerhalb einer Minute erfordern eine eigene Rechnung. Ein Treffer belegt weder die Identität noch die tatsächliche Geburtszeit einer Person."
+  ],
+  "table": [
+    "Uhrzeit",
+    "Sonnenzeit",
+    "Monat nach Korrektur",
+    "Stunde nach Korrektur"
+  ],
+  "refs": [
+    "Vergleich",
+    "Quellcode und Tests",
+    "Tabelle laden",
+    "693 zusätzliche Zeiträume",
+    "Quellen und Lizenz",
+    "Die vier Einstellungen decken 105.190.560 Minuten in 1.866.256 Zeilen ab. Fasse direkt aufeinanderfolgende Treffer einer Spalte zusammen, bevor du die Zeiträume zählst.",
+    "Mögliche Geburtszeiten bei FatePal vergleichen"
+  ]
+}

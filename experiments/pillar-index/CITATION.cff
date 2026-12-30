@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the data edition, clock, day rollover and dates used. Retain the credits in huggingface/pillar-index/attribution.txt."
+title: "FatePal Pillar Index"
+type: dataset
+authors:
+  - name: "FatePal contributors"
+    website: "https://fatepal.ai/"
+version: "1.0.0"
+date-released: "2026-12-30"
+url: "https://github.com/PRCrecluse/fatepal/releases/tag/pillar-index-v1.0.0"
+repository-code: "https://github.com/PRCrecluse/fatepal"
+license: CC-BY-4.0
+abstract: "A synthetic, minute-resolution index of BaZi Four Pillars at longitude 120 degrees east and UTC+08:00, covering 1900 through 2099 with four clock and day-boundary choices."
+keywords:
+  - BaZi
+  - Four Pillars
+  - apparent solar time
+  - Chinese calendar
+  - reverse lookup

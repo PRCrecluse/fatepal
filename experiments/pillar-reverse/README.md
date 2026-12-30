@@ -6,6 +6,8 @@ That minute was supplied as a test. The four pairs alone offer no reason to pref
 
 [Input](example.json) · [Forward checks and clock changes](observations.json) · [Minute search](index.mjs) · [简体中文](#简体中文)
 
+For a fixed UTC+08:00 grid at 120° E, [search 1900 through 2099](https://prcrecluse.github.io/fatepal/pillar-index/#june). The same pairs also fit 30 June 1935. [Compare four clock and day settings](../pillar-index/README.md) or keep the place and time range controls below.
+
 ## Run the example
 
 Use Node.js 20 or newer from a FatePal source checkout with its locked dependencies installed. For a fresh checkout, run `npm ci --ignore-scripts` once. The experiment itself works offline. It is a standalone command and adds no MCP tools.

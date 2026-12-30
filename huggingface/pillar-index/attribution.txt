@@ -1,0 +1,33 @@
+FatePal Pillar Index 1.0.0
+https://github.com/PRCrecluse/fatepal/releases/tag/pillar-index-v1.0.0
+
+Data and documentation in this distribution are licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+The Python lookup utility uses the MIT license in CODE-LICENSE.txt.
+Retain credit and a link to the license. Describe modifications.
+
+FatePal contributors, 2026
+We sampled a synthetic fixed-offset calendar at whole civil minutes.
+We recorded corrected clock crossings, computed four sets of year, month,
+day and hour pairs, merged intervals and compared sampling schedules.
+This edition includes no personal birth records, readings or model outputs.
+
+OpenFate Engineering and OpenFate
+BaZi engine 2.2.0 and true-solar-time 4.0.2, MIT
+https://github.com/openfate-ai/bazi-engine/tree/185d5177e1c4403110de3fc3e3b1d46e50220309
+https://www.npmjs.com/package/@openfate/true-solar-time/v/4.0.2
+
+6tail and lunar-javascript contributors
+lunar-javascript 1.7.7, MIT
+https://github.com/6tail/lunar-javascript
+
+OpenFate BaZi Corpus 2.1.0, CC BY 4.0
+https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0
+https://github.com/openfate-ai/bazi-engine/blob/corpus-v2.1.0/corpus/facts.mjs
+The comparison uses the same sampling schedule and yearly digests
+of three factual fields. The supplementary CSV reports the additional
+matching windows calculated from the whole-minute index.
+The original calculation packages and corpus files are distributed separately.
+
+数据按 CC BY 4.0 许可共享。请注明来源、保留链接并说明修改。
+資料採 CC BY 4.0 授權。請標明來源、保留連結並說明變更。

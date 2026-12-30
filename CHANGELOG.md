@@ -1,5 +1,11 @@
 # Changelog
 
+## Pillar Index 1.0.0 · 2026-12-30
+
+- Search a fixed 1900–2099 calendar in [twelve languages](https://prcrecluse.github.io/fatepal/pillar-index/). A single query returns civil windows for one of four clock and day-boundary choices.
+- [Rebuild the data](huggingface/pillar-index/README.md) and [compare two sampling schedules](experiments/pillar-index/README.md). At 120° E the whole-minute grid adds 693 distinct four-pair strings over the shared dates. No reading counts enter that comparison.
+- This data release keeps Chart Lab 1.5.0, the original reverse search and the six-collection catalog intact.
+
 ## Start of Spring in personal reports · 2026-12-30
 
 - Keep unavailable cycle starts explicit. A separate full civil-time chart may resolve a solar-clock disagreement at the same instant. Inspect the selected term, direction, rounding and remainder.

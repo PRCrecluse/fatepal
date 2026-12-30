@@ -1,5 +1,9 @@
 # Read FatePal test cases with Hugging Face Datasets
 
+## How do I find all dates matching one set of Four Pillars?
+
+Use the [Pillar Index test split](../huggingface/pillar-index/README.md) at fixed UTC+08:00, 120° E. The 1,866,256 intervals cover all 105,190,560 whole minutes from 1900 through 2099. Filter on `solar_23` for 甲辰 丁卯 戊戌 庚申 and merge adjacent rows. The first match spans three minutes in 2024. The second lasts two hours in 2084. [Check both in the browser](https://prcrecluse.github.io/fatepal/pillar-index/#qingming).
+
 ## Which file answers my question?
 
 Start with the [data guide](https://prcrecluse.github.io/fatepal/datasets/). The [catalog and build instructions](../huggingface/catalog/README.md) cover six collections with 14 Parquet tables. In each HTML or Markdown example the Python code verifies the selected file before reading the `test` split. Code uses a local path. Archives and individual datasets have different names.

@@ -9,6 +9,7 @@ import { buildSecondSite } from './second-site.mjs'
 import { buildZiweiTimingSite } from './ziwei-timing-site.mjs'
 import { buildTransitSite } from './transit-site.mjs'
 import { buildTimingDataSite } from './timing-data-site.mjs'
+import { buildPillarIndex, indexLinks } from './pillar-index-site.mjs'
 import { buildLateZiSite } from './late-zi-site.mjs'
 import { buildDatasetSite, datasetNavigation, datasetReferences } from './dataset-site.mjs'
 import { buildDateStudySite } from './date-study-site.mjs'
@@ -42,6 +43,7 @@ const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal
 const dataRoot = root + 'data/'
 const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root), ...await buildReportSite(out, root), ...await buildLuckSite(out, root), ...await buildSecondSite(out, root), ...await buildZiweiTimingSite(out, root), ...await buildTransitSite(out, root), ...await buildDateStudySite(out, root), ...buildDatasetSite(out, root), ...await buildTimingDataSite(out, root)]
 paths.push(...buildLateZiSite(out, root))
+paths.push(...await buildPillarIndex(out, root))
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -185,6 +187,11 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="pillar-experiment">Can a Ten God change while the hour pillar stays fixed?</h2>
 <p>Yes. In FPX-001, the hour pillar stays 甲子. With a midnight boundary the day stem is 癸 and the hour stem 甲 is Hurting Officer. With a 23:00 boundary the day stem is 甲 and the same hour stem reads Friend (Peer). Try <a href="pillars/#FPB-GUI-01">Gui with Jia Zi</a> and <a href="pillars/#FPB-JIA-01">Jia with Jia Zi</a>.</p>
 <p><a href="pillars/">BaZi Ten Gods and hidden stems</a> · <a href="zh-cn/pillars/" lang="zh-CN">十神、藏干与十二长生查询</a> · <a href="zh-tw/pillars/" lang="zh-TW">十神、藏干與十二長生查詢</a> · <a href="${project}/blob/main/experiments/ziwei/README.md">35 Zi Wei comparisons</a></p>
+<section id="minute-index">
+<h2>Which dates match these Four Pillars?</h2>
+<p>At 120° E, UTC+08:00, the apparent solar clock gives 甲辰 丁卯 戊戌 庚申 at 15:03, 15:04 and 15:05 on 4 April 2024. The same pairs return for two hours in 2084. <a href="pillar-index/#qingming">Search 1900–2099 minute by minute</a> or <a href="${project}/releases/tag/pillar-index-v1.0.0">download the separate FatePal Pillar Index</a>.</p>
+<nav class="dataset-languages" aria-label="Four Pillars reverse lookup by language">${indexLinks(root)}</nav>
+</section>
 <h2 id="datasets">Which table explains a chart difference?</h2>
 <p>Start with the row that changes. The six FatePal datasets contain 14 test tables and 123,938 rows, including repeated charts. Each guide gives the original values, file, row number, license and a local Python example.</p>
 <nav aria-label="Dataset guides by language" class="dataset-languages">${datasetNavigation()}</nav>
@@ -255,6 +262,15 @@ save(
   `# FatePal Chart Lab
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
+
+## FatePal Pillar Index · 1900–2099
+
+The fixed UTC+08:00, 120° E index covers 105,190,560 whole minutes in 1,866,256 intervals. Search for four pairs or look up a minute. With a 23:00 solar day boundary, 甲辰 丁卯 戊戌 庚申 matches 15:03–15:05 civil time on 4 April 2024 and a second window on 20 March 2084.
+
+${indexLinks(root, 'md')}
+- [Whole-minute study and query code](${project}/tree/pillar-index-v1.0.0/experiments/pillar-index)
+- [Parquet, field guide and Python example](${project}/releases/tag/pillar-index-v1.0.0)
+- [Sampling comparison at 120° E](${root}pillar-index/summary.json) · [693 additional windows](${root}pillar-index/additional.csv)
 
 ## BaZi at midnight
 

@@ -1,0 +1,101 @@
+{
+  "meta": [
+    "Retrouver des dates à partir des quatre piliers du BaZi, 1900–2099",
+    "Calendrier BaZi",
+    "Trouvez les minutes compatibles avec les quatre piliers à 120° Est, UTC+08:00. Comparez heure solaire vraie et heure civile, avec changement de jour à 23 h ou à minuit.",
+    "Quelles dates correspondent à ces quatre piliers ?",
+    "Entrez les paires dans l’ordre année, mois, jour, heure. Changez d’horloge ou de début de journée pour voir quelles minutes restent compatibles."
+  ],
+  "nav": [
+    "Langue",
+    "Aller à la recherche",
+    "Autres lieux",
+    "Données et méthode",
+    "Exemples"
+  ],
+  "form": [
+    "Quatre piliers",
+    "Collez les huit caractères",
+    "Choisir chaque paire",
+    "Horloge de référence",
+    "Début du jour",
+    "Chercher les plages horaires",
+    "120° Est · UTC+08:00 · Sans heure d’été",
+    "Le calcul se fait dans le navigateur. Ne partagez que des fichiers contenant des données d’exemple."
+  ],
+  "pair": [
+    "Année",
+    "Mois",
+    "Jour",
+    "Heure"
+  ],
+  "choice": [
+    "Heure solaire vraie",
+    "Heure civile",
+    "23:00",
+    "00:00"
+  ],
+  "example": [
+    "Qingming · 3 min",
+    "Début du printemps · 1 min",
+    "Heure Zi avant minuit",
+    "Juin · 2 h"
+  ],
+  "results": [
+    "Plages trouvées",
+    "Total en minutes",
+    "Heure civile, première et dernière minutes incluses.",
+    "Vérifier cette plage",
+    "Télécharger",
+    "Aucune minute ne correspond à ces réglages.",
+    "Vérifiez l’ordre des piliers ou modifiez le début de la journée.",
+    "min"
+  ],
+  "errors": [
+    "Entrez quatre paires valides ou choisissez-les dans les menus.",
+    "Indiquez une date entre 1900 et 2099, puis l’heure et les minutes.",
+    "Les valeurs ont changé. Relancez la recherche."
+  ],
+  "inspect": [
+    "Vérifier une minute",
+    "Date civile",
+    "Heure civile",
+    "Voir les piliers",
+    "Minute précédente",
+    "Minute suivante",
+    "Les paires qui diffèrent de la saisie sont soulignées. Sélectionnez une ligne pour rechercher ses quatre piliers."
+  ],
+  "more": [
+    "Explorer une autre transition",
+    "Toutes les plages ajoutées",
+    "Une seule minute",
+    "Début au changement de mois",
+    "Fin au changement de mois",
+    "Fin de la période",
+    "Ouvrir l’exemple",
+    "La liste s’arrête au 22 novembre 2026. À l’ouverture d’un exemple, la recherche va jusqu’en 2099 et peut afficher des plages plus longues ou d’autres dates."
+  ],
+  "qa": [
+    "Pourquoi trois minutes seulement le 4 avril 2024 ?",
+    "Dans ce calendrier, Qingming commence à 15:02:17. À 15:03 en heure civile, l’horloge solaire indique 15:00:07. L’heure Shen a commencé, mais le pilier du mois reste 丁卯. À 15:05, l’heure solaire est 15:02:07, dix secondes avant la transition. À 15:06, le mois est passé à 戊辰. Les mêmes piliers reviennent le 20 mars 2084.",
+    "Que manque-t-on avec douze relevés par jour ?",
+    "Nous avons vérifié les données publiques d’OpenFate du 1ᵉʳ janvier 1900 au 22 novembre 2026, à 120° Est, avec changement de jour à 23 h solaires. Les 556 164 instants de référence donnent 402 736 combinaisons distinctes. Les 66 739 680 minutes de la période en donnent 403 429. Sur les 693 combinaisons supplémentaires, 692 touchent un changement de mois solaire et une atteint la fin de la période. Seule la couverture de l’échantillonnage est comparée.",
+    "Les piliers permettent-ils de connaître l’heure de naissance ?",
+    "Une combinaison peut revenir des décennies plus tard. L’index utilise un décalage fixe et la seconde zéro de chaque minute. L’horloge choisie sert aussi à déterminer le mois solaire. Les autres longitudes, les anciens changements de fuseau et les transitions en cours de minute demandent un calcul séparé. Une concordance ne permet de confirmer ni l’identité ni l’heure de naissance d’une personne."
+  ],
+  "table": [
+    "Heure civile",
+    "Heure solaire",
+    "Mois corrigé",
+    "Heure corrigée"
+  ],
+  "refs": [
+    "Étude",
+    "Code et tests",
+    "Télécharger le tableau",
+    "693 plages supplémentaires",
+    "Crédits et licence",
+    "Les quatre réglages couvrent 105 190 560 minutes sur 1 866 256 lignes. Pour compter les plages d’une colonne, réunissez d’abord les résultats contigus.",
+    "Comparer les heures de naissance sur FatePal"
+  ]
+}

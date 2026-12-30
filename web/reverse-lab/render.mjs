@@ -125,6 +125,7 @@ export function body(ctx) {
       ${form(t)}
       <section id="result" class="sheet" tabindex="-1" aria-label="${t.live}">${reportHtml(reference.civil,t,true)}</section>
     </div>
+    <p data-index-link>FatePal Pillar Index · ${go(...ctx.indexLink)}</p>
     <section id="examples"><h2>${t.reading}</h2>${localArticle(local,t)}
       <div class="two">${blocks(t,reference).map(([head,lead,rows,end]) =>
         `<article><h3>${head}</h3>${p(lead)}${grid(rows,head)}${p(end)}</article>`).join('')}</div>
@@ -150,6 +151,7 @@ export function markdown(ctx) {
   return [
     '# ' + t.heading, t.lead,
     mdLink(urls[i],t.lab) + ' · ' + editions.map(([,,label],k)=>mdLink(urls[k]+'index.md',label)).join(' · '),
+    'FatePal Pillar Index · ' + mdLink(...ctx.indexLink),
     '## ' + t.settings, t.guide, t.bounds + ' ' + t.probeHint,
     t.how, t.approach, t.tallyTip,
     ...(local ? ['## '+local.title,local.lead,table(local.table),local.end,

@@ -1,0 +1,101 @@
+{
+  "meta": [
+    "Cari tanggal dan waktu dari Empat Pilar BaZi, 1900–2099",
+    "Kalender BaZi",
+    "Temukan setiap menit yang cocok dengan Empat Pilar pada 120° BT, UTC+08:00. Bandingkan waktu Matahari sejati, jam sipil, dan pergantian hari pukul 23.00 atau 00.00.",
+    "Kapan keempat pilar ini muncul?",
+    "Masukkan empat pasangan sesuai urutan tahun, bulan, hari, lalu jam. Ubah acuan waktu atau awal hari untuk membandingkan hasilnya."
+  ],
+  "nav": [
+    "Bahasa",
+    "Ke pencarian",
+    "Lokasi lain",
+    "Data dan metode",
+    "Contoh"
+  ],
+  "form": [
+    "Empat Pilar",
+    "Tempel delapan aksara Han",
+    "Pilih pasangan tiap pilar",
+    "Acuan waktu",
+    "Hari dimulai pukul",
+    "Cari rentang waktu",
+    "120° BT · UTC+08:00 · Tanpa waktu musim panas",
+    "Perhitungan berlangsung di peramban. Gunakan data contoh saja saat berbagi berkas."
+  ],
+  "pair": [
+    "Tahun",
+    "Bulan",
+    "Hari",
+    "Jam"
+  ],
+  "choice": [
+    "Matahari sejati",
+    "Jam sipil",
+    "23:00",
+    "00:00"
+  ],
+  "example": [
+    "Qingming · 3 menit",
+    "Lichun · 1 menit",
+    "Jam Zi larut",
+    "Juni · 2 jam"
+  ],
+  "results": [
+    "Rentang cocok",
+    "Total menit",
+    "Jam sipil, termasuk menit pertama dan terakhir.",
+    "Periksa rentang ini",
+    "Unduh hasil",
+    "Tidak ada menit yang cocok dengan pengaturan ini.",
+    "Periksa urutan pilar atau coba acuan awal hari yang lain.",
+    "menit"
+  ],
+  "errors": [
+    "Masukkan empat pasangan yang sah atau pilih satu per satu.",
+    "Pilih tanggal antara tahun 1900 dan 2099 serta jam dan menit.",
+    "Masukan berubah. Jalankan pencarian lagi."
+  ],
+  "inspect": [
+    "Periksa satu menit",
+    "Tanggal Masehi",
+    "Jam sipil",
+    "Lihat empat pilar",
+    "Mundur satu menit",
+    "Maju satu menit",
+    "Garis bawah menandai pasangan yang berbeda dari masukan. Pilih satu baris untuk mencari keempat pilarnya."
+  ],
+  "more": [
+    "Coba batas lain",
+    "Semua rentang tambahan",
+    "Hanya satu menit",
+    "Mulai saat pergantian bulan surya",
+    "Berakhir saat pergantian bulan surya",
+    "Akhir periode",
+    "Buka contoh",
+    "Daftar ini berakhir pada 22 November 2026. Saat contoh dibuka, pencarian berjalan hingga 2099 dan bisa menemukan rentang yang lebih panjang atau tanggal lain."
+  ],
+  "qa": [
+    "Mengapa hanya tiga menit yang cocok pada 4 April 2024?",
+    "Dalam kalender ini, Qingming dimulai pukul 15:02:17. Pukul 15:03 pada jam sipil setara dengan 15:00:07 menurut Matahari sejati. Jam Shen sudah dimulai, tetapi pilar bulan masih 丁卯. Pada 15:05, waktu Matahari menunjukkan 15:02:07, sepuluh detik sebelum batas. Pukul 15:06, pilar bulan sudah 戊辰. Keempat pilar itu muncul lagi pada 20 Maret 2084.",
+    "Apa yang luput dari 12 sampel per hari?",
+    "Kami memeriksa sampel terbuka OpenFate dari 1 Januari 1900 hingga 22 November 2026 di 120° BT, dengan awal hari pukul 23:00 waktu Matahari sejati. Sebanyak 556.164 waktu sampel menghasilkan 402.736 susunan berbeda. Seluruh 66.739.680 menit menghasilkan 403.429 susunan. Dari 693 susunan tambahan, 692 bersinggungan dengan pergantian bulan surya dan satu berada di akhir periode. Perbandingan ini hanya mengukur cakupan sampel.",
+    "Bisakah empat pilar memastikan waktu lahir?",
+    "Susunan yang sama bisa berulang puluhan tahun kemudian. Indeks memakai selisih waktu tetap dan detik nol setiap menit. Batas bulan mengikuti acuan waktu pilihan Anda. Bujur lain, perubahan zona waktu pada masa lalu, dan peralihan di tengah menit perlu dihitung terpisah. Hasilnya tidak bisa memastikan identitas atau waktu lahir seseorang."
+  ],
+  "table": [
+    "Jam sipil",
+    "Waktu Matahari",
+    "Bulan terkoreksi",
+    "Jam terkoreksi"
+  ],
+  "refs": [
+    "Perbandingan",
+    "Kode dan pengujian",
+    "Unduh tabel",
+    "693 rentang tambahan",
+    "Sumber dan lisensi",
+    "Keempat pengaturan mencakup 105.190.560 menit dalam 1.866.256 baris. Untuk satu kolom, gabungkan hasil yang berurutan sebelum menghitung rentangnya.",
+    "Bandingkan jam lahir di FatePal"
+  ]
+}

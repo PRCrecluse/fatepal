@@ -99,6 +99,7 @@ node fatepal-local.mjs --allow-local-inputs < requests.jsonl
 
 ## 시각과 계산 방식에 따라 달라지는 세 가지 결과
 
+- [사주팔자로 날짜와 시간 역산하기, 1900–2099년](https://prcrecluse.github.io/fatepal/ko/pillar-index/#qingming) 동경 120도에서 진태양시로 계산하면 甲辰 丁卯 戊戌 庚申에 해당하는 시간은 2024년 4월 4일에는 3분, 2084년 3월 20일에는 2시간입니다.
 - [사주로 시간대 찾기](https://prcrecluse.github.io/fatepal/ko/reverse-bazi/) 동경 120도, UTC+08:00의 표준시로 계산하면 1995년 6월 15일 09:00부터 10:59까지 사주가 乙亥 壬午 丁丑 乙巳로 같습니다. 09:37도 여기에 포함됩니다.
 - [자미두수 궁별 확인](https://prcrecluse.github.io/fatepal/ko/palaces/) FPX-018의 B 명반은 관록궁에 주성이 없어도 문창화과가 있습니다. 대궁인 부부궁의 천기와 천량은 따로 표시됩니다.
 - [하우스 체계 비교](https://prcrecluse.github.io/fatepal/ko/houses/) 타이베이 예시에서 금성의 황경은 그대로입니다. 홀 사인 방식에서는 3하우스에, 상승점을 기준으로 한 이퀄 하우스 방식에서는 2하우스에 놓입니다.

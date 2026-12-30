@@ -2,6 +2,8 @@
 
 Find a table by question in the [twelve-language guide](https://prcrecluse.github.io/fatepal/datasets/) or use the [table index](catalog/README.md). It covers six collections. Each example includes a record key and runnable Python code for an extracted Parquet file.
 
+The separate [FatePal Pillar Index](pillar-index/README.md) covers 1900–2099 at 120° E. It contains one additional test table of 1,866,256 intervals. [Search a four-pair string](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) or [look up an interval in Python](pillar-index/find.py). The six-collection catalog above retains its original scope.
+
 [Timing](timing/README.md) adds 336 endpoint rows, 20,160 birth-second candidates, 6,720 Zi Wei transformations and 40,320 transit pairs. [Inspect the records](https://prcrecluse.github.io/fatepal/timing-data/) or [verify the notebook](../notebooks/timing/README.md). See [field definitions](timing/FIELDS.md) for unrounded angles, offsets and onset conventions.
 
 [Chart Studies](studies/README.md) covers 73 reverse requests, 1,500 Zi Wei palace records and 2,880 planet placements. Run its [independent builder](studies/build.py) from the pinned calculation sources, then load its three test splits separately.

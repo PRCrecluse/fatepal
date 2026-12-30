@@ -83,6 +83,7 @@ Nếu lấy can Quý (癸) của ngày đang hiển thị để tính giờ Tý,
 
 ## Ba cách kiểm tra kết quả lá số
 
+- [Tra ngược ngày giờ theo Tứ trụ, 1900–2099](https://prcrecluse.github.io/fatepal/vi/pillar-index/#qingming) Ở 120° Đông, tính theo giờ mặt trời thật, 甲辰 丁卯 戊戌 庚申 khớp ba phút ngày 4 tháng 4 năm 2024 và hai giờ ngày 20 tháng 3 năm 2084.
 - [Tra ngược giờ từ tứ trụ](https://prcrecluse.github.io/fatepal/vi/reverse-bazi/) Với kinh độ 120° Đông và múi giờ UTC+08:00, từ 09:00 đến 10:59 ngày 15/06/1995 đều cho cùng một tứ trụ. 09:37 chỉ là một trong các thời điểm phù hợp.
 - [Xem từng cung Tử Vi](https://prcrecluse.github.io/fatepal/vi/palaces/) Ở lá số B của FPX-018, cung Quan Lộc vô chính diệu vẫn có Văn Xương hóa Khoa. Thiên Cơ và Thiên Lương nằm ở cung Phu Thê đối diện.
 - [So sánh hai hệ nhà](https://prcrecluse.github.io/fatepal/vi/houses/) Trong ví dụ Đài Bắc, kinh độ của sao Kim không đổi. Sao Kim nằm ở nhà 3 theo hệ toàn cung và nhà 2 theo hệ chia đều bắt đầu từ điểm mọc.

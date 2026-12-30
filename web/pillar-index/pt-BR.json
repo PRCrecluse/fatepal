@@ -1,0 +1,101 @@
+{
+  "meta": [
+    "Encontrar datas pelos Quatro Pilares do BaZi, 1900–2099",
+    "Calendário BaZi",
+    "Consulte os minutos compatíveis com os Quatro Pilares a 120° L, UTC+08:00. Compare a hora solar aparente e a civil, com a virada do dia às 23h ou à meia-noite.",
+    "Quais datas correspondem a estes quatro pilares?",
+    "Digite os pares na ordem de ano, mês, dia e hora. Altere o relógio ou a hora da virada do dia para ver quais minutos continuam compatíveis."
+  ],
+  "nav": [
+    "Idioma",
+    "Ir para a busca",
+    "Outros locais",
+    "Dados e método",
+    "Exemplos"
+  ],
+  "form": [
+    "Quatro pilares",
+    "Cole os oito caracteres",
+    "Escolher cada par",
+    "Relógio de referência",
+    "Início do dia",
+    "Buscar intervalos",
+    "120° L · UTC+08:00 · Sem horário de verão",
+    "O cálculo é feito no navegador. Compartilhe arquivos apenas com dados de exemplo."
+  ],
+  "pair": [
+    "Ano",
+    "Mês",
+    "Dia",
+    "Hora"
+  ],
+  "choice": [
+    "Hora solar aparente",
+    "Hora civil",
+    "23:00",
+    "00:00"
+  ],
+  "example": [
+    "Qingming · 3 min",
+    "Início da primavera · 1 min",
+    "Fim do dia na hora Zi",
+    "Junho · 2 h"
+  ],
+  "results": [
+    "Intervalos",
+    "Total de minutos",
+    "Hora civil, incluindo o primeiro e o último minuto.",
+    "Conferir este intervalo",
+    "Baixar",
+    "Nenhum minuto corresponde a estas opções.",
+    "Confira a ordem dos pilares ou mude o horário de início do dia.",
+    "min"
+  ],
+  "errors": [
+    "Digite quatro pares válidos ou selecione cada um nas listas.",
+    "Escolha uma data entre 1900 e 2099 e informe a hora e os minutos.",
+    "Os dados mudaram. Faça uma nova busca."
+  ],
+  "inspect": [
+    "Conferir um minuto",
+    "Data civil",
+    "Hora civil",
+    "Ver pilares",
+    "Minuto anterior",
+    "Próximo minuto",
+    "Os pares sublinhados diferem da consulta. Selecione uma linha para buscar os quatro pilares dela."
+  ],
+  "more": [
+    "Explorar outra transição",
+    "Todos os intervalos adicionais",
+    "Apenas um minuto",
+    "Começa na virada do mês solar",
+    "Termina na virada do mês solar",
+    "Fim do período",
+    "Abrir exemplo",
+    "A lista vai até 22 de novembro de 2026. Ao abrir um exemplo, a busca se estende até 2099 e pode mostrar intervalos mais longos ou outras datas."
+  ],
+  "qa": [
+    "Por que só três minutos correspondem em 4 de abril de 2024?",
+    "Neste calendário, Qingming começa às 15:02:17. Às 15:03 do relógio civil, a hora solar é 15:00:07. A hora Shen já começou, mas o pilar do mês continua 丁卯. Às 15:05, o relógio solar marca 15:02:07, dez segundos antes da transição. Às 15:06, o mês já é 戊辰. A combinação se repete em 20 de março de 2084.",
+    "O que escapa a doze amostras por dia?",
+    "Conferimos a amostra pública da OpenFate de 1º de janeiro de 1900 a 22 de novembro de 2026, a 120° L, com mudança de dia às 23h solares. Os 556.164 horários da amostra geram 402.736 combinações distintas. Nos 66.739.680 minutos do período, encontramos 403.429. Das 693 adicionais, 692 ficam junto à virada do mês solar e uma no fim do período. Só comparamos a cobertura da amostragem.",
+    "Os pilares revelam a hora exata do nascimento?",
+    "A mesma combinação pode se repetir décadas depois. O índice usa um deslocamento fixo e o segundo zero de cada minuto. O relógio escolhido também define a virada do mês solar. Outras longitudes, mudanças históricas de fuso e transições dentro de um minuto exigem cálculos à parte. Uma correspondência não confirma a identidade de alguém nem a hora real do nascimento."
+  ],
+  "table": [
+    "Hora civil",
+    "Hora solar",
+    "Mês solar",
+    "Hora ajustada"
+  ],
+  "refs": [
+    "Estudo",
+    "Código e testes",
+    "Baixar tabela",
+    "693 intervalos adicionais",
+    "Créditos e licença",
+    "As quatro opções cobrem 105.190.560 minutos em 1.866.256 linhas. Para contar os intervalos de uma coluna, una os resultados consecutivos.",
+    "Comparar horários de nascimento no FatePal"
+  ]
+}

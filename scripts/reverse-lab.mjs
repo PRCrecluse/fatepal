@@ -1,4 +1,5 @@
 // MIT. Three self-contained readers. The only runtime calculation is the shipped reversePillars API.
+import { indexLink } from '../web/pillar-index/links.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -143,7 +144,7 @@ export async function buildReverseLab(out,root='https://prcrecluse.github.io/fat
     const script=`(()=>{${client}\nReverseClient.start(${json(t)},${json(queries)},${json(worker)})})()`
     assert(!/<\/script/i.test(script))
     const policy = `default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; worker-src blob:; script-src ${sha(ld)} ${sha(script)}; style-src ${sha(css)}`
-    const ctx={i,t,urls,home,chartHome,homeLabel:edition.homeLabel,source,reference,links,contributors,notices,local}
+    const ctx={indexLink:indexLink(base,lang),i,t,urls,home,chartHome,homeLabel:edition.homeLabel,source,reference,links,contributors,notices,local}
     const html=`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${policy}">

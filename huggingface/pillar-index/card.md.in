@@ -1,0 +1,115 @@
+---
+pretty_name: FatePal Pillar Index
+language:
+- zh
+- en
+license: cc-by-4.0
+size_categories:
+- 1M<n<10M
+tags:
+- synthetic
+- four-pillars
+- bazi
+- chinese-calendar
+- solar-time
+- regression-testing
+- parquet
+configs:
+- config_name: intervals
+  default: true
+  data_files:
+  - split: test
+    path: intervals.parquet
+---
+
+# FatePal Pillar Index 1.0.0
+
+**Which civil minutes give the BaZi Four Pillars 甲辰 丁卯 戊戌 庚申?** At 120° east, with UTC+08:00 and a 23:00 day boundary, the apparent solar clock gives three matches on 4 April 2024. They are **15:03, 15:04 and 15:05**. With a civil clock the same three-minute window moves to **15:00–15:02**. A second, longer match occurs in 2084.
+
+[Run the search](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) · [简体中文](#简体中文) · [繁體中文](#繁體中文) · [Field definitions](FIELDS.md) · [Source data](provenance.json) · [Credits](attribution.txt)
+
+FatePal Pillar Index covers every whole civil minute from 1900 through 2099. Use it for checking calendar implementations, comparing clock conventions, testing a reverse search or reproducing short matches near the start of a solar month. The grid is synthetic. Each input uses second 00, a fixed offset, zero daylight saving and the same longitude. It contains no observations about people.
+
+@@LOCATION@@
+
+## Read the table
+
+The `intervals` configuration has one `test` split. **1,866,256 rows** cover **105,190,560 whole minutes** on **73,049 dates**. Each row is the longest consecutive run where all four outputs stay constant. The first minute counts. The stop minute belongs to the next row. A change in just one column starts another row. Merge adjacent matches after choosing a column.
+
+| Column | Calendar clock | New day | Distinct four-pair strings | Merged windows |
+| --- | --- | --- | ---: | ---: |
+| `solar_23` | Apparent solar | 23:00 | 515,287 | 878,976 |
+| `solar_00` | Apparent solar | 00:00 | 558,202 | 952,024 |
+| `civil_23` | Civil | 23:00 | 515,289 | 878,977 |
+| `civil_00` | Civil | 00:00 | 558,204 | 952,025 |
+
+Every result is reported as a **civil** time. The solar settings change the clock used for calculation. They do not change the time zone of the answer. The four pairs are always year, month, day, hour. The same output can recur decades later. Counts in different columns overlap.
+
+## Try a reverse lookup
+
+Save `intervals.parquet` locally. Run the following in that directory with Python and PyArrow. The [downloadable kit](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) includes a complete [lookup script](find.py).
+
+```python
+import pyarrow.parquet as pq
+
+key = "甲辰 丁卯 戊戌 庚申"
+table = pq.read_table(
+    "intervals.parquet",
+    columns=["start", "stop"],
+    filters=[("solar_23", "=", key)],
+)
+matches = []
+for row in table.sort_by([("start", "ascending")]).to_pylist():
+    if matches and matches[-1]["stop"] == row["start"]:
+        matches[-1]["stop"] = row["stop"]
+    else:
+        matches.append(row)
+assert matches == [
+    {"start": "2024-04-04T15:03", "stop": "2024-04-04T15:06"},
+    {"start": "2084-03-20T15:08", "stop": "2084-03-20T17:08"},
+]
+```
+
+The same file works in the Datasets library. Use the Parquet loader to avoid executing repository code.
+
+```python
+from datasets import load_dataset
+
+data = load_dataset("parquet", data_files={"test": "intervals.parquet"}, split="test")
+assert len(data) == 1_866_256
+assert data[0]["start"] == "1900-01-01T00:00"
+assert data[-1]["stop"] == "2100-01-01T00:00"
+```
+
+## What can a representative time miss?
+
+The [OpenFate BaZi Corpus 2.1.0](https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0) uses [twelve times per day](https://github.com/openfate-ai/bazi-engine/blob/corpus-v2.1.0/corpus/facts.mjs) from 00:30 to 22:30, each with two gender labels. We restricted both grids to **1900-01-01 through 2026-11-22** and to `solar_23`. We checked the record ID, four pairs and corrected timestamp for each of 1,112,328 records against the ordered annual hashes. Both labels give the same four pairs for each sampled time.
+
+- The 556,164 representative times give 402,736 distinct four-pair strings.
+- The 66,739,680 whole minutes include all of those strings and **693 more**. Of these, 170 begin at the first minute across a solar month boundary, 522 end there and one is cut short by the end of the comparison. Twelve occur for only one whole minute in this period.
+- The [693 windows](additional.csv), [aggregate results](summary.json) and [yearly checksums](release-digests.json) support independent checks. Reading chapters, predictive accuracy and the ability of either engine to compute a supplied time are outside the comparison.
+
+## Calculation and limits
+
+The [source and tests](https://github.com/PRCrecluse/fatepal/tree/pillar-index-v1.0.0/experiments/pillar-index) use OpenFate's true-solar-time 4.0.2 and BaZi engine 2.2.0 with lunar-javascript 1.7.7. Each corrected clock reading is compared with the same local solar-term table. A system that compares instants in a different time basis may switch the year or month elsewhere. At 23:xx, the midnight rule retains the day's printed stem while this engine calculates the hour with the next day's stem.
+
+- No historical time-zone transitions, other longitudes, unknown times or sub-minute searches are represented. A displayed start is the first matching whole minute. It need not be an astronomical boundary second.
+- The first and last windows can be clipped. The input range belongs to this calendar grid. Other [FatePal tools](https://fatepal.ai/en/developers) may accept a narrower range.
+- A match is compatible with a calculation convention. It cannot establish a person's birth time, identity or future. Do not use this index for identification or decisions about people.
+- For evaluation, keep adjacent periods and recurring signatures out of the opposite training split. Random row samples overweight short intervals. Weight by `minutes` to estimate the share of input minutes affected.
+
+## 简体中文
+
+[用四柱反查日期和时段](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/#qingming)。以「甲辰 丁卯 戊戌 庚申」为例，2024 年 4 月 4 日按真太阳时排盘，符合的钟表时间是 15:03、15:04、15:05。换成钟表时间直接排盘，结果提前到 15:00、15:01、15:02。2084 年还有一次匹配。只知道四柱，无法据此锁定某一分钟。
+
+数据固定东经 120°、UTC+08:00，不计夏令时。1900–2099 年逐分取第 0 秒。四种算法共用一张表，任一列变化都会另起一行。反查时先选定一列，合并首尾相接的结果。起点计入，终点不计入。比较抽样只用双方共有的日期和真太阳时 23 点换日，去重后为 403,429 组和 402,736 组。差额来自取样时间。数据中没有个人出生记录或命理解读。
+
+## 繁體中文
+
+[輸入四柱，查出符合的日期與時段](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/#qingming)。以「甲辰 丁卯 戊戌 庚申」為例，2024 年 4 月 4 日採真太陽時排盤，符合的鐘錶時間是 15:03、15:04、15:05。直接用鐘錶時間排盤，則是 15:00、15:01、15:02。2084 年還有另一段時間符合。單憑四柱，無法判定確切出生時間。
+
+資料固定在東經 120°、UTC+08:00，不採日光節約時間。1900 至 2099 年每分鐘取第 0 秒。四種設定共用同一張表，只要有一欄改變就會另起一列。請先選擇欄位，再合併相連的時段。起點算在內，終點不計。比較時只採用雙方都有的日期，依真太陽時於 23 點換日。去除重複後，逐分查得 403,429 組，定時取樣得到 402,736 組。資料不含個人的出生紀錄或命理解讀。
+
+## Citation
+
+FatePal contributors, [FatePal Pillar Index 1.0.0](https://github.com/PRCrecluse/fatepal/releases/tag/pillar-index-v1.0.0), 2026. Calculated with OpenFate Engineering and 6tail's calendar tools. Comparison based on OpenFate BaZi Corpus 2.1.0. Cite the exact column and date range. The data are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit contributors and describe changes. Lookup code is [MIT](CODE-LICENSE.txt).

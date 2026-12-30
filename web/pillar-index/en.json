@@ -1,0 +1,101 @@
+{
+  "meta": [
+    "Four Pillars reverse lookup, 1900–2099",
+    "BaZi calendar",
+    "Find the dates and civil minutes for a set of Four Pillars. Compare apparent solar time and civil time at 120° E, with the day starting at 23:00 or midnight.",
+    "Which dates match these Four Pillars?",
+    "Enter the year, month, day and hour pairs in order. Switch clocks to see which minutes still fit."
+  ],
+  "nav": [
+    "Language",
+    "Jump to search",
+    "Other locations",
+    "Data & method",
+    "Examples"
+  ],
+  "form": [
+    "Four Pillars",
+    "Paste eight characters",
+    "Choose the four pairs",
+    "Clock",
+    "Day starts at",
+    "Find matching times",
+    "120° E · UTC+08:00 · No daylight saving",
+    "This search runs in your browser. Only use sample data in shared files."
+  ],
+  "pair": [
+    "Year",
+    "Month",
+    "Day",
+    "Hour"
+  ],
+  "choice": [
+    "Apparent solar",
+    "Civil time",
+    "23:00",
+    "00:00"
+  ],
+  "example": [
+    "Qingming · 3 min",
+    "Start of Spring · 1 min",
+    "Late Zi hour",
+    "June · 2 hours"
+  ],
+  "results": [
+    "Matching windows",
+    "Total minutes",
+    "First and last civil minute, both included",
+    "Check this window",
+    "Download",
+    "No matching minutes under these settings.",
+    "Try switching the day boundary or check the order of the four pairs.",
+    "min"
+  ],
+  "errors": [
+    "Enter four valid stem and branch pairs. Use the selectors to check each pair.",
+    "Choose a date from 1900 to 2099 and a time to the minute.",
+    "Run the search to update the results."
+  ],
+  "inspect": [
+    "Check a minute",
+    "Civil date",
+    "Civil time",
+    "Show pillars",
+    "Previous minute",
+    "Next minute",
+    "Underlined pairs differ from your query. Select a row to search for its four pairs."
+  ],
+  "more": [
+    "Try another boundary",
+    "Every additional window",
+    "One-minute windows",
+    "Starts at a solar term",
+    "Ends at a solar term",
+    "End of the study",
+    "Load example",
+    "The list stops on 22 November 2026. Opening a case searches through 2099, so you may see longer or later matches."
+  ],
+  "qa": [
+    "Why do only three minutes match on 4 April 2024?",
+    "Qingming changes the month at 15:02:17 in this calendar. At 15:03 civil time, the apparent solar clock reads 15:00:07. The hour has changed, but the month is still 丁卯. The last matching reading is 15:02:07 at 15:05 civil time. At 15:06 the month is 戊辰. The same four pairs recur on 20 March 2084.",
+    "What can twelve samples a day miss?",
+    "From 1 January 1900 through 22 November 2026, we checked 556,164 representative times from the OpenFate corpus at 120° E. At a 23:00 solar day boundary they give 402,736 distinct four-pair strings. Searching all 66,739,680 civil minutes gives 403,429. Of the additional 693, 692 touch a monthly boundary and one reaches the study cutoff. This comparison measures sampling coverage only.",
+    "Can the four pairs pinpoint a birth time?",
+    "One set of four pairs can fit different decades. The index checks second zero of each civil minute at one fixed offset. The selected clock is also used to look up the solar term. Historical zone changes, other longitudes and sub-minute transitions need a separate calculation. A match cannot identify a person or establish a birth time."
+  ],
+  "table": [
+    "Civil time",
+    "Apparent solar time",
+    "Solar month",
+    "Solar hour"
+  ],
+  "refs": [
+    "Study",
+    "Source & tests",
+    "Download the table",
+    "693 additional windows",
+    "Credits and license",
+    "Compare all four settings on a grid of 105,190,560 minutes. The table has 1,866,256 intervals. Merge adjacent matches in a single column before counting its windows.",
+    "Compare possible birth hours on FatePal"
+  ]
+}

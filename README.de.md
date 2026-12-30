@@ -102,6 +102,7 @@ Der Unterschied steckt in der Zeitangabe. Aus 02:55 Uhr mit UTC+02:00 wird eine 
 
 ## Drei Rechenbeispiele zum Nachprüfen
 
+- [BaZi-Rückwärtssuche für die vier Säulen, 1900–2099](https://prcrecluse.github.io/fatepal/de/pillar-index/#qingming) Bei 120° Ost und wahrer Sonnenzeit passt 甲辰 丁卯 戊戌 庚申 am 4. April 2024 für drei Minuten und am 20. März 2084 für zwei Stunden.
 - [Uhrzeiten aus den vier Säulen ermitteln](https://prcrecluse.github.io/fatepal/de/reverse-bazi/) Am 15. Juni 1995 ergeben alle Minuten von 09:00 bis 10:59 Uhr dieselben vier Säulen. Das gilt für 120° Ost und die Ortszeit mit UTC+08:00. Auch 09:37 Uhr passt.
 - [Einen Zi-Wei-Palast untersuchen](https://prcrecluse.github.io/fatepal/de/palaces/) Im Beispiel FPX-018 B enthält der Berufspalast keinen Hauptstern. Wen Chang mit Hua Ke steht trotzdem dort. Tian Ji und Tian Liang stehen im gegenüberliegenden Palast.
 - [Zwei Häusersysteme vergleichen](https://prcrecluse.github.io/fatepal/de/houses/) Im Beispiel für Taipeh bleibt die ekliptikale Länge der Venus gleich. Im Ganzzeichensystem steht sie im dritten Haus, bei gleich großen Häusern ab dem Aszendenten im zweiten.

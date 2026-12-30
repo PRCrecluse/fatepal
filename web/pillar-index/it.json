@@ -1,0 +1,101 @@
+{
+  "meta": [
+    "Ricerca inversa dei Quattro Pilastri BaZi, 1900–2099",
+    "Calendario BaZi",
+    "Trova le date e i minuti compatibili con i Quattro Pilastri a 120° Est, UTC+08:00. Confronta l’ora solare vera e l’ora civile, con cambio di giorno alle 23 o a mezzanotte.",
+    "Quali date corrispondono a questi quattro pilastri?",
+    "Inserisci le coppie nell’ordine anno, mese, giorno e ora. Cambia l’orologio di riferimento o l’inizio del giorno per vedere quali minuti restano compatibili."
+  ],
+  "nav": [
+    "Lingua",
+    "Vai alla ricerca",
+    "Altre località",
+    "Dati e metodo",
+    "Esempi"
+  ],
+  "form": [
+    "Quattro pilastri",
+    "Incolla gli otto caratteri",
+    "Scegli le singole coppie",
+    "Orologio di riferimento",
+    "Inizio del giorno",
+    "Cerca gli intervalli",
+    "120° Est · UTC+08:00 · Senza ora legale",
+    "Il calcolo avviene nel browser. Condividi solo file con dati di esempio."
+  ],
+  "pair": [
+    "Anno",
+    "Mese",
+    "Giorno",
+    "Ora"
+  ],
+  "choice": [
+    "Ora solare vera",
+    "Ora civile",
+    "23:00",
+    "00:00"
+  ],
+  "example": [
+    "Qingming · 3 min",
+    "Inizio primavera · 1 min",
+    "Ora Zi prima di mezzanotte",
+    "Giugno · 2 ore"
+  ],
+  "results": [
+    "Intervalli trovati",
+    "Minuti totali",
+    "Ora civile, con il primo e l’ultimo minuto inclusi.",
+    "Verifica l’intervallo",
+    "Scarica",
+    "Nessun minuto corrisponde a queste impostazioni.",
+    "Controlla l’ordine dei pilastri o modifica l’inizio del giorno.",
+    "min"
+  ],
+  "errors": [
+    "Inserisci quattro coppie valide o sceglile dai menu.",
+    "Indica una data dal 1900 al 2099, l’ora e i minuti.",
+    "I dati sono cambiati. Ripeti la ricerca."
+  ],
+  "inspect": [
+    "Verifica un minuto",
+    "Data civile",
+    "Ora civile",
+    "Vedi i pilastri",
+    "Minuto precedente",
+    "Minuto successivo",
+    "Le coppie sottolineate differiscono dalla ricerca. Scegli una riga per cercare i suoi quattro pilastri."
+  ],
+  "more": [
+    "Esplora un altro passaggio",
+    "Tutti gli intervalli aggiunti",
+    "Un solo minuto",
+    "Inizia al cambio del mese",
+    "Finisce al cambio del mese",
+    "Fine del periodo",
+    "Apri esempio",
+    "L’elenco si ferma al 22 novembre 2026. Aprendo un esempio, la ricerca arriva al 2099 e può mostrare intervalli più lunghi o altre date."
+  ],
+  "qa": [
+    "Perché il 4 aprile 2024 coincidono solo tre minuti?",
+    "In questo calendario Qingming inizia alle 15:02:17. Alle 15:03 civili, l’orologio solare segna le 15:00:07. È già iniziata l’ora Shen, ma il pilastro del mese è ancora 丁卯. Alle 15:05 l’ora solare è 15:02:07, dieci secondi prima del passaggio. Alle 15:06 il mese è già 戊辰. Gli stessi pilastri ricompaiono il 20 marzo 2084.",
+    "Che cosa sfugge a dodici campioni al giorno?",
+    "Abbiamo verificato i dati pubblici di OpenFate dal 1º gennaio 1900 al 22 novembre 2026, a 120° Est, con cambio di giorno alle 23 solari. I 556.164 istanti campionati danno 402.736 combinazioni distinte. Esaminando tutti i 66.739.680 minuti si arriva a 403.429. Delle 693 combinazioni aggiuntive, 692 toccano il cambio del mese solare e una arriva alla fine del periodo. Il confronto misura solo la copertura del campionamento.",
+    "I pilastri permettono di stabilire l’ora di nascita?",
+    "La stessa combinazione può ripresentarsi a distanza di decenni. L’indice usa uno scarto fisso rispetto a UTC e il secondo zero di ogni minuto. L’orologio scelto determina anche il cambio del mese solare. Altre longitudini, variazioni storiche del fuso e passaggi all’interno del minuto richiedono calcoli separati. Una corrispondenza non conferma l’identità né l’ora di nascita effettiva."
+  ],
+  "table": [
+    "Ora civile",
+    "Ora solare",
+    "Mese corretto",
+    "Ora corretta"
+  ],
+  "refs": [
+    "Confronto",
+    "Codice e test",
+    "Scarica la tabella",
+    "693 intervalli aggiuntivi",
+    "Fonti e licenza",
+    "Le quattro impostazioni coprono 105.190.560 minuti in 1.866.256 righe. Prima di contare gli intervalli di una colonna, unisci i risultati contigui.",
+    "Confronta gli orari di nascita su FatePal"
+  ]
+}

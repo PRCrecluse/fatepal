@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "start": "1900-01-01T00:00",
+  "stop": "2100-01-01T00:00",
+  "offset": "+08:00",
+  "longitudeEast": 120,
+  "daylightSavingMinutes": 0,
+  "second": 0,
+  "rows": 1866256,
+  "singleMinuteJointRows": 77742,
+  "maxJointMinutes": 120,
+  "sha256": "0b8aa2a45e13aed2423bcf723e007d36e9ca7283bad409b661852b4431bdb11a",
+  "scan": {
+    "days": 73049,
+    "samples": 105190560,
+    "earlierDate": 282336,
+    "laterDate": 245434,
+    "minDelta": -869,
+    "maxDelta": 993,
+    "step59": 491121,
+    "step60": 104208302,
+    "step61": 491136,
+    "boundaries": 949637,
+    "shiftMin": -16,
+    "shiftMax": 15,
+    "runs": 16401,
+    "terms": 2400
+  },
+  "policies": {
+    "solar_23": {
+      "distinct": 515287,
+      "windows": 878976
+    },
+    "solar_00": {
+      "distinct": 558202,
+      "windows": 952024
+    },
+    "civil_23": {
+      "distinct": 515289,
+      "windows": 878977
+    },
+    "civil_00": {
+      "distinct": 558204,
+      "windows": 952025
+    }
+  },
+  "differences": {
+    "solarVsCivil23": 6349795,
+    "solarVsCivil00": 6877449,
+    "solar23VsSolar00": 4382904,
+    "year23": 2778,
+    "month23": 17667,
+    "day23": 527812,
+    "hour23": 6333643
+  },
+  "comparison": {
+    "source": "https://github.com/openfate-ai/bazi-engine/releases/tag/corpus-v2.1.0",
+    "start": "1900-01-01T00:00",
+    "stop": "2026-11-23T00:00",
+    "policy": "solar_23",
+    "minutes": 66739680,
+    "days": 46347,
+    "years": 127,
+    "verifiedKeys": 1112328,
+    "sampledMinutes": 556164,
+    "sampledDistinct": 402736,
+    "allMinuteDistinct": 403429,
+    "sampledOnly": 0,
+    "additional": {
+      "signatures": 693,
+      "minutes": 26406,
+      "singleMinute": 12,
+      "startsAtJie": 170,
+      "endsAtJie": 522,
+      "clippedAtEnd": 1
+    }
+  }
+}

@@ -1,5 +1,11 @@
 # Sources, changes and attribution
 
+## FatePal Pillar Index 1.0.0
+
+FatePal contributors created the fixed calendar grid, compressed crossing table, four-column interval index, inverse lookup, translations and sampling study. The software is MIT. The calendar data, supporting tables and data documentation are CC BY 4.0. Credit [FatePal contributors](experiments/pillar-index/CITATION.cff), OpenFate Engineering, OpenFate and 6tail. Keep the [source and license links](huggingface/pillar-index/attribution.txt) and indicate changes.
+
+The study compares three factual fields from OpenFate BaZi Corpus 2.1.0. The supplementary table records newly calculated whole-minute matches. Reading text and personal birth records are absent. The browser reader uses the compact boundary data and original lookup code. The calculation packages are installed separately for rebuilding and verification.
+
 ## FatePal Chart Lab 1.5.0
 
 FatePal contributors added paired reading comparisons, rule evidence readers, localized conditions, city guides, the supplemental clock examples and the Rule Evidence notebook. Implementation and build scripts are MIT. The [rule index](data/rule-index.json), [status matrix](data/rule-outcomes.json), supplemental chart data, example results, source readings and adaptations are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain credit to FatePal contributors, OpenFate Engineering and OpenFate when using this material.

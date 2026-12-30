@@ -80,6 +80,7 @@ Com o tronco do dia exibido, 甲, o verificador calcula 甲子 para a hora Zi. N
 
 ## Três cálculos para conferir no navegador
 
+- [Encontrar datas pelos Quatro Pilares do BaZi, 1900–2099](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/#qingming) A 120° L, pela hora solar aparente, 甲辰 丁卯 戊戌 庚申 corresponde a três minutos em 4 de abril de 2024 e a duas horas em 20 de março de 2084.
 - [Buscar horários pelos quatro pilares](https://prcrecluse.github.io/fatepal/pt-br/reverse-bazi/) A 120° de longitude leste, com o relógio em UTC+08:00, todos os minutos das 09:00 às 10:59 de 15 de junho de 1995 produzem os mesmos quatro pilares. 09:37 é uma das possibilidades.
 - [Examinar um palácio de Zi Wei Dou Shu](https://prcrecluse.github.io/fatepal/pt-br/palaces/) No mapa B de FPX-018, o palácio da Carreira não tem estrela principal. Wen Chang com Hua Ke continua ali. Tian Ji e Tian Liang ficam no palácio oposto.
 - [Comparar sistemas de casas](https://prcrecluse.github.io/fatepal/pt-br/houses/) No exemplo de Taipé, a longitude de Vênus permanece a mesma. Vênus ocupa a casa 3 no sistema de signos inteiros e a casa 2 no de casas iguais a partir do Ascendente.
