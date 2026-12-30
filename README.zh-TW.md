@@ -22,6 +22,8 @@ FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。
 
 [查詢十神、藏干與納音](https://prcrecluse.github.io/fatepal/zh-tw/pillars/) · [35 個紫微斗數範例](experiments/ziwei/README.md)
 
+[**凌晨零點出生，日柱仍是前一天？**](https://prcrecluse.github.io/fatepal/zh-tw/late-zi/) 這個八字排盤範例中，零點換算成真太陽時是前一天的 23:59:59。17 個時段共有 93 筆時柱提示，依 UTC 時間比對後只剩 61 個時間點與一組四柱。[用六套資料集重算](experiments/late-zi/README.md)。
+
 [**依問題查資料集**](https://prcrecluse.github.io/fatepal/zh-tw/datasets/) · [查詢起運、流月和行運的原始紀錄](https://prcrecluse.github.io/fatepal/zh-tw/timing-data/) · [執行雙語筆記本](notebooks/timing/README.md)
 
 晚一秒出生，為什麼起運時間反而提早將近一小時？[比對 FPX-002-A 的第 10 秒和第 11 秒](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#birth_seconds)，再用 Hugging Face Datasets 核對原始紀錄。指南收錄六份資料集的 14 張測試表，每張都附上可執行的 Python 範例。

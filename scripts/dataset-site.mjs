@@ -151,8 +151,19 @@ const catalogURL = repo + '/raw/' + tag + '/web/datasets/catalog.json'
 const notice = repo + '/blob/' + tag + '/NOTICE.md'
 const label = (locale) => locale.L.title + (/FatePal/i.test(locale.L.title) ? '' : ' · FatePal')
 
+function lateZi(site, code) {
+  const examples = {
+    en: ['late-zi/', 'Why do 93 rows flagged for review correspond to just 61 instants?'],
+    'zh-CN': ['zh-cn/late-zi/', '六套数据交叉复算，93 条时柱提示为何只对应 61 个瞬间？'],
+    'zh-TW': ['zh-tw/late-zi/', '交叉比對六套資料集，93 筆時柱提示為何只對應 61 個時間點？'],
+  }
+  const sample = examples[code]
+  return sample && [site + sample[0], sample[1]]
+}
+
 function html(site, locale) {
   const { code, L, dir } = locale
+  const example = lateZi(site, code)
   const title = label(locale),
     url = site + dir
   const ld = compact(schema(site, locale)),
@@ -203,7 +214,7 @@ ${headLink('x-default', site + locales[0].dir)}
   <p class="lead">${esc(L.intro)}</p></div>
   ${countPanel(L, code)}
  </section>
- <p class="scope">${esc(L.scope)}</p>
+${example ? ' <p class="scope">' + anchor(...example) + '</p>\n' : ''} <p class="scope">${esc(L.scope)}</p>
  <div class="work">
  ${finder(locale)}
  <section id="result" aria-label="${esc(L.lookup)}">
@@ -223,6 +234,7 @@ ${headLink('x-default', site + locales[0].dir)}
 `
 }
 function markdown(site, locale) {
+  const example = lateZi(site, locale.code)
   const { code, L, C, dir } = locale
   const url = site + dir
   const link = (text, target) => '[' + text + '](' + target + ')'
@@ -241,6 +253,7 @@ function markdown(site, locale) {
     '',
     line(...L.count.map((l, i) => num([groups.length, keys.length, total][i], code) + ' ' + l)),
     '',
+    ...(example ? [link(example[1], example[0]), ''] : []),
     L.scope,
     '',
     '## ' + L.browse,

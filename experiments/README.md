@@ -6,6 +6,7 @@ Which field moved? Start with the observable value, then identify the calculatio
 
 | Question | Change | What to inspect | Reproduce |
 | --- | --- | --- | --- |
+| [Can a valid chart fail an hour-pillar check?](late-zi/README.md) | Reconstruct each hour using only the printed day stem and hour branch | Follow a −1 second correction across midnight, then deduplicate 93 review rows | `python3 experiments/late-zi/study.py --fetch ./fatepal-study-cache` |
 | [Can an hourly search miss an entire match?](clock-resolution/README.md) | Search each whole minute around the start of spring | Inspect both sides of 16:28 on 4 February 2024 | `node experiments/clock-resolution/verify.mjs` |
 | [Does the day change on both clocks?](clock-settings/README.md) | Cross two clocks with two day starts for 24 cases | Follow FPX-036 and FPX-048 | `node experiments/clock-settings/replay.mjs` |
 | [Which labels change within a birth time range?](window/README.md) | Every whole minute and both sides of a repeated time | 17 windows, 1,841 observations, 71 intervals. Inspect both clocks and the first changed chapter | `node experiments/window/run.mjs` |

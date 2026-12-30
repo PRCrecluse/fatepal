@@ -9,6 +9,7 @@ import { buildSecondSite } from './second-site.mjs'
 import { buildZiweiTimingSite } from './ziwei-timing-site.mjs'
 import { buildTransitSite } from './transit-site.mjs'
 import { buildTimingDataSite } from './timing-data-site.mjs'
+import { buildLateZiSite } from './late-zi-site.mjs'
 import { buildDatasetSite, datasetNavigation, datasetReferences } from './dataset-site.mjs'
 import { buildDateStudySite } from './date-study-site.mjs'
 import { buildHouseLab } from './house-lab.mjs'
@@ -40,6 +41,7 @@ const description =
 const author = { '@type': 'Organization', name: 'FatePal', url: 'https://fatepal.ai/' }
 const dataRoot = root + 'data/'
 const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root), ...await buildReportSite(out, root), ...await buildLuckSite(out, root), ...await buildSecondSite(out, root), ...await buildZiweiTimingSite(out, root), ...await buildTransitSite(out, root), ...await buildDateStudySite(out, root), ...buildDatasetSite(out, root), ...await buildTimingDataSite(out, root)]
+paths.push(...buildLateZiSite(out, root))
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -186,6 +188,11 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="datasets">Which table explains a chart difference?</h2>
 <p>Start with the row that changes. The six FatePal datasets contain 14 test tables and 123,938 rows, including repeated charts. Each guide gives the original values, file, row number, license and a local Python example.</p>
 <nav aria-label="Dataset guides by language" class="dataset-languages">${datasetNavigation()}</nav>
+<nav aria-label="BaZi at midnight" class="timing-nav">
+<div lang="en"><a href="late-zi/">Why a BaZi chart can give a different Zi hour from a Four Pillars check</a> · 93 rows, 61 instants, one pillar string</div>
+<div lang="zh-CN"><a href="zh-cn/late-zi/">八字排盘与四柱校验，子时为什么会差一个天干？</a> · 对照零点前后的三分钟</div>
+<div lang="zh-TW"><a href="zh-tw/late-zi/">八字排盤與四柱檢核，子時為何會差一個天干？</a> · 比較零點前後的三分鐘</div>
+</nav>
 <p>At 20:08:10 and 19:08:11 the displayed onset times are almost an hour apart. In FPX-002-A the birth times differ by one second. Inspect the remainder in the original table.</p>
 <nav aria-label="Timing data explorer" class="timing-nav">
 <div lang="en"><a href="timing-data/">Explore 67,536 timing records</a> · <a href="timing-data/#FPX-002-A/seconds/11">See the eleventh second</a> · <a href="datasets/#birth_seconds">Reproduce both rows in Python</a></div>
@@ -248,6 +255,16 @@ save(
   `# FatePal Chart Lab
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
+
+## BaZi at midnight
+
+In FPW-017 row 1, midnight civil time becomes 23:59:59 on the previous date. A check from the printed day gives 壬子 while the late Zi chart hour is 甲子. Across four overlapping windows 93 review rows represent 61 UTC instants and one Four Pillars string. All test inputs are synthetic.
+
+- [Compare clocks](${root}late-zi/) · [English source](${root}late-zi/index.md)
+- [简体中文](${root}zh-cn/late-zi/) · [简中 Markdown](${root}zh-cn/late-zi/index.md)
+- [繁體中文](${root}zh-tw/late-zi/) · [繁中 Markdown](${root}zh-tw/late-zi/index.md)
+- [Observed and reconstructed hours by minute](${root}late-zi/observations.csv) · [Counts, settings and reverse queries](${root}late-zi/summary.json)
+- [Study code and method](${project}/blob/main/experiments/late-zi/README.md)
 
 ## Timing and branch roles
 

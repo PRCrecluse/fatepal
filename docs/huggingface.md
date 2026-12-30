@@ -4,6 +4,10 @@
 
 Start with the [data guide](https://prcrecluse.github.io/fatepal/datasets/). The [catalog and build instructions](../huggingface/catalog/README.md) cover six collections with 14 Parquet tables. In each HTML or Markdown example the Python code verifies the selected file before reading the `test` split. Code uses a local path. Archives and individual datasets have different names.
 
+### Can I join tables without double-counting a chart?
+
+[Follow FPW-017 at midnight](https://prcrecluse.github.io/fatepal/late-zi/). A one-second solar correction leaves the printed day on 29 February. A clock-aware chart and a check of the printed pillars disagree on the hour stem. The [reproducible study](../experiments/late-zi/README.md) uses eight tables in these six collections. It keeps separate counts for observations, UTC instants, printed pillar strings, pair sides and repeated seconds.
+
 ### Why do two values of 6.000° yield opposite results?
 
 [Compare the original transit rows](https://prcrecluse.github.io/fatepal/datasets/#transit_aspects). Venus against natal Saturn is just inside the inclusive 6° limit in FPX-082-B and just outside it in FPX-034-A. The stored deviations are 5.999993658385904° and 6.000308333624105°. Rounding before the comparison loses the distinction.

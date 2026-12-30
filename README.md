@@ -26,6 +26,8 @@ On 1 December 2002, one chart is still before onset and the other is in 癸未. 
 
 [BaZi Ten Gods calculator](https://prcrecluse.github.io/fatepal/pillars/) · [35 Zi Wei Dou Shu examples](experiments/ziwei/README.md)
 
+[**Can midnight still belong to yesterday?**](https://prcrecluse.github.io/fatepal/late-zi/) A 00:00 local record becomes 23:59:59 on the BaZi clock. Across 17 windows, 93 hour-pillar warnings reduce to 61 UTC instants and one string. [Reproduce the count from six datasets](experiments/late-zi/README.md).
+
 [**Find the dataset for a calculation**](https://prcrecluse.github.io/fatepal/datasets/) · [Look up a timing record](https://prcrecluse.github.io/fatepal/timing-data/) · [Run the bilingual notebook](notebooks/timing/README.md)
 
 Can a one-second difference move the calculated onset by nearly an hour? Compare [seconds 10 and 11 of FPX-002-A](https://prcrecluse.github.io/fatepal/datasets/#birth_seconds). The guide links to the exact records and includes a Python check using Hugging Face Datasets. Its 14 tables come from six datasets with different units.
