@@ -2,6 +2,8 @@
 
 [中文说明](#本机使用) · [Synthetic transcript](../examples/local-personal-report.jsonl) · [Report calculations](personal-report.md) · [Clock settings](local-mcp.md) · [Tests](../test/local-personal-report.test.mjs)
 
+A report for an uncertain time uses a [separate local tool](../experiments/time-report/README.md#use-an-opt-in-local-mcp-client). Enable `--allow-birth-time-report` alongside `--allow-local-inputs`. For a whole date, omit both `from` and `to`. [不知道出生时辰时，逐分比较依据](../experiments/time-report/README.zh-CN.md)。
+
 ## Try the synthetic records
 
 A project handover, an agreement or a break gives you a specific event to think about. `local_personal_report` offers a question, a reading, another explanation and the chart fields behind each interpretation. No account, model or network request is needed by the server. These traditional readings have no established predictive validity. They cannot establish another person’s intentions, resolve an uncertain birth time or justify a decision.

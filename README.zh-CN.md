@@ -10,6 +10,8 @@ FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对
 
 选一次工作交接、一份约定或一天里的空闲时间。报告会从三张盘分别提问，给出另一种可能，并列出引用字段。可以只填一种时间，也可保留两套条件做对照。资料在本机计算，还可以[用本机 MCP 读取报告](docs/local-personal-report.md)。
 
+**不知道出生时辰，八字还能看什么？** [按全天或大致时段生成报告](https://prcrecluse.github.io/fatepal/zh-cn/birth-time-report/)。在 15 组模拟时段的 225 项对照里，有 110 项提问的文字没变，其中 26 项引用的命盘数据变了。[试算相邻 3 分钟](https://prcrecluse.github.io/fatepal/zh-cn/birth-time-report/#three) · [逐项核对依据](experiments/time-report/README.zh-CN.md)
+
 **同一组八字，为什么一次只符合 3 分钟，另一次却有 2 小时？** 查「甲辰 丁卯 戊戌 庚申」，固定东经 120°、UTC+08:00，按真太阳时 23 点换日。符合的钟表时间是 2024 年 4 月 4 日 15:03–15:05 和 2084 年 3 月 20 日 15:08–17:07，首尾都计入。 [四柱反查 1900–2099](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/#qingming) · [下载 Parquet 数据](https://github.com/PRCrecluse/fatepal/releases/tag/pillar-index-v1.0.0)
 
 **北京 16:25 和 16:29，为什么月柱有时相同、有时不同？** 2024 年 2 月 4 日立春，两次真太阳时都还没到 16:27。按出生瞬间查表，第二次已经换到甲辰年、丙寅月。[查看两种取法对工作解读的影响](https://prcrecluse.github.io/fatepal/zh-cn/personal-report/#lichun) · [按秒复算](docs/start-of-spring.md)

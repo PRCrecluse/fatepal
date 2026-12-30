@@ -6,6 +6,7 @@ Which field moved? Start with the observable value, then identify the calculatio
 
 | Question | Change | What to inspect | Reproduce |
 | --- | --- | --- | --- |
+| [What can I read without a birth hour?](time-report/README.md) | Compare prompt text and its cited fields across every possible minute | Of 110 identical questions, 26 have changing evidence | `node experiments/time-report/evaluate.mjs --check` |
 | [Which Four Pillars fit three minutes in 2024 and two hours in 2084?](pillar-index/README.md) | Compare whole minutes with twelve representative times per day at 120° E | Check the month transition and merge touching windows | `node experiments/pillar-index/study.mjs --check` |
 | [Can a valid chart fail an hour-pillar check?](late-zi/README.md) | Reconstruct each hour using only the printed day stem and hour branch | Follow a −1 second correction across midnight, then deduplicate 93 review rows | `python3 experiments/late-zi/study.py --fetch ./fatepal-study-cache` |
 | [Can an hourly search miss an entire match?](clock-resolution/README.md) | Search each whole minute around the start of spring | Inspect both sides of 16:28 on 4 February 2024 | `node experiments/clock-resolution/verify.mjs` |

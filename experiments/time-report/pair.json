@@ -1,0 +1,453 @@
+{
+  "versions": {
+    "fatepal": {
+      "version": "1.5.0",
+      "deps": {
+        "@openfate/bazi-engine": "2.2.0",
+        "@openfate/true-solar-time": "4.0.2",
+        "astronomy-engine": "2.1.19",
+        "dayjs": "1.11.23",
+        "i18next": "26.7.2",
+        "lunar-javascript": "1.7.7",
+        "lunar-lite": "0.2.9",
+        "lunar-typescript": "1.8.7",
+        "opencc-js": "1.4.2"
+      }
+    },
+    "openfate": {
+      "version": "0.8.0",
+      "deps": {
+        "@modelcontextprotocol/sdk": "1.32.2",
+        "@openfate/bazi-engine": "2.2.0",
+        "@openfate/true-solar-time": "4.0.2",
+        "astronomy-engine": "2.1.19",
+        "dayjs": "1.11.23",
+        "i18next": "26.7.2",
+        "lunar-lite": "0.2.9",
+        "lunar-typescript": "1.8.7",
+        "zod": "4.6.7"
+      }
+    }
+  },
+  "tool": "read_bazi_relationship",
+  "controls": {
+    "dayBoundaryMode": "ZI_HOUR_23",
+    "enableTrueSolarTime": false,
+    "longitude": 120,
+    "timezone": 8,
+    "dstOffset": 0,
+    "gender": "female"
+  },
+  "records": [
+    {
+      "id": "civil",
+      "date": "2024-04-04",
+      "omitted": {
+        "status": "unknown-hour",
+        "rule": "hour-unknown",
+        "pillars": [
+          "甲辰",
+          "丁卯",
+          "戊戌",
+          null
+        ]
+      },
+      "exact": {
+        "agreement": 1440,
+        "citations": 3480,
+        "different": {
+          "year": 0,
+          "month": 537,
+          "day": 60
+        },
+        "sha256": "d14ded0b7742df3c9f3ba0d029b3695312a85a1a42d3996e9b4c8cac5fc8ca62"
+      },
+      "intervals": {
+        "year": [
+          [
+            "00:00–23:59",
+            "甲辰"
+          ]
+        ],
+        "month": [
+          [
+            "00:00–15:02",
+            "丁卯"
+          ],
+          [
+            "15:03–23:59",
+            "戊辰"
+          ]
+        ],
+        "day": [
+          [
+            "00:00–22:59",
+            "戊戌"
+          ],
+          [
+            "23:00–23:59",
+            "己亥"
+          ]
+        ],
+        "finding": [
+          [
+            "00:00–00:08",
+            "What did each person ask for in their own words? Try one exchange involving home life."
+          ],
+          [
+            "00:09–02:07",
+            "What did each person ask for in their own words? Try one exchange involving everyday conversations."
+          ],
+          [
+            "02:08–03:45",
+            "What did each person ask for in their own words? Try one exchange involving your own belongings."
+          ],
+          [
+            "03:46–04:59",
+            "What did each person ask for in their own words? Try one exchange involving first impressions."
+          ],
+          [
+            "05:00–05:09",
+            "Did agreeing on the outcome also settle who would arrange it? Try one exchange involving first impressions."
+          ],
+          [
+            "05:10–06:33",
+            "Did agreeing on the outcome also settle who would arrange it? Try one exchange involving time alone."
+          ],
+          [
+            "06:34–06:59",
+            "Did agreeing on the outcome also settle who would arrange it? Try one exchange involving friends and groups."
+          ],
+          [
+            "07:00–08:10",
+            "Did the same word stand for two different lengths of time? Try one exchange involving friends and groups."
+          ],
+          [
+            "08:11–08:59",
+            "Did the same word stand for two different lengths of time? Try one exchange involving public roles."
+          ],
+          [
+            "09:00–10:09",
+            "What did each person ask for in their own words? Try one exchange involving public roles."
+          ],
+          [
+            "10:10–10:59",
+            "What did each person ask for in their own words? Try one exchange involving study and new ideas."
+          ],
+          [
+            "11:00–12:27",
+            "Did discussing an option sound like a final decision to either of you? Try one exchange involving study and new ideas."
+          ],
+          [
+            "12:28–12:59",
+            "Did discussing an option sound like a final decision to either of you? Try one exchange involving shared duties."
+          ],
+          [
+            "13:00–14:48",
+            "Did one person consider a handover complete before the other accepted it? Try one exchange involving shared duties."
+          ],
+          [
+            "14:49–14:59",
+            "Did one person consider a handover complete before the other accepted it? Try one exchange involving one-to-one agreements."
+          ],
+          [
+            "15:00–16:59",
+            "What did each person ask for in their own words? Try one exchange involving one-to-one agreements."
+          ],
+          [
+            "17:00–17:07",
+            "What kind of help did you think had been requested? Try one exchange involving one-to-one agreements."
+          ],
+          [
+            "17:08–18:59",
+            "What kind of help did you think had been requested? Try one exchange involving routine tasks."
+          ],
+          [
+            "19:00–19:25",
+            "What did each person ask for in their own words? Try one exchange involving routine tasks."
+          ],
+          [
+            "19:26–21:47",
+            "What did each person ask for in their own words? Try one exchange involving play and creative projects."
+          ],
+          [
+            "21:48–23:59",
+            "What did each person ask for in their own words? Try one exchange involving home life."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "leap",
+      "date": "2024-02-29",
+      "omitted": {
+        "status": "unknown-hour",
+        "rule": "hour-unknown",
+        "pillars": [
+          "甲辰",
+          "丙寅",
+          "癸亥",
+          null
+        ]
+      },
+      "exact": {
+        "agreement": 1440,
+        "citations": 3600,
+        "different": {
+          "year": 0,
+          "month": 0,
+          "day": 60
+        },
+        "sha256": "37675ac0f62b4fd066b3756069909811c53d10f628bc6d47bf22607a1780081f"
+      },
+      "intervals": {
+        "year": [
+          [
+            "00:00–23:59",
+            "甲辰"
+          ]
+        ],
+        "month": [
+          [
+            "00:00–23:59",
+            "丙寅"
+          ]
+        ],
+        "day": [
+          [
+            "00:00–22:59",
+            "癸亥"
+          ],
+          [
+            "23:00–23:59",
+            "甲子"
+          ]
+        ],
+        "finding": [
+          [
+            "00:00–00:08",
+            "What did each person ask for in their own words? Try one exchange involving home life."
+          ],
+          [
+            "00:09–02:26",
+            "What did each person ask for in their own words? Try one exchange involving everyday conversations."
+          ],
+          [
+            "02:27–02:59",
+            "What did each person ask for in their own words? Try one exchange involving your own belongings."
+          ],
+          [
+            "03:00–04:25",
+            "Did agreeing on the outcome also settle who would arrange it? Try one exchange involving your own belongings."
+          ],
+          [
+            "04:26–04:59",
+            "Did agreeing on the outcome also settle who would arrange it? Try one exchange involving first impressions."
+          ],
+          [
+            "05:00–06:02",
+            "Did discussing an option sound like a final decision to either of you? Try one exchange involving first impressions."
+          ],
+          [
+            "06:03–06:59",
+            "Did discussing an option sound like a final decision to either of you? Try one exchange involving time alone."
+          ],
+          [
+            "07:00–07:26",
+            "What did each person ask for in their own words? Try one exchange involving time alone."
+          ],
+          [
+            "07:27–08:51",
+            "What did each person ask for in their own words? Try one exchange involving friends and groups."
+          ],
+          [
+            "08:52–08:59",
+            "What did each person ask for in their own words? Try one exchange involving public roles."
+          ],
+          [
+            "09:00–10:28",
+            "Did the same word stand for two different lengths of time? Try one exchange involving public roles."
+          ],
+          [
+            "10:29–10:59",
+            "Did the same word stand for two different lengths of time? Try one exchange involving study and new ideas."
+          ],
+          [
+            "11:00–12:27",
+            "What did each person ask for in their own words? Try one exchange involving study and new ideas."
+          ],
+          [
+            "12:28–14:44",
+            "What did each person ask for in their own words? Try one exchange involving shared duties."
+          ],
+          [
+            "14:45–14:59",
+            "What did each person ask for in their own words? Try one exchange involving one-to-one agreements."
+          ],
+          [
+            "15:00–16:59",
+            "What kind of help did you think had been requested? Try one exchange involving one-to-one agreements."
+          ],
+          [
+            "17:00–17:06",
+            "What did each person ask for in their own words? Try one exchange involving one-to-one agreements."
+          ],
+          [
+            "17:07–19:24",
+            "What did each person ask for in their own words? Try one exchange involving routine tasks."
+          ],
+          [
+            "19:25–20:59",
+            "What did each person ask for in their own words? Try one exchange involving play and creative projects."
+          ],
+          [
+            "21:00–21:43",
+            "Did an old disagreement get folded into a new request? Try one exchange involving play and creative projects."
+          ],
+          [
+            "21:44–22:59",
+            "Did an old disagreement get folded into a new request? Try one exchange involving home life."
+          ],
+          [
+            "23:00–23:59",
+            "What did each person ask for in their own words? Try one exchange involving home life."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "civil-summer",
+      "date": "1995-06-15",
+      "omitted": {
+        "status": "unknown-hour",
+        "rule": "hour-unknown",
+        "pillars": [
+          "乙亥",
+          "壬午",
+          "丁丑",
+          null
+        ]
+      },
+      "exact": {
+        "agreement": 1440,
+        "citations": 3480,
+        "different": {
+          "year": 0,
+          "month": 0,
+          "day": 60
+        },
+        "sha256": "cc6023b1916c2349ffa76744e1ebc64167ede0cdcd692e3221aa013960f3d41e"
+      },
+      "intervals": {
+        "year": [
+          [
+            "00:00–23:59",
+            "乙亥"
+          ]
+        ],
+        "month": [
+          [
+            "00:00–23:59",
+            "壬午"
+          ]
+        ],
+        "day": [
+          [
+            "00:00–22:59",
+            "丁丑"
+          ],
+          [
+            "23:00–23:59",
+            "戊寅"
+          ]
+        ],
+        "finding": [
+          [
+            "00:00–00:29",
+            "Whose availability mattered beyond the two people making the plan? Try one exchange involving home life."
+          ],
+          [
+            "00:30–00:59",
+            "Whose availability mattered beyond the two people making the plan? Try one exchange involving everyday conversations."
+          ],
+          [
+            "01:00–01:54",
+            "What did each person ask for in their own words? Try one exchange involving everyday conversations."
+          ],
+          [
+            "01:55–03:31",
+            "What did each person ask for in their own words? Try one exchange involving your own belongings."
+          ],
+          [
+            "03:32–05:30",
+            "What did each person ask for in their own words? Try one exchange involving first impressions."
+          ],
+          [
+            "05:31–06:59",
+            "What did each person ask for in their own words? Try one exchange involving time alone."
+          ],
+          [
+            "07:00–07:48",
+            "Did one person consider a handover complete before the other accepted it? Try one exchange involving time alone."
+          ],
+          [
+            "07:49–08:59",
+            "Did one person consider a handover complete before the other accepted it? Try one exchange involving friends and groups."
+          ],
+          [
+            "09:00–10:09",
+            "What did each person ask for in their own words? Try one exchange involving friends and groups."
+          ],
+          [
+            "10:10–10:59",
+            "What did each person ask for in their own words? Try one exchange involving public roles."
+          ],
+          [
+            "11:00–12:28",
+            "What kind of help did you think had been requested? Try one exchange involving public roles."
+          ],
+          [
+            "12:29–12:59",
+            "What kind of help did you think had been requested? Try one exchange involving study and new ideas."
+          ],
+          [
+            "13:00–14:46",
+            "Did the same word stand for two different lengths of time? Try one exchange involving study and new ideas."
+          ],
+          [
+            "14:47–14:59",
+            "Did the same word stand for two different lengths of time? Try one exchange involving shared duties."
+          ],
+          [
+            "15:00–16:59",
+            "What did each person ask for in their own words? Try one exchange involving shared duties."
+          ],
+          [
+            "17:00–17:07",
+            "Did discussing an option sound like a final decision to either of you? Try one exchange involving shared duties."
+          ],
+          [
+            "17:08–18:59",
+            "Did discussing an option sound like a final decision to either of you? Try one exchange involving one-to-one agreements."
+          ],
+          [
+            "19:00–19:25",
+            "What did each person ask for in their own words? Try one exchange involving one-to-one agreements."
+          ],
+          [
+            "19:26–21:24",
+            "What did each person ask for in their own words? Try one exchange involving routine tasks."
+          ],
+          [
+            "21:25–23:01",
+            "What did each person ask for in their own words? Try one exchange involving play and creative projects."
+          ],
+          [
+            "23:02–23:59",
+            "What did each person ask for in their own words? Try one exchange involving home life."
+          ]
+        ]
+      }
+    }
+  ]
+}

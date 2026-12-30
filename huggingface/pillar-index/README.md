@@ -4,6 +4,8 @@
 
 [Get the ZIP with documentation](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/FatePal-Pillar-Index-1.0.0.zip) · [Get just the Parquet file](https://github.com/PRCrecluse/fatepal/releases/download/pillar-index-v1.0.0/intervals.parquet) · [Fields](FIELDS.md) · [Calendar method](../../experiments/pillar-index/README.md) · [License and provenance](attribution.txt)
 
+[Compare the personal report over three minutes](https://prcrecluse.github.io/fatepal/birth-time-report/#three) within a single Four Pillars match. All five questions keep their wording, but the Midheaven longitude changes. [Check the overlap with Birth Time Windows offline](../../experiments/time-report/METHOD.md#check-the-hugging-face-tables-offline).
+
 ## Run the lookup
 
 With Python 3.11 or later and PyArrow installed, run these commands from the directory containing the extracted `fatepal-pillar-index` folder. The included `find.py` reads only the specified local file.

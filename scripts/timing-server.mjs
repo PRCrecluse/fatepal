@@ -15,6 +15,9 @@ const root = project + '/blob/' + label + '/'
 const read = (f) => readFileSync(f, 'utf8')
 const built = await build({
   entryPoints: ['src/local-mcp.mjs'],
+  // This versioned download has exactly three opt-in groups. Keep source-only studies out.
+  define: { FATEPAL_FIXED_KIT: 'true' },
+  dropLabels: ['sourceOnly'],
   bundle: true,
   write: false,
   metafile: true,
@@ -43,6 +46,7 @@ for (const name of [
   'transit-aspects',
 ])
   assert(Object.hasOwn(built.metafile.inputs, 'src/' + name + '.mjs'))
+assert(!Object.keys(built.metafile.inputs).some((path) => path.startsWith('experiments/time-report/')))
 const license = [
   notes,
   ...['vendor/fatepal/LICENSE', 'node_modules/@openfate/bazi-engine/LICENSE'].map(
@@ -107,6 +111,8 @@ for (const [name, bytes] of Object.entries(files)) {
 writeFileSync(resolve(dir, 'SHA256SUMS'), sums.join('\n') + '\n')
 const entry = resolve(dir, 'fatepal-timing.mjs')
 assert.equal(run(entry, flags), source)
+run(entry, [...flags, '--allow-birth-time-report'], 2)
+run(entry, [flags[0], '--allow-birth-time-report'], 2)
 for (const [n, key] of [
   [0, 'example-local'],
   [2, 'example-report'],

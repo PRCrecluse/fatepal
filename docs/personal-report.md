@@ -4,6 +4,8 @@
 
 [中文](#用两次排盘找出差别) · [Report API](../src/personal-report.mjs) · [Tests](../test/personal-report.test.mjs) · [Clock conventions](local-mcp.md) · [Credits](../NOTICE.md)
 
+If you only know a date, [compare the possible times](https://prcrecluse.github.io/fatepal/birth-time-report/) before choosing a single chart. [Three consecutive minutes](../experiments/time-report/README.md) give the same five work questions, yet the Midheaven longitude changes each minute. 只知道大概时段时，[先核对哪些依据会变](../experiments/time-report/README.zh-CN.md)。
+
 [Check a cycle start near the Start of Spring](start-of-spring.md#when-does-the-first-ten-year-cycle-start). The original chart can have an unavailable start even when a separate civil-time calculation succeeds. Open the cycle row to review its direction, interval, and rounding.
 
 Try the synthetic examples from the repository root, with Node.js 20+ and the dependencies pinned in the lockfile already installed. The report runs locally without a server, API key or model.

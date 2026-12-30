@@ -10,6 +10,8 @@
 
 Pick a question about work, an agreement or the pace of a day. A report compares the three charts, offers an alternative explanation and shows the fields each reading uses. Keep one birth time or compare two settings on your device. [Connect a local MCP client](docs/local-personal-report.md) to read the result as Markdown and structured data.
 
+**What if I only know the date of birth?** [Check the full date or a shorter range](https://prcrecluse.github.io/fatepal/birth-time-report/). In 15 synthetic windows, 110 of 225 questions kept their wording. The cited chart fields still changed in 26 of those 110. [Try a three-minute example](https://prcrecluse.github.io/fatepal/birth-time-report/#three) · [Inspect the evidence](experiments/time-report/README.md)
+
 **When do the same Four Pillars fit three minutes and two hours?** For 甲辰 丁卯 戊戌 庚申 at 120° E (UTC+08:00), the 23:00 solar day rule gives 15:03–15:05 on 4 April 2024 and 15:08–17:07 on 20 March 2084. Both endpoints count. [Search 1900–2099](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) · [Download the Parquet data](https://github.com/PRCrecluse/fatepal/releases/tag/pillar-index-v1.0.0)
 
 **Did four minutes change the year pillar?** On 4 February 2024 the two Beijing times straddle the Start of Spring. The chart clock keeps 癸卯 and 乙丑 on both sides. The term table at 16:29 gives 甲辰 and 丙寅. [Compare the two clocks](https://prcrecluse.github.io/fatepal/personal-report/#lichun) · [Reproduce the calculation](docs/start-of-spring.md)

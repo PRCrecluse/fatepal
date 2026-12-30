@@ -4,6 +4,10 @@
 
 Use the [Pillar Index test split](../huggingface/pillar-index/README.md) at fixed UTC+08:00, 120° E. The 1,866,256 intervals cover all 105,190,560 whole minutes from 1900 through 2099. Filter on `solar_23` for 甲辰 丁卯 戊戌 庚申 and merge adjacent rows. The first match spans three minutes in 2024. The second lasts two hours in 2084. [Check both in the browser](https://prcrecluse.github.io/fatepal/pillar-index/#qingming).
 
+## Can the same sentence cite different chart fields?
+
+[Compare 225 questions](../experiments/time-report/decisions.csv) across 15 synthetic birth windows. Of 110 with identical wording, 26 have changing evidence. [Use Datasets and PyArrow locally](../experiments/time-report/METHOD.md#check-the-hugging-face-tables-offline) to follow a decision back to its first differing minute and compare the eligible rows with the Pillar Index. Two additional windows were skipped entirely by the local clock.
+
 ## Which file answers my question?
 
 Start with the [data guide](https://prcrecluse.github.io/fatepal/datasets/). The [catalog and build instructions](../huggingface/catalog/README.md) cover six collections with 14 Parquet tables. In each HTML or Markdown example the Python code verifies the selected file before reading the `test` split. Code uses a local path. Archives and individual datasets have different names.

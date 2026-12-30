@@ -15,7 +15,8 @@ const dir = resolve('dist', label)
 const base = project + '/blob/' + release + '/'
 const built = await build({
   entryPoints: ['src/local-mcp.mjs'],
-  define: { FATEPAL_SEVEN_TOOL_KIT: 'true' },
+  define: { FATEPAL_SEVEN_TOOL_KIT: 'true', FATEPAL_FIXED_KIT: 'true' },
+  dropLabels: ['sourceOnly'],
   bundle: true,
   write: false,
   metafile: true,

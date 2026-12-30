@@ -1,5 +1,11 @@
 # Changelog
 
+## Birth Time Report 1.0.0 · 2026-12-30
+
+- [Compare five questions and their evidence](experiments/time-report/README.md) for a date or an inclusive range. English, Simplified Chinese and Traditional Chinese readers show gaps, repeated minutes and a separate exercise with fewer assumptions.
+- Export Markdown, JSON or minute CSV. Enable `local_birth_time_report` in the source MCP server with `--allow-local-inputs --allow-birth-time-report`. The default tools and previously released downloads are unchanged. [Sources and credits](experiments/time-report/NOTICE.md).
+- Reproduce [225 decisions](experiments/time-report/decisions.csv), [the omitted-hour comparison](experiments/time-report/pair.json) or [the offline Parquet checks](experiments/time-report/METHOD.md#check-the-hugging-face-tables-offline).
+
 ## Pillar Index 1.0.0 · 2026-12-30
 
 - Search a fixed 1900–2099 calendar in [twelve languages](https://prcrecluse.github.io/fatepal/pillar-index/). A single query returns civil windows for one of four clock and day-boundary choices.

@@ -1,0 +1,6 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"synthetic-personal-report","version":"1.0.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"local_birth_time_report","arguments":{"input":{"date":"2024-04-04","offset":8,"latitude":30.25,"longitude":120,"gender":"female","solar":true,"midnight":false,"from":"15:00","to":"15:09"},"topic":"work","language":"zh-CN","line":"finding"}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"local_birth_time_report","arguments":{"input":{"date":"2024-11-03","zone":"America/New_York","latitude":40.7128,"longitude":-74.006,"gender":"female","solar":true,"midnight":true,"from":"01:30","to":"01:30"},"topic":"connection","language":"en","line":"finding","includeClocks":true}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"local_birth_time_report","arguments":{"input":{"date":"2021-03-14","from":"02:15","to":"02:20","zone":"America/New_York","longitude":-74.006,"latitude":40.7128,"gender":"female","solar":false,"midnight":true},"topic":"rhythm","language":"zh-TW","line":"finding"}}}

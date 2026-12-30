@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the version, clock conventions, time-zone data and example IDs. See NOTICE.md for reading and data credits."
+title: "FatePal Birth Time Report"
+type: software
+authors:
+  - name: "FatePal contributors"
+    website: "https://fatepal.ai/"
+version: "1.0.0"
+date-released: "2026-12-30"
+url: "https://github.com/PRCrecluse/fatepal/releases/tag/birth-time-report-v1.0.0"
+repository-code: "https://github.com/PRCrecluse/fatepal"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "A local reader that compares five questions and their cited chart fields across a date or range of possible birth times, including missing and repeated local minutes."
+keywords:
+  - birth time uncertainty
+  - BaZi
+  - Zi Wei Dou Shu
+  - Western astrology
+  - civil time
+  - apparent solar time

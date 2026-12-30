@@ -2,6 +2,8 @@
 
 This optional builder creates **one standalone dataset** with two named Hugging Face configurations. It reads the repository's `experiments/window` files and uses the existing packages pinned in `huggingface/requirements.txt`. It leaves the two earlier datasets, static Space and their builder untouched. The package requires no account, API key, model or network connection.
 
+[Check the report evidence](../../experiments/time-report/METHOD.md#check-the-hugging-face-tables-offline) against these tables. For [FPW-004](https://prcrecluse.github.io/fatepal/birth-time-report/#FPW-004), 21 New York clock labels cover 42 real instants. Use the window ID and observation index to distinguish both occurrences of the same time.
+
 ## Build and check
 
 From the repository root use Python 3.12 with `pyarrow==27.0.0`. Loading the result also requires `datasets==5.2.0` and `huggingface-hub==2.8.0`. The final command uses installed IANA time-zone data. Use the commands below from the project root.

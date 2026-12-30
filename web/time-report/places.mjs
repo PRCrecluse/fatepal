@@ -1,0 +1,33 @@
+// Synthetic reference points. The first 17 match the public FatePal tools.
+// The next nine use this repository's guide coordinates. The last two use its fixtures.
+// Use the user's exact coordinates when available. Always resolve the zone for the date.
+export const places = [
+  ['Taipei', '台北', '臺北', 25.033, 121.5654, 'Asia/Taipei'],
+  ['Shanghai', '上海', '上海', 31.2304, 121.4737, 'Asia/Shanghai'],
+  ['Beijing', '北京', '北京', 39.9042, 116.4074, 'Asia/Shanghai'],
+  ['Hong Kong', '香港', '香港', 22.3193, 114.1694, 'Asia/Hong_Kong'],
+  ['Singapore', '新加坡', '新加坡', 1.3521, 103.8198, 'Asia/Singapore'],
+  ['Tokyo', '东京', '東京', 35.6762, 139.6503, 'Asia/Tokyo'],
+  ['London', '伦敦', '倫敦', 51.5072, -0.1276, 'Europe/London'],
+  ['New York', '纽约', '紐約', 40.7128, -74.006, 'America/New_York'],
+  ['Los Angeles', '洛杉矶', '洛杉磯', 34.0522, -118.2437, 'America/Los_Angeles'],
+  ['Sydney', '悉尼', '雪梨', -33.8688, 151.2093, 'Australia/Sydney'],
+  ['New Delhi', '新德里', '新德里', 28.6139, 77.209, 'Asia/Kolkata'],
+  ['Guangzhou', '广州', '廣州', 23.13, 113.26, 'Asia/Shanghai'],
+  ['Shenzhen', '深圳', '深圳', 22.54, 114.06, 'Asia/Shanghai'],
+  ['Chengdu', '成都', '成都', 30.57, 104.07, 'Asia/Shanghai'],
+  ['Hangzhou', '杭州', '杭州', 30.27, 120.16, 'Asia/Shanghai'],
+  ['Wuhan', '武汉', '武漢', 30.59, 114.31, 'Asia/Shanghai'],
+  ['Chongqing', '重庆', '重慶', 29.56, 106.55, 'Asia/Shanghai'],
+  ['Sapporo', '札幌', '札幌', 43.06, 141.35, 'Asia/Tokyo'],
+  ['Busan', '釜山', '釜山', 35.18, 129.08, 'Asia/Seoul'],
+  ['Ho Chi Minh City', '胡志明市', '胡志明市', 10.8231, 106.6297, 'Asia/Ho_Chi_Minh'],
+  ['Jakarta', '雅加达', '雅加達', -6.2088, 106.8456, 'Asia/Jakarta'],
+  ['Berlin', '柏林', '柏林', 52.52, 13.405, 'Europe/Berlin'],
+  ['Cuiabá', '库亚巴', '古雅巴', -15.6, -56.1, 'America/Cuiaba'],
+  ['Las Palmas', '拉斯帕尔马斯', '拉斯帕爾馬斯', 28.12, -15.43, 'Atlantic/Canary'],
+  ['Brest', '布雷斯特', '布雷斯特', 48.39, -4.49, 'Europe/Paris'],
+  ['Naples', '那不勒斯', '拿坡里', 40.85, 14.27, 'Europe/Rome'],
+  ['Auckland', '奥克兰', '奧克蘭', -36.8485, 174.7633, 'Pacific/Auckland'],
+  ['Kathmandu', '加德满都', '加德滿都', 27.7172, 85.324, 'Asia/Kathmandu'],
+]

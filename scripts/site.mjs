@@ -9,6 +9,7 @@ import { buildSecondSite } from './second-site.mjs'
 import { buildZiweiTimingSite } from './ziwei-timing-site.mjs'
 import { buildTransitSite } from './transit-site.mjs'
 import { buildTimingDataSite } from './timing-data-site.mjs'
+import { buildTimeReport } from './time-report-site.mjs'
 import { buildPillarIndex, indexLinks } from './pillar-index-site.mjs'
 import { buildLateZiSite } from './late-zi-site.mjs'
 import { buildDatasetSite, datasetNavigation, datasetReferences } from './dataset-site.mjs'
@@ -44,6 +45,7 @@ const dataRoot = root + 'data/'
 const paths = [root, ...buildReferences(out, root), ...buildVerification(out, root), ...buildSolar(out, root), ...buildPillars(out, root), ...buildWindow(out, root), ...buildMcpSite(out, root), ...buildGuides(out, root), ...await buildReader(out, root), ...buildPatterns(out, root), ...buildLocalSite(out, root), ...await buildZiweiConstraints(resolve(out)), ...await buildReverseLab(out, root), ...await buildPalaceLab(out, root), ...await buildHouseLab(out, root), ...await buildReportSite(out, root), ...await buildLuckSite(out, root), ...await buildSecondSite(out, root), ...await buildZiweiTimingSite(out, root), ...await buildTransitSite(out, root), ...await buildDateStudySite(out, root), ...buildDatasetSite(out, root), ...await buildTimingDataSite(out, root)]
 paths.push(...buildLateZiSite(out, root))
 paths.push(...await buildPillarIndex(out, root))
+paths.push(...await buildTimeReport(out, root))
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -123,6 +125,9 @@ const extra = `<section class="reference" id="examples" lang="en">
 <h2 id="personal-report">Can I compare two chart readings for the same question?</h2>
 <p>Choose a handover, a promise or a break in the day. In FPX-018 the switch from midnight to 23:00 changes the stars used for the Career reading. Wen Chang still carries Hua Ke in both charts. Inspect the evidence and save the report as Markdown or JSON.</p>
 <p><a href="personal-report/">Create a personal report</a> · <a lang="zh-CN" href="zh-cn/personal-report/">生成个人命盘报告</a> · <a lang="zh-TW" href="zh-tw/personal-report/">產生個人命盤報告</a> · <a href="${project}/blob/main/docs/local-personal-report.md">Try the optional local MCP tool</a></p>
+<h2 id="unknown-time">Which parts of a report can I keep without a birth hour?</h2>
+<p>Compare an entire date or an interval. In the three-minute Qingming example, all five questions stay the same. Only four keep all their cited fields. The Midheaven moves from 60.9813° to 61.4613°.</p>
+<p><a href="birth-time-report/">Compare a date or range</a> · <a lang="zh-CN" href="zh-cn/birth-time-report/">时辰不详的个人报告</a> · <a lang="zh-TW" href="zh-tw/birth-time-report/">時辰不詳的個人報告</a> · <a href="${project}/blob/main/experiments/time-report/README.md">Reproduce the 4,320 checks</a></p>
 <h2>Seven worked chart comparisons</h2>
 <p>Each FatePal pair changes one input. FPX-001 compares midnight with a 23:00 day boundary at 23:55 on 29 February 2024, UTC+08:00. The day pillar changes from 癸亥 to 甲子. The hour pillar stays 甲子. The same moment and coordinates give the same Western Ascendant, 237.9188°.</p>
 <div class="table" tabindex="0" role="region" aria-label="Case results"><table><thead><tr><th>Case</th><th>Method</th><th>Field</th><th>A</th><th>B</th></tr></thead><tbody>${tr}</tbody></table></div>
@@ -262,6 +267,16 @@ save(
   `# FatePal Chart Lab
 
 > Public, reproducible synthetic comparisons for BaZi, Zi Wei Dou Shu and Western astrology. Use case IDs and software versions when reporting results.
+
+## If a birth hour is unknown
+
+FatePal Birth Time Report compares five prompts and their cited fields across all valid minutes of a date or shorter range. At 120° E and UTC+08:00 on 4 April 2024, apparent solar time gives a new hour pillar at 15:03 and a new month pillar at 15:06 on the civil clock. All five work prompts stay the same from 15:03 through 15:05. Four keep identical evidence.
+
+- [English](${root}birth-time-report/) · [English Markdown](${root}birth-time-report/index.md)
+- [简体中文](${root}zh-cn/birth-time-report/) · [简中 Markdown](${root}zh-cn/birth-time-report/index.md)
+- [繁體中文](${root}zh-tw/birth-time-report/) · [繁中 Markdown](${root}zh-tw/birth-time-report/index.md)
+- [Method, CLI and opt-in local MCP](${project}/blob/main/experiments/time-report/README.md)
+- [OpenFate MCP 0.8.0 and FatePal, three dates and 4,320 supplied minutes](${project}/blob/main/experiments/time-report/pair.json)
 
 ## FatePal Pillar Index · 1900–2099
 

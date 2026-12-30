@@ -166,6 +166,7 @@ ${versions}
 <div class="navright"><nav class="languages" aria-label="${t('Language', '语言', '語言')}">${langLinks}</nav><a class="lab" href="${root}">${lab} ${icon('arrow')}</a></div></header>
 <main>
 <div class="hero"><div class="intro"><span class="banner">${icon('lock')}${w.here}</span><h1>${w.title}</h1><p>${w.intro}</p></div>${sky()}</div>
+<p><a href="${root + prefixes[idx]}birth-time-report/">${t('Unsure of the time? Compare a whole date or a shorter range.', '时辰不详？按一整天或大概时段对照个人报告。', '時辰不詳？用整天或大致時段比對個人報告。')} ↗</a></p>
 <div class="main">
 ${editor(w, req, presets[0].id)}
 <section id="report" tabindex="-1" aria-label="${w.title}">
@@ -195,6 +196,7 @@ function markdown({ w, urls, idx, report, topics, links }) {
       '# ' + w.title + ' · FatePal',
       w.intro,
       urls.map((href, i) => '[' + titles[i] + '](' + href + ')').join(' · '),
+      '[' + t('Report without a birth hour','时辰不详的个人报告','時辰不詳的個人報告') + '](' + new URL('../birth-time-report/', urls[idx]).href + ')',
       w.locked + ' ' + w.limit,
       '## ' + t('Four reproducible checks', '四个可以复算的时间问题', '四個可以重算的時間問題'),
       ...topics.map(

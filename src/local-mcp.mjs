@@ -81,6 +81,9 @@ function session(appVersion, tools, runTool) {
         serverInfo: { name: 'fatepal-local', version: appVersion },
         capabilities: { tools: {} },
         instructions:
+          (typeof FATEPAL_FIXED_KIT === 'undefined' &&
+          tools.some((v) => v.name === 'local_birth_time_report') &&
+          'Use only explicitly supplied inputs with a trusted client. It may retain requests and results. Omit names, free text and paths. For local_birth_time_report use either input.zone alone or a fixed offset. Keep both occurrences of repeated times and exclude skipped labels. For exact-time charts check timeZone alongside offset. Never infer a birth time or personal history. Cultural study only.') ||
           'Use only explicitly supplied inputs with a trusted client. Keep names, free text, paths and unrelated details out. The client may retain requests and results. Do not infer a birth time, fold candidate or personal history. For a known IANA zone supply timeZone alongside offset. Stop at a gap. Traditional readings are for cultural study.',
       })
     }
@@ -95,8 +98,14 @@ function session(appVersion, tools, runTool) {
 }
 
 // All optional groups are excluded from the seven-tool release.
+// The two fixed downloads also omit the statements labelled sourceOnly.
 function extrasRequested() {
   const options = process.argv.slice(3)
+  sourceOnly: if (options.includes('--allow-birth-time-report')) {
+    const flags = ['--allow-birth-time-report', '--allow-personal-reports', '--allow-chart-studies', '--allow-timing']
+    return process.argv[2] === '--allow-local-inputs' && new Set(options).size === options.length &&
+      options.length <= flags.length && options.every((v) => flags.includes(v))
+  }
   return (
     process.argv[2] === '--allow-local-inputs' &&
     options.length > 0 && options.length <= 3 &&
@@ -116,6 +125,10 @@ const optionalTools = typeof FATEPAL_SEVEN_TOOL_KIT === 'undefined' && (async ()
   if (options.includes('--allow-timing')) {
     const { withTiming } = await import('./local-date-study.mjs')
     base = withTiming(base)
+  }
+  sourceOnly: if (options.includes('--allow-birth-time-report')) {
+    const { withTimeReport } = await import('../experiments/time-report/local.mjs')
+    base = withTimeReport(base)
   }
   return base
 })

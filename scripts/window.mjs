@@ -156,6 +156,7 @@ export function buildWindow(out, root) {
       .map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`)
       .join('\n')
     const files = names.map((n, j) => [dataset + n, title[j] + ' · ' + n, ' download'])
+    const timeReport = [root + prefix + 'birth-time-report/', ['Compare five personal prompts across a whole date or range', '逐分查看五条个人报告提示和依据', '逐分查看五則個人報告提示與依據'][i]]
     const anchors = [
       ...files,
       ...parquet.map((n) => [dataset + 'parquet/' + n, 'Parquet · ' + n, ' download']),
@@ -269,6 +270,7 @@ ${alt}
 <nav id="editions" aria-label="Language">${links.map((x) => link(...x)).join('')}</nav></header>
 <main><div class="hero"><div><span class="eyebrow">FatePal · ${z.clock}</span>
 <h1>${z.title}</h1><p>${z.description}</p></div><nav class="quick">${speed}</nav></div>
+<p>${link(...timeReport)}</p>
 <noscript><p>${z.nojs}</p></noscript>
 ${controls}
 <section class="essay" id="examples">
@@ -297,6 +299,7 @@ ${table(
         '# ' + pageTitle,
         z.description,
         md(url, z.start),
+        md(...timeReport),
         links.map(([u, label]) => md(u + 'index.md', label)).join(' · '),
         '## ' + doc.subtitle,
         doc.response,

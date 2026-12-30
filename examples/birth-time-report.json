@@ -1,0 +1,15 @@
+{
+  "topic": "work",
+  "language": "zh-CN",
+  "input": {
+    "date": "2024-04-04",
+    "offset": 8,
+    "latitude": 30.25,
+    "longitude": 120,
+    "gender": "female",
+    "solar": true,
+    "midnight": false,
+    "from": "15:00",
+    "to": "15:09"
+  }
+}
