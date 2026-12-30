@@ -51,6 +51,8 @@ Confira se `changedInputs` contém apenas `offset`. O BaZi usa a mesma hora civi
 
 **[Qual das duas ocorrências de 01h30?](https://prcrecluse.github.io/fatepal/pt-br/datasets/#observations)** No exemplo FPW-003, o relógio volta uma hora em Nova York. Confira as duas linhas e use Python para identificar o horário UTC de cada uma. [Explorar as 15 tabelas de sete conjuntos de dados](https://prcrecluse.github.io/fatepal/pt-br/datasets/).
 
+[**Como encontrar um mapa nas dez tabelas de origem?**](https://prcrecluse.github.io/fatepal/pt-br/case-rows/#FPX-025-B) Em FPX-025-B, os palácios remetem a `FPX-001-A` e as casas a `FPX-025-A`. Consulte a lista de apelidos de cada tabela para localizar as linhas.
+
 **[Cada busca encontra 123 minutos. Quantos aparecem nas duas?](https://prcrecluse.github.io/fatepal/pt-br/datasets/#intervals)** Para 甲辰 丁卯 戊戌 庚申, tanto a busca pela hora civil quanto a busca pela hora solar aparente retornam 123 minutos. Como 112 aparecem nas duas, há 134 minutos distintos ao todo. 1900–2099 · 120° L · UTC+08:00 · Mudança de dia às 23:00 · Sem horário de verão.
 
 ## Como conferir as duas ocorrências das 23h30 pelo MCP local?

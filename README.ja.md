@@ -25,6 +25,8 @@ FatePal Chart Lab では、時刻の設定を一つずつ変えて、**四柱推
 
 **[主星のない宮にも四化はある？](https://prcrecluse.github.io/fatepal/ja/datasets/#ziwei_borrowing)** 夫妻宮を二つの命盤で比べ、借りた主星と、その宮にある四化を区別します。 [7 つのデータセットと 15 の表から選ぶ](https://prcrecluse.github.io/fatepal/ja/datasets/)。
 
+[**一つの命盤から元の 10 表を調べるには？**](https://prcrecluse.github.io/fatepal/ja/case-rows/#FPX-025-B) FPX-025-B は紫微斗数で `FPX-001-A`、ハウスで `FPX-025-A` を参照します。別名をたどって 10 表の行番号を確認できます。
+
 **[どちらの時刻で調べても123分。重なるのは何分？](https://prcrecluse.github.io/fatepal/ja/datasets/#intervals)** 甲辰 丁卯 戊戌 庚申に一致する時刻は、標準時で調べても真太陽時で調べても計123分です。うち112分が重なるので、重複を除くと134分になります。 1900〜2099年 · 東経120度 · UTC+08:00 · 23時に日付を切り替え · 夏時間なし。
 
 ## 手元で確かめる

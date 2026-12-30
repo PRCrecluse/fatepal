@@ -1,5 +1,22 @@
 # Read FatePal test cases with Hugging Face Datasets
 
+## Why is FPX-025-B missing when I filter by chart_id?
+
+The palace and house tables choose their representatives independently. In each table, look for the input in `aliases`. Its Zi Wei palaces use `FPX-001-A` at offsets 0–11 and its Western houses use `FPX-025-A` at 240–249. The [twelve-language reader](https://prcrecluse.github.io/fatepal/case-rows/#FPX-025-B) and [offline check](../huggingface/case-rows/README.md) map all 336 inputs to ten test tables. Download the four pinned archives described there, then run this example beside the extracted chart studies folder.
+
+```python
+from datasets import load_dataset
+
+for name in ("ziwei_borrowing", "house_placements"):
+    records = load_dataset(
+        "parquet", data_files={"test": f"fatepal-chart-studies/{name}.parquet"}, split="test"
+    )
+    offsets = [i for i, aliases in enumerate(records["aliases"]) if "FPX-025-B" in aliases]
+    print(name, offsets[0], offsets[-1], records[offsets[0]]["chart_id"])
+```
+
+Read the full list before filtering or reordering rows. The offset belongs to the original Parquet file. On a Hub copy, verify the same file digest and configuration before citing the offset.
+
 ## How do I find all dates matching one set of Four Pillars?
 
 Use the [Pillar Index test split](../huggingface/pillar-index/README.md) at fixed UTC+08:00, 120° E. The 1,866,256 intervals cover all 105,190,560 whole minutes from 1900 through 2099. Filter on `solar_23` for 甲辰 丁卯 戊戌 庚申 and merge adjacent rows. The first match spans three minutes in 2024. The second lasts two hours in 2084. [Check both in the browser](https://prcrecluse.github.io/fatepal/pillar-index/#qingming).

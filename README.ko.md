@@ -26,6 +26,8 @@ FatePal Chart Lab은 시간 설정을 하나씩 바꿔 가며 **사주팔자(四
 
 **[21분 동안 두 검색 결과를 더하면 왜 41분이 될까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#pillar_reverse)** 시계가 한 시간 뒤로 돌아간 날에는 같은 시각이 두 번 나타납니다. 실제 행과 Python 예제로 두 검색이 겹치는 구간을 확인하세요. [데이터 세트 7개와 표 15개 살펴보기](https://prcrecluse.github.io/fatepal/ko/datasets/).
 
+[**명반 하나에서 원본 표 10개를 어떻게 찾나요?**](https://prcrecluse.github.io/fatepal/ko/case-rows/#FPX-025-B) FPX-025-B는 자미두수 표의 `FPX-001-A`와 하우스 표의 `FPX-025-A`를 참조합니다. 별칭을 따라 열 개 표의 행을 확인하세요.
+
 **[두 방식으로 각각 123분을 찾았다면 몇 분이 겹칠까요?](https://prcrecluse.github.io/fatepal/ko/datasets/#intervals)** 甲辰 丁卯 戊戌 庚申과 일치하는 시간은 표준시와 진태양시로 각각 123분입니다. 이 가운데 112분이 겹치므로 중복을 빼면 모두 134분입니다. 1900~2099년 · 동경 120도 · UTC+08:00 · 23시 기준 날짜 변경 · 서머타임 미적용.
 
 ## 직접 계산하기

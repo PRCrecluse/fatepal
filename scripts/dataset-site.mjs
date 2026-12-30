@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { rowEntry } from './case-rows-site.mjs'
 import { describeOverlap, drawOverlap, overlap, sourceRows } from '../web/datasets/overlap.mjs'
 import { indexLink, edition as clockText } from '../web/pillar-index/links.mjs'
 import { createHash } from 'node:crypto'
@@ -231,6 +232,7 @@ ${headLink('x-default', site + locales[0].dir)}
  </section>
 ${example ? ' <p class="scope">' + anchor(...example) + '</p>\n' : ''} <p class="scope">${esc(L.scope)}</p>
  <p class="scope" data-index-link>FatePal Pillar Index · ${anchor(...indexLink(site, code))} · <a href="#intervals" data-go="intervals">${esc(L.overlap.show)}</a></p>
+ <p class="scope" data-source-rows>${anchor(...rowEntry(code))} · FPX-025-B</p>
  <div class="work">
  ${finder(locale)}
  <section id="result" aria-label="${esc(L.lookup)}">
@@ -273,6 +275,8 @@ function markdown(site, locale) {
     '',
     ...(example ? [link(example[1], example[0]), ''] : []),
     L.scope,
+    '',
+    link(rowEntry(code)[1], rowEntry(code)[0]) + ' · FPX-025-B',
     '',
     'FatePal Pillar Index · ' + link(indexLabel, indexUrl) + ' · ' + link(L.overlap.show, url + '#intervals'),
     '',

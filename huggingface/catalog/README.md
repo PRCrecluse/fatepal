@@ -1,5 +1,7 @@
 # FatePal data guide
 
+[Find a case across four datasets](../case-rows/README.md). The guide below numbers displayed rows from 1. The [source lookup](https://prcrecluse.github.io/fatepal/case-rows/#FPX-025-B) gives both that position and the zero-based Python offset, plus the SHA-256 of each file.
+
 [Open the table finder](https://prcrecluse.github.io/fatepal/datasets/) · [简体中文](https://prcrecluse.github.io/fatepal/zh-cn/datasets/) · [繁體中文](https://prcrecluse.github.io/fatepal/zh-tw/datasets/) · [Machine-readable catalog](../../web/datasets/catalog.json)
 
 **What changes at a boundary?** New York has two observations for the local minute 01:30 in FPW-003. For FPX-002-A, a one-second shift moves the calculated onset from 20:08:10 to 19:08:11. The two Venus–Saturn deviations in the final example round to the same number and pass different tests. Start with the relevant calculation below. Use the unrounded values from the file.

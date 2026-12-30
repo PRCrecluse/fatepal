@@ -1,5 +1,7 @@
 # Build FatePal for Hugging Face
 
+[Follow one input across ten source tables](case-rows/README.md). The two chart tables choose different representatives for 239 of the 336 inputs. The [offline reader](https://github.com/PRCrecluse/fatepal/releases/tag/case-rows-v1.0.0) traces both lists of aliases back to fixed Parquet offsets.
+
 Find a table by question in the [twelve-language guide](https://prcrecluse.github.io/fatepal/datasets/) or use the [table index](catalog/README.md). It covers seven collections with 1,990,194 rows in 15 test tables. Each example includes a record key and runnable Python code for an extracted Parquet file.
 
 The seventh collection, [FatePal Pillar Index](pillar-index/README.md), covers 1900–2099 at 120° E. It contains one additional test table of 1,866,256 intervals. [Search a four-pair string](https://prcrecluse.github.io/fatepal/pillar-index/#qingming) or [look up an interval in Python](pillar-index/find.py). The original six collections retain their existing 14 tables.

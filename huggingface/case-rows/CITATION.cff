@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the endpoint, source table, file digest, split and offset. Keep the original notices in NOTICE.md."
+title: "FatePal Case Rows"
+type: dataset
+authors:
+  - name: "FatePal contributors"
+    website: "https://fatepal.ai/"
+version: "1.0.0"
+repository-code: "https://github.com/PRCrecluse/fatepal"
+url: "https://github.com/PRCrecluse/fatepal/releases/tag/case-rows-v1.0.0"
+license: CC-BY-4.0
+abstract: "A reproducible index linking 336 synthetic inputs to 3,360 ranges in ten Parquet tables. Includes independent checks for chart aliases, four hidden star movements and unavailable cycle starts."
+keywords:
+  - BaZi
+  - Zi Wei Dou Shu
+  - Western astrology
+  - Four Pillars
+  - Parquet
+  - chart comparison
+  - data provenance

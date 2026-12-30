@@ -12,6 +12,7 @@ import { buildTimingDataSite } from './timing-data-site.mjs'
 import { buildTimeReport } from './time-report-site.mjs'
 import { buildPillarIndex, indexLinks } from './pillar-index-site.mjs'
 import { buildLateZiSite } from './late-zi-site.mjs'
+import { buildRows, navigation as rowNavigation, references as rowReferences, supplement } from './case-rows-site.mjs'
 import { buildDatasetSite, datasetNavigation, datasetReferences } from './dataset-site.mjs'
 import { buildDateStudySite } from './date-study-site.mjs'
 import { buildHouseLab } from './house-lab.mjs'
@@ -48,6 +49,7 @@ paths.push(...buildLateZiSite(out, root))
 paths.push(...await buildPillarIndex(out, root))
 paths.push(...await buildTimeReport(out, root))
 paths.push(...buildLocalGuides(out))
+paths.push(...buildRows(out))
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -205,6 +207,9 @@ ${guideNavigation()}
 <p>Start with the row that changes. Seven FatePal datasets contain 15 test tables and 1,990,194 rows. The original 14 tables contain 123,938 rows, including repeated charts. The additional 1,866,256 rows are time intervals. Each guide gives the original values, file, row number, license and a local Python example.</p>
 <p><a href="datasets/#intervals">Why do 123 civil and 123 apparent solar minutes give just 134 distinct minutes?</a> Compare the five source rows at 120° E, UTC+08:00, with a 23:00 day boundary. <a href="datasets/catalog.json">Table catalog (JSON)</a> · <a href="datasets/overlap.json">Minute counts and intervals (JSON)</a></p>
 <nav aria-label="Dataset guides by language" class="dataset-languages">${datasetNavigation()}</nav>
+<h2 id="case-rows">Which rows support this chart?</h2>
+<p><a href="case-rows/#FPX-025-B">Follow FPX-025-B across ten Parquet tables</a>. Its Zi Wei palaces use FPX-001-A. Its Western houses use FPX-025-A. Resolve each alias list separately to find all 336 synthetic inputs.</p>
+<nav aria-label="Source rows by language" class="dataset-languages">${rowNavigation()}</nav>
 <nav aria-label="BaZi at midnight" class="timing-nav">
 <div lang="en"><a href="late-zi/">Why a BaZi chart can give a different Zi hour from a Four Pillars check</a> · 93 rows, 61 instants, one pillar string</div>
 <div lang="zh-CN"><a href="zh-cn/late-zi/">八字排盘与四柱校验，子时为什么会差一个天干？</a> · 对照零点前后的三分钟</div>
@@ -259,6 +264,7 @@ const html = read('dist/index.html')
     '<body>',
     '<body><noscript><style>header,#lab,#reader{display:none}</style><h1 style="width:92%;max-width:1140px;margin:30px auto">FatePal Chart Lab</h1></noscript>',
   )
+  .replace('</body>', () => supplement() + '</body>')
 save('index.html', html)
 save('.nojekyll', '')
 save(
@@ -456,6 +462,15 @@ Seven datasets contain 15 test tables. The 1,990,194 rows include 1,866,256 time
 - [Civil and apparent solar intervals, with row numbers and counts](${root}datasets/overlap.json)
 
 ${datasetReferences(root)}
+
+## How to cite individual charts
+
+Use a pair ID and side such as [FPX-025-B](${root}case-rows/#FPX-025-B). Expand aliases separately for each table. Direct chart_id matching finds only 88 of the 336 inputs in both tables. Offsets refer to unfiltered, unsorted Parquet files. Include the version, configuration, split, SHA-256, offset and length.
+
+- [All original ranges in CSV](${root}case-rows/rows.csv)
+- [Index, calculation settings, source files, aliases and status codes](${root}case-rows/index.json)
+- [Rebuild and audit with Python, PyArrow and SQLite](${project}/tree/case-rows-v1.0.0/huggingface/case-rows)
+${rowReferences()}
 
 - [Timing data explorer](${root}timing-data/index.md) — first onset, birth seconds, Zi Wei layers and transit angles for 336 chart inputs.
 - [起运、出生秒、流月与行运数据](${root}zh-cn/timing-data/index.md)

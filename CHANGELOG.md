@@ -1,5 +1,11 @@
 # Changelog
 
+## FatePal Case Rows 1.0.0
+
+- [Find the ten Parquet ranges behind one comparison](https://prcrecluse.github.io/fatepal/case-rows/#FPX-025-B) in twelve languages. Cite fixed releases, versions, offsets and SHA-256 digests.
+- Follow 336 synthetic inputs through 125 Zi Wei and 288 Western chart groups. Resolve each table's aliases separately. Check [four stars missing from a reduced comparison](https://prcrecluse.github.io/fatepal/case-rows/#FPX-022-B).
+- Rebuild from the four original ZIPs or from extracted datasets with [Python and SQLite](huggingface/case-rows/README.md). The chart reader links to sources only for a selected public example. No new birth records are collected.
+
 ## FatePal Local Tools 1.0.0
 
 - Run a [local MCP server and synthetic client](web/local-tools/README.md) from one offline ZIP. Check 18 requests, including a birth time range, against 71 expected values and counts. The server requires explicit opt-in. Earlier downloads and the published-example server keep their original commands.
