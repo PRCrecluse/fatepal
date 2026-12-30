@@ -14,6 +14,8 @@
 
 多张表会用到同一张命盘。总行数包含这些重复引用，不能当作独立命盘数，也不能据此判断预测是否准确。
 
+[怎样从一张命盘查回十张原表？](https://prcrecluse.github.io/fatepal/zh-cn/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [八字反查出生日期与时段，1900–2099 年四柱对照 · 东经 120° · UTC+08:00 · 不计夏令时](https://prcrecluse.github.io/fatepal/zh-cn/pillar-index/) · [核对原表中的 5 行](https://prcrecluse.github.io/fatepal/zh-cn/datasets/#intervals)
 
 ## 按问题浏览

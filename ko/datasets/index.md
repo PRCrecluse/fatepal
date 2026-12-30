@@ -12,6 +12,8 @@
 
 같은 명식이나 차트를 여러 표에서 다시 사용합니다. 전체 행 수에는 중복도 포함됩니다. 소프트웨어 검증용 자료이므로 운세 예측의 정확성을 판단할 수 없습니다.
 
+[명반 하나에서 원본 표 10개를 어떻게 찾나요?](https://prcrecluse.github.io/fatepal/ko/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [사주팔자로 날짜와 시간 역산하기, 1900–2099년 · 동경 120도 · UTC+08:00 · 서머타임 미적용](https://prcrecluse.github.io/fatepal/ko/pillar-index/) · [원본 표 5개 행 확인](https://prcrecluse.github.io/fatepal/ko/datasets/#intervals)
 
 ## 질문별로 찾기

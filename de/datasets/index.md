@@ -12,6 +12,8 @@ Wählen Sie eine Berechnung aus, prüfen Sie die zugrunde liegenden Zeilen und f
 
 Ein Horoskop kann in mehreren Tabellen vorkommen. Die Summe zählt alle Zeilen einschließlich solcher Überschneidungen. Die Daten dienen dem Testen von Software. Sie belegen keine Vorhersagegenauigkeit.
 
+[Wie finde ich zu einem Horoskop die Zeilen in zehn Tabellen?](https://prcrecluse.github.io/fatepal/de/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [BaZi-Rückwärtssuche für die vier Säulen, 1900–2099 · 120° Ost · UTC+08:00 · Keine Sommerzeit](https://prcrecluse.github.io/fatepal/de/pillar-index/) · [Die fünf Originalzeilen prüfen](https://prcrecluse.github.io/fatepal/de/datasets/#intervals)
 
 ## Nach Fragen suchen

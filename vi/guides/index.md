@@ -24,6 +24,8 @@ Các số đo là kinh độ hoàng đạo, tính từ 0° Bạch Dương. Đi�
 
 **[Vì sao sao Thổ ở nhà 7 lại chuyển sang nhà 6?](https://prcrecluse.github.io/fatepal/vi/datasets/#house_placements)** Đối chiếu hai cách chia nhà trên cùng lá số FPX-051-A. Ví dụ Python dùng kinh độ chưa làm tròn để kiểm tra vị trí so với đỉnh nhà. [Tra cứu 15 bảng trong 7 bộ dữ liệu](https://prcrecluse.github.io/fatepal/vi/datasets/).
 
+[**Từ một lá số, làm sao tra lại mười bảng gốc?**](https://prcrecluse.github.io/fatepal/vi/case-rows/#FPX-025-B) FPX-025-B dùng `FPX-001-A` trong bảng cung Tử vi và `FPX-025-A` trong bảng nhà. Tra từng danh sách bí danh để tìm đúng dòng.
+
 **[Mỗi cách tính đều cho 123 phút. Có bao nhiêu phút trùng nhau?](https://prcrecluse.github.io/fatepal/vi/datasets/#intervals)** Với 甲辰 丁卯 戊戌 庚申, cả giờ dân dụng và giờ Mặt Trời thực đều cho 123 phút khớp. Có 112 phút trùng nhau nên khi gộp lại và loại trùng, ta được 134 phút. 1900–2099 · 120° Đông · UTC+08:00 · Đổi ngày lúc 23:00 · Không áp dụng giờ mùa hè.
 
 ## Tìm hai lần chuyển cung trong kết quả

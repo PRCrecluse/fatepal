@@ -236,6 +236,26 @@ Seven datasets contain 15 test tables. The 1,990,194 rows include 1,866,256 time
 - [Français · Guide des jeux de données](https://prcrecluse.github.io/fatepal/fr/datasets/index.md) — Comparez sept jeux de données ouverts sur le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale. Vérifiez une ligne précise avant de télécharger toute la table.
 - [Italiano · Guida ai dataset](https://prcrecluse.github.io/fatepal/it/datasets/index.md) — Confronta sette dataset aperti su BaZi, Zi Wei Dou Shu e astrologia occidentale. Verifica una singola riga prima di scaricare l’intera tabella.
 
+## How to cite individual charts
+
+Use a pair ID and side such as [FPX-025-B](https://prcrecluse.github.io/fatepal/case-rows/#FPX-025-B). Expand aliases separately for each table. Direct chart_id matching finds only 88 of the 336 inputs in both tables. Offsets refer to unfiltered, unsorted Parquet files. Include the version, configuration, split, SHA-256, offset and length.
+
+- [All original ranges in CSV](https://prcrecluse.github.io/fatepal/case-rows/rows.csv)
+- [Index, calculation settings, source files, aliases and status codes](https://prcrecluse.github.io/fatepal/case-rows/index.json)
+- [Rebuild and audit with Python, PyArrow and SQLite](https://github.com/PRCrecluse/fatepal/tree/case-rows-v1.0.0/huggingface/case-rows)
+- [English · How do I trace a chart to its source rows?](https://prcrecluse.github.io/fatepal/case-rows/index.md)
+- [简体中文 · 怎样从一张命盘查回十张原表？](https://prcrecluse.github.io/fatepal/zh-cn/case-rows/index.md)
+- [繁體中文 · 如何從命盤查回十張原始資料表？](https://prcrecluse.github.io/fatepal/zh-tw/case-rows/index.md)
+- [日本語 · 一つの命盤から元の 10 表を調べるには？](https://prcrecluse.github.io/fatepal/ja/case-rows/index.md)
+- [한국어 · 명반 하나에서 원본 표 10개를 어떻게 찾나요?](https://prcrecluse.github.io/fatepal/ko/case-rows/index.md)
+- [Tiếng Việt · Từ một lá số, làm sao tra lại mười bảng gốc?](https://prcrecluse.github.io/fatepal/vi/case-rows/index.md)
+- [Bahasa Indonesia · Bagaimana menelusuri satu bagan ke sepuluh tabel sumber?](https://prcrecluse.github.io/fatepal/id/case-rows/index.md)
+- [Deutsch · Wie finde ich zu einem Horoskop die Zeilen in zehn Tabellen?](https://prcrecluse.github.io/fatepal/de/case-rows/index.md)
+- [Português (Brasil) · Como encontrar um mapa nas dez tabelas de origem?](https://prcrecluse.github.io/fatepal/pt-br/case-rows/index.md)
+- [Español · ¿Cómo encontrar una carta en las diez tablas de origen?](https://prcrecluse.github.io/fatepal/es/case-rows/index.md)
+- [Français · Comment retrouver un thème dans les dix tables sources ?](https://prcrecluse.github.io/fatepal/fr/case-rows/index.md)
+- [Italiano · Come si risale da un tema alle dieci tabelle di origine?](https://prcrecluse.github.io/fatepal/it/case-rows/index.md)
+
 - [Timing data explorer](https://prcrecluse.github.io/fatepal/timing-data/index.md) — first onset, birth seconds, Zi Wei layers and transit angles for 336 chart inputs.
 - [起运、出生秒、流月与行运数据](https://prcrecluse.github.io/fatepal/zh-cn/timing-data/index.md)
 - [起運、出生秒、流月與行運資料](https://prcrecluse.github.io/fatepal/zh-tw/timing-data/index.md)

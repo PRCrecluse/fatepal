@@ -12,6 +12,8 @@
 
 同じ命式やチャートを複数の表で使っています。合計行数には重複分も含まれます。ソフトウェアの検証用データなので、占いの予測精度は判断できません。
 
+[一つの命盤から元の 10 表を調べるには？](https://prcrecluse.github.io/fatepal/ja/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [四柱推命の生年月日を逆引き、1900〜2099年 · 東経120度 · UTC+08:00 · 夏時間なし](https://prcrecluse.github.io/fatepal/ja/pillar-index/) · [元の表で5行を確認](https://prcrecluse.github.io/fatepal/ja/datasets/#intervals)
 
 ## 質問から探す

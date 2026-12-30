@@ -14,6 +14,8 @@ Pick a calculation, inspect the source rows and run the example with Python or H
 
 Some tables reuse the same charts. The total counts rows, with overlaps. These records test software and cannot establish predictive accuracy.
 
+[How do I trace a chart to its source rows?](https://prcrecluse.github.io/fatepal/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [Four Pillars reverse lookup, 1900–2099 · 120° E · UTC+08:00 · No daylight saving](https://prcrecluse.github.io/fatepal/pillar-index/) · [Check the five source rows](https://prcrecluse.github.io/fatepal/datasets/#intervals)
 
 ## Browse by question

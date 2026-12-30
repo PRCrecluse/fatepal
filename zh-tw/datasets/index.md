@@ -14,6 +14,8 @@
 
 同一張命盤可能出現在好幾張表。總筆數包含這些重複引用，無法當作獨立命盤數，也不能用來判斷預測準不準。
 
+[如何從命盤查回十張原始資料表？](https://prcrecluse.github.io/fatepal/zh-tw/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [八字反查出生日期與時段，1900 至 2099 年四柱對照 · 東經 120° · UTC+08:00 · 不採日光節約時間](https://prcrecluse.github.io/fatepal/zh-tw/pillar-index/) · [核對原表的 5 筆資料](https://prcrecluse.github.io/fatepal/zh-tw/datasets/#intervals)
 
 ## 依問題瀏覽

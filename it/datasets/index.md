@@ -12,6 +12,8 @@ Scegli un calcolo, esamina le righe di origine ed esegui l’esempio con Python 
 
 Lo stesso tema può comparire in più tabelle. Il totale comprende tutte le righe, incluse quelle che si riferiscono allo stesso tema. Questi dati servono a verificare il software e non dimostrano l’accuratezza delle previsioni.
 
+[Come si risale da un tema alle dieci tabelle di origine?](https://prcrecluse.github.io/fatepal/it/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [Ricerca inversa dei Quattro Pilastri BaZi, 1900–2099 · 120° Est · UTC+08:00 · Senza ora legale](https://prcrecluse.github.io/fatepal/it/pillar-index/) · [Verifica le cinque righe originali](https://prcrecluse.github.io/fatepal/it/datasets/#intervals)
 
 ## Consulta le domande

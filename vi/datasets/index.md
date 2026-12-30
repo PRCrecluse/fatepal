@@ -12,6 +12,8 @@ Chọn phép tính cần kiểm tra, xem các dòng dữ liệu gốc rồi ch�
 
 Một lá số có thể được dùng lại ở nhiều bảng. Tổng số dòng vẫn tính cả những lần lặp này. Dữ liệu dùng để kiểm thử phần mềm, không cho biết dự đoán có chính xác hay không.
 
+[Từ một lá số, làm sao tra lại mười bảng gốc?](https://prcrecluse.github.io/fatepal/vi/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [Tra ngược ngày giờ theo Tứ trụ, 1900–2099 · 120° Đông · UTC+08:00 · Không dùng giờ mùa hè](https://prcrecluse.github.io/fatepal/vi/pillar-index/) · [Kiểm tra 5 dòng trong bảng gốc](https://prcrecluse.github.io/fatepal/vi/datasets/#intervals)
 
 ## Tìm theo câu hỏi

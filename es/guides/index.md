@@ -69,6 +69,8 @@ El resultado también indica `gap`. En esta [consulta de datos publicados](https
 
 **[¿Cómo puede un segundo adelantar el inicio del ciclo casi una hora?](https://prcrecluse.github.io/fatepal/es/datasets/#birth_seconds)** Compara los segundos 10 y 11 del caso FPX-002-A. El ejemplo en Python permite comprobar el resto que se descarta en la conversión. [Consultar 15 tablas de siete conjuntos de datos](https://prcrecluse.github.io/fatepal/es/datasets/).
 
+[**¿Cómo encontrar una carta en las diez tablas de origen?**](https://prcrecluse.github.io/fatepal/es/case-rows/#FPX-025-B) Para FPX-025-B, los palacios remiten a `FPX-001-A` y las casas a `FPX-025-A`. Cada lista de alias lleva a las filas que debes citar.
+
 **[Si cada búsqueda da 123 minutos, ¿cuántos coinciden?](https://prcrecluse.github.io/fatepal/es/datasets/#intervals)** Para 甲辰 丁卯 戊戌 庚申, tanto la búsqueda por hora civil como la de hora solar aparente dan 123 minutos. Hay 112 minutos en común, así que al eliminar los duplicados quedan 134 minutos distintos. 1900–2099 · 120° E · UTC+08:00 · Cambio de día a las 23:00 · Sin horario de verano.
 
 ## ¿Qué pasa si intento calcular la carta de las 01:30 con el servidor MCP local?

@@ -12,6 +12,8 @@ Pilih perhitungan yang ingin Anda periksa, lihat baris data sumbernya, lalu jala
 
 Beberapa tabel memakai bagan yang sama. Semua kemunculan bagan itu ikut dihitung dalam jumlah baris. Data uji perangkat lunak ini tidak dapat membuktikan ketepatan ramalan.
 
+[Bagaimana menelusuri satu bagan ke sepuluh tabel sumber?](https://prcrecluse.github.io/fatepal/id/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [Cari tanggal dan waktu dari Empat Pilar BaZi, 1900–2099 · 120° BT · UTC+08:00 · Tanpa waktu musim panas](https://prcrecluse.github.io/fatepal/id/pillar-index/) · [Periksa 5 baris sumber](https://prcrecluse.github.io/fatepal/id/datasets/#intervals)
 
 ## Telusuri pertanyaan

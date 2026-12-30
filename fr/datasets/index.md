@@ -12,6 +12,8 @@ Choisissez un calcul, examinez les lignes d’origine et exécutez l’exemple a
 
 Un même thème peut figurer dans plusieurs tables. Le total inclut toutes les lignes, y compris ces recoupements. Ces données servent à tester des logiciels et ne permettent pas d’établir la fiabilité de prédictions.
 
+[Comment retrouver un thème dans les dix tables sources ?](https://prcrecluse.github.io/fatepal/fr/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [Retrouver des dates à partir des quatre piliers du BaZi, 1900–2099 · 120° Est · UTC+08:00 · Sans heure d’été](https://prcrecluse.github.io/fatepal/fr/pillar-index/) · [Vérifier les cinq lignes d’origine](https://prcrecluse.github.io/fatepal/fr/datasets/#intervals)
 
 ## Choisir une question

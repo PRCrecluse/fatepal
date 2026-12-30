@@ -12,6 +12,8 @@ Escolha um cálculo, examine as linhas de origem e execute o exemplo com Python 
 
 O mesmo mapa pode aparecer em várias tabelas. A soma inclui todas as linhas, inclusive as que se referem ao mesmo mapa. Esses dados servem para testar o software e não comprovam a precisão de previsões.
 
+[Como encontrar um mapa nas dez tabelas de origem?](https://prcrecluse.github.io/fatepal/pt-br/case-rows/) · FPX-025-B
+
 FatePal Pillar Index · [Encontrar datas pelos Quatro Pilares do BaZi, 1900–2099 · 120° L · UTC+08:00 · Sem horário de verão](https://prcrecluse.github.io/fatepal/pt-br/pillar-index/) · [Conferir as cinco linhas originais](https://prcrecluse.github.io/fatepal/pt-br/datasets/#intervals)
 
 ## Escolher por pergunta
