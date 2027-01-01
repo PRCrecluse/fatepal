@@ -1,5 +1,9 @@
 # Build FatePal for Hugging Face
 
+[Check which BaZi month applies at a solar term](solar-months/README.md) · [Read four new Parquet tables](../experiments/solar-months/data/README.md) · [Download Solar Months separately](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-Data-1.0.0.zip)
+
+Solar Months adds 70,177 regression rows, including one probe per second around 961 crossings. The ten-dataset archive below remains available as its own release.
+
 [Download the ten datasets and offline Space](https://github.com/PRCrecluse/fatepal/releases/tag/dataset-guide-v1.0.0) · [See the 31 tables](catalog/README.md) · [Compare three hour conventions](https://prcrecluse.github.io/fatepal/datasets/#mcp_checks) · [Follow a request to its source](catalog/TRACE.md)
 
 Open `fatepal-chart-lab/index.html` from the combined archive to explore synthetic cases in English, Simplified Chinese or Traditional Chinese. All ten dataset folders include a card and checksums. The [12-language guide](https://prcrecluse.github.io/fatepal/datasets/) and [cross-table JSON](https://prcrecluse.github.io/fatepal/datasets/case-traces.json) cover the same source files. Start with [how to verify the archive](catalog/README.md#rebuild-the-catalog) for the consolidated release. The original two-dataset builder below remains available for the earlier package.

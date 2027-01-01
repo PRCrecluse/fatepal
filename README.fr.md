@@ -8,6 +8,10 @@ Il faut distinguer l’heure retenue pour dresser le thème et le moment où com
 
 FatePal Chart Lab compare le **BaZi (les Quatre Piliers du destin)**, le **Zi Wei Dou Shu** et l’**astrologie occidentale**. L’interface de comparaison est disponible en anglais, en chinois simplifié et en chinois traditionnel. Voici comment isoler les deux réglages sur votre ordinateur.
 
+[**Calendrier des mois solaires du BaZi et bilan personnel**](https://prcrecluse.github.io/fatepal/fr/solar-months/) · [Comparer deux mois](https://prcrecluse.github.io/fatepal/fr/solar-months/#compare) · [Comparer les deux règles](https://prcrecluse.github.io/fatepal/fr/solar-months/#leap) · [Télécharger ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[Pourquoi deux calendriers indiquent-ils 15:40 et donnent-ils des piliers différents ?](https://prcrecluse.github.io/fatepal/fr/solar-months/#liqiu) Le 7 août 2017 à Hong Kong, la table change de mois à 15:40:01 et le calcul indépendant à 15:39:59,85. Les deux s’arrondissent à 15:40. À 15:40:00, la table indique encore Ding Wei (丁未) et le second calcul déjà Wu Shen (戊申). De la seconde 01 à la seconde 59, tous deux indiquent Wu Shen. [Reproduire les comparaisons](experiments/solar-months/README.md)
+
 [**Outils MCP locaux pour le BaZi, le Zi Wei Dou Shu et l’astrologie occidentale**](https://prcrecluse.github.io/fatepal/fr/local-tools/) · [Télécharger le ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Schémas d’entrée](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [Rejouer ce cas local](https://prcrecluse.github.io/fatepal/fr/local-tools/#region) · `node check.mjs --city brest` · [Vérifier les 18 exemples](https://prcrecluse.github.io/fatepal/fr/local-tools/#start)

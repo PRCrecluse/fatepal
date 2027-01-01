@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the dataset release and the providers listed in NOTICE.md. Credit modifications."
+type: dataset
+title: "FatePal Solar Months"
+authors:
+  - name: FatePal contributors
+version: "1.0.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/PRCrecluse/fatepal"
+url: "https://prcrecluse.github.io/fatepal/solar-months/"
+license: CC-BY-4.0
+abstract: "Monthly solar terms and BaZi month pillars with a numerical comparison, integer-second test probes, synthetic clock replays and day/month rule evidence."
+keywords:
+  - solar terms
+  - BaZi
+  - Four Pillars
+  - Chinese calendar
+  - time zones
+  - reproducibility
+  - regression testing

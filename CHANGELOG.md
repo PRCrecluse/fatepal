@@ -1,5 +1,12 @@
 # Changelog
 
+## FatePal Solar Months 1.0.0
+
+- [Build twelve solar months](https://prcrecluse.github.io/fatepal/solar-months/) in any of twelve editions. Compare two possible day pillars, all six branch tests and a second interpretation using the principal hidden stem. Export a private report or a calendar of public events.
+- [Test every second of a local minute](experiments/solar-months/README.md). Of 961 boundaries compared against a separate solar longitude calculation, 18 change the month at second zero and another 19 change the rounded display.
+- [Replay 5,280 original readings](https://prcrecluse.github.io/fatepal/solar-months/#FPX-049). Choosing the UTC instant changes 480 archived month labels in two rollback cases. The previous release stays available unchanged.
+- [Load four new Parquet tables](huggingface/solar-months/README.md) with Hugging Face Datasets. The 70,177 test records include overlapping input conditions. See [credits and license](experiments/solar-months/NOTICE.md).
+
 ## FatePal Data Guide 1.0.0
 
 - [Choose a table by question](https://prcrecluse.github.io/fatepal/datasets/) in twelve languages. The guide covers 31 test tables from ten datasets, with 63 selected records. The 2,008,589 rows include 1,866,256 time intervals and overlapping examples.

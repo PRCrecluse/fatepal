@@ -1,0 +1,471 @@
+{
+  "locale": "es",
+  "role": {
+    "比肩": {
+      "name": "Compañero",
+      "stem": "Dos personas pueden haber asumido tareas similares.",
+      "work": "¿Qué parte del último traspaso de tareas podría haber hecho cualquiera de los dos?",
+      "talk": "¿Cuándo se ofrecieron ambos a hacer lo mismo?",
+      "time": "En un descanso compartido, ¿qué eligió hacer cada uno?",
+      "test": "Consulta el reparto original. Tal vez se previó el solapamiento para que hubiera un relevo."
+    },
+    "劫财": {
+      "name": "Ladrón de riqueza",
+      "stem": "Un recurso compartido puede suscitar expectativas distintas.",
+      "work": "¿Quién más esperaba usar esa herramienta o esa franja horaria?",
+      "talk": "¿Cuándo empezó a sonar a compromiso una petición de ayuda?",
+      "time": "¿De quién dependió la duración de la pausa compartida?",
+      "test": "Compara las dos agendas. Una confusión de horarios podría explicarlo todo."
+    },
+    "食神": {
+      "name": "Dios de la comida",
+      "stem": "Un trabajo terminado puede dejar algo útil para otros.",
+      "work": "¿Qué pudo reutilizar un colega sin pedirte explicaciones?",
+      "talk": "¿Qué ejemplo ayudó a otra persona a expresar tu idea con sus propias palabras?",
+      "time": "¿Qué disfrutaste haciendo aunque nadie lo necesitara?",
+      "test": "Busca una versión anterior. Quizá ya contenía la parte útil."
+    },
+    "伤官": {
+      "name": "El que desafía a la autoridad",
+      "stem": "Una excepción puede revelar una regla que conviene revisar.",
+      "work": "¿Qué paso cambiaste tras ver una excepción concreta?",
+      "talk": "¿Cuándo ayudó una corrección y cuándo interrumpió a la otra persona?",
+      "time": "¿Qué rutina ajustaste una vez empezado el día?",
+      "test": "Compara dos ocasiones parecidas. Una instrucción nueva podría explicar la diferencia."
+    },
+    "偏财": {
+      "name": "Riqueza indirecta",
+      "stem": "Una oportunidad imprevista puede coincidir con un compromiso anterior.",
+      "work": "¿Qué dejaste pendiente cuando apareció una tarea inesperada?",
+      "talk": "¿Qué propuesta te hizo preguntar algo más antes de responder?",
+      "time": "¿A qué renunciaste para aceptar una invitación de última hora?",
+      "test": "Busca el plan original. Puede que ya tuvieras ese tiempo libre."
+    },
+    "正财": {
+      "name": "Riqueza directa",
+      "stem": "Un límite acordado permite ver mejor a qué se renuncia con una elección.",
+      "work": "¿Qué estimación coincidió con la duración real de una tarea?",
+      "talk": "¿Qué detalle te permitió verificar después una promesa?",
+      "time": "¿Cuánto del tiempo que reservaste para ti quedó realmente a tu disposición?",
+      "test": "Revisa lo anotado antes del hecho. Una estimación posterior es una observación distinta."
+    },
+    "七杀": {
+      "name": "Siete muertes",
+      "stem": "Una restricción fuerte puede cambiar el orden de las decisiones.",
+      "work": "¿Qué terminaste primero cuando adelantaron el plazo?",
+      "talk": "¿Qué pregunta quedó sin respuesta al acabarse el tiempo?",
+      "time": "¿Qué puso fin a tu última pausa breve?",
+      "test": "Busca un día con la misma limitación y un resultado diferente."
+    },
+    "正官": {
+      "name": "Oficial directo",
+      "stem": "Un criterio explícito permite a ambas partes comprobar el resultado.",
+      "work": "¿Qué hizo que tu colega y tú dieran la tarea por terminada?",
+      "talk": "¿Qué palabras te indicaron que un plan tentativo ya era un acuerdo?",
+      "time": "¿Qué regla marcó cuándo podías dejar de trabajar?",
+      "test": "Lee la redacción original. El criterio pudo cambiar entre una ocasión y otra."
+    },
+    "偏印": {
+      "name": "Recurso indirecto",
+      "stem": "Una fuente que pasó inadvertida puede sugerir otra explicación.",
+      "work": "¿Qué reveló un segundo ejemplo que la lista de control no incluía?",
+      "talk": "¿Qué dato cambió tu forma de entender el primer mensaje?",
+      "time": "¿Qué probaste cuando tu forma habitual de descansar no funcionó?",
+      "test": "Nombra un detalle que contradiría la explicación nueva."
+    },
+    "正印": {
+      "name": "Recurso directo",
+      "stem": "Es más fácil evaluar un consejo si se conoce la fuente.",
+      "work": "¿Qué parte de una guía usaste realmente al traspasar una tarea?",
+      "talk": "¿Cuándo consultar la misma fuente aclaró un malentendido?",
+      "time": "¿Qué costumbre te ayudó a hacer una pausa?",
+      "test": "Recuerda una ocasión en que tenías la misma guía a mano y no la usaste."
+    }
+  },
+  "pairs": {
+    "CLASH": {
+      "label": "Choque",
+      "question": "Estas ramas están a seis posiciones de distancia. ¿Qué dos asuntos exigieron de verdad el mismo tiempo?"
+    },
+    "COMBINATION_2": {
+      "label": "Seis armonías",
+      "question": "Las ramas forman una pareja tradicional. ¿En qué estuvieron de acuerdo expresamente ambas partes?"
+    },
+    "COMBINATION_HALF": {
+      "label": "Media tríada",
+      "question": "La pareja incluye la rama central de una tríada. Aquí no se examina la tercera posición. ¿Qué prueba falta aún?"
+    },
+    "PUNISHMENT": {
+      "label": "Castigo",
+      "question": "Es el nombre tradicional de un patrón. ¿Qué se repitió en la secuencia y qué sucedió solo una vez?"
+    },
+    "DESTRUCTION": {
+      "label": "Ruptura",
+      "question": "¿Qué parte del acuerdo necesitó una segunda explicación? El nombre no demuestra que hubiera una pérdida."
+    },
+    "HARM": {
+      "label": "Daño",
+      "question": "¿En qué detalle reparaste más tarde? Esta etiqueta no demuestra que hubiera daño ni intención."
+    }
+  },
+  "faq": [
+    {
+      "q": "¿Por qué dos calendarios marcan las 15:40 y dan pilares distintos?",
+      "a": "El 7 de agosto de 2017 en Hong Kong, la tabla cambia a las 15:40:01 y el segundo cálculo a las 15:39:59,85. Ambos redondean a las 15:40. A las 15:40:00, la tabla aún da Ding Wei (丁未) y el otro cálculo ya da Wu Shen (戊申). Del segundo 01 al 59 ambos dan Wu Shen."
+    },
+    {
+      "q": "¿Pueden dos horas impresas distintas dar el mismo pilar en el segundo 00?",
+      "a": "Sí. En Qingming de 2027 en Hong Kong, las 08:17:31 se redondean a las 08:18 y las 08:17:29,28 a las 08:17. A las 08:17:00 ambos cálculos aún dan el mes anterior. De 961 cambios, 18 alteraron el resultado al inicio de un minuto y 19 cambiaron la hora redondeada. Ningún caso pertenecía a ambos grupos."
+    },
+    {
+      "q": "¿Por qué dos meses diferentes pueden tener el mismo papel entre los Diez Dioses?",
+      "a": "En 2027, el primer mes es Ren Yin (壬寅) y el undécimo Ren Zi (壬子). Ambos muestran Ren. Los troncos ocultos principales son Jia y Gui. Compara las dos capas antes de reutilizar una lectura."
+    },
+    {
+      "q": "¿Puede desaparecer una opción de pilar del día si se salta una hora?",
+      "a": "En Daca, el 19 de junio de 2009, se omitió toda la hora de las 23. Los 1.380 minutos válidos dan Yi Wei (乙未) con ambas reglas. Añadir unas 23:30 ficticias introduciría un segundo pilar."
+    },
+    {
+      "q": "¿Por qué pueden cumplirse dos reglas de ramas a la vez?",
+      "a": "Para un nacimiento en Shanghái el 29 de febrero de 2000 a las 23:30, la regla de medianoche da Ding Si (丁巳). El séptimo mes solar de 2027 es Wu Shen (戊申). Si y Shen cumplen las reglas de armonía y de ruptura. El cambio a las 23:00 da Wu Wu (戊午), que no cumple ninguna de las dos. La calculadora conserva ambas posibilidades."
+    }
+  ],
+  "meta": {
+    "title": "Calendario de meses solares de BaZi e informe personal",
+    "description": "Consulta cuándo empieza cada mes de BaZi en tu zona horaria. Compara pilares del día, troncos ocultos y relaciones entre ramas. Si el cambio ocurre en un minuto concreto, puedes revisar sus 60 segundos sin conexión.",
+    "eyebrow": "FatePal · Cuatro Pilares",
+    "headline": "¿En qué momento cambia tu mes de BaZi?",
+    "lead": "Recorre los doce meses que van de un inicio de la primavera al siguiente. Elige tu pilar del día o introduce tu fecha de nacimiento para ver cómo se relacionan los troncos del día y del mes.",
+    "privacy": "Tus datos se procesan en esta pestaña. No necesitas registrarte ni enviar información.",
+    "language": "Idioma",
+    "navigation": "En esta página",
+    "reportNav": "Informe mensual",
+    "minuteNav": "Revisar un minuto",
+    "methodNav": "Método"
+  },
+  "intro": {
+    "title": "Un mismo mes puede empezar en dos fechas distintas",
+    "what": "En Hong Kong, el primer mes de 2027 empieza el 4 de febrero a las 09:46:18. En Los Ángeles aún son las 17:46:18 del 3 de febrero. Ambos relojes señalan el mismo instante.",
+    "why": "El pilar del mes es Ren Yin (壬寅) en ambos lugares. Cambiar solo la zona de visualización deja el pilar intacto.",
+    "clock": "La hora de nacimiento corresponde al reloj del lugar de origen. Una anotación de las 23:30 puede dar dos pilares del día según cuándo se considere que cambia la fecha.",
+    "terms": "De los 24 términos solares, doce alternos se llaman jie. Cada uno da inicio a un mes de BaZi. La luna nueva marca otro tipo de mes.",
+    "zones": "Compara las dos reglas de cambio de día o carga otro ejemplo."
+  },
+  "form": {
+    "heading": "Crea tu calendario personal",
+    "sub": "El ejemplo inicial usa datos ficticios. Sustitúyelos por los tuyos o consulta solo el calendario.",
+    "year": "Año del primer Lichun",
+    "showZone": "Zona horaria del calendario",
+    "mode": "Punto de partida",
+    "civil": "Datos de nacimiento",
+    "given": "Conozco el pilar del día",
+    "calendar": "Solo calendario",
+    "date": "Fecha de nacimiento",
+    "time": "Hora local",
+    "birthZone": "Zona horaria de nacimiento",
+    "blank": "Deja la hora en blanco para comprobar cada minuto de la fecha.",
+    "rule": "¿Cuándo cambia el día?",
+    "both": "Comparar ambas reglas",
+    "only00": "A medianoche",
+    "only23": "A las 23:00",
+    "daypillar": "Pilar del día",
+    "run": "Ver los doce meses",
+    "reset": "Restablecer el ejemplo",
+    "zonehelp": "Usa una zona de la base IANA, como America/Mexico_City. En cada cambio se aplica el desfase vigente en esa fecha.",
+    "manualhelp": "Si tu carta usa la hora solar aparente, indica directamente su pilar del día. El cálculo por fecha usa la hora civil registrada.",
+    "changed": "Los datos han cambiado. Actualiza el informe para ver el resultado.",
+    "clear": "Borrar datos de nacimiento"
+  },
+  "case": {
+    "title": "Probar un ejemplo",
+    "primary": "29 de febrero a las 23:30",
+    "skipped": "Daca · una hora omitida",
+    "repeated": "Santiago · una hora repetida",
+    "deleted": "Apia · un día omitido",
+    "edge": "Hong Kong · inicio del otoño",
+    "qing": "Hong Kong · Qingming",
+    "ny": "Nueva York · dos veces la 01:30",
+    "gap": "Nueva York · las 02:30 no existieron",
+    "action": "Cargar",
+    "active": "Ejemplo en pantalla"
+  },
+  "event": {
+    "list": "Doce meses solares",
+    "title": "Mes {n}",
+    "term": "Término solar",
+    "start": "Inicio",
+    "end": "Fin",
+    "until": "El instante final ya pertenece al mes siguiente.",
+    "seconds": "segundos",
+    "reference": "Cálculo con Skyfield",
+    "calendar": "Tabla del calendario",
+    "noReference": "Fuera del periodo de comprobación independiente",
+    "before": "antes",
+    "same": "mismo instante",
+    "later": "después",
+    "local": "Hora local",
+    "dates": "Inicio en UTC",
+    "export": "Descargar 12 eventos (.ics)",
+    "notice": "Solo incluye los inicios de mes. La aplicación de calendario puede cambiar de zona horaria u ocultar los segundos.",
+    "zone": "Zona de visualización"
+  },
+  "reading": {
+    "section": "Tu día y este mes",
+    "heading": "¿Qué cambia en la lectura?",
+    "one": "Solo un pilar del día cumple las condiciones elegidas.",
+    "two": "Hay dos pilares del día posibles. Compara sus lecturas antes de elegir una regla.",
+    "hours": "Minutos locales válidos",
+    "checks": "Instantes distintos",
+    "title": "Pilar del día",
+    "role": "Papel entre los Diez Dioses",
+    "main": "Tronco oculto principal",
+    "hidden": "Troncos ocultos en la rama del mes",
+    "visible": "Tronco visible del mes",
+    "relationships": "Ramas del día y del mes",
+    "echo": "El mes {n} tiene el mismo tronco visible. Compara los troncos ocultos.",
+    "none": "No se cumple ninguna de las seis reglas para pares.",
+    "sign": "Tronco del día",
+    "polarity": "Polaridad",
+    "equals": "igual",
+    "differs": "opuesta",
+    "evidence": "Cómo se obtiene el papel",
+    "proof": "Consultar la tabla de pilares",
+    "question": "Una pregunta para este mes",
+    "task": "Compruébalo",
+    "counter": "¿Qué otra explicación podría haber?",
+    "mark": "Lectura",
+    "nohit": "La ausencia de coincidencias solo indica que estas dos posiciones no cumplen las seis reglas examinadas.",
+    "sameBranch": "La misma rama en ambas posiciones",
+    "full": "Calendario anual",
+    "stable": "mismo papel",
+    "opposite": "papel diferente",
+    "count": "El papel del tronco visible cambia en {n} de los doce meses."
+  },
+  "review": {
+    "label": "¿Qué situación quieres revisar?",
+    "work": "Trabajo",
+    "talk": "Conversación",
+    "time": "Tiempo libre",
+    "instruction": "Recuerda una situación reciente. ¿Hasta qué punto encaja la pregunta?",
+    "yes": "Encontré un ejemplo",
+    "no": "Encontré un contraejemplo",
+    "open": "Sigue en duda",
+    "reset": "Quitar esta marca",
+    "note": "Las marcas se conservan en memoria hasta que cambies de informe o cierres la página. Quedan en el archivo Markdown que descargues.",
+    "clear": "Borrar todas las marcas",
+    "all": "Meses marcados"
+  },
+  "minute": {
+    "title": "¿Qué pilar corresponde a este minuto?",
+    "lead": "Cuando el calendario solo indica horas y minutos, un cambio dentro de ese minuto puede pasar inadvertido. Compara la tabla con un cálculo independiente de la longitud eclíptica del Sol.",
+    "time": "Fecha local",
+    "label": "Hora local",
+    "zone": "Zona horaria",
+    "run": "Comprobar hora",
+    "exact": "Si indicas los segundos, solo se comprueba ese segundo.",
+    "whole": "Escribe HH:mm para comprobar los 60 segundos enteros o HH:mm:ss para uno solo.",
+    "same": "Coinciden",
+    "different": "Pilares del mes distintos",
+    "table_only": "Solo tabla",
+    "outside": "Fuera del calendario",
+    "left": "Primer segundo",
+    "end": "Último segundo",
+    "count": "Instantes comprobados",
+    "duplicate": "Esta hora local se repitió. Cada desfase respecto a UTC se muestra por separado.",
+    "gap": "Esta hora local no existió. Revisa el registro original.",
+    "partial": "El reloj local se saltó algunos segundos.",
+    "limited": "El segundo pilar solo se muestra si la serie independiente abarca tanto el inicio como el fin del mes.",
+    "timeout": "No hay resultado para esta hora.",
+    "action": "Ver el calendario de este año",
+    "result": "Resultado por segundo"
+  },
+  "how": {
+    "title": "Cómo comprobar el cálculo",
+    "basis": "El calendario utiliza lunar-javascript 1.7.7. Los datos de la tabla en UTC+08 pasan primero a UTC y después a la zona de visualización.",
+    "day": "El recuento toma el 7 de enero de 2000 como día Jia Zi (甲子). La regla de las 23:00 avanza la fecha desde esa hora. La regla de medianoche mantiene la fecha del registro hasta las 00:00.",
+    "daylight": "Si solo indicas una fecha, se comprueba el segundo 00 de cada minuto local. Una hora omitida no aporta instantes. Un minuto repetido puede corresponder a dos.",
+    "shift": "La zona del calendario y la de nacimiento pueden ser distintas. Los cambios históricos de hora dependen de los datos de zona horaria del navegador.",
+    "interval": "El mes incluye el instante inicial y excluye el inicio del mes siguiente. Enero suele pertenecer al año solar que empezó en febrero del año anterior.",
+    "check": "Con Skyfield y JPL DE421 calculamos cuándo la longitud eclíptica geocéntrica aparente del Sol llega a 315° y cada incremento posterior de 30°. Comparamos 961 pasos entre febrero de 1973 y febrero de 2053.",
+    "accuracy": "La mediana de las diferencias absolutas fue de 0,63 segundos y la mayor diferencia fue de 8,89 segundos. Esta comparación entre dos modelos no demuestra una precisión real de centésimas de segundo.",
+    "horizon": "Fuera de ese periodo solo se muestra la tabla. Las normas de hora civil y UTC pueden cambiar en el futuro.",
+    "leap": "Se admiten segundos de 00 a 59. No se tienen en cuenta los segundos intercalares.",
+    "privacy": "Los informes pueden incluir información personal. Revisa el archivo antes de compartirlo. Los enlaces externos te llevan fuera de esta página.",
+    "credit": "Los papeles tradicionales y los pares de ramas sirven para reflexionar sobre experiencias. No permiten demostrar causas, predecir sucesos ni determinar las intenciones de otra persona.",
+    "compare": "Al redondear al minuto más cercano, la tabla coincidió con 47 de los 48 inicios publicados por el Observatorio de Hong Kong. El cálculo independiente coincidió con los 48."
+  },
+  "links": {
+    "title": "Fuentes y comprobaciones",
+    "source": "Código fuente",
+    "code": "Reproducir las comparaciones",
+    "table": "Los 2.377 cambios de mes",
+    "seconds": "18 diferencias al inicio de un minuto",
+    "examples": "Observatorio de Hong Kong",
+    "offsets": "Pruebas de zonas horarias",
+    "output": "Guardar el informe",
+    "data": "Datos abiertos",
+    "rights": "Créditos y licencias",
+    "studies": "Notas del estudio",
+    "report": "Informe personal",
+    "mirror": "Leer en Markdown",
+    "tool": "Abrir calculadora",
+    "switches": "Cambios de hora",
+    "related": "Herramientas relacionadas",
+    "notice": "Contenido del archivo",
+    "home": "Inicio de FatePal",
+    "official": "Cómo funcionan los meses solares",
+    "daylight": "Cambio de día a las 23:00",
+    "zone": "Zonas horarias de nacimiento",
+    "shift": "Horas repetidas"
+  },
+  "badge": {
+    "example": "Ejemplo público",
+    "local": "En este dispositivo",
+    "read": "Ver resultado",
+    "report": "Informe (.md)",
+    "calendar": "Calendario solar",
+    "public": "Solo datos públicos del calendario",
+    "formula": "Cálculo",
+    "table": "Tabla del calendario",
+    "source": "Cálculo independiente",
+    "notes": "Notas",
+    "date": "Fecha",
+    "both": "Ambas reglas",
+    "file": "Registro completo (.json)",
+    "download": "Descargar",
+    "range": "Periodo",
+    "record": "Datos de nacimiento",
+    "year": "Pilar del año",
+    "change": "Regla de cambio de día",
+    "clock": "Referencia horaria"
+  },
+  "error": {
+    "INVALID_FIELDS": "Revisa los campos.",
+    "INVALID_ZONE": "Selecciona una zona horaria válida de IANA.",
+    "INVALID_DATE": "Indica una fecha gregoriana válida dentro del intervalo.",
+    "INVALID_TIME": "Usa HH:mm o HH:mm:ss.",
+    "INVALID_UTC": "Indica un instante UTC válido.",
+    "INVALID_YEAR": "Elige un año entre 1901 y 2098.",
+    "INVALID_PILLAR": "Elige un pilar del día válido.",
+    "INVALID_RULE": "Elige una regla de cambio de día.",
+    "MISSING_TIME": "Esa hora local no existió. Revisa el dato o deja la hora en blanco.",
+    "MISSING_DATE": "Esa fecha no existió en la zona elegida.",
+    "ZONE_RUNTIME": "Tu navegador no reconoce esta zona horaria.",
+    "DEFAULT": "No se pudo completar el cálculo. Revisa los datos."
+  },
+  "terms": [
+    "Inicio de la primavera",
+    "Despertar de los insectos",
+    "Qingming",
+    "Inicio del verano",
+    "Grano en espiga",
+    "Calor menor",
+    "Inicio del otoño",
+    "Rocío blanco",
+    "Rocío frío",
+    "Inicio del invierno",
+    "Gran nevada",
+    "Frío menor"
+  ],
+  "stems": [
+    "Jia",
+    "Yi",
+    "Bing",
+    "Ding",
+    "Wu",
+    "Ji",
+    "Geng",
+    "Xin",
+    "Ren",
+    "Gui"
+  ],
+  "branches": [
+    "Zi",
+    "Chou",
+    "Yin",
+    "Mao",
+    "Chen",
+    "Si",
+    "Wu",
+    "Wei",
+    "Shen",
+    "You",
+    "Xu",
+    "Hai"
+  ],
+  "phase": [
+    "Madera",
+    "Fuego",
+    "Tierra",
+    "Metal",
+    "Agua"
+  ],
+  "polarity": [
+    "Yang",
+    "Yin"
+  ],
+  "direction": [
+    "Los troncos comparten elemento.",
+    "El elemento del día genera el del mes.",
+    "El elemento del día controla el del mes.",
+    "El elemento del mes controla el del día.",
+    "El elemento del mes genera el del día."
+  ],
+  "detail": {
+    "column": "Pilar del mes",
+    "second": "Segundos examinados",
+    "folds": "Minutos repetidos",
+    "export": "Incluye todos los datos de nacimiento introducidos, el calendario y las marcas.",
+    "summary": "El Markdown conserva los pilares del día, la zona del calendario y las marcas. Omite la fecha y la hora de nacimiento.",
+    "start": "Revisar el minuto del cambio",
+    "startminute": "Si omites los segundos en la hora de nacimiento, se usa el segundo 00. La comprobación de abajo abarca los 60 segundos.",
+    "draw": "Comparar las dos fechas",
+    "shortcut": "Ver este mes",
+    "share": "Copiar enlace al ejemplo público",
+    "changes": "A continuación se compara el mismo mes con cada pilar del día posible.",
+    "meaning": "¿Qué significan estos nombres?",
+    "precision": "El orden de los troncos ocultos secundarios no indica su peso.",
+    "printer": "Imprimir esta vista",
+    "leave": "La consulta abre otra página con este tronco del día y este pilar del mes.",
+    "removed": "Se han borrado los datos de nacimiento."
+  },
+  "compare": {
+    "title": "¿Qué diferencia hay entre dos meses?",
+    "target": "Comparar con",
+    "left": "Mes seleccionado",
+    "hidden": "Pregunta desde el tronco oculto principal",
+    "none": "Sin troncos ocultos en común",
+    "same": "El tronco oculto principal y el visible dan el mismo papel. La regla se repite y se cuenta una vez.",
+    "start": "Ir a este mes",
+    "tie": "Mismo tronco visible, ramas distintas",
+    "more": "Leer sobre este papel en FatePal",
+    "names": "Siete muertes y Daño son nombres tradicionales. Busca un caso concreto antes de darles significado.",
+    "role": "La primera pregunta compara los troncos del día y del mes. La segunda compara el del día con el tronco oculto principal. Úsalas para examinar una misma situación.",
+    "common": "Troncos ocultos en común",
+    "guidance": "Prueba los meses 1 y 11 o los meses 2 y 12. Con el mismo pilar del día, el papel visible se mantiene y el tronco oculto principal cambia.",
+    "caution": "La comparación abarca solo el día y el mes. No determina qué papel predomina en una carta completa.",
+    "reading": "Comparar dos meses"
+  },
+  "cities": [
+    "Hong Kong",
+    "Los Ángeles"
+  ],
+  "wall": {
+    "title": "¿Y si se consulta la hora anotada directamente en la tabla?",
+    "note": "El resultado principal convierte cada aparición de la hora local a UTC. Aquí se leen la fecha y la hora tal como se anotaron en la tabla de UTC+08. Se mantienen los números, pero el instante que representan puede cambiar. En esta prueba no se aplica la corrección solar aparente.",
+    "direct": "Hora anotada en la tabla de UTC+08",
+    "instant": "Tabla para el instante real",
+    "same": "Ambas reglas horarias dan el mismo mes",
+    "changed": "La regla horaria cambia el mes",
+    "question": "¿Por qué las dos veces que el reloj marcó la 01:30 dan el mismo mes y difieren de la carta archivada?",
+    "example": "En Nueva York, el 7 de noviembre de 2021, la 01:30 se dio a las 05:30 y las 06:30 UTC. Ambas son posteriores al inicio del invierno de la tabla a las 04:58:47 UTC. Las dos dan Ji Hai (己亥). Si se consulta la 01:30 directamente en la tabla de UTC+08, aún aparece Wu Xu (戊戌).",
+    "effect": "Con el día fijo en Ji Wei (己未), el papel del mes pasa de Ladrón de riqueza a Compañero. Wei y Xu forman una ruptura. Wei y Hai no cumplen ninguna de las seis reglas.",
+    "count": "Revisamos 5.280 lecturas de 24 retrocesos de reloj. La hora de cada carta archivada reprodujo todos los pilares originales del mes. Al usar los instantes reales, cambiaron 480 lecturas de dos casos y las 5.280 coincidieron con el cálculo independiente. Hay dos configuraciones por instante.",
+    "open": "Comparar los dos meses para Ji Wei",
+    "source": "Ver el ejemplo archivado",
+    "rows": "Ver las 5.280 comparaciones",
+    "choose": "Sustituir el informe actual por este ejemplo",
+    "clock": "Hora de la carta original",
+    "archive": "A y B indican la primera y la segunda vez que el reloj marcó la 01:30. La carta original usó la hora civil local para civil_00 y la hora solar aparente para solar_00. En ambos casos, el día cambió a medianoche. La flecha va del pilar del mes original al calculado para el instante en UTC."
+  }
+}

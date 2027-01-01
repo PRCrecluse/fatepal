@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "readings.csv": "56f4eb64a409443856615a2d6c9cf6c3516699c799bfe1e9249a8631f3730a28",
+    "reference.csv": "151911a31c7ffdb43a9eb06d761dad56c3f394b102335e598c80944bb7261684",
+    "windows.csv": "4426f1e4e07af23190802cdb53bae53ebe731e84040fa77308e167d760ad527a"
+  },
+  "counts": {
+    "windows": 24,
+    "localMinutes": 1320,
+    "occurrences": 2640,
+    "profiles": 2,
+    "readings": 5280,
+    "wallMatches": 5280,
+    "instantMatches": 4800,
+    "skyfieldMatches": 5280,
+    "changed": 480,
+    "roleChanged": 480,
+    "mainChanged": 480,
+    "pairSetChanged": 480
+  },
+  "affectedOccurrences": 240,
+  "byCase": {
+    "FPX-049": 240,
+    "FPX-053": 240
+  }
+}

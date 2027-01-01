@@ -20,6 +20,10 @@ FatePal Chart Lab은 시간 설정을 하나씩 바꿔 가며 **사주팔자(四
 
 자정을 사이에 두고 날짜는 달라져도 보정 전후가 모두 자시(子時)에 들어갑니다. 이 예에서는 시주가 그대로입니다. [서양 점성술 계산](src/engines.mjs)에는 두 경우 모두 같은 좌표와 같은 시각(2월 29일 15:12 UTC)을 사용합니다. 그래서 상승점의 황경(`ascendant`)도 **234.4269°**로 같습니다.
 
+[**사주 절입 달력과 나의 월운 보고서**](https://prcrecluse.github.io/fatepal/ko/solar-months/) · [두 달 비교](https://prcrecluse.github.io/fatepal/ko/solar-months/#compare) · [두 기준 비교](https://prcrecluse.github.io/fatepal/ko/solar-months/#leap) · [내려받기 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[왜 두 달력 모두 15시 40분인데 월주는 다를까요?](https://prcrecluse.github.io/fatepal/ko/solar-months/#liqiu) 홍콩의 2017년 8월 7일 입추는 역표가 15시 40분 01초, 별도 계산이 15시 39분 59.85초입니다. 반올림하면 둘 다 15시 40분입니다. 15시 40분 00초에는 역표가 정미(丁未), 별도 계산이 무신(戊申)입니다. 01초부터 59초까지는 둘 다 무신입니다. [비교 과정 재현](experiments/solar-months/README.md)
+
 [**사주팔자·자미두수·서양 점성술용 로컬 MCP 도구**](https://prcrecluse.github.io/fatepal/ko/local-tools/) · [오프라인 버전 받기](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [입력 형식](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [이 도시 예시 실행](https://prcrecluse.github.io/fatepal/ko/local-tools/#region) · `node check.mjs --city busan` · [18개 예시 모두 검증](https://prcrecluse.github.io/fatepal/ko/local-tools/#start)

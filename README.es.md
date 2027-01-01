@@ -8,6 +8,10 @@ Para el **31 de marzo de 2024** en Las Palmas de Gran Canaria, esa hora plantea 
 
 FatePal Chart Lab permite comprobar la hora civil y comparar los resultados del **BaZi (Cuatro Pilares del Destino)**, el **Zi Wei Dou Shu** y la **astrología occidental**. La interfaz de comparación admite inglés, chino simplificado y chino tradicional. Puedes seguir el ejemplo desde la terminal.
 
+[**Calendario de meses solares de BaZi e informe personal**](https://prcrecluse.github.io/fatepal/es/solar-months/) · [Comparar dos meses](https://prcrecluse.github.io/fatepal/es/solar-months/#compare) · [Comparar ambas reglas](https://prcrecluse.github.io/fatepal/es/solar-months/#leap) · [Descargar ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[¿Por qué dos calendarios marcan las 15:40 y dan pilares distintos?](https://prcrecluse.github.io/fatepal/es/solar-months/#liqiu) El 7 de agosto de 2017 en Hong Kong, la tabla cambia a las 15:40:01 y el segundo cálculo a las 15:39:59,85. Ambos redondean a las 15:40. A las 15:40:00, la tabla aún da Ding Wei (丁未) y el otro cálculo ya da Wu Shen (戊申). Del segundo 01 al 59 ambos dan Wu Shen. [Reproducir las comparaciones](experiments/solar-months/README.md)
+
 [**Herramientas MCP locales de BaZi, Zi Wei Dou Shu y astrología occidental**](https://prcrecluse.github.io/fatepal/es/local-tools/) · [Descargar ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Esquemas de entrada](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [Probar el caso local](https://prcrecluse.github.io/fatepal/es/local-tools/#region) · `node check.mjs --city las-palmas` · [Comprobar los 18 ejemplos](https://prcrecluse.github.io/fatepal/es/local-tools/#start)

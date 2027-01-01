@@ -31,3 +31,7 @@ experiments/repeated-time/data/*.json linguist-generated
 experiments/hour-policy/mcp_checks.jsonl linguist-generated
 huggingface/case-rows/catalog.json linguist-generated
 web/datasets/case-traces.json linguist-generated
+
+experiments/solar-months/*.csv linguist-generated
+experiments/solar-months/*.json linguist-generated
+src/solar-month-edges.mjs linguist-generated

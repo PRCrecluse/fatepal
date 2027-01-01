@@ -1,0 +1,471 @@
+{
+  "locale": "it",
+  "role": {
+    "比肩": {
+      "name": "Pari",
+      "stem": "Due persone potrebbero aver svolto compiti simili.",
+      "work": "Nell’ultimo passaggio di consegne quale parte avreste potuto fare entrambi?",
+      "talk": "Quando vi siete offerti di fare la stessa cosa?",
+      "time": "In una pausa condivisa che cosa ha scelto ciascuno per sé?",
+      "test": "Consulta la ripartizione iniziale. Forse la sovrapposizione era prevista per garantire una sostituzione."
+    },
+    "劫财": {
+      "name": "Ladro di ricchezza",
+      "stem": "Una risorsa comune può generare aspettative diverse.",
+      "work": "Chi altro contava di usare la stessa fascia oraria o lo stesso strumento?",
+      "talk": "Quando una richiesta di aiuto ha iniziato a sembrare un impegno preso?",
+      "time": "Il programma di chi ha stabilito quanto sarebbe durata la pausa insieme?",
+      "test": "Confronta le due agende. Un equivoco sull’orario potrebbe spiegare tutto."
+    },
+    "食神": {
+      "name": "Dio del cibo",
+      "stem": "Il lavoro finito lascia qualcosa che altri possono riutilizzare.",
+      "work": "Che cosa ha riutilizzato un collega senza chiederti spiegazioni?",
+      "talk": "Quale esempio ha permesso all’altra persona di riformulare bene il tuo punto di vista?",
+      "time": "Che cosa ti ha dato piacere creare anche se nessuno ne aveva bisogno?",
+      "test": "Cerca una versione precedente. La parte utile poteva esserci già."
+    },
+    "伤官": {
+      "name": "Ufficiale ferito",
+      "stem": "Un’eccezione può mettere in luce una regola da rivedere.",
+      "work": "Quale passaggio hai cambiato dopo aver visto un’eccezione concreta?",
+      "talk": "Quando una correzione è stata utile e quando ha interrotto chi parlava?",
+      "time": "Quale abitudine hai modificato a giornata iniziata?",
+      "test": "Confronta due occasioni simili. Istruzioni diverse potrebbero spiegare il cambiamento."
+    },
+    "偏财": {
+      "name": "Ricchezza indiretta",
+      "stem": "Un’occasione imprevista può sovrapporsi a un impegno precedente.",
+      "work": "Che cosa hai rimandato all’arrivo di un incarico inatteso?",
+      "talk": "Quale proposta ha richiesto una domanda in più prima di poter rispondere?",
+      "time": "A che cosa hai rinunciato per accettare un invito all’ultimo momento?",
+      "test": "Recupera il programma originale. Quel tempo poteva essere già libero."
+    },
+    "正财": {
+      "name": "Ricchezza diretta",
+      "stem": "Un limite concordato aiuta a riconoscere il costo di una scelta.",
+      "work": "Quale previsione corrispondeva al tempo effettivo richiesto dal lavoro?",
+      "talk": "Quale dettaglio ha reso facile verificare una promessa in seguito?",
+      "time": "Quanto del tempo che avevi riservato per te è rimasto davvero tuo?",
+      "test": "Controlla ciò che avevi annotato prima. Una stima successiva è un’osservazione diversa."
+    },
+    "七杀": {
+      "name": "Sette uccisioni",
+      "stem": "Un vincolo stretto può cambiare l’ordine delle decisioni.",
+      "work": "Che cosa hai finito per primo quando la scadenza è stata anticipata?",
+      "talk": "Quale domanda è rimasta senza risposta allo scadere del tempo?",
+      "time": "Che cosa ha interrotto la tua ultima pausa breve?",
+      "test": "Cerca una giornata con lo stesso limite ma un esito diverso."
+    },
+    "正官": {
+      "name": "Ufficiale diretto",
+      "stem": "Un criterio dichiarato dà a entrambe le parti un riferimento da controllare.",
+      "work": "Che cosa ha convinto te e un collega che il compito era finito?",
+      "talk": "Quali parole hanno trasformato un progetto provvisorio in un accordo?",
+      "time": "In base a quale regola hai potuto smettere di lavorare?",
+      "test": "Rileggi il testo iniziale. Il criterio potrebbe essere cambiato fra le due occasioni."
+    },
+    "偏印": {
+      "name": "Risorsa indiretta",
+      "stem": "Una fonte trascurata può suggerire una spiegazione diversa.",
+      "work": "Che cosa ha mostrato il secondo esempio che mancava nella lista di controllo?",
+      "talk": "Quale dettaglio inizialmente assente ha cambiato la tua lettura del primo messaggio?",
+      "time": "Che cosa hai provato quando il solito modo di riposarti non bastava?",
+      "test": "Cita un fatto che smentirebbe la nuova spiegazione."
+    },
+    "正印": {
+      "name": "Risorsa diretta",
+      "stem": "È più facile valutare un consiglio se ne conosci la fonte.",
+      "work": "Quale parte di una guida hai usato davvero nel passaggio di consegne?",
+      "talk": "Quando consultare la stessa fonte ha chiarito un malinteso?",
+      "time": "Quale abitudine familiare ti ha aiutato a fermarti un momento?",
+      "test": "Ripensa a una volta in cui la stessa guida era disponibile e non l’hai usata."
+    }
+  },
+  "pairs": {
+    "CLASH": {
+      "label": "Scontro",
+      "question": "I rami distano sei posizioni. Quali due impegni hanno davvero richiesto lo stesso tempo?"
+    },
+    "COMBINATION_2": {
+      "label": "Sei armonie",
+      "question": "I rami formano una coppia tradizionale. Su che cosa le due parti si sono accordate esplicitamente?"
+    },
+    "COMBINATION_HALF": {
+      "label": "Mezza triade",
+      "question": "La coppia comprende il ramo centrale di una triade. Qui la terza posizione non viene esaminata. Quale prova manca ancora?"
+    },
+    "PUNISHMENT": {
+      "label": "Punizione",
+      "question": "È il nome tradizionale di una configurazione. Che cosa si è ripetuto e che cosa è successo una volta sola?"
+    },
+    "DESTRUCTION": {
+      "label": "Rottura",
+      "question": "Quale parte dell’accordo ha richiesto una seconda spiegazione? Il nome non dimostra una perdita."
+    },
+    "HARM": {
+      "label": "Danno",
+      "question": "Quale dettaglio hai notato solo in seguito? Questa etichetta non dimostra un danno o un’intenzione."
+    }
+  },
+  "faq": [
+    {
+      "q": "Perché due calendari indicano entrambi le 15:40 ma danno pilastri diversi?",
+      "a": "Il 7 agosto 2017 a Hong Kong, la tabella cambia alle 15:40:01 e il calcolo indipendente alle 15:39:59,85. Entrambi si arrotondano alle 15:40. Alle 15:40:00 la tabella dà ancora Ding Wei (丁未) e il secondo calcolo già Wu Shen (戊申). Dal secondo 01 al 59 entrambi danno Wu Shen."
+    },
+    {
+      "q": "Orari stampati diversi possono dare lo stesso pilastro al secondo 00?",
+      "a": "Sì. Per Qingming 2027 a Hong Kong, 08:17:31 si arrotonda a 08:18 e 08:17:29,28 a 08:17. Alle 08:17:00 entrambi sono ancora nel mese precedente. Su 961 passaggi, 18 hanno modificato il risultato a inizio minuto e 19 l’orario arrotondato. I due gruppi non si sovrappongono."
+    },
+    {
+      "q": "Come fanno due mesi diversi ad avere lo stesso ruolo fra i Dieci Dei?",
+      "a": "Nel 2027 il primo mese è Ren Yin (壬寅) e l’undicesimo Ren Zi (壬子). Il tronco visibile è Ren in entrambi. I tronchi nascosti principali sono Jia e Gui. Prima di riutilizzare una lettura, considera entrambi i livelli."
+    },
+    {
+      "q": "Se salta un’ora può venire meno un possibile pilastro del giorno?",
+      "a": "Il 19 giugno 2009 a Dacca è saltata l’intera ora a partire dalle 23. Con entrambe le regole, tutti i 1.380 minuti validi danno Yi Wei (乙未). Aggiungere le 23:30, un orario che non c’è stato, introdurrebbe un secondo pilastro."
+    },
+    {
+      "q": "Perché due regole dei rami si applicano insieme?",
+      "a": "Con una nascita a Shanghai il 29 febbraio 2000 alle 23:30, la regola di mezzanotte dà Ding Si (丁巳). Il settimo mese solare del 2027 è Wu Shen (戊申). Si e Shen soddisfano sia la regola di armonia sia quella di rottura. Alle 23:00 il cambio di giorno darebbe Wu Wu (戊午), a cui non si applica nessuna delle due. Il calcolatore mantiene entrambe le possibilità."
+    }
+  ],
+  "meta": {
+    "title": "Calendario dei mesi solari BaZi e rapporto personale",
+    "description": "Scopri quando inizia ogni mese BaZi nel tuo fuso orario. Confronta i pilastri del giorno, i tronchi nascosti e le relazioni tra i rami. Puoi verificare un minuto secondo per secondo anche senza connessione.",
+    "eyebrow": "FatePal · Quattro Pilastri",
+    "headline": "Quando cambia il tuo mese BaZi?",
+    "lead": "Segui i dodici mesi dall’inizio di una primavera alla successiva. Scegli il pilastro del giorno o inserisci la data di nascita per vedere il rapporto tra il tronco del giorno e quello di ciascun mese.",
+    "privacy": "I dati restano in questa scheda. Non servono registrazione o invio di dati.",
+    "language": "Lingua",
+    "navigation": "In questa pagina",
+    "reportNav": "Rapporto mensile",
+    "minuteNav": "Verifica un minuto",
+    "methodNav": "Metodo"
+  },
+  "intro": {
+    "title": "Un mese può iniziare in due date diverse",
+    "what": "A Hong Kong il primo mese del 2027 inizia il 4 febbraio alle 09:46:18. A Los Angeles sono ancora le 17:46:18 del 3 febbraio. I due orologi indicano lo stesso istante.",
+    "why": "In entrambe le città il pilastro del mese è Ren Yin (壬寅). Cambiando solo il fuso di visualizzazione, il pilastro resta uguale.",
+    "clock": "Per la nascita si usa l’orologio del luogo di nascita. Se l’ora registrata è 23:30, la regola di cambio del giorno può dare due pilastri diversi.",
+    "terms": "Dei 24 termini solari, dodici a intervalli alterni sono detti jie. Ognuno dà inizio a un mese BaZi. Il novilunio segna un altro tipo di mese.",
+    "zones": "Confronta le due regole per il cambio del giorno o carica un altro esempio."
+  },
+  "form": {
+    "heading": "Crea il tuo calendario",
+    "sub": "I dati di nascita iniziali sono di fantasia. Sostituiscili con i tuoi o scegli di vedere solo il calendario.",
+    "year": "Anno del primo Lichun",
+    "showZone": "Fuso del calendario",
+    "mode": "Punto di partenza",
+    "civil": "Dati di nascita",
+    "given": "Conosco il pilastro del giorno",
+    "calendar": "Solo calendario",
+    "date": "Data di nascita",
+    "time": "Ora locale",
+    "birthZone": "Fuso del luogo di nascita",
+    "blank": "Lascia vuota l’ora per controllare ogni minuto della giornata.",
+    "rule": "Quando cambia il giorno?",
+    "both": "Confronta le due regole",
+    "only00": "A mezzanotte",
+    "only23": "Alle 23:00",
+    "daypillar": "Pilastro del giorno",
+    "run": "Mostra i dodici mesi",
+    "reset": "Ripristina l’esempio",
+    "zonehelp": "Usa un fuso IANA come Europe/Rome. Per ogni inizio mese si applica lo scarto da UTC in vigore in quella data.",
+    "manualhelp": "Se il tuo tema usa il tempo solare vero, inserisci direttamente il pilastro del giorno. Il calcolo dalla data usa l’ora civile registrata.",
+    "changed": "I dati sono cambiati. Aggiorna il rapporto per vedere il nuovo risultato.",
+    "clear": "Cancella i dati di nascita"
+  },
+  "case": {
+    "title": "Prova un esempio",
+    "primary": "29 febbraio alle 23:30",
+    "skipped": "Dacca · un’ora saltata",
+    "repeated": "Santiago · un’ora ripetuta",
+    "deleted": "Apia · un giorno saltato",
+    "edge": "Hong Kong · inizio dell’autunno",
+    "qing": "Hong Kong · Qingming",
+    "ny": "New York · due volte l’01:30",
+    "gap": "New York · le 02:30 saltate",
+    "action": "Carica",
+    "active": "Esempio visualizzato"
+  },
+  "event": {
+    "list": "Dodici mesi solari",
+    "title": "Mese {n}",
+    "term": "Termine solare",
+    "start": "Inizio",
+    "end": "Fine",
+    "until": "L’istante finale appartiene già al mese successivo.",
+    "seconds": "secondi",
+    "reference": "Verifica con Skyfield",
+    "calendar": "Tabella del calendario",
+    "noReference": "Fuori dal periodo di verifica indipendente",
+    "before": "prima",
+    "same": "stesso istante",
+    "later": "dopo",
+    "local": "Ora locale",
+    "dates": "Inizio in UTC",
+    "export": "Scarica 12 eventi (.ics)",
+    "notice": "Il file contiene solo gli inizi dei mesi. L’app del calendario può usare un altro fuso o nascondere i secondi.",
+    "zone": "Fuso di visualizzazione"
+  },
+  "reading": {
+    "section": "Il tuo giorno e questo mese",
+    "heading": "Che cosa cambia nella lettura?",
+    "one": "Un solo pilastro del giorno corrisponde ai dati scelti.",
+    "two": "Sono possibili due pilastri del giorno. Confronta le letture prima di scegliere una regola.",
+    "hours": "Minuti locali validi",
+    "checks": "Istanti distinti",
+    "title": "Pilastro del giorno",
+    "role": "Ruolo tra i Dieci Dei",
+    "main": "Tronco nascosto principale",
+    "hidden": "Tronchi nascosti nel ramo del mese",
+    "visible": "Tronco visibile del mese",
+    "relationships": "Rami del giorno e del mese",
+    "echo": "Il mese {n} ha lo stesso tronco visibile. Confronta i tronchi nascosti.",
+    "none": "Non si applica nessuna delle sei regole per le coppie.",
+    "sign": "Tronco del giorno",
+    "polarity": "Polarità",
+    "equals": "uguale",
+    "differs": "opposta",
+    "evidence": "Come si ricava il ruolo",
+    "proof": "Consulta la tabella dei pilastri",
+    "question": "Una domanda per questo mese",
+    "task": "Prova a verificare",
+    "counter": "Quale altra spiegazione è possibile?",
+    "mark": "Lettura",
+    "nohit": "L’assenza di corrispondenze riguarda solo queste due posizioni e le sei regole esaminate.",
+    "sameBranch": "Stesso ramo nelle due posizioni",
+    "full": "Calendario annuale",
+    "stable": "stesso ruolo",
+    "opposite": "ruolo diverso",
+    "count": "Il ruolo del tronco visibile cambia in {n} dei dodici mesi."
+  },
+  "review": {
+    "label": "Quale situazione vuoi esaminare?",
+    "work": "Lavoro",
+    "talk": "Conversazione",
+    "time": "Tempo libero",
+    "instruction": "Ripensa a un episodio recente. Quanto si adatta la domanda a quell’episodio?",
+    "yes": "Ho un esempio",
+    "no": "Ho un controesempio",
+    "open": "Da approfondire",
+    "reset": "Togli questo segno",
+    "note": "I segni restano in memoria finché non cambi rapporto o chiudi la pagina. Li troverai nel file Markdown scaricato.",
+    "clear": "Cancella tutti i segni",
+    "all": "Mesi contrassegnati"
+  },
+  "minute": {
+    "title": "Quale pilastro vale in questo minuto?",
+    "lead": "Un orario stampato al minuto può nascondere un cambio di mese al suo interno. Confronta la tabella con un calcolo indipendente della longitudine eclittica del Sole.",
+    "time": "Data locale",
+    "label": "Ora locale",
+    "zone": "Fuso orario",
+    "run": "Verifica l’ora",
+    "exact": "Se inserisci i secondi, viene verificato solo il secondo indicato.",
+    "whole": "Scrivi HH:mm per controllare tutti i 60 secondi interi o HH:mm:ss per uno solo.",
+    "same": "Concordano",
+    "different": "Pilastri del mese diversi",
+    "table_only": "Solo tabella",
+    "outside": "Fuori dal calendario",
+    "left": "Primo secondo",
+    "end": "Ultimo secondo",
+    "count": "Istanti verificati",
+    "duplicate": "L’ora locale si è ripetuta. I risultati sono distinti per scarto rispetto a UTC.",
+    "gap": "Quest’ora locale non è esistita. Controlla la registrazione originale.",
+    "partial": "L’orologio locale ha saltato alcuni secondi.",
+    "limited": "Il secondo pilastro compare solo se la serie indipendente copre sia l’inizio sia la fine del mese.",
+    "timeout": "Nessun risultato per quest’ora.",
+    "action": "Apri il calendario di quest’anno",
+    "result": "Risultati per secondo"
+  },
+  "how": {
+    "title": "Come verificare il calcolo",
+    "basis": "Il calendario usa lunar-javascript 1.7.7. Gli orari della tabella in UTC+08 sono convertiti prima in UTC e poi nel fuso scelto.",
+    "day": "Il conteggio assume il 7 gennaio 2000 come giorno Jia Zi (甲子). Con la regola delle 23:00 si passa al giorno seguente già a quell’ora. Con la regola di mezzanotte la data registrata resta valida fino alle 00:00.",
+    "daylight": "Se indichi la sola data, il calcolo esamina il secondo 00 di ogni minuto locale. Un orario saltato non dà alcun istante. Un minuto ripetuto può corrispondere a due istanti.",
+    "shift": "Il fuso del calendario e quello di nascita possono essere diversi. I cambi d’ora storici dipendono dai dati sui fusi del browser.",
+    "interval": "L’istante iniziale è incluso, l’inizio del mese seguente è escluso. Gennaio di solito appartiene ancora all’anno solare iniziato nel febbraio precedente.",
+    "check": "Con Skyfield e JPL DE421 calcoliamo quando la longitudine eclittica geocentrica apparente del Sole raggiunge 315° e poi ogni incremento di 30°. Abbiamo confrontato 961 passaggi da febbraio 1973 a febbraio 2053.",
+    "accuracy": "La mediana degli scarti assoluti è di 0,63 secondi e lo scarto massimo di 8,89 secondi. Il confronto tra i due modelli non dimostra un’accuratezza reale al centesimo di secondo.",
+    "horizon": "Fuori dal periodo di confronto appare solo la tabella. Le regole dell’ora civile e dell’UTC potrebbero cambiare.",
+    "leap": "Sono ammessi i secondi da 00 a 59. Il calcolo esclude i secondi intercalari.",
+    "privacy": "I file scaricati possono contenere dati personali. Controllali prima di condividerli. I collegamenti esterni portano fuori da questa pagina.",
+    "credit": "I ruoli tradizionali e le coppie di rami offrono spunti per riflettere sulle esperienze. Non consentono di stabilire cause, prevedere eventi o conoscere le intenzioni altrui.",
+    "compare": "Arrotondando al minuto più vicino, la tabella concorda con 47 dei 48 inizi di mese pubblicati dall’Osservatorio di Hong Kong e il calcolo indipendente con tutti e 48."
+  },
+  "links": {
+    "title": "Fonti e altre verifiche",
+    "source": "Codice sorgente",
+    "code": "Ripeti il confronto",
+    "table": "Tutti i 2.377 cambi di mese",
+    "seconds": "18 differenze a inizio minuto",
+    "examples": "Osservatorio di Hong Kong",
+    "offsets": "Controlli sui fusi orari",
+    "output": "Salva il rapporto",
+    "data": "Dati aperti",
+    "rights": "Crediti e licenze",
+    "studies": "Note sullo studio",
+    "report": "Rapporto personale",
+    "mirror": "Leggi in Markdown",
+    "tool": "Apri il calcolatore",
+    "switches": "Cambi d’ora",
+    "related": "Strumenti correlati",
+    "notice": "Contenuto del file",
+    "home": "Pagina iniziale di FatePal",
+    "official": "Come funzionano i mesi solari",
+    "daylight": "Cambio di giorno alle 23:00",
+    "zone": "Fusi orari di nascita",
+    "shift": "Ore ripetute"
+  },
+  "badge": {
+    "example": "Esempio pubblico",
+    "local": "Su questo dispositivo",
+    "read": "Leggi il risultato",
+    "report": "Rapporto (.md)",
+    "calendar": "Calendario solare",
+    "public": "Solo dati pubblici del calendario",
+    "formula": "Calcolo",
+    "table": "Tabella del calendario",
+    "source": "Calcolo indipendente",
+    "notes": "Note",
+    "date": "Data",
+    "both": "Entrambe le regole",
+    "file": "Dati completi (.json)",
+    "download": "Scarica",
+    "range": "Periodo",
+    "record": "Dati di nascita",
+    "year": "Pilastro dell’anno",
+    "change": "Regola di cambio del giorno",
+    "clock": "Riferimento orario"
+  },
+  "error": {
+    "INVALID_FIELDS": "Controlla i campi.",
+    "INVALID_ZONE": "Scegli un fuso IANA valido.",
+    "INVALID_DATE": "Inserisci una data gregoriana valida nel periodo coperto.",
+    "INVALID_TIME": "Usa HH:mm o HH:mm:ss.",
+    "INVALID_UTC": "Inserisci un istante UTC valido.",
+    "INVALID_YEAR": "Scegli un anno tra 1901 e 2098.",
+    "INVALID_PILLAR": "Scegli un pilastro del giorno valido.",
+    "INVALID_RULE": "Scegli una regola per il cambio del giorno.",
+    "MISSING_TIME": "Quest’ora locale è stata saltata. Verifica il dato o lascia vuota l’ora.",
+    "MISSING_DATE": "Nel fuso scelto questa data non è esistita.",
+    "ZONE_RUNTIME": "Il browser non riconosce questo fuso.",
+    "DEFAULT": "Calcolo non completato. Controlla i dati."
+  },
+  "terms": [
+    "Inizio della primavera",
+    "Risveglio degli insetti",
+    "Qingming",
+    "Inizio dell’estate",
+    "Grano in spiga",
+    "Piccolo caldo",
+    "Inizio dell’autunno",
+    "Rugiada bianca",
+    "Rugiada fredda",
+    "Inizio dell’inverno",
+    "Grande neve",
+    "Piccolo freddo"
+  ],
+  "stems": [
+    "Jia",
+    "Yi",
+    "Bing",
+    "Ding",
+    "Wu",
+    "Ji",
+    "Geng",
+    "Xin",
+    "Ren",
+    "Gui"
+  ],
+  "branches": [
+    "Zi",
+    "Chou",
+    "Yin",
+    "Mao",
+    "Chen",
+    "Si",
+    "Wu",
+    "Wei",
+    "Shen",
+    "You",
+    "Xu",
+    "Hai"
+  ],
+  "phase": [
+    "Legno",
+    "Fuoco",
+    "Terra",
+    "Metallo",
+    "Acqua"
+  ],
+  "polarity": [
+    "Yang",
+    "Yin"
+  ],
+  "direction": [
+    "I tronchi hanno lo stesso elemento.",
+    "L’elemento del giorno genera quello del mese.",
+    "L’elemento del giorno controlla quello del mese.",
+    "L’elemento del mese controlla quello del giorno.",
+    "L’elemento del mese genera quello del giorno."
+  ],
+  "detail": {
+    "column": "Pilastro del mese",
+    "second": "Secondi verificati",
+    "folds": "Minuti ripetuti",
+    "export": "Contiene tutti i dati di nascita inseriti, il calendario e i segni di verifica.",
+    "summary": "Il file Markdown conserva i pilastri del giorno, il fuso del calendario e i segni. Omette data e ora di nascita.",
+    "start": "Verifica il minuto di passaggio",
+    "startminute": "Se l’ora di nascita non ha secondi si usa il secondo 00. La verifica qui sotto esamina tutti e 60 i secondi.",
+    "draw": "Confronta le due date",
+    "shortcut": "Mostra questo mese",
+    "share": "Copia il link all’esempio pubblico",
+    "changes": "Qui sotto lo stesso mese viene confrontato con ogni possibile pilastro del giorno.",
+    "meaning": "Che cosa significano questi nomi?",
+    "precision": "L’ordine dei tronchi nascosti secondari non indica il loro peso.",
+    "printer": "Stampa questa vista",
+    "leave": "Il collegamento apre un’altra pagina con questo tronco del giorno e pilastro del mese.",
+    "removed": "Dati di nascita cancellati."
+  },
+  "compare": {
+    "title": "Che cosa distingue due mesi?",
+    "target": "Confronta con",
+    "left": "Mese selezionato",
+    "hidden": "Domanda dal tronco nascosto principale",
+    "none": "Nessun tronco nascosto in comune",
+    "same": "Il tronco nascosto principale e quello visibile danno lo stesso ruolo. La regola si ripete e si conta una sola volta.",
+    "start": "Vai a questo mese",
+    "tie": "Stesso tronco visibile, rami diversi",
+    "more": "Leggi la scheda di questo ruolo su FatePal",
+    "names": "Sette uccisioni e Danno sono nomi tradizionali. Verifica un caso concreto prima di attribuire loro un significato.",
+    "role": "La prima domanda confronta i tronchi del giorno e del mese. La seconda confronta il tronco del giorno con il tronco nascosto principale. Usa entrambe per esaminare lo stesso episodio.",
+    "common": "Tronchi nascosti in comune",
+    "guidance": "Prova i mesi 1 e 11 oppure 2 e 12. Con lo stesso pilastro del giorno il ruolo visibile resta uguale, mentre il tronco nascosto principale cambia.",
+    "caution": "Il confronto riguarda solo il giorno e il mese. Non determina quale ruolo prevalga nel tema completo.",
+    "reading": "Confronta due mesi"
+  },
+  "cities": [
+    "Hong Kong",
+    "Los Angeles"
+  ],
+  "wall": {
+    "title": "Che cosa succede leggendo direttamente l’ora annotata nella tabella?",
+    "note": "Il risultato principale converte in UTC ogni occorrenza dell’ora locale. Qui leggiamo la data e l’ora annotate direttamente sulla tabella UTC+08. Le cifre restano uguali, ma l’istante può cambiare. Questa prova non applica la correzione solare.",
+    "direct": "Ora scritta sulla tabella UTC+08",
+    "instant": "Tabella all’istante reale",
+    "same": "Le due regole orarie danno lo stesso mese",
+    "changed": "La regola oraria cambia il mese",
+    "question": "Perché le due occorrenze dell’01:30 coincidono fra loro ma differiscono dal tema archiviato?",
+    "example": "A New York il 7 novembre 2021 l’01:30 si è verificata alle 05:30 e alle 06:30 UTC. Entrambi gli istanti seguono l’inizio dell’inverno indicato dalla tabella alle 04:58:47 UTC. Entrambi danno Ji Hai (己亥). Leggendo direttamente l’01:30 sulla tabella UTC+08 si ottiene ancora Wu Xu (戊戌).",
+    "effect": "A parità di pilastro del giorno Ji Wei (己未), il ruolo passa da Ladro di ricchezza a Pari. Wei e Xu formano una rottura. Per Wei e Hai non vale nessuna delle sei regole.",
+    "count": "Abbiamo verificato 5.280 letture per 24 passaggi indietro dell’orologio. Con l’orario di ciascun tema archiviato si ritrovano tutti i pilastri del mese originali. Usando gli istanti reali cambiano 480 letture in due casi e tutte le 5.280 coincidono con il calcolo indipendente. Ogni istante ha due impostazioni.",
+    "open": "Confronta due mesi per Ji Wei",
+    "source": "Apri l’esempio archiviato",
+    "rows": "Vedi 5.280 confronti",
+    "choose": "Sostituisci il rapporto attuale con questo esempio",
+    "clock": "Ora usata per il tema",
+    "archive": "A e B indicano la prima e la seconda volta in cui l’orologio segnava l’01:30. Il tema originale usa l’ora civile locale per civil_00 e il tempo solare vero per solar_00. In entrambi i casi il giorno cambia a mezzanotte. La freccia va dal pilastro del mese originale a quello calcolato per l’istante UTC."
+  }
+}

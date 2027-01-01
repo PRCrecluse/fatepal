@@ -8,6 +8,10 @@ Supponiamo che di un atto di nascita di Napoli si legga solo la data, **2 marzo 
 
 FatePal Chart Lab confronta **BaZi (Quattro Pilastri del Destino)**, **Zi Wei Dou Shu** e **astrologia occidentale**. L’interfaccia di confronto è disponibile in inglese e in cinese semplificato e tradizionale. Per questo esercizio usiamo il [comando dedicato alla lettura delle relazioni nel BaZi](src/relationship.mjs).
 
+[**Calendario dei mesi solari BaZi e rapporto personale**](https://prcrecluse.github.io/fatepal/it/solar-months/) · [Confronta due mesi](https://prcrecluse.github.io/fatepal/it/solar-months/#compare) · [Confronta le due regole](https://prcrecluse.github.io/fatepal/it/solar-months/#leap) · [Scarica ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[Perché due calendari indicano entrambi le 15:40 ma danno pilastri diversi?](https://prcrecluse.github.io/fatepal/it/solar-months/#liqiu) Il 7 agosto 2017 a Hong Kong, la tabella cambia alle 15:40:01 e il calcolo indipendente alle 15:39:59,85. Entrambi si arrotondano alle 15:40. Alle 15:40:00 la tabella dà ancora Ding Wei (丁未) e il secondo calcolo già Wu Shen (戊申). Dal secondo 01 al 59 entrambi danno Wu Shen. [Ripeti il confronto](experiments/solar-months/README.md)
+
 [**Strumenti MCP locali per BaZi, Zi Wei Dou Shu e astrologia occidentale**](https://prcrecluse.github.io/fatepal/it/local-tools/) · [Scarica lo ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Schemi di ingresso](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [Prova il caso locale](https://prcrecluse.github.io/fatepal/it/local-tools/#region) · `node check.mjs --city naples` · [Verifica i 18 esempi](https://prcrecluse.github.io/fatepal/it/local-tools/#start)

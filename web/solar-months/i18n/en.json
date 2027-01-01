@@ -1,0 +1,471 @@
+{
+  "locale": "en",
+  "role": {
+    "比肩": {
+      "name": "Peer",
+      "stem": "Two people may have taken on similar tasks.",
+      "work": "Which part of a recent handover could either person have done?",
+      "talk": "When did you both offer to do the same thing?",
+      "time": "Which part of a shared break did each of you choose?",
+      "test": "Check the original assignment. The apparent overlap may have been planned as a backup."
+    },
+    "劫财": {
+      "name": "Rob Wealth",
+      "stem": "A shared resource can hide different expectations.",
+      "work": "Who else expected to use the same hour or tool?",
+      "talk": "When did a request for help start sounding like a commitment?",
+      "time": "Whose plans set the length of a shared break?",
+      "test": "Compare the two calendars. A scheduling mix-up could account for the whole story."
+    },
+    "食神": {
+      "name": "Eating God",
+      "stem": "A finished piece of work leaves something others can use.",
+      "work": "What did a colleague reuse without asking you to explain it?",
+      "talk": "Which example helped someone rephrase your point accurately?",
+      "time": "What did you enjoy making even when nobody needed it?",
+      "test": "Look for an earlier version. The useful part might already have been there."
+    },
+    "伤官": {
+      "name": "Hurting Officer",
+      "stem": "An exception can reveal a rule that needs attention.",
+      "work": "Which step did you change after seeing a concrete exception?",
+      "talk": "When did a correction help, and when did it interrupt someone?",
+      "time": "Which routine did you adjust once the day was under way?",
+      "test": "Compare two similar occasions. A change in instructions might explain the difference."
+    },
+    "偏财": {
+      "name": "Indirect Wealth",
+      "stem": "An unplanned opening can compete with a prior commitment.",
+      "work": "What moved off your list when an unexpected task arrived?",
+      "talk": "Which offer needed a second question before you could respond?",
+      "time": "What did you give up to say yes to a last-minute invitation?",
+      "test": "Find the original plan. The time might already have been free."
+    },
+    "正财": {
+      "name": "Direct Wealth",
+      "stem": "An agreed limit can make a trade-off easier to see.",
+      "work": "Which estimate matched the time a task actually took?",
+      "talk": "Which detail made a promise easy to check later?",
+      "time": "How much of the time you set aside remained your own?",
+      "test": "Check what was recorded before the event. A later estimate is a different observation."
+    },
+    "七杀": {
+      "name": "Seven Killings",
+      "stem": "A tight constraint can change the order of decisions.",
+      "work": "What did you finish first when the deadline moved forward?",
+      "talk": "Which question was left unanswered when time ran out?",
+      "time": "What ended your last short break?",
+      "test": "Look for a day with the same limit but a different outcome."
+    },
+    "正官": {
+      "name": "Direct Officer",
+      "stem": "A stated criterion gives both sides something to check.",
+      "work": "What made you and a colleague agree that the task was done?",
+      "talk": "Which words told you that a tentative plan had become an agreement?",
+      "time": "What rule decided when you could stop working?",
+      "test": "Read the original wording. The criterion may have changed between the two occasions."
+    },
+    "偏印": {
+      "name": "Indirect Resource",
+      "stem": "An overlooked source can suggest another explanation.",
+      "work": "What did a second example reveal that the checklist missed?",
+      "talk": "Which missing detail changed how you heard the first message?",
+      "time": "What did you try after the usual way of resting fell short?",
+      "test": "Name one detail that would contradict the new explanation."
+    },
+    "正印": {
+      "name": "Direct Resource",
+      "stem": "Guidance is easier to assess when you can point to the source.",
+      "work": "Which part of a guide did you actually use in the handover?",
+      "talk": "When did a shared reference settle a misunderstanding?",
+      "time": "Which familiar routine made it easier to pause?",
+      "test": "Try to recall a time the same guidance was available but went unused."
+    }
+  },
+  "pairs": {
+    "CLASH": {
+      "label": "Clash",
+      "question": "These branches are six positions apart. Which two demands actually competed for the same time?"
+    },
+    "COMBINATION_2": {
+      "label": "Six Harmony",
+      "question": "The branches form a traditional pair. What did both sides explicitly agree to?"
+    },
+    "COMBINATION_HALF": {
+      "label": "Half trine",
+      "question": "The pair includes the central branch of a trine. The third position is outside this check. Which piece of evidence is still missing?"
+    },
+    "PUNISHMENT": {
+      "label": "Punishment",
+      "question": "This traditional name is a pattern label. What repeated in the sequence, and what happened only once?"
+    },
+    "DESTRUCTION": {
+      "label": "Break",
+      "question": "Which part of the arrangement needed a second explanation? The label does not establish a loss."
+    },
+    "HARM": {
+      "label": "Harm",
+      "question": "What detail did you notice only later? This label gives no evidence of harm or intent."
+    }
+  },
+  "faq": [
+    {
+      "q": "Why do two calendars both say 15:40 but give different pillars?",
+      "a": "On August 7, 2017 in Hong Kong, the table changes at 15:40:01 and the reference at 15:39:59.85. Both round to 15:40. At 15:40:00 the table still gives 丁未 and the reference gives 戊申. From second 01 through 59, both give 戊申."
+    },
+    {
+      "q": "Can different printed times give the same pillar at second zero?",
+      "a": "Yes. For Qingming 2027 in Hong Kong, 08:17:31 rounds to 08:18 and 08:17:29.28 rounds to 08:17. At 08:17:00 both are still in the earlier month. Of 961 boundaries, 18 changed a minute-start result and 19 changed a rounded label. The two sets did not overlap."
+    },
+    {
+      "q": "How can two different months have the same Ten Gods role?",
+      "a": "The first and eleventh months of 2027 are 壬寅 and 壬子. Both have 壬 on top. The main hidden stems are 甲 and 癸. Compare both layers before reusing a reading."
+    },
+    {
+      "q": "Can a skipped hour remove a possible day pillar?",
+      "a": "In Dhaka on June 19, 2009, the clock skipped the entire 23:00 hour. All 1,380 valid minute labels point to 乙未 under both day rules. Adding an imaginary 23:30 would introduce a second day pillar."
+    },
+    {
+      "q": "Why can two branch rules apply at once?",
+      "a": "For a February 29, 2000 birth at 23:30 in Shanghai, a midnight change gives 丁巳. The seventh solar month of 2027 is 戊申. The pair 巳申 matches both a combination and a break. A 23:00 change gives 戊午, where neither applies. The calculator preserves both possibilities."
+    }
+  ],
+  "meta": {
+    "title": "BaZi solar month calendar and personal report",
+    "description": "See when each BaZi month starts in your time zone, compare two day pillars and check all 60 seconds of a disputed minute. The calculator runs offline.",
+    "eyebrow": "FatePal · Four Pillars",
+    "headline": "When does your BaZi month change?",
+    "lead": "Follow the twelve solar months from one Start of Spring to the next. Choose a day pillar or use a birth date to see how each month relates to it.",
+    "privacy": "Your entries stay in this tab. No sign-in or upload.",
+    "language": "Language",
+    "navigation": "On this page",
+    "reportNav": "Monthly report",
+    "minuteNav": "Check a minute",
+    "methodNav": "Method"
+  },
+  "intro": {
+    "title": "A month can begin on two different dates",
+    "what": "In Hong Kong, the first month of 2027 opens on February 4 at 09:46:18. In Los Angeles it is still February 3, 17:46:18. Both clocks show the same instant.",
+    "why": "The month pillar is 壬寅 in both places. Changing only the display zone leaves it unchanged.",
+    "clock": "A birth record has its own clock. A 23:30 entry can refer to two different day pillars under different day-change rules.",
+    "terms": "The twelve months start at alternate solar terms called jie. A new moon does not start one of these months.",
+    "zones": "Compare the two clocks below or load a different example."
+  },
+  "form": {
+    "heading": "Make a personal calendar",
+    "sub": "The example uses a fictional birth record. Replace it or select the calendar alone.",
+    "year": "Year of the opening Lichun",
+    "showZone": "Calendar time zone",
+    "mode": "Starting point",
+    "civil": "Recorded birth date",
+    "given": "I know the day pillar",
+    "calendar": "Calendar only",
+    "date": "Birth date",
+    "time": "Local time",
+    "birthZone": "Birth time zone",
+    "blank": "Leave blank to test every minute of the date.",
+    "rule": "When does the day change?",
+    "both": "Compare both rules",
+    "only00": "At midnight",
+    "only23": "At 23:00",
+    "daypillar": "Day pillar",
+    "run": "Show the twelve months",
+    "reset": "Restore the example",
+    "zonehelp": "Use an IANA zone such as America/New_York. Each boundary uses the offset in force on that date.",
+    "manualhelp": "If your chart uses apparent solar time, enter its day pillar directly. The date option uses the recorded civil clock.",
+    "changed": "Settings changed. Update the report to see the new result.",
+    "clear": "Clear birth data"
+  },
+  "case": {
+    "title": "Try an example",
+    "primary": "Leap day at 23:30",
+    "skipped": "Dhaka · missing hour",
+    "repeated": "Santiago · repeated hour",
+    "deleted": "Apia · skipped day",
+    "edge": "Hong Kong · Start of Autumn",
+    "qing": "Hong Kong · Qingming",
+    "ny": "New York · two 01:30s",
+    "gap": "New York · missing 02:30",
+    "action": "Load",
+    "active": "Example shown"
+  },
+  "event": {
+    "list": "Twelve solar months",
+    "title": "Month {n}",
+    "term": "Solar term",
+    "start": "Starts",
+    "end": "Ends",
+    "until": "The end belongs to the next month.",
+    "seconds": "seconds",
+    "reference": "Skyfield check",
+    "calendar": "Calendar table",
+    "noReference": "Outside the independent comparison period",
+    "before": "earlier",
+    "same": "same instant",
+    "later": "later",
+    "local": "Local time",
+    "dates": "Boundary in UTC",
+    "export": "Download 12 events (.ics)",
+    "notice": "Includes month openings only. Your calendar app may display them in another zone or hide the seconds.",
+    "zone": "Display zone"
+  },
+  "reading": {
+    "section": "Your day and this month",
+    "heading": "What changes in the reading?",
+    "one": "One day pillar fits the selected settings.",
+    "two": "Two day pillars are possible. Compare the readings before choosing a rule.",
+    "hours": "Valid local minutes",
+    "checks": "Distinct instants",
+    "title": "Day pillar",
+    "role": "Ten Gods role",
+    "main": "Main hidden stem",
+    "hidden": "Hidden stems in the month branch",
+    "visible": "Visible month stem",
+    "relationships": "Day and month branches",
+    "echo": "Month {n} has the same visible stem. Compare the hidden stems.",
+    "none": "None of the six pair rules matched.",
+    "sign": "Day stem",
+    "polarity": "Polarity",
+    "equals": "same",
+    "differs": "opposite",
+    "evidence": "How the role was derived",
+    "proof": "Open the pillar lookup",
+    "question": "A question for this month",
+    "task": "Try this",
+    "counter": "What could explain it instead?",
+    "mark": "Reading",
+    "nohit": "No pair rule here means only that these two positions do not match the selected rules.",
+    "sameBranch": "Same branch in both positions",
+    "full": "Full calendar",
+    "stable": "same role",
+    "opposite": "different role",
+    "count": "The visible role changes in {n} of the twelve months."
+  },
+  "review": {
+    "label": "What would you like to check?",
+    "work": "Work",
+    "talk": "Conversation",
+    "time": "Free time",
+    "instruction": "Take one recent example. How well did the question fit?",
+    "yes": "I found an example",
+    "no": "I found a counterexample",
+    "open": "Still open",
+    "reset": "Clear this mark",
+    "note": "Marks stay in memory until you replace the report or close the page. They appear in your Markdown download.",
+    "clear": "Clear all marks",
+    "all": "Marked months"
+  },
+  "minute": {
+    "title": "Which pillar applies at this minute?",
+    "lead": "A printed time can hide a change within the minute. Compare the calendar table with an independent calculation of the Sun’s longitude.",
+    "time": "Local date",
+    "label": "Local clock",
+    "zone": "Time zone",
+    "run": "Check the time",
+    "exact": "With seconds, the check covers just that second.",
+    "whole": "Enter HH:mm to test all 60 whole seconds, or HH:mm:ss for one.",
+    "same": "Both agree",
+    "different": "Different months",
+    "table_only": "Table only",
+    "outside": "Outside the calendar",
+    "left": "First second",
+    "end": "Last second",
+    "count": "Instants checked",
+    "duplicate": "This clock time occurs more than once. Each offset is shown separately.",
+    "gap": "This local clock time did not occur. Check the original record.",
+    "partial": "Some seconds did not occur on this clock.",
+    "limited": "Both endpoints must be in the independent series for a second month to be shown.",
+    "timeout": "No result for this time.",
+    "action": "Use this calendar year",
+    "result": "Result by second"
+  },
+  "how": {
+    "title": "How to check the calculation",
+    "basis": "The calendar uses lunar-javascript 1.7.7. Its UTC+08 table is converted to UTC before the display zone is applied.",
+    "day": "The day count uses January 7, 2000 as 甲子. At 23:00 the late-hour rule advances the date. The midnight rule keeps the recorded date until 00:00.",
+    "daylight": "For a date alone, the calculator tests second zero of each local minute. A skipped label contributes no instant. A repeated one can contribute two.",
+    "shift": "The calendar zone and the birth zone can differ. Historical clock changes depend on the time-zone data in your browser.",
+    "interval": "The opening instant is included. The next opening is excluded. January usually belongs to the solar year that began the previous February.",
+    "check": "The reference uses Skyfield and JPL DE421 to find when the apparent geocentric Sun reaches 315°, then every 30°. We compared 961 crossings from February 1973 to February 2053.",
+    "accuracy": "The median absolute difference was 0.63 seconds. The largest was 8.89 seconds. These figures compare two models and do not establish true times to the hundredth of a second.",
+    "horizon": "Outside that comparison period, only the calendar table is shown. Future civil-time and UTC rules can change.",
+    "leap": "Civil labels use seconds 00–59. Leap seconds are outside this calculator.",
+    "privacy": "Downloaded reports can include personal details. Review the file before sharing. Opening an external link leaves this page.",
+    "credit": "The traditional roles and branch pairs are prompts for reflection. They cannot establish causes, predict events or tell you what another person intends.",
+    "compare": "Across 48 monthly openings published by the Hong Kong Observatory, the table agreed to the nearest minute in 47 cases and the reference in 48."
+  },
+  "links": {
+    "title": "Sources and further checks",
+    "source": "Source code",
+    "code": "Reproduce the comparisons",
+    "table": "All 2,377 boundaries",
+    "seconds": "18 minute-start differences",
+    "examples": "Hong Kong Observatory",
+    "offsets": "Time-zone checks",
+    "output": "Save this report",
+    "data": "Open data",
+    "rights": "Credits and licenses",
+    "studies": "Study notes",
+    "report": "Personal report",
+    "mirror": "Read as Markdown",
+    "tool": "Run the calculator",
+    "switches": "Clock changes",
+    "related": "Related tools",
+    "notice": "File contents",
+    "home": "FatePal home",
+    "official": "How solar months work",
+    "daylight": "Day change at 23:00",
+    "zone": "Birth time zones",
+    "shift": "Repeated hours"
+  },
+  "badge": {
+    "example": "Public example",
+    "local": "On this device",
+    "read": "Read the result",
+    "report": "Report (.md)",
+    "calendar": "Solar calendar",
+    "public": "Public calendar only",
+    "formula": "Calculation",
+    "table": "Calendar table",
+    "source": "Independent reference",
+    "notes": "Notes",
+    "date": "Date",
+    "both": "Both rules",
+    "file": "Full record (.json)",
+    "download": "Download",
+    "range": "Period",
+    "record": "Birth record",
+    "year": "Year pillar",
+    "change": "Selected day rule",
+    "clock": "Time basis"
+  },
+  "error": {
+    "INVALID_FIELDS": "Check the input fields.",
+    "INVALID_ZONE": "Choose a valid IANA time zone.",
+    "INVALID_DATE": "Enter a valid Gregorian date in range.",
+    "INVALID_TIME": "Enter HH:mm or HH:mm:ss.",
+    "INVALID_UTC": "Use a valid UTC timestamp.",
+    "INVALID_YEAR": "Use a year from 1901 through 2098.",
+    "INVALID_PILLAR": "Choose a valid day pillar.",
+    "INVALID_RULE": "Choose a day-change rule.",
+    "MISSING_TIME": "That local time was skipped. Check the recorded time or leave it blank.",
+    "MISSING_DATE": "No minute of this date existed in the selected zone.",
+    "ZONE_RUNTIME": "Your browser cannot read this time zone.",
+    "DEFAULT": "The calculation did not finish. Check the inputs."
+  },
+  "terms": [
+    "Start of Spring",
+    "Awakening of Insects",
+    "Qingming",
+    "Start of Summer",
+    "Grain in Ear",
+    "Minor Heat",
+    "Start of Autumn",
+    "White Dew",
+    "Cold Dew",
+    "Start of Winter",
+    "Major Snow",
+    "Minor Cold"
+  ],
+  "stems": [
+    "Jia",
+    "Yi",
+    "Bing",
+    "Ding",
+    "Wu",
+    "Ji",
+    "Geng",
+    "Xin",
+    "Ren",
+    "Gui"
+  ],
+  "branches": [
+    "Zi",
+    "Chou",
+    "Yin",
+    "Mao",
+    "Chen",
+    "Si",
+    "Wu",
+    "Wei",
+    "Shen",
+    "You",
+    "Xu",
+    "Hai"
+  ],
+  "phase": [
+    "Wood",
+    "Fire",
+    "Earth",
+    "Metal",
+    "Water"
+  ],
+  "polarity": [
+    "Yang",
+    "Yin"
+  ],
+  "direction": [
+    "The stems share an element.",
+    "The day element produces the month element.",
+    "The day element controls the month element.",
+    "The month element controls the day element.",
+    "The month element produces the day element."
+  ],
+  "detail": {
+    "column": "Month pillar",
+    "second": "Seconds tested",
+    "folds": "Repeated minute labels",
+    "export": "Contains the full birth record if entered, calendar data and review marks.",
+    "summary": "The Markdown keeps the day pillars, calendar time zone and review marks. It omits the date and time of birth.",
+    "start": "Open this minute",
+    "startminute": "A birth time without seconds means second zero. The separate minute check below tests all 60 seconds.",
+    "draw": "Compare the two dates",
+    "shortcut": "Show this month",
+    "share": "Copy the link to this public example",
+    "changes": "The lines below compare the same month against each possible day pillar.",
+    "meaning": "What do these names mean?",
+    "precision": "A secondary hidden stem’s position in the list does not give it a weight.",
+    "printer": "Print this view",
+    "leave": "A lookup opens a different page for this stem and pillar.",
+    "removed": "Birth record removed."
+  },
+  "compare": {
+    "title": "How do two months differ?",
+    "target": "Compare with",
+    "left": "Selected month",
+    "hidden": "Question based on the main hidden stem",
+    "none": "No shared hidden stem",
+    "same": "The main hidden stem gives the same role as the visible stem. Count this repeated rule only once.",
+    "start": "Go to this month",
+    "tie": "Same visible stem, different branches",
+    "more": "Read about this role on FatePal",
+    "names": "Names such as Seven Killings and Harm are traditional labels. Check a concrete example before attaching any meaning to them.",
+    "role": "The visible role uses the two stems. The second question uses the first stem hidden in the month branch. Treat them as two ways to frame the same situation.",
+    "common": "Hidden stems in common",
+    "guidance": "Try months 1 and 11, or 2 and 12. With the same day pillar, the visible role stays the same. The main hidden stem changes.",
+    "caution": "This comparison uses only the day and month positions. It does not decide which role dominates a full chart.",
+    "reading": "See both months"
+  },
+  "cities": [
+    "Hong Kong",
+    "Los Angeles"
+  ],
+  "wall": {
+    "title": "What if the table uses the recorded clock directly?",
+    "note": "The main result converts each occurrence to UTC. This extra check reads the written date and time directly on the UTC+08 table. It keeps the digits and changes the implied instant. No apparent solar correction is applied here.",
+    "direct": "Clock fields on the UTC+08 table",
+    "instant": "Table at the actual instant",
+    "same": "Same month under both clock conventions",
+    "changed": "The clock convention changes the month",
+    "question": "Why do two occurrences of 01:30 agree with each other but differ from the archived chart?",
+    "example": "In New York on November 7, 2021, 01:30 occurred at 05:30 and 06:30 UTC. Both follow the start of winter at 04:58:47 UTC in the table. Both give 己亥. Reading 01:30 directly on the UTC+08 table still gives 戊戌.",
+    "effect": "Hold the day pillar at 己未. The visible role changes from Rob Wealth to Peer. The branch pair changes from a break to no match among the six rules.",
+    "count": "We checked 5,280 readings from 24 clock changes. Using each archived clock on the table reproduced all original month pillars. Using the actual instant changed 480, all in two cases, and matched all 5,280 independent reference labels. These include two profiles per occurrence.",
+    "open": "Compare both months for 己未",
+    "source": "Read the archived example",
+    "rows": "View 5,280 comparisons",
+    "choose": "Use this example and replace the current report",
+    "clock": "Chart clock",
+    "archive": "A and B mark the first and second times the clock showed 01:30. The archived civil_00 setting used local civil time. The solar_00 setting used apparent solar time. Both changed the day at midnight. Each arrow goes from the month on the archived chart to the month at the UTC instant."
+  }
+}

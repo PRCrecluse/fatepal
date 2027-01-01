@@ -17,6 +17,10 @@ FatePal Chart Lab では、時刻の設定を一つずつ変えて、**四柱推
 
 22:35 の例では、補正後の時刻が23時を過ぎ、亥の刻から子の刻に移ります。紫微斗数でも命宮の地支（`lifeBranch`）が子から亥に変わります。23:35 の例では、補正の前後とも子の刻です。午前0時をまたぐので、日柱と紫微斗数で星を配置する基準日（`ziweiDate`）が翌日のものになります。
 
+[**四柱推命の節入りカレンダーと月運レポート**](https://prcrecluse.github.io/fatepal/ja/solar-months/) · [二つの月を比べる](https://prcrecluse.github.io/fatepal/ja/solar-months/#compare) · [両方を比較](https://prcrecluse.github.io/fatepal/ja/solar-months/#leap) · [保存 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[どちらの暦にも15時40分とあるのに月柱が違うのはなぜ？](https://prcrecluse.github.io/fatepal/ja/solar-months/#liqiu) 香港の2017年8月7日の立秋は、暦表で15時40分01秒、検算では15時39分59.85秒です。四捨五入すると両方とも15時40分です。15時40分00秒の月柱は暦表では丁未、検算では戊申です。01秒から59秒までは両方とも戊申です。 [比較を再現する](experiments/solar-months/README.md)
+
 [**八字・紫微斗数・西洋占星術のローカル MCP ツール**](https://prcrecluse.github.io/fatepal/ja/local-tools/) · [オフライン版を入手](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [入力仕様](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [この都市の例を試す](https://prcrecluse.github.io/fatepal/ja/local-tools/#region) · `node check.mjs --city sapporo` · [全 18 件を検証](https://prcrecluse.github.io/fatepal/ja/local-tools/#start)

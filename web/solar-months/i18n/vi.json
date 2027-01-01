@@ -1,0 +1,471 @@
+{
+  "locale": "vi",
+  "role": {
+    "比肩": {
+      "name": "Tỷ Kiên",
+      "stem": "Hai người có thể đã đảm nhận những việc tương tự.",
+      "work": "Phần nào trong lần bàn giao gần đây ai trong hai người cũng làm được?",
+      "talk": "Khi nào cả hai cùng đề nghị làm một việc?",
+      "time": "Trong buổi nghỉ chung, mỗi người tự chọn điều gì?",
+      "test": "Xem lại phân công ban đầu. Hai phần việc có thể trùng nhau để dự phòng."
+    },
+    "劫财": {
+      "name": "Kiếp Tài",
+      "stem": "Mỗi người có thể trông đợi khác nhau khi dùng chung một nguồn lực.",
+      "work": "Ai khác cũng định dùng công cụ hoặc khung giờ đó?",
+      "talk": "Từ lúc nào lời nhờ giúp đỡ bắt đầu giống một lời hứa?",
+      "time": "Lịch của ai quyết định hai người được nghỉ bao lâu?",
+      "test": "So hai lịch với nhau. Có thể chỉ là nhầm giờ."
+    },
+    "食神": {
+      "name": "Thực Thần",
+      "stem": "Một sản phẩm hoàn chỉnh có thể giúp người khác tiếp tục công việc.",
+      "work": "Đồng nghiệp đã dùng lại thứ gì mà không cần bạn giải thích?",
+      "talk": "Ví dụ nào giúp người nghe diễn đạt lại đúng ý bạn?",
+      "time": "Bạn thích tự tay làm gì ngay cả khi không ai cần?",
+      "test": "Tìm phiên bản cũ hơn. Phần hữu ích có thể đã có từ trước."
+    },
+    "伤官": {
+      "name": "Thương Quan",
+      "stem": "Một ngoại lệ có thể cho thấy quy tắc nào cần xem lại.",
+      "work": "Bạn đã thay bước nào sau khi gặp một ngoại lệ cụ thể?",
+      "talk": "Khi nào lời đính chính giúp ích, khi nào nó cắt ngang câu chuyện?",
+      "time": "Bạn đã thay đổi thói quen nào khi ngày mới đã bắt đầu?",
+      "test": "Đối chiếu hai lần tương tự. Hướng dẫn thay đổi cũng có thể giải thích sự khác biệt."
+    },
+    "偏财": {
+      "name": "Thiên Tài",
+      "stem": "Cơ hội bất ngờ có thể trùng với một cam kết trước đó.",
+      "work": "Bạn đã gác việc gì khi có việc phát sinh?",
+      "talk": "Đề nghị nào khiến bạn cần hỏi lại trước khi trả lời?",
+      "time": "Bạn đã bỏ điều gì để nhận lời mời vào phút chót?",
+      "test": "Tìm lại kế hoạch gốc. Có thể khoảng thời gian đó vốn đã trống."
+    },
+    "正财": {
+      "name": "Chính Tài",
+      "stem": "Giới hạn được thống nhất trước giúp thấy rõ sự đánh đổi.",
+      "work": "Việc nào thực sự mất đúng khoảng thời gian đã dự tính?",
+      "talk": "Chi tiết nào giúp bạn kiểm tra lại lời hứa sau đó?",
+      "time": "Bạn còn giữ được bao nhiêu thời gian đã dành cho riêng mình?",
+      "test": "Hãy xem ghi chép trước khi sự việc xảy ra. Ước tính sau đó là một quan sát khác."
+    },
+    "七杀": {
+      "name": "Thất Sát",
+      "stem": "Giới hạn ngặt nghèo có thể làm thay đổi thứ tự quyết định.",
+      "work": "Bạn hoàn tất việc gì trước tiên khi hạn chót đến sớm hơn?",
+      "talk": "Câu hỏi nào còn bỏ ngỏ khi hết giờ?",
+      "time": "Điều gì đã kết thúc lần nghỉ ngắn gần nhất của bạn?",
+      "test": "Tìm một ngày có cùng giới hạn nhưng kết quả khác."
+    },
+    "正官": {
+      "name": "Chính Quan",
+      "stem": "Tiêu chí nói rõ từ đầu giúp hai bên cùng kiểm tra.",
+      "work": "Bạn và đồng nghiệp dựa vào đâu để thống nhất rằng việc đã xong?",
+      "talk": "Lời nào cho biết một dự định đã trở thành thỏa thuận?",
+      "time": "Quy tắc nào quyết định lúc bạn có thể ngừng làm việc?",
+      "test": "Đọc lại câu chữ ban đầu. Có thể tiêu chí đã thay đổi giữa hai lần."
+    },
+    "偏印": {
+      "name": "Thiên Ấn",
+      "stem": "Một nguồn thông tin bị bỏ sót có thể gợi ra cách giải thích khác.",
+      "work": "Ví dụ thứ hai cho thấy điều gì mà danh sách kiểm tra bỏ sót?",
+      "talk": "Chi tiết bổ sung nào làm bạn hiểu khác đi thông điệp đầu tiên?",
+      "time": "Bạn đã thử gì khi cách nghỉ quen thuộc không còn hiệu quả?",
+      "test": "Hãy nêu một chi tiết có thể bác bỏ cách giải thích mới."
+    },
+    "正印": {
+      "name": "Chính Ấn",
+      "stem": "Khi biết nguồn hướng dẫn, bạn dễ đánh giá phần nào thực sự giúp ích.",
+      "work": "Bạn đã dùng phần nào trong tài liệu hướng dẫn khi bàn giao?",
+      "talk": "Khi nào việc cùng đọc một tài liệu đã gỡ được hiểu lầm?",
+      "time": "Nếp sinh hoạt quen thuộc nào giúp bạn dừng lại nghỉ một chút?",
+      "test": "Thử nhớ một lần bạn có cùng hướng dẫn nhưng không dùng."
+    }
+  },
+  "pairs": {
+    "CLASH": {
+      "label": "Xung",
+      "question": "Hai chi cách nhau sáu vị trí. Việc nào thực sự tranh cùng một khoảng thời gian với việc khác?"
+    },
+    "COMBINATION_2": {
+      "label": "Lục hợp",
+      "question": "Hai địa chi tạo một cặp theo quy ước truyền thống. Hai bên đã nói rõ là đồng ý điều gì?"
+    },
+    "COMBINATION_HALF": {
+      "label": "Bán hợp",
+      "question": "Cặp này có chi ở giữa của bộ tam hợp. Vị trí thứ ba nằm ngoài phép xét này. Bạn còn thiếu bằng chứng nào?"
+    },
+    "PUNISHMENT": {
+      "label": "Hình",
+      "question": "Đây là tên gọi truyền thống của một dạng kết hợp. Trong chuỗi sự việc, điều gì lặp lại và điều gì chỉ xảy ra một lần?"
+    },
+    "DESTRUCTION": {
+      "label": "Phá",
+      "question": "Phần nào của thỏa thuận cần giải thích lại? Tên gọi này không chứng minh đã có mất mát."
+    },
+    "HARM": {
+      "label": "Hại",
+      "question": "Chi tiết nào mãi về sau bạn mới nhận ra? Tên gọi này không cho biết có thiệt hại hay chủ ý nào."
+    }
+  },
+  "faq": [
+    {
+      "q": "Hai lịch cùng ghi 15:40, vì sao trụ tháng lại khác?",
+      "a": "Tại Hồng Kông ngày 7 tháng 8 năm 2017, bảng lịch chuyển tháng lúc 15:40:01, phép kiểm tra chuyển lúc 15:39:59,85. Cả hai đều làm tròn thành 15:40. Đúng 15:40:00, bảng lịch vẫn cho Đinh Mùi (丁未), phép tính kia cho Mậu Thân (戊申). Từ giây 01 đến 59, cả hai đều cho Mậu Thân."
+    },
+    {
+      "q": "Giờ in khác nhau nhưng trụ tháng ở giây 00 vẫn giống nhau được không?",
+      "a": "Được. Tại Hồng Kông, Thanh minh năm 2027 lúc 08:17:31 làm tròn thành 08:18, còn 08:17:29,28 thành 08:17. Lúc 08:17:00 cả hai vẫn ở tháng trước. Trong 961 mốc, 18 mốc đổi kết quả ở đầu phút và 19 mốc đổi giờ làm tròn. Hai nhóm không trùng nhau."
+    },
+    {
+      "q": "Hai tháng khác nhau sao có cùng Thập thần?",
+      "a": "Tháng thứ nhất và thứ mười một năm 2027 là Nhâm Dần (壬寅) và Nhâm Tý (壬子). Can tháng đều là Nhâm, còn bản khí lần lượt là Giáp và Quý. Nên xem cả can lộ và tàng can trước khi dùng lại lời luận."
+    },
+    {
+      "q": "Một giờ bị bỏ qua có thể làm giảm số trụ ngày phù hợp không?",
+      "a": "Tại Dhaka ngày 19 tháng 6 năm 2009, cả giờ 23 đã bị bỏ qua. Với 1.380 phút hợp lệ, cả hai quy ước đều cho Ất Mùi (乙未). Nếu tự thêm 23:30, bạn sẽ có thêm một trụ ngày không có cơ sở."
+    },
+    {
+      "q": "Vì sao hai quan hệ địa chi có thể cùng đúng?",
+      "a": "Với giờ sinh giả định tại Thượng Hải lúc 23:30 ngày 29 tháng 2 năm 2000, đổi ngày lúc nửa đêm cho Đinh Tỵ (丁巳). Tháng thứ bảy năm 2027 là Mậu Thân (戊申). Tỵ và Thân vừa lục hợp vừa tương phá. Đổi ngày lúc 23 giờ cho Mậu Ngọ (戊午), không có hai quan hệ ấy. Công cụ giữ cả hai khả năng."
+    }
+  ],
+  "meta": {
+    "title": "Lịch tháng theo tiết khí và báo cáo Bát tự cá nhân",
+    "description": "Tra thời điểm giao tiết theo múi giờ, đối chiếu trụ ngày với trụ tháng và xem Thập thần, tàng can cùng các quan hệ địa chi. Có thể kiểm tra từng giây trong một phút ngay cả khi ngoại tuyến.",
+    "eyebrow": "FatePal · Tứ trụ",
+    "headline": "Tháng trong Bát tự đổi lúc nào?",
+    "lead": "Theo dõi mười hai tháng từ Lập xuân này đến Lập xuân kế tiếp. Chọn trụ ngày hoặc nhập ngày sinh để xem quan hệ giữa can tháng và can ngày.",
+    "privacy": "Thông tin chỉ được xử lý trong thẻ này. Không cần đăng nhập hay tải dữ liệu lên.",
+    "language": "Ngôn ngữ",
+    "navigation": "Nội dung trang",
+    "reportNav": "Báo cáo từng tháng",
+    "minuteNav": "Kiểm tra một phút",
+    "methodNav": "Cách tính"
+  },
+  "intro": {
+    "title": "Một tháng Dần có thể bắt đầu vào hai ngày khác nhau",
+    "what": "Lập xuân năm 2027 ở Hồng Kông rơi vào ngày 4 tháng 2 lúc 09:46:18. Tại Los Angeles khi đó vẫn là 17:46:18 ngày 3 tháng 2. Hai đồng hồ cùng chỉ một thời điểm.",
+    "why": "Trụ tháng ở cả hai nơi đều là Nhâm Dần (壬寅). Chỉ thay đổi múi giờ hiển thị thì trụ tháng vẫn giữ nguyên.",
+    "clock": "Giờ sinh theo đồng hồ nơi sinh được xét riêng. Với giờ sinh 23:30, hai cách đổi ngày có thể cho hai trụ ngày khác nhau.",
+    "terms": "Trong 24 tiết khí, cứ cách một mốc lại có một tiết mở đầu tháng. Tháng này không bắt đầu theo ngày mùng một âm lịch.",
+    "zones": "Hãy so sánh hai cách đổi ngày hoặc chọn một ví dụ khác."
+  },
+  "form": {
+    "heading": "Tạo lịch riêng",
+    "sub": "Mẫu ban đầu dùng dữ liệu giả định. Bạn có thể nhập thông tin của mình hoặc chỉ xem lịch.",
+    "year": "Năm có mốc Lập xuân đầu tiên",
+    "showZone": "Múi giờ hiển thị lịch",
+    "mode": "Cách xác định trụ ngày",
+    "civil": "Tính từ ngày sinh",
+    "given": "Đã biết trụ ngày",
+    "calendar": "Chỉ xem lịch",
+    "date": "Ngày sinh",
+    "time": "Giờ địa phương",
+    "birthZone": "Múi giờ nơi sinh",
+    "blank": "Để trống giờ nếu muốn xét từng phút trong ngày đó.",
+    "rule": "Đổi ngày lúc nào?",
+    "both": "So sánh cả hai cách",
+    "only00": "Lúc 0 giờ",
+    "only23": "Lúc 23 giờ",
+    "daypillar": "Trụ ngày",
+    "run": "Xem mười hai tháng",
+    "reset": "Khôi phục ví dụ",
+    "zonehelp": "Nhập múi giờ IANA, chẳng hạn Asia/Ho_Chi_Minh. Mỗi lần giao tiết dùng độ lệch UTC tại thời điểm đó.",
+    "manualhelp": "Nếu lá số dùng giờ Mặt Trời biểu kiến, hãy nhập trực tiếp trụ ngày trên lá số. Khi tính từ ngày sinh, công cụ dùng giờ dân dụng tại nơi sinh.",
+    "changed": "Bạn đã thay đổi thông tin. Hãy tính lại để xem kết quả mới.",
+    "clear": "Xóa thông tin sinh"
+  },
+  "case": {
+    "title": "Thử một ví dụ",
+    "primary": "23:30 ngày 29 tháng 2",
+    "skipped": "Dhaka mất một giờ",
+    "repeated": "Santiago lặp lại một giờ",
+    "deleted": "Apia bỏ qua một ngày",
+    "edge": "Lập thu ở Hồng Kông",
+    "qing": "Thanh minh ở Hồng Kông",
+    "ny": "Hai lần 01:30 ở New York",
+    "gap": "New York không có 02:30",
+    "action": "Dùng ví dụ",
+    "active": "Ví dụ đang xem"
+  },
+  "event": {
+    "list": "Mười hai tháng theo tiết khí",
+    "title": "Tháng thứ {n}",
+    "term": "Tiết khí",
+    "start": "Bắt đầu",
+    "end": "Kết thúc",
+    "until": "Thời điểm kết thúc đã thuộc tháng sau.",
+    "seconds": "giây",
+    "reference": "Kiểm tra bằng Skyfield",
+    "calendar": "Bảng lịch",
+    "noReference": "Ngoài giai đoạn kiểm tra độc lập",
+    "before": "sớm hơn",
+    "same": "cùng thời điểm",
+    "later": "muộn hơn",
+    "local": "Giờ địa phương",
+    "dates": "Giao tiết theo UTC",
+    "export": "Tải 12 sự kiện (.ics)",
+    "notice": "Tệp chỉ chứa các mốc giao tiết. Ứng dụng lịch có thể hiển thị theo múi giờ khác hoặc ẩn phần giây.",
+    "zone": "Múi giờ hiển thị"
+  },
+  "reading": {
+    "section": "Trụ ngày của bạn và tháng này",
+    "heading": "Đổi trụ ngày thì cách luận thay đổi ra sao?",
+    "one": "Chỉ có một trụ ngày phù hợp với các điều kiện đã chọn.",
+    "two": "Có thể có hai trụ ngày. Hãy đối chiếu hai cách đọc trước khi chọn quy ước.",
+    "hours": "Số phút địa phương hợp lệ",
+    "checks": "Số thời điểm riêng biệt",
+    "title": "Trụ ngày",
+    "role": "Thập thần của can tháng",
+    "main": "Bản khí của chi tháng",
+    "hidden": "Tàng can trong chi tháng",
+    "visible": "Can tháng lộ ra",
+    "relationships": "Chi ngày và chi tháng",
+    "echo": "Tháng thứ {n} có cùng can tháng. Hãy so sánh các tàng can.",
+    "none": "Không khớp với quan hệ nào trong sáu loại đã xét.",
+    "sign": "Can ngày",
+    "polarity": "Âm dương",
+    "equals": "cùng tính",
+    "differs": "khác tính",
+    "evidence": "Cách xác định Thập thần",
+    "proof": "Mở bảng tra can chi",
+    "question": "Câu hỏi cho tháng này",
+    "task": "Thử kiểm tra",
+    "counter": "Còn cách giải thích nào khác?",
+    "mark": "Lời luận",
+    "nohit": "Kết quả này chỉ cho biết hai vị trí đang xét không thỏa sáu quy tắc đã chọn.",
+    "sameBranch": "Hai địa chi giống nhau",
+    "full": "Lịch cả năm",
+    "stable": "Thập thần không đổi",
+    "opposite": "Thập thần thay đổi",
+    "count": "Khi đổi trụ ngày, Thập thần của can tháng thay đổi ở {n} trong 12 tháng."
+  },
+  "review": {
+    "label": "Bạn muốn nhìn lại điều gì?",
+    "work": "Công việc",
+    "talk": "Trò chuyện",
+    "time": "Thời gian rảnh",
+    "instruction": "Nhớ lại một việc gần đây. Bạn thấy câu hỏi phù hợp đến đâu?",
+    "yes": "Có ví dụ phù hợp",
+    "no": "Có ví dụ ngược lại",
+    "open": "Chưa rõ",
+    "reset": "Bỏ dấu này",
+    "note": "Dấu chỉ được giữ trong bộ nhớ đến khi bạn thay báo cáo hoặc đóng trang. Tệp Markdown tải về sẽ giữ các dấu này.",
+    "clear": "Xóa mọi dấu",
+    "all": "Số tháng đã đánh dấu"
+  },
+  "minute": {
+    "title": "Trong phút này nên dùng trụ tháng nào?",
+    "lead": "Một mốc in đến phút có thể che khuất thời điểm đổi tháng. Hãy so sánh bảng lịch với kết quả tính riêng theo hoàng kinh Mặt Trời.",
+    "time": "Ngày địa phương",
+    "label": "Giờ địa phương",
+    "zone": "Múi giờ",
+    "run": "Kiểm tra thời điểm",
+    "exact": "Nếu nhập cả giây, chỉ giây đã nhập được xét.",
+    "whole": "Nhập HH:mm để xét cả 60 giây nguyên hoặc HH:mm:ss để xét một giây.",
+    "same": "Hai cách trùng nhau",
+    "different": "Khác trụ tháng",
+    "table_only": "Chỉ có bảng lịch",
+    "outside": "Ngoài phạm vi lịch",
+    "left": "Giây đầu",
+    "end": "Giây cuối",
+    "count": "Số thời điểm đã xét",
+    "duplicate": "Giờ địa phương này xuất hiện nhiều lần. Kết quả được tách theo độ lệch UTC.",
+    "gap": "Đồng hồ địa phương đã bỏ qua giờ này. Hãy xem lại ghi chép ban đầu.",
+    "partial": "Một số giây không tồn tại trên đồng hồ địa phương.",
+    "limited": "Chỉ hiển thị trụ tháng thứ hai nếu phép kiểm tra độc lập bao phủ cả đầu và cuối tháng.",
+    "timeout": "Không có kết quả cho giờ này.",
+    "action": "Xem lịch của năm này",
+    "result": "Kết quả theo giây"
+  },
+  "how": {
+    "title": "Cách kiểm tra phép tính",
+    "basis": "Lịch dùng lunar-javascript 1.7.7. Các mốc trong bảng UTC+08 được đổi sang UTC trước khi chuyển sang múi giờ hiển thị.",
+    "day": "Mốc đếm là ngày Giáp Tý 7 tháng 1 năm 2000. Quy ước đầu giờ Tý chuyển sang ngày kế từ 23 giờ. Quy ước nửa đêm giữ nguyên ngày đã ghi tới 0 giờ.",
+    "daylight": "Nếu chỉ có ngày, công cụ kiểm tra giây 00 của từng phút địa phương. Phút bị bỏ qua không tương ứng với thời điểm nào. Phút lặp lại có thể ứng với hai thời điểm.",
+    "shift": "Múi giờ của lịch có thể khác nơi sinh. Thay đổi giờ trong quá khứ phụ thuộc vào dữ liệu múi giờ của trình duyệt.",
+    "interval": "Mỗi tháng tính từ đúng lúc giao tiết đến ngay trước lần giao tiết kế tiếp. Tháng 1 dương lịch thường vẫn thuộc năm bắt đầu từ Lập xuân tháng 2 năm trước.",
+    "check": "Phép kiểm tra dùng Skyfield và JPL DE421 để tìm lúc hoàng kinh biểu kiến của Mặt Trời nhìn từ tâm Trái Đất đạt 315°, rồi tăng từng 30°. Đã đối chiếu 961 mốc từ tháng 2 năm 1973 đến tháng 2 năm 2053.",
+    "accuracy": "Trung vị của chênh lệch tuyệt đối là 0,63 giây, lớn nhất là 8,89 giây. Đây là độ lệch giữa hai mô hình. Độ chính xác thực tế đến một phần trăm giây chưa được xác lập.",
+    "horizon": "Ngoài giai đoạn đối chiếu, công cụ chỉ hiện bảng lịch. Quy ước giờ địa phương và UTC có thể thay đổi trong tương lai.",
+    "leap": "Chỉ xét giây 00–59, không tính giây nhuận.",
+    "privacy": "Tệp tải xuống có thể chứa thông tin cá nhân. Hãy xem lại trước khi chia sẻ. Khi mở liên kết ngoài, bạn sẽ rời trang này.",
+    "credit": "Thập thần và quan hệ địa chi gợi ý cách nhìn lại trải nghiệm. Chúng không xác định nguyên nhân, dự báo sự việc hay cho biết ý định của người khác.",
+    "compare": "Khi làm tròn đến phút gần nhất và so với 48 mốc do Đài Thiên văn Hồng Kông công bố, bảng lịch khớp 47 mốc và phép tính đối chiếu khớp cả 48."
+  },
+  "links": {
+    "title": "Nguồn và tài liệu kiểm chứng",
+    "source": "Mã nguồn",
+    "code": "Lặp lại phép đối chiếu",
+    "table": "Toàn bộ 2.377 mốc giao tiết",
+    "seconds": "18 khác biệt ở giây đầu phút",
+    "examples": "Đài Thiên văn Hồng Kông",
+    "offsets": "Kiểm tra múi giờ",
+    "output": "Lưu báo cáo",
+    "data": "Dữ liệu mở",
+    "rights": "Ghi công và giấy phép",
+    "studies": "Ghi chú kiểm chứng",
+    "report": "Báo cáo lá số cá nhân",
+    "mirror": "Đọc bản Markdown",
+    "tool": "Mở công cụ tính",
+    "switches": "Điều chỉnh đồng hồ",
+    "related": "Công cụ liên quan",
+    "notice": "Nội dung tệp",
+    "home": "Trang chủ FatePal",
+    "official": "Tháng theo tiết khí",
+    "daylight": "Đổi ngày lúc 23 giờ",
+    "zone": "Múi giờ nơi sinh",
+    "shift": "Giờ lặp lại"
+  },
+  "badge": {
+    "example": "Ví dụ công khai",
+    "local": "Trên thiết bị này",
+    "read": "Đọc kết quả",
+    "report": "Báo cáo (.md)",
+    "calendar": "Lịch giao tiết",
+    "public": "Chỉ có dữ liệu lịch công khai",
+    "formula": "Phép tính",
+    "table": "Bảng lịch",
+    "source": "Phép tính độc lập",
+    "notes": "Ghi chú",
+    "date": "Ngày",
+    "both": "Cả hai quy ước",
+    "file": "Bản đầy đủ (.json)",
+    "download": "Tải xuống",
+    "range": "Giai đoạn",
+    "record": "Thông tin sinh",
+    "year": "Trụ năm",
+    "change": "Quy ước đổi ngày",
+    "clock": "Cơ sở tính giờ"
+  },
+  "error": {
+    "INVALID_FIELDS": "Kiểm tra các ô đã nhập.",
+    "INVALID_ZONE": "Chọn múi giờ IANA hợp lệ.",
+    "INVALID_DATE": "Nhập ngày dương lịch hợp lệ trong phạm vi hỗ trợ.",
+    "INVALID_TIME": "Nhập HH:mm hoặc HH:mm:ss.",
+    "INVALID_UTC": "Dùng thời điểm UTC hợp lệ.",
+    "INVALID_YEAR": "Chọn năm từ 1901 đến 2098.",
+    "INVALID_PILLAR": "Hãy chọn trụ ngày hợp lệ.",
+    "INVALID_RULE": "Chọn cách đổi ngày.",
+    "MISSING_TIME": "Giờ này đã bị bỏ qua. Hãy kiểm tra ghi chép hoặc để trống giờ.",
+    "MISSING_DATE": "Ngày này không tồn tại trong múi giờ đã chọn.",
+    "ZONE_RUNTIME": "Trình duyệt không đọc được múi giờ này.",
+    "DEFAULT": "Không thể hoàn tất phép tính. Hãy kiểm tra dữ liệu nhập."
+  },
+  "terms": [
+    "Lập xuân",
+    "Kinh trập",
+    "Thanh minh",
+    "Lập hạ",
+    "Mang chủng",
+    "Tiểu thử",
+    "Lập thu",
+    "Bạch lộ",
+    "Hàn lộ",
+    "Lập đông",
+    "Đại tuyết",
+    "Tiểu hàn"
+  ],
+  "stems": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+  ],
+  "branches": [
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi"
+  ],
+  "phase": [
+    "Mộc",
+    "Hỏa",
+    "Thổ",
+    "Kim",
+    "Thủy"
+  ],
+  "polarity": [
+    "Dương",
+    "Âm"
+  ],
+  "direction": [
+    "Hai thiên can cùng hành.",
+    "Hành của can ngày sinh hành của can tháng.",
+    "Hành của can ngày khắc hành của can tháng.",
+    "Hành của can tháng khắc hành của can ngày.",
+    "Hành của can tháng sinh hành của can ngày."
+  ],
+  "detail": {
+    "column": "Trụ tháng",
+    "second": "Số giây đã xét",
+    "folds": "Số phút lặp lại",
+    "export": "Bao gồm toàn bộ thông tin sinh đã nhập, dữ liệu lịch và các dấu kiểm tra.",
+    "summary": "Markdown giữ trụ ngày, múi giờ hiển thị và các dấu. Ngày giờ sinh được lược bỏ.",
+    "start": "Kiểm tra phút giao tiết",
+    "startminute": "Giờ sinh không có giây được tính tại giây 00. Phần kiểm tra bên dưới xét đủ 60 giây.",
+    "draw": "Đối chiếu hai ngày",
+    "shortcut": "Xem tháng này",
+    "share": "Sao chép liên kết đến ví dụ công khai",
+    "changes": "Mỗi trụ ngày có thể có được đối chiếu với cùng một tháng bên dưới.",
+    "meaning": "Các tên gọi này có ý nghĩa gì?",
+    "precision": "Ngoài bản khí, thứ tự tàng can trong danh sách không biểu thị trọng số.",
+    "printer": "In kết quả đang xem",
+    "leave": "Liên kết tra cứu mở trang riêng cho can ngày và trụ tháng này.",
+    "removed": "Đã xóa thông tin sinh."
+  },
+  "compare": {
+    "title": "Hai tháng khác nhau ở đâu?",
+    "target": "So với tháng",
+    "left": "Tháng đang chọn",
+    "hidden": "Câu hỏi từ bản khí của chi tháng",
+    "none": "Không có tàng can chung",
+    "same": "Bản khí và can tháng lộ ra cho cùng một Thập thần. Quy tắc được lặp lại nên chỉ tính một lần.",
+    "start": "Chuyển sang tháng này",
+    "tie": "Cùng can tháng, khác địa chi",
+    "more": "Tra Thập thần này trên FatePal",
+    "names": "Thất Sát hay Hại là tên gọi truyền thống. Hãy đối chiếu với việc cụ thể trước khi diễn giải.",
+    "role": "Câu hỏi đầu dựa trên can ngày và can tháng. Câu sau dựa trên can ngày và bản khí của chi tháng. Hãy thử dùng cùng một việc để trả lời cả hai.",
+    "common": "Tàng can chung",
+    "guidance": "Thử so tháng 1 với tháng 11, hoặc tháng 2 với tháng 12. Nếu giữ nguyên trụ ngày, Thập thần của can tháng giống nhau nhưng bản khí khác nhau.",
+    "caution": "Chỉ xét trụ ngày và trụ tháng nên không thể kết luận Thập thần nào chi phối toàn lá số.",
+    "reading": "So sánh hai tháng"
+  },
+  "cities": [
+    "Hồng Kông",
+    "Los Angeles"
+  ],
+  "wall": {
+    "title": "Nếu tra thẳng giờ đã ghi trên bảng lịch thì sao?",
+    "note": "Kết quả chính đổi từng thời điểm ứng với giờ địa phương sang UTC. Phép thử này lấy nguyên ngày giờ đã ghi để tra bảng UTC+08. Các chữ số giữ nguyên nhưng thời điểm thực có thể khác. Không hiệu chỉnh theo giờ Mặt Trời ở bước này.",
+    "direct": "Tra giờ đã ghi trên bảng UTC+08",
+    "instant": "Tra bảng theo thời điểm thực",
+    "same": "Hai cách tra cho cùng trụ tháng",
+    "changed": "Quy ước giờ làm đổi trụ tháng",
+    "question": "Vì sao hai lần 01:30 giống nhau nhưng đều khác lá số cũ?",
+    "example": "Tại New York ngày 7 tháng 11 năm 2021, hai lần 01:30 ứng với 05:30 và 06:30 UTC. Cả hai đều sau Lập đông lúc 04:58:47 UTC theo bảng, nên đều cho Kỷ Hợi (己亥). Tra trực tiếp 01:30 trên bảng UTC+08 thì vẫn là Mậu Tuất (戊戌).",
+    "effect": "Giữ trụ ngày Kỷ Mùi (己未). Thập thần của can tháng chuyển từ Kiếp Tài sang Tỷ Kiên. Mùi và Tuất tương phá, còn Mùi và Hợi không khớp sáu quy tắc đang xét.",
+    "count": "Đã đối chiếu 5.280 dòng từ 24 lần lùi đồng hồ. Tra đúng giờ dùng trong lá số cũ tái tạo toàn bộ trụ tháng cũ. Tra theo thời điểm thực làm đổi 480 dòng thuộc hai trường hợp và khớp cả 5.280 kết quả tính độc lập. Mỗi thời điểm có hai cấu hình.",
+    "open": "So hai tháng cho ngày Kỷ Mùi",
+    "source": "Xem lá số cũ",
+    "rows": "Xem 5.280 dòng đối chiếu",
+    "choose": "Thay báo cáo hiện tại bằng ví dụ này",
+    "clock": "Giờ dùng để lập lá số",
+    "archive": "A và B là lần thứ nhất và lần thứ hai đồng hồ chỉ 01:30. Trong lá số đã lưu, civil_00 dùng giờ dân sự tại địa phương, còn solar_00 dùng giờ Mặt Trời biểu kiến. Cả hai đều đổi ngày lúc nửa đêm. Mũi tên đi từ trụ tháng đã lưu đến trụ tháng tính theo thời điểm UTC."
+  }
+}

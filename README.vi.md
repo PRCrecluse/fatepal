@@ -14,6 +14,10 @@ FatePal Chart Lab cho phép đối chiếu **Bát tự, Tử Vi Đẩu Số và 
 | 23:25 | 16:25 | 240,0157° · Nhân Mã | 149,7585° · Sư Tử |
 | 23:26 | 16:26 | 240,2463° · Nhân Mã | 150,0208° · Xử Nữ |
 
+[**Lịch tháng theo tiết khí và báo cáo Bát tự cá nhân**](https://prcrecluse.github.io/fatepal/vi/solar-months/) · [So sánh hai tháng](https://prcrecluse.github.io/fatepal/vi/solar-months/#compare) · [So sánh cả hai cách](https://prcrecluse.github.io/fatepal/vi/solar-months/#leap) · [Tải xuống ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[Hai lịch cùng ghi 15:40, vì sao trụ tháng lại khác?](https://prcrecluse.github.io/fatepal/vi/solar-months/#liqiu) Tại Hồng Kông ngày 7 tháng 8 năm 2017, bảng lịch chuyển tháng lúc 15:40:01, phép kiểm tra chuyển lúc 15:39:59,85. Cả hai đều làm tròn thành 15:40. Đúng 15:40:00, bảng lịch vẫn cho Đinh Mùi (丁未), phép tính kia cho Mậu Thân (戊申). Từ giây 01 đến 59, cả hai đều cho Mậu Thân. [Lặp lại phép đối chiếu](experiments/solar-months/README.md)
+
 [**Công cụ MCP cục bộ cho Bát tự, Tử vi và chiêm tinh phương Tây**](https://prcrecluse.github.io/fatepal/vi/local-tools/) · [Tải ZIP ngoại tuyến](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Lược đồ đầu vào](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [Thử ví dụ của thành phố](https://prcrecluse.github.io/fatepal/vi/local-tools/#region) · `node check.mjs --city ho-chi-minh` · [Kiểm tra cả 18 ví dụ](https://prcrecluse.github.io/fatepal/vi/local-tools/#start)

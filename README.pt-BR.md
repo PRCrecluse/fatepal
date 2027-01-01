@@ -8,6 +8,10 @@ Imagine que a data seja **16 de fevereiro de 2019**. Em Cuiabá, o relógio marc
 
 O FatePal Chart Lab permite conferir como o mesmo registro entra nos cálculos do **BaZi (Quatro Pilares do Destino)**, do **Zi Wei Dou Shu** e da **astrologia ocidental**. A [tela de comparação](https://prcrecluse.github.io/fatepal/#case=FPX-049&lang=en) tem versões em inglês e em chinês simplificado e tradicional. O link abre outro caso de horário repetido, em Nova York.
 
+[**Calendário de meses solares do BaZi e relatório pessoal**](https://prcrecluse.github.io/fatepal/pt-br/solar-months/) · [Comparar dois meses](https://prcrecluse.github.io/fatepal/pt-br/solar-months/#compare) · [Comparar as duas regras](https://prcrecluse.github.io/fatepal/pt-br/solar-months/#leap) · [Baixar ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[Por que dois calendários marcam 15:40, mas dão pilares diferentes?](https://prcrecluse.github.io/fatepal/pt-br/solar-months/#liqiu) Em Hong Kong, em 7 de agosto de 2017, a tabela muda às 15:40:01 e o cálculo independente às 15:39:59,85. Os dois horários arredondam para 15:40. Às 15:40:00, a tabela ainda mostra Ding Wei (丁未) e o outro cálculo já mostra Wu Shen (戊申). Do segundo 01 ao 59, ambos mostram Wu Shen. [Reproduzir as comparações](experiments/solar-months/README.md)
+
 [**Ferramentas MCP locais para BaZi, Zi Wei Dou Shu e astrologia ocidental**](https://prcrecluse.github.io/fatepal/pt-br/local-tools/) · [Baixar ZIP offline](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Esquemas de entrada](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [Testar o exemplo local](https://prcrecluse.github.io/fatepal/pt-br/local-tools/#region) · `node check.mjs --city cuiaba` · [Verificar os 18 exemplos](https://prcrecluse.github.io/fatepal/pt-br/local-tools/#start)

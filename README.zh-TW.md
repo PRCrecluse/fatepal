@@ -6,6 +6,10 @@
 
 FatePal 排盤實驗室可以同時試算八字、紫微斗數與西洋占星。想知道兩份命盤為什麼不同，先固定其他條件，只改動一項設定。你可以逐欄查看差異，或開啟其中一張命盤，查閱各章引用的星曜、宮位與干支。
 
+[**八字流月日曆與個人報告**](https://prcrecluse.github.io/fatepal/zh-tw/solar-months/) · [對照兩個月](https://prcrecluse.github.io/fatepal/zh-tw/solar-months/#compare) · [比較兩種規則](https://prcrecluse.github.io/fatepal/zh-tw/solar-months/#leap) · [下載 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[為什麼兩本日曆都寫 15:40，月柱卻不同？](https://prcrecluse.github.io/fatepal/zh-tw/solar-months/#liqiu) 2017 年 8 月 7 日香港立秋，歷表算出 15:40:01，獨立驗算得到 15:39:59.85。兩者取最接近的整分鐘都是 15:40。在 15:40:00，前者仍為丁未月，後者已是戊申月。從第 01 秒到第 59 秒，兩者都是戊申月。 [重做模型對照](experiments/solar-months/README.md)
+
 [**八字、紫微斗數與西洋占星的本機 MCP 工具**](https://prcrecluse.github.io/fatepal/zh-tw/local-tools/) · [下載離線版](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [輸入格式](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [臺北清明前後，兩次校時會改到同一柱嗎？](https://prcrecluse.github.io/fatepal/zh-tw/local-tools/#region) 14:58 換算真太陽時後是 15:01:22，時柱由己未變成庚申，命宮也從申移到未。15:02 換算後是 15:05:23，這次變的是月柱，從丁卯換成戊辰。 `node check.mjs --city taipei` · [檢查全部 18 例](https://prcrecluse.github.io/fatepal/zh-tw/local-tools/#start)

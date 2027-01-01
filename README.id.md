@@ -8,6 +8,10 @@ Untuk contoh di Jakarta ini, **ya**. Di titik kedua yang lebih ke timur, jawaban
 
 FatePal Chart Lab membantu Anda membandingkan **BaZi (Empat Pilar), Zi Wei Dou Shu, dan astrologi Barat**. Kita memakai dua koordinat dari [contoh pergeseran bujur di Jakarta](docs/places/id.md) dan menguji waktu yang lebih dekat ke batas pergantian pilar jam.
 
+[**Kalender bulan BaZi dan laporan pribadi**](https://prcrecluse.github.io/fatepal/id/solar-months/) · [Bandingkan dua bulan](https://prcrecluse.github.io/fatepal/id/solar-months/#compare) · [Bandingkan keduanya](https://prcrecluse.github.io/fatepal/id/solar-months/#leap) · [Unduh ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[Mengapa dua kalender sama-sama mencetak 15:40 tetapi pilarnya berbeda?](https://prcrecluse.github.io/fatepal/id/solar-months/#liqiu) Di Hong Kong pada 7 Agustus 2017, tabel berganti bulan pukul 15:40:01 dan pembanding pukul 15:39:59,85. Keduanya dibulatkan menjadi 15:40. Pada 15:40:00, tabel masih memberi Ding Wei (丁未) dan pembanding memberi Wu Shen (戊申). Dari detik 01 hingga 59 keduanya memberi Wu Shen. [Ulangi perbandingan](experiments/solar-months/README.md)
+
 [**Alat MCP lokal untuk BaZi, Zi Wei Dou Shu, dan astrologi Barat**](https://prcrecluse.github.io/fatepal/id/local-tools/) · [Unduh ZIP luring](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Skema masukan](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [Uji contoh kota](https://prcrecluse.github.io/fatepal/id/local-tools/#region) · `node check.mjs --city jakarta` · [Periksa 18 contoh](https://prcrecluse.github.io/fatepal/id/local-tools/#start)

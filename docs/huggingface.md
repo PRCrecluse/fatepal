@@ -1,5 +1,7 @@
 # Read FatePal test cases with Hugging Face Datasets
 
+[Start with a disagreement at 15:40:00](../experiments/solar-months/data/README.md). The [Solar Months supplement](../huggingface/solar-months/README.md) adds four configurations. Read the 2,377 calendar boundaries, 58,920 integer seconds, 3,600 pillar pairs or 5,280 clock replays locally. The earlier ten-dataset release below retains its original file list.
+
 [Download ten datasets and a static Space](https://github.com/PRCrecluse/fatepal/releases/tag/dataset-guide-v1.0.0) · [Browse 31 tables](https://prcrecluse.github.io/fatepal/datasets/) · [Trace a tool request](../huggingface/catalog/TRACE.md)
 
 ## How many hour checks are different?

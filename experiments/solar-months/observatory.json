@@ -1,0 +1,64 @@
+{
+  "rows": 48,
+  "matches": {
+    "start_utc": 47,
+    "skyfield_utc": 48
+  },
+  "source": "Hong Kong Observatory",
+  "convention": "Hong Kong Time. Round each model to the nearest minute, ties forward.",
+  "files": [
+    {
+      "year": 2017,
+      "url": "https://www.hko.gov.hk/en/gts/astron2017/files/24SolarTerms_2017.xml",
+      "sha256": "5ddfb3621a547fc46a9e9919242b0c1b1964ca8d25a08b0cc8dd8edf89d03003",
+      "count": 12,
+      "nearestMinuteMatches": {
+        "start_utc": 12,
+        "skyfield_utc": 12
+      },
+      "differences": []
+    },
+    {
+      "year": 2026,
+      "url": "https://www.hko.gov.hk/en/gts/astronomy/data/files/24SolarTerms_2026.xml",
+      "sha256": "3af98679f43d4d689941c55ba2a19f146ff111a6dff681235dc2b7110974ac74",
+      "count": 12,
+      "nearestMinuteMatches": {
+        "start_utc": 12,
+        "skyfield_utc": 12
+      },
+      "differences": []
+    },
+    {
+      "year": 2027,
+      "url": "https://www.hko.gov.hk/en/gts/astronomy/data/files/24SolarTerms_2027.xml",
+      "sha256": "26f81a300bff724af49b80ad72c30e3cb48c9a5c35b3413308752dd75870ee37",
+      "count": 12,
+      "nearestMinuteMatches": {
+        "start_utc": 11,
+        "skyfield_utc": 12
+      },
+      "differences": [
+        {
+          "term": "qingming",
+          "hko_hkt": "2027-04-05T08:17",
+          "rounded_hkt": {
+            "start_utc": "2027-04-05T08:18",
+            "skyfield_utc": "2027-04-05T08:17"
+          }
+        }
+      ]
+    },
+    {
+      "year": 2028,
+      "url": "https://www.hko.gov.hk/en/gts/astronomy/data/files/24SolarTerms_2028.xml",
+      "sha256": "abebf8813ee7ac60d520fe4655d903287ed2faf7dc78e561dd702e81f6af2d95",
+      "count": 12,
+      "nearestMinuteMatches": {
+        "start_utc": 12,
+        "skyfield_utc": 12
+      },
+      "differences": []
+    }
+  ]
+}

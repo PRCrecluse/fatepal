@@ -1,0 +1,471 @@
+{
+  "locale": "id",
+  "role": {
+    "比肩": {
+      "name": "Rekan sejajar",
+      "stem": "Dua orang bisa saja menjalankan tugas serupa.",
+      "work": "Bagian serah terima mana yang sebenarnya bisa ditangani oleh siapa pun di antara kalian berdua?",
+      "talk": "Kapan Anda berdua menawarkan bantuan yang sama?",
+      "time": "Saat beristirahat bersama, kegiatan apa yang dipilih masing-masing?",
+      "test": "Lihat pembagian tugas semula. Tugas yang tumpang tindih mungkin sengaja disiapkan sebagai cadangan."
+    },
+    "劫财": {
+      "name": "Perebut kekayaan",
+      "stem": "Pengguna sumber daya yang sama bisa memiliki harapan berbeda.",
+      "work": "Siapa lagi yang hendak memakai jam atau alat yang sama?",
+      "talk": "Kapan permintaan bantuan mulai terdengar seperti janji?",
+      "time": "Jadwal siapa yang menentukan lamanya istirahat bersama?",
+      "test": "Bandingkan kedua jadwal. Salah mencatat waktu saja mungkin sudah menjelaskan semuanya."
+    },
+    "食神": {
+      "name": "Dewa Makan",
+      "stem": "Hasil pekerjaan yang sudah selesai bisa dipakai orang lain.",
+      "work": "Apa yang dipakai ulang oleh rekan kerja tanpa Anda harus menjelaskannya?",
+      "talk": "Contoh apa yang membantu seseorang mengulangi maksud Anda dengan tepat?",
+      "time": "Apa yang tetap Anda nikmati saat membuatnya meski tidak ada yang membutuhkan?",
+      "test": "Cari versi sebelumnya. Bagian yang berguna mungkin sudah ada sejak awal."
+    },
+    "伤官": {
+      "name": "Shang Guan · Penentang pejabat",
+      "stem": "Pengecualian dapat memperlihatkan aturan yang perlu ditinjau.",
+      "work": "Langkah apa yang Anda ubah setelah menemukan pengecualian nyata?",
+      "talk": "Kapan koreksi Anda membantu dan kapan justru memotong pembicaraan?",
+      "time": "Rutinitas apa yang Anda sesuaikan setelah hari berjalan?",
+      "test": "Bandingkan dua kejadian serupa. Petunjuk yang berubah mungkin menjelaskan perbedaannya."
+    },
+    "偏财": {
+      "name": "Kekayaan tak langsung",
+      "stem": "Peluang mendadak bisa berbenturan dengan janji sebelumnya.",
+      "work": "Apa yang Anda tunda saat tugas mendadak muncul?",
+      "talk": "Tawaran apa yang perlu Anda tanyakan lagi sebelum menjawab?",
+      "time": "Apa yang Anda lepaskan untuk menerima ajakan mendadak?",
+      "test": "Lihat lagi rencana awal. Waktu itu mungkin memang kosong."
+    },
+    "正财": {
+      "name": "Kekayaan langsung",
+      "stem": "Batas yang disepakati membantu memperjelas pilihan dan konsekuensinya.",
+      "work": "Perkiraan waktu mana yang sesuai dengan lama pengerjaan sebenarnya?",
+      "talk": "Rincian apa yang membuat sebuah janji mudah diperiksa kemudian?",
+      "time": "Berapa banyak waktu yang Anda sisihkan untuk diri sendiri yang benar-benar bisa dipakai?",
+      "test": "Periksa catatan yang dibuat sebelumnya. Perkiraan yang dibuat sesudahnya memberi informasi berbeda."
+    },
+    "七杀": {
+      "name": "Tujuh Pembunuh",
+      "stem": "Batas yang ketat bisa mengubah urutan keputusan.",
+      "work": "Apa yang Anda tuntaskan lebih dulu ketika tenggat dimajukan?",
+      "talk": "Pertanyaan apa yang belum terjawab ketika waktu habis?",
+      "time": "Apa yang mengakhiri istirahat singkat Anda terakhir kali?",
+      "test": "Cari hari dengan batas yang sama tetapi hasil berbeda."
+    },
+    "正官": {
+      "name": "Pejabat langsung",
+      "stem": "Kriteria yang jelas memberi kedua pihak patokan untuk memeriksa hasil.",
+      "work": "Apa yang membuat Anda dan rekan kerja sepakat bahwa tugas telah selesai?",
+      "talk": "Kata apa yang menandai perubahan rencana sementara menjadi kesepakatan?",
+      "time": "Aturan apa yang menentukan kapan Anda bisa berhenti bekerja?",
+      "test": "Baca lagi redaksi awal. Kriterianya mungkin berubah di antara dua kejadian."
+    },
+    "偏印": {
+      "name": "Sumber tak langsung",
+      "stem": "Sumber yang terlewat bisa menawarkan penjelasan lain.",
+      "work": "Apa yang terungkap di contoh kedua tetapi luput dari daftar periksa?",
+      "talk": "Rincian tambahan apa yang mengubah pemahaman Anda atas pesan pertama?",
+      "time": "Apa yang Anda coba ketika cara beristirahat yang biasa tidak berhasil?",
+      "test": "Sebutkan satu hal yang bisa membantah penjelasan baru itu."
+    },
+    "正印": {
+      "name": "Sumber langsung",
+      "stem": "Manfaat panduan lebih mudah dinilai jika asalnya jelas.",
+      "work": "Bagian panduan mana yang benar-benar Anda gunakan saat serah terima?",
+      "talk": "Kapan melihat rujukan yang sama menyelesaikan salah paham?",
+      "time": "Kebiasaan apa yang memudahkan Anda berhenti sejenak?",
+      "test": "Ingat satu kesempatan ketika panduan yang sama tersedia tetapi tidak dipakai."
+    }
+  },
+  "pairs": {
+    "CLASH": {
+      "label": "Benturan",
+      "question": "Kedua cabang berjarak enam posisi. Dua keperluan mana yang benar-benar menuntut waktu yang sama?"
+    },
+    "COMBINATION_2": {
+      "label": "Enam harmoni",
+      "question": "Kedua cabang membentuk satu pasangan tradisional. Hal apa yang disetujui secara tegas oleh kedua pihak?"
+    },
+    "COMBINATION_HALF": {
+      "label": "Setengah rangkaian tiga",
+      "question": "Pasangan ini memuat cabang tengah dari rangkaian tiga cabang. Posisi ketiga di luar pemeriksaan ini. Bukti mana yang masih kurang?"
+    },
+    "PUNISHMENT": {
+      "label": "Hukuman",
+      "question": "Ini nama tradisional suatu pola. Dalam urutan peristiwa itu, apa yang berulang dan apa yang hanya terjadi sekali?"
+    },
+    "DESTRUCTION": {
+      "label": "Keretakan",
+      "question": "Bagian kesepakatan mana yang perlu dijelaskan dua kali? Sebutan ini tidak membuktikan adanya kerugian."
+    },
+    "HARM": {
+      "label": "Gangguan",
+      "question": "Rincian apa yang baru Anda sadari kemudian? Sebutan ini tidak membuktikan adanya bahaya atau niat tertentu."
+    }
+  },
+  "faq": [
+    {
+      "q": "Mengapa dua kalender sama-sama mencetak 15:40 tetapi pilarnya berbeda?",
+      "a": "Di Hong Kong pada 7 Agustus 2017, tabel berganti bulan pukul 15:40:01 dan pembanding pukul 15:39:59,85. Keduanya dibulatkan menjadi 15:40. Pada 15:40:00, tabel masih memberi Ding Wei (丁未) dan pembanding memberi Wu Shen (戊申). Dari detik 01 hingga 59 keduanya memberi Wu Shen."
+    },
+    {
+      "q": "Bisakah jam cetak berbeda tetapi pilar pada detik 00 sama?",
+      "a": "Bisa. Untuk Qingming 2027 di Hong Kong, 08:17:31 dibulatkan menjadi 08:18, sedangkan 08:17:29,28 menjadi 08:17. Tepat 08:17:00 keduanya masih dalam bulan sebelumnya. Dari 961 batas, 18 mengubah hasil awal menit dan 19 mengubah tampilan pembulatan. Kedua kelompok tidak tumpang tindih."
+    },
+    {
+      "q": "Mengapa dua bulan berbeda memiliki peran yang sama?",
+      "a": "Bulan pertama dan kesebelas tahun 2027 adalah Ren Yin (壬寅) dan Ren Zi (壬子). Keduanya menampilkan Ren. Batang tersembunyi utamanya Jia dan Gui. Periksa kedua lapisan sebelum memakai penafsiran yang sama."
+    },
+    {
+      "q": "Apakah jam yang terlewat bisa mengurangi pilihan pilar hari?",
+      "a": "Di Dhaka pada 19 Juni 2009, seluruh jam 23 terlewat. Semua 1.380 menit yang sah memberi Yi Wei (乙未) dengan kedua aturan. Menambahkan waktu rekaan 23:30 akan menghasilkan pilar kedua yang tidak didukung catatan."
+    },
+    {
+      "q": "Mengapa bisa berlaku dua hubungan cabang sekaligus?",
+      "a": "Contoh kelahiran di Shanghai pada 29 Februari 2000 pukul 23:30 memberi Ding Si (丁巳) jika hari berganti pada tengah malam. Bulan ketujuh tahun 2027 adalah Wu Shen (戊申). Pasangan Si dan Shen memenuhi aturan harmoni sekaligus keretakan. Jika hari berganti pukul 23:00, hasilnya Wu Wu (戊午) dan keduanya tidak berlaku. Kedua kemungkinan tetap ditampilkan."
+    }
+  ],
+  "meta": {
+    "title": "Kalender bulan BaZi dan laporan pribadi",
+    "description": "Cari awal bulan BaZi di zona waktu Anda. Bandingkan pilar hari, Sepuluh Dewa, batang tersembunyi, serta hubungan antarcabang. Periksa setiap detik di sekitar pergantian bulan, bahkan tanpa internet.",
+    "eyebrow": "FatePal · Empat Pilar",
+    "headline": "Kapan bulan BaZi Anda berganti?",
+    "lead": "Telusuri dua belas bulan dari satu Lichun ke Lichun berikutnya. Pilih pilar hari atau masukkan tanggal lahir untuk melihat hubungan batang hari dengan batang setiap bulan.",
+    "privacy": "Isian hanya diproses di tab ini. Anda tidak perlu masuk atau mengunggah data.",
+    "language": "Bahasa",
+    "navigation": "Isi halaman",
+    "reportNav": "Laporan bulanan",
+    "minuteNav": "Periksa satu menit",
+    "methodNav": "Metode"
+  },
+  "intro": {
+    "title": "Satu bulan bisa dimulai pada dua tanggal berbeda",
+    "what": "Di Hong Kong, bulan pertama tahun 2027 dimulai pada 4 Februari pukul 09:46:18. Di Los Angeles, saat itu masih 3 Februari pukul 17:46:18. Kedua jam menunjukkan saat yang sama.",
+    "why": "Pilar bulan di kedua tempat adalah Ren Yin (壬寅). Mengubah zona tampilan saja tidak mengubah pilarnya.",
+    "clock": "Catatan kelahiran memakai jam setempat. Waktu lahir 23:30 bisa menghasilkan dua pilar hari jika aturan pergantian hari berbeda.",
+    "terms": "Dari 24 penanda musim, dua belas yang berselang-seling disebut jie. Masing-masing mengawali bulan BaZi. Bulan baru dalam kalender lunar memakai batas yang berbeda.",
+    "zones": "Bandingkan dua aturan pergantian hari atau pilih contoh lain."
+  },
+  "form": {
+    "heading": "Buat kalender pribadi",
+    "sub": "Nilai awal memakai catatan kelahiran rekaan. Ganti dengan data Anda atau tampilkan kalender saja.",
+    "year": "Tahun Lichun pertama",
+    "showZone": "Zona waktu kalender",
+    "mode": "Dasar perhitungan",
+    "civil": "Catatan kelahiran",
+    "given": "Saya tahu pilar hari",
+    "calendar": "Kalender saja",
+    "date": "Tanggal lahir",
+    "time": "Jam setempat",
+    "birthZone": "Zona waktu tempat lahir",
+    "blank": "Kosongkan jam untuk memeriksa setiap menit pada tanggal itu.",
+    "rule": "Kapan hari berganti?",
+    "both": "Bandingkan keduanya",
+    "only00": "Tengah malam",
+    "only23": "Pukul 23:00",
+    "daypillar": "Pilar hari",
+    "run": "Lihat dua belas bulan",
+    "reset": "Kembalikan contoh awal",
+    "zonehelp": "Pakai zona waktu IANA seperti Asia/Jakarta. Setiap batas bulan menggunakan selisih terhadap UTC yang berlaku saat itu.",
+    "manualhelp": "Jika bagan Anda memakai waktu Matahari sejati, masukkan langsung pilar harinya. Perhitungan dari tanggal lahir memakai jam sipil setempat.",
+    "changed": "Isian berubah. Hitung ulang untuk melihat hasil terbaru.",
+    "clear": "Hapus data kelahiran"
+  },
+  "case": {
+    "title": "Coba contoh",
+    "primary": "29 Februari pukul 23:30",
+    "skipped": "Dhaka kehilangan satu jam",
+    "repeated": "Satu jam terulang di Santiago",
+    "deleted": "Satu hari terlewat di Apia",
+    "edge": "Liqiu di Hong Kong",
+    "qing": "Qingming di Hong Kong",
+    "ny": "Dua kali 01:30 di New York",
+    "gap": "02:30 terlewat di New York",
+    "action": "Muat",
+    "active": "Contoh yang tampil"
+  },
+  "event": {
+    "list": "Dua belas bulan BaZi",
+    "title": "Bulan ke-{n}",
+    "term": "Penanda musim",
+    "start": "Mulai",
+    "end": "Selesai",
+    "until": "Tepat pada waktu selesai, bulan berikutnya dimulai.",
+    "seconds": "detik",
+    "reference": "Perhitungan Skyfield",
+    "calendar": "Tabel kalender",
+    "noReference": "Di luar periode perbandingan mandiri",
+    "before": "lebih awal",
+    "same": "saat yang sama",
+    "later": "lebih lambat",
+    "local": "Jam setempat",
+    "dates": "Awal bulan dalam UTC",
+    "export": "Unduh 12 acara (.ics)",
+    "notice": "Hanya memuat awal bulan. Aplikasi kalender mungkin memakai zona lain atau menyembunyikan detik.",
+    "zone": "Zona tampilan"
+  },
+  "reading": {
+    "section": "Pilar hari dan bulan ini",
+    "heading": "Apa yang berubah dalam penafsiran?",
+    "one": "Ada satu pilar hari yang sesuai dengan pilihan Anda.",
+    "two": "Dua pilar hari mungkin berlaku. Bandingkan keduanya sebelum memilih aturan.",
+    "hours": "Jumlah menit lokal yang sah",
+    "checks": "Jumlah saat yang berbeda",
+    "title": "Pilar hari",
+    "role": "Peran Sepuluh Dewa",
+    "main": "Batang tersembunyi utama",
+    "hidden": "Batang tersembunyi di cabang bulan",
+    "visible": "Batang bulan yang tampak",
+    "relationships": "Cabang hari dan cabang bulan",
+    "echo": "Batang yang tampak juga muncul pada bulan ke-{n}. Bandingkan batang tersembunyinya.",
+    "none": "Tidak ada kecocokan dengan enam aturan pasangan.",
+    "sign": "Batang hari",
+    "polarity": "Polaritas",
+    "equals": "sama",
+    "differs": "berlawanan",
+    "evidence": "Cara menentukan peran",
+    "proof": "Buka tabel pilar",
+    "question": "Pertanyaan untuk bulan ini",
+    "task": "Coba periksa",
+    "counter": "Adakah penjelasan lain?",
+    "mark": "Penafsiran",
+    "nohit": "Hasil kosong hanya berarti kedua posisi ini tidak cocok dengan enam aturan yang diperiksa.",
+    "sameBranch": "Cabang yang sama di kedua posisi",
+    "full": "Kalender setahun",
+    "stable": "peran sama",
+    "opposite": "peran berbeda",
+    "count": "Peran batang bulan berubah pada {n} dari dua belas bulan."
+  },
+  "review": {
+    "label": "Apa yang ingin Anda tinjau?",
+    "work": "Pekerjaan",
+    "talk": "Percakapan",
+    "time": "Waktu luang",
+    "instruction": "Ingat satu peristiwa baru-baru ini. Seberapa cocok pertanyaannya?",
+    "yes": "Ada contoh yang cocok",
+    "no": "Ada contoh yang bertentangan",
+    "open": "Belum tahu",
+    "reset": "Hapus tanda ini",
+    "note": "Tanda tersimpan di memori hingga Anda mengganti laporan atau menutup halaman. Tanda akan disertakan dalam unduhan Markdown.",
+    "clear": "Hapus semua tanda",
+    "all": "Bulan yang ditandai"
+  },
+  "minute": {
+    "title": "Pilar mana yang berlaku pada menit ini?",
+    "lead": "Waktu yang dicetak sampai menit bisa menyamarkan pergantian bulan dalam menit itu. Bandingkan tabel kalender dengan perhitungan terpisah berdasarkan bujur Matahari.",
+    "time": "Tanggal setempat",
+    "label": "Jam setempat",
+    "zone": "Zona waktu",
+    "run": "Periksa waktu",
+    "exact": "Jika detik diisi, hanya detik tersebut yang diperiksa.",
+    "whole": "Gunakan HH:mm untuk menguji semua 60 detik bulat, atau HH:mm:ss untuk satu detik.",
+    "same": "Keduanya sesuai",
+    "different": "Pilar bulan berbeda",
+    "table_only": "Hanya tabel kalender",
+    "outside": "Di luar rentang kalender",
+    "left": "Detik pertama",
+    "end": "Detik terakhir",
+    "count": "Jumlah saat yang diuji",
+    "duplicate": "Jam lokal ini muncul lebih dari sekali. Hasil dipisahkan menurut selisih terhadap UTC.",
+    "gap": "Jam lokal ini terlewat. Periksa kembali catatan awal.",
+    "partial": "Beberapa detik terlewat pada jam ini.",
+    "limited": "Pilar bulan kedua hanya muncul jika seri pembanding mencakup awal dan akhir bulan tersebut.",
+    "timeout": "Tidak ada hasil untuk waktu ini.",
+    "action": "Buka kalender tahun ini",
+    "result": "Hasil per detik"
+  },
+  "how": {
+    "title": "Cara memeriksa perhitungan",
+    "basis": "Kalender memakai lunar-javascript 1.7.7. Waktu pada tabel UTC+08 diubah ke UTC sebelum ditampilkan di zona yang dipilih.",
+    "day": "Hitungan hari memakai 7 Januari 2000 sebagai hari Jia Zi (甲子). Aturan awal jam Zi memajukan tanggal sejak 23:00. Aturan tengah malam mempertahankan tanggal catatan hingga 00:00.",
+    "daylight": "Jika hanya ada tanggal, kalkulator memeriksa detik 00 setiap menit setempat. Waktu yang terlewat tidak dihitung. Menit yang terulang bisa mewakili dua saat berbeda.",
+    "shift": "Zona kalender dan zona tempat lahir boleh berbeda. Perubahan jam pada masa lalu mengikuti data zona waktu peramban Anda.",
+    "interval": "Satu bulan mencakup saat awalnya dan berakhir sebelum permulaan bulan berikutnya. Januari biasanya masih masuk tahun yang dimulai Februari sebelumnya.",
+    "check": "Kami memakai Skyfield dan JPL DE421 untuk menghitung kapan bujur ekliptika semu Matahari dari pusat Bumi mencapai 315°, lalu setiap kenaikan 30°. Kami membandingkan 961 batas dari Februari 1973 hingga Februari 2053.",
+    "accuracy": "Median selisih mutlaknya 0,63 detik dan selisih terbesar 8,89 detik. Angka ini menunjukkan perbedaan dua model. Ketepatan waktu sebenarnya hingga seperseratus detik belum terbukti.",
+    "horizon": "Di luar rentang perbandingan, hanya tabel kalender yang tersedia. Aturan jam sipil dan UTC dapat berubah di masa depan.",
+    "leap": "Detik yang diterima adalah 00–59. Detik kabisat tidak dihitung.",
+    "privacy": "Berkas unduhan bisa memuat informasi pribadi. Periksa isinya sebelum membagikan. Tautan luar akan membawa Anda ke halaman lain.",
+    "credit": "Sepuluh Dewa dan pasangan cabang memberi bahan untuk meninjau pengalaman. Keduanya tidak dapat menetapkan sebab, meramalkan peristiwa, atau mengungkap niat orang lain.",
+    "compare": "Setelah pembulatan ke menit terdekat, tabel kalender cocok dengan 47 dari 48 waktu yang diumumkan Observatorium Hong Kong. Perhitungan pembanding cocok dengan seluruh 48 waktu."
+  },
+  "links": {
+    "title": "Sumber dan bahan pemeriksaan",
+    "source": "Kode sumber",
+    "code": "Ulangi perbandingan",
+    "table": "Seluruh 2.377 batas",
+    "seconds": "18 perbedaan di awal menit",
+    "examples": "Observatorium Hong Kong",
+    "offsets": "Uji zona waktu",
+    "output": "Simpan laporan",
+    "data": "Data terbuka",
+    "rights": "Kredit dan lisensi",
+    "studies": "Catatan pengujian",
+    "report": "Laporan bagan pribadi",
+    "mirror": "Baca dalam Markdown",
+    "tool": "Buka kalkulator",
+    "switches": "Perubahan jam",
+    "related": "Alat terkait",
+    "notice": "Isi berkas",
+    "home": "Beranda FatePal",
+    "official": "Bulan menurut jie",
+    "daylight": "Pergantian hari pukul 23:00",
+    "zone": "Zona waktu kelahiran",
+    "shift": "Jam yang terulang"
+  },
+  "badge": {
+    "example": "Contoh publik",
+    "local": "Di perangkat ini",
+    "read": "Baca hasil",
+    "report": "Laporan (.md)",
+    "calendar": "Kalender BaZi",
+    "public": "Hanya kalender umum",
+    "formula": "Perhitungan",
+    "table": "Tabel kalender",
+    "source": "Perhitungan terpisah",
+    "notes": "Catatan",
+    "date": "Tanggal",
+    "both": "Kedua aturan",
+    "file": "Catatan lengkap (.json)",
+    "download": "Unduh",
+    "range": "Periode",
+    "record": "Catatan kelahiran",
+    "year": "Pilar tahun",
+    "change": "Aturan pergantian hari",
+    "clock": "Dasar waktu"
+  },
+  "error": {
+    "INVALID_FIELDS": "Periksa isian Anda.",
+    "INVALID_ZONE": "Pilih zona waktu IANA yang sah.",
+    "INVALID_DATE": "Masukkan tanggal Masehi yang sah dalam rentang yang tersedia.",
+    "INVALID_TIME": "Masukkan HH:mm atau HH:mm:ss.",
+    "INVALID_UTC": "Gunakan cap waktu UTC yang sah.",
+    "INVALID_YEAR": "Pilih tahun antara 1901 dan 2098.",
+    "INVALID_PILLAR": "Pilih pilar hari yang sah.",
+    "INVALID_RULE": "Pilih aturan pergantian hari.",
+    "MISSING_TIME": "Waktu setempat ini terlewat. Periksa catatan atau kosongkan jam.",
+    "MISSING_DATE": "Tanggal ini tidak ada di zona waktu yang dipilih.",
+    "ZONE_RUNTIME": "Peramban Anda tidak dapat membaca zona waktu ini.",
+    "DEFAULT": "Perhitungan belum selesai. Periksa isian Anda."
+  },
+  "terms": [
+    "Lichun",
+    "Jingzhe",
+    "Qingming",
+    "Lixia",
+    "Mangzhong",
+    "Xiaoshu",
+    "Liqiu",
+    "Bailu",
+    "Hanlu",
+    "Lidong",
+    "Daxue",
+    "Xiaohan"
+  ],
+  "stems": [
+    "Jia",
+    "Yi",
+    "Bing",
+    "Ding",
+    "Wu",
+    "Ji",
+    "Geng",
+    "Xin",
+    "Ren",
+    "Gui"
+  ],
+  "branches": [
+    "Zi",
+    "Chou",
+    "Yin",
+    "Mao",
+    "Chen",
+    "Si",
+    "Wu",
+    "Wei",
+    "Shen",
+    "You",
+    "Xu",
+    "Hai"
+  ],
+  "phase": [
+    "Kayu",
+    "Api",
+    "Tanah",
+    "Logam",
+    "Air"
+  ],
+  "polarity": [
+    "Yang",
+    "Yin"
+  ],
+  "direction": [
+    "Kedua batang memiliki unsur yang sama.",
+    "Unsur hari menghasilkan unsur bulan.",
+    "Unsur hari mengendalikan unsur bulan.",
+    "Unsur bulan mengendalikan unsur hari.",
+    "Unsur bulan menghasilkan unsur hari."
+  ],
+  "detail": {
+    "column": "Pilar bulan",
+    "second": "Detik yang diperiksa",
+    "folds": "Menit yang terulang",
+    "export": "Memuat seluruh catatan kelahiran yang diisi, data kalender dan tanda tinjauan.",
+    "summary": "Markdown menyimpan pilar hari, zona waktu kalender dan tanda tinjauan. Tanggal serta jam lahir dihilangkan.",
+    "start": "Periksa menit pergantian ini",
+    "startminute": "Jam lahir tanpa detik dianggap berada pada detik 00. Pemeriksaan terpisah di bawah mencakup 60 detik.",
+    "draw": "Bandingkan kedua tanggal",
+    "shortcut": "Lihat bulan ini",
+    "share": "Salin tautan contoh publik ini",
+    "changes": "Di bawah ini setiap kemungkinan pilar hari dibandingkan dengan bulan yang sama.",
+    "meaning": "Apa arti nama-nama ini?",
+    "precision": "Urutan setelah batang tersembunyi utama tidak menunjukkan bobot.",
+    "printer": "Cetak tampilan ini",
+    "leave": "Tabel akan terbuka di halaman lain untuk batang hari dan pilar bulan ini.",
+    "removed": "Catatan kelahiran dihapus."
+  },
+  "compare": {
+    "title": "Apa perbedaan kedua bulan ini?",
+    "target": "Bandingkan dengan",
+    "left": "Bulan terpilih",
+    "hidden": "Pertanyaan dari batang tersembunyi utama",
+    "none": "Tidak ada batang tersembunyi yang sama",
+    "same": "Batang utama yang tersembunyi dan batang yang tampak memberi peran yang sama. Aturan ini berulang sehingga cukup dihitung sekali.",
+    "start": "Beralih ke bulan ini",
+    "tie": "Batang tampak sama, cabang berbeda",
+    "more": "Baca tentang peran ini di FatePal",
+    "names": "Tujuh Pembunuh dan Gangguan adalah sebutan tradisional. Periksa satu kejadian nyata sebelum memberi makna pada istilah ini.",
+    "role": "Pertanyaan pertama memakai batang hari dan batang bulan. Pertanyaan kedua memakai batang hari dan batang tersembunyi utama. Pakai keduanya untuk meninjau peristiwa yang sama.",
+    "common": "Batang tersembunyi yang sama",
+    "guidance": "Coba bulan 1 dan 11 atau 2 dan 12. Jika pilar hari tetap, peran batang yang tampak sama tetapi batang tersembunyi utama berbeda.",
+    "caution": "Hanya posisi hari dan bulan yang dibandingkan. Perbandingan ini tidak menentukan peran yang dominan dalam seluruh bagan.",
+    "reading": "Bandingkan dua bulan"
+  },
+  "cities": [
+    "Hong Kong",
+    "Los Angeles"
+  ],
+  "wall": {
+    "title": "Bagaimana jika jam yang tercatat langsung dipakai di tabel?",
+    "note": "Hasil utama mengubah setiap kemunculan waktu setempat ke UTC. Di sini angka tanggal dan jam langsung dibaca pada tabel UTC+08. Angkanya tetap, tetapi saat yang diwakili bisa berbeda. Tidak ada koreksi waktu Matahari di langkah ini.",
+    "direct": "Angka jam pada tabel UTC+08",
+    "instant": "Tabel pada saat sebenarnya",
+    "same": "Kedua cara membaca jam memberi bulan yang sama",
+    "changed": "Cara membaca jam mengubah bulan",
+    "question": "Mengapa dua kali 01:30 memberi bulan yang sama, tetapi keduanya berbeda dari bagan lama?",
+    "example": "Di New York pada 7 November 2021, 01:30 terjadi pada 05:30 dan 06:30 UTC. Keduanya sesudah Lidong pada 04:58:47 UTC menurut tabel sehingga memberi Ji Hai (己亥). Memasukkan 01:30 langsung ke tabel UTC+08 masih memberi Wu Xu (戊戌).",
+    "effect": "Jika pilar hari tetap Ji Wei (己未), peran batang bulan berubah dari Perebut kekayaan ke Rekan sejajar. Pasangan Wei dan Xu menunjukkan keretakan. Wei dan Hai tidak memenuhi keenam aturan.",
+    "count": "Kami memeriksa 5.280 hasil dari 24 peristiwa pemunduran jam. Jam yang dipakai tiap bagan lama mereproduksi semua pilar bulan lama. Pemakaian saat sebenarnya mengubah 480 hasil dalam dua kasus dan cocok dengan semua 5.280 hasil pembanding. Setiap saat memuat dua pengaturan.",
+    "open": "Bandingkan dua bulan untuk hari Ji Wei",
+    "source": "Buka bagan lama",
+    "rows": "Lihat 5.280 perbandingan",
+    "choose": "Ganti laporan saat ini dengan contoh ini",
+    "clock": "Waktu dalam bagan awal",
+    "archive": "A dan B menandai kemunculan pertama dan kedua pukul 01.30. Bagan awal memakai waktu sipil setempat untuk civil_00 dan waktu Matahari sejati untuk solar_00. Keduanya berganti hari pada tengah malam. Panah mengarah dari pilar bulan awal ke pilar bulan yang dihitung pada saat yang sama dalam UTC."
+  }
+}

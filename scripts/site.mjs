@@ -12,6 +12,7 @@ import { buildTimingDataSite } from './timing-data-site.mjs'
 import { buildTimeReport } from './time-report-site.mjs'
 import { buildPillarIndex, indexLinks } from './pillar-index-site.mjs'
 import { buildLateZiSite } from './late-zi-site.mjs'
+import { buildSolarMonths, monthNavigation, monthReferences } from './solar-months-site.mjs'
 import { buildRepeatedTime, repeatedNavigation, repeatedReferences } from './repeated-time-site.mjs'
 import { buildRows, navigation as rowNavigation, references as rowReferences, supplement } from './case-rows-site.mjs'
 import { buildDatasetSite, datasetNavigation, datasetReferences } from './dataset-site.mjs'
@@ -52,6 +53,7 @@ paths.push(...await buildTimeReport(out, root))
 paths.push(...buildLocalGuides(out))
 paths.push(...buildRows(out))
 paths.push(...buildRepeatedTime(out))
+paths.push(...await buildSolarMonths(out))
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -218,6 +220,10 @@ ${guideNavigation()}
 <h2 id="repeated-time">What if my birth time happened twice?</h2>
 <p><a href="repeated-time/#repeat=FPX-050-0130-solar_00">Try both occurrences of 01:30 in New York</a>. In 24 clock rollbacks, the hour pillar differed in 0 of 1,320 repeated local minutes on civil time and 624 on apparent solar time. The rising sign differed in 389. Follow <a href="repeated-time/#repeat=FPX-065-0145-civil_00">a half-hour rollback on Lord Howe Island</a> or <a href="repeated-time/#repeat=FPX-049-0130-solar_00">a month-pillar disagreement near the November solar term</a>.</p>
 <nav aria-label="Repeated birth times by language" class="dataset-languages">${repeatedNavigation()}</nav>
+<h2 id="solar-months">When does a BaZi month change?</h2>
+<p><a href="solar-months/">Build a personal solar month calendar</a> and save twelve events as an iCalendar file. The first month of 2027 starts on 4 February in Hong Kong and 3 February in Los Angeles. Both clocks give the same month pillar, 壬寅. <a href="solar-months/#compare">Compare 壬寅 with 壬子</a> to see why a visible stem can repeat while the main hidden stem changes.</p>
+<p><a href="solar-months/#liqiu">Check all 60 seconds of 15:40 in Hong Kong</a> on 7 August 2017. Two computations round to the same minute, but they disagree on the month at second 00. In <a href="solar-months/#qingming">April 2027</a>, the rounded times differ and the month agrees at second 00.</p>
+<nav aria-label="Solar months by language" class="dataset-languages">${monthNavigation()}</nav>
 <nav aria-label="BaZi at midnight" class="timing-nav">
 <div lang="en"><a href="late-zi/">Why a BaZi chart can give a different Zi hour from a Four Pillars check</a> · 93 rows, 61 instants, one pillar string</div>
 <div lang="zh-CN"><a href="zh-cn/late-zi/">八字排盘与四柱校验，子时为什么会差一个天干？</a> · 对照零点前后的三分钟</div>
@@ -490,6 +496,20 @@ ${datasetReferences(root)}
 - [Why 480 of 5,280 month pillars differ under the instant-based convention](${project}/tree/repeated-time-v1.0.0/experiments/repeated-time)
 - [2,640 comparisons](${root}repeated-time/comparisons.csv) · [5,280 outputs](${root}repeated-time/readings.csv) · [independent reference](${root}repeated-time/reference.csv)
 ${repeatedReferences()}
+
+## BaZi solar months, a private monthly report and calendar export
+
+[Which month pillar applies at the start of a minute?](${root}solar-months/#liqiu) In Hong Kong on 7 August 2017 the calendar changes from 丁未 to 戊申 at 15:40:01. A separate Skyfield calculation changes at 15:39:59.85. At 15:40:00 they disagree, and both times round to 15:40. On [5 April 2027](${root}solar-months/#qingming), only 08:17:30 differs among the sixty whole seconds in that minute.
+
+- [Compare day boundaries at 23:30](${root}solar-months/#leap) or [two months with the same visible stem](${root}solar-months/#compare). These are traditional roles for reflection. A result cannot predict events.
+- [Test the missing hour in Dhaka](${root}solar-months/#dhaka), [a repeated hour in Santiago](${root}solar-months/#santiago) or [a skipped date in Apia](${root}solar-months/#apia). Keep the zone on the birth record separate from the zone used to view the calendar.
+- [2,377 UTC boundaries for 2,376 complete months](${root}solar-months/boundaries.csv) and [961 independent numerical comparisons](${root}solar-months/skyfield.csv). Half-open intervals cover Lichun 1901 to just before Lichun 2099.
+- [18 changes at the start of a UTC minute](${root}solar-months/minute-changes.csv) and [audit counts](${root}solar-months/audit.json). A different label after rounding is a separate test. Neither model establishes observed subsecond accuracy.
+- [Which clock explains an archived difference?](${root}solar-months/#FPX-049) On a New York rollback, both occurrences of 01:30 are after the 04:58:47 UTC transition. Feeding 01:30 directly to the UTC+08 calendar describes an earlier instant. [Compare the two month roles](${root}solar-months/#replay-049) · [Recheck all 5,280 rows](${root}solar-months/recheck.csv)
+- [Four local Hugging Face Datasets tables](${project}/tree/solar-months-v1.0.0/experiments/solar-months/data) hold 70,177 overlapping regression records. [Recheck 5,280 archived readings](${root}solar-months/recheck.csv) or [inspect four rows](${root}solar-months/#rows-121) before comparing the clock settings.
+- [Recompute offline and cite a result](${project}/tree/solar-months-v1.0.0/experiments/solar-months) · [Checksums](${root}solar-months/SHA256SUMS)
+
+${monthReferences()}
 
 ## How to cite individual charts
 

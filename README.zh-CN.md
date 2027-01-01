@@ -6,6 +6,10 @@
 
 FatePal 排盘实验室是一套开源的八字、紫微斗数和西洋占星对照工具。固定出生时间、时差和坐标，每次只改一个条件，就能看到哪些字段变化。比较结果可以下载成 JSON，三套中文解读各有 13 章，每章都能展开核对依据。
 
+[**八字流月日历与个人报告**](https://prcrecluse.github.io/fatepal/zh-cn/solar-months/) · [对照两个月](https://prcrecluse.github.io/fatepal/zh-cn/solar-months/#compare) · [比较两种规则](https://prcrecluse.github.io/fatepal/zh-cn/solar-months/#leap) · [下载 ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[为什么两本日历都写 15:40，月柱却不同？](https://prcrecluse.github.io/fatepal/zh-cn/solar-months/#liqiu) 2017 年 8 月 7 日香港立秋，历表算出 15:40:01，独立复算得到 15:39:59.85。两者取最接近的整分钟都是 15:40。在 15:40:00，前者仍为丁未月，后者已是戊申月。从第 01 秒到第 59 秒，两者都是戊申月。 [重做模型对照](experiments/solar-months/README.md)
+
 [**八字、紫微斗数与西洋占星的本机 MCP 工具**](https://prcrecluse.github.io/fatepal/zh-cn/local-tools/) · [下载离线包](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [输入规范](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [北京立春前后，哪两柱变了？](https://prcrecluse.github.io/fatepal/zh-cn/local-tools/#region) 按北京时间排盘，16:26 到 16:30 之间，年柱从癸卯换成甲辰，月柱从乙丑换成丙寅。两次的日柱都是戊戌，时柱都是庚申，命宫也都在巳。 `node check.mjs --city beijing` · [验证全部 18 例](https://prcrecluse.github.io/fatepal/zh-cn/local-tools/#start)

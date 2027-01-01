@@ -8,6 +8,10 @@ Am **26. Oktober 2025** gab es in Berlin zweimal 02:55 Uhr. Beim ersten Mal galt
 
 Mit FatePal Chart Lab lassen sich **BaZi (Vier Säulen), Zi Wei Dou Shu und westliche Astrologie** für beide Zeitpunkte berechnen. Im Berliner Beispiel ändert sich der Grad des Aszendenten in jedem Fall. Ob sich auch die Stundensäule ändert, hängt davon ab, welche Uhrzeit der Berechnung zugrunde liegt.
 
+[**BaZi-Monatskalender und persönliche Auswertung**](https://prcrecluse.github.io/fatepal/de/solar-months/) · [Zwei Monate vergleichen](https://prcrecluse.github.io/fatepal/de/solar-months/#compare) · [Beide Regeln vergleichen](https://prcrecluse.github.io/fatepal/de/solar-months/#leap) · [Herunterladen ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[Warum zeigen zwei Kalender 15:40 Uhr und dennoch verschiedene Säulen?](https://prcrecluse.github.io/fatepal/de/solar-months/#liqiu) Am 7. August 2017 in Hongkong wechselt die Tabelle um 15:40:01 und die Gegenrechnung um 15:39:59,85 Uhr. Beide Zeiten runden sich auf 15:40 Uhr. Um 15:40:00 ergibt die Tabelle noch Ding Wei (丁未), die Gegenrechnung schon Wu Shen (戊申). Von Sekunde 01 bis 59 ergeben beide Wu Shen. [Vergleich wiederholen](experiments/solar-months/README.md)
+
 [**Lokale MCP-Werkzeuge für BaZi, Zi Wei Dou Shu und westliche Astrologie**](https://prcrecluse.github.io/fatepal/de/local-tools/) · [ZIP herunterladen](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Eingabeschemata](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [Stadtbeispiel prüfen](https://prcrecluse.github.io/fatepal/de/local-tools/#region) · `node check.mjs --city berlin` · [Alle 18 prüfen](https://prcrecluse.github.io/fatepal/de/local-tools/#start)

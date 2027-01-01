@@ -1,0 +1,31 @@
+{
+  "table": 2377,
+  "intervals": 2376,
+  "adjacentSecondChecks": 4754,
+  "reference": 961,
+  "first": "1901-02-04T11:39:52Z",
+  "last": "2099-02-03T13:09:29Z",
+  "referenceFirst": "1973-02-03T23:04:10.42Z",
+  "referenceLast": "2053-02-03T09:13:17.89Z",
+  "before": 441,
+  "equal": 9,
+  "after": 511,
+  "medianAbsSeconds": 0.63,
+  "maxAbsSeconds": 8.89,
+  "largest": [
+    2053,
+    1,
+    "lichun",
+    "立春",
+    315,
+    "癸酉",
+    "甲寅",
+    "2053-02-03T09:13:09Z",
+    "2053-02-03T17:13:09+08:00",
+    "2053-02-03T09:13:17.89Z",
+    "8.89"
+  ],
+  "changedSecond": 623,
+  "changedMinute": 18,
+  "roundedMinute": 19
+}

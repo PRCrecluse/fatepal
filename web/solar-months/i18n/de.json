@@ -1,0 +1,471 @@
+{
+  "locale": "de",
+  "role": {
+    "比肩": {
+      "name": "Gefährte",
+      "stem": "Zwei Personen haben vielleicht ähnliche Aufgaben übernommen.",
+      "work": "Welchen Teil der letzten Übergabe hätten Sie beide erledigen können?",
+      "talk": "Wann haben Sie beide dasselbe angeboten?",
+      "time": "Was hat bei einer gemeinsamen Pause jeder selbst ausgesucht?",
+      "test": "Sehen Sie in der ursprünglichen Aufteilung nach. Möglicherweise war die Überschneidung als Vertretung eingeplant."
+    },
+    "劫财": {
+      "name": "Räuber des Reichtums",
+      "stem": "An eine gemeinsam genutzte Sache können sich verschiedene Erwartungen knüpfen.",
+      "work": "Wer wollte dasselbe Zeitfenster oder Werkzeug nutzen?",
+      "talk": "Wann klang die Bitte um Hilfe plötzlich wie eine feste Zusage?",
+      "time": "Wessen Terminplan bestimmte die Länge der gemeinsamen Pause?",
+      "test": "Vergleichen Sie die Kalender. Vielleicht hat jemand nur den Termin verwechselt."
+    },
+    "食神": {
+      "name": "Essender Gott",
+      "stem": "Ein fertiges Arbeitsergebnis lässt sich weiterverwenden.",
+      "work": "Was hat jemand im Team ohne weitere Erklärung von Ihnen übernommen?",
+      "talk": "Mit welchem Beispiel konnte Ihr Gegenüber den Gedanken in eigenen Worten wiedergeben?",
+      "time": "Was haben Sie gern hergestellt, auch ohne Abnehmer dafür?",
+      "test": "Suchen Sie eine frühere Fassung. Der nützliche Teil könnte schon darin gestanden haben."
+    },
+    "伤官": {
+      "name": "Verletzter Beamter",
+      "stem": "Eine Ausnahme kann zeigen, welche Regel überprüft werden sollte.",
+      "work": "Welchen Schritt haben Sie nach einem konkreten Ausnahmefall geändert?",
+      "talk": "Wann war eine Korrektur hilfreich und wann unterbrach sie das Gegenüber?",
+      "time": "Welche Gewohnheit haben Sie im Laufe des Tages angepasst?",
+      "test": "Vergleichen Sie zwei ähnliche Situationen. Vielleicht erklärt eine geänderte Anweisung den Unterschied."
+    },
+    "偏财": {
+      "name": "Indirekter Reichtum",
+      "stem": "Eine unerwartete Gelegenheit kann sich mit einer Zusage überschneiden.",
+      "work": "Was haben Sie zurückgestellt, als eine ungeplante Aufgabe dazukam?",
+      "talk": "Bei welchem Angebot brauchten Sie eine Rückfrage, bevor Sie antworten konnten?",
+      "time": "Worauf haben Sie für eine spontane Einladung verzichtet?",
+      "test": "Sehen Sie im ursprünglichen Plan nach. Vielleicht war diese Zeit ohnehin frei."
+    },
+    "正财": {
+      "name": "Direkter Reichtum",
+      "stem": "Eine vereinbarte Grenze macht den Preis einer Entscheidung sichtbar.",
+      "work": "Welche Schätzung kam dem tatsächlichen Zeitaufwand nahe?",
+      "talk": "Welches Detail machte eine Zusage später leicht überprüfbar?",
+      "time": "Wie viel von der Zeit, die Sie sich freigehalten hatten, blieb Ihnen tatsächlich?",
+      "test": "Lesen Sie die Aufzeichnung vor dem Ereignis. Eine spätere Schätzung ist eine andere Beobachtung."
+    },
+    "七杀": {
+      "name": "Sieben Tötungen",
+      "stem": "Unter Zeitdruck kann sich die Reihenfolge von Entscheidungen ändern.",
+      "work": "Was haben Sie zuerst erledigt, als die Frist vorgezogen wurde?",
+      "talk": "Welche Frage blieb offen, als die Zeit ablief?",
+      "time": "Was beendete Ihre letzte kurze Pause?",
+      "test": "Suchen Sie einen Tag mit derselben Einschränkung und einem anderen Ergebnis."
+    },
+    "正官": {
+      "name": "Direkter Beamter",
+      "stem": "Ein ausdrücklich genanntes Kriterium lässt sich von beiden Seiten prüfen.",
+      "work": "Woran haben Sie und ein Kollege erkannt, dass die Arbeit erledigt war?",
+      "talk": "Welche Worte machten aus einem vorläufigen Plan eine Vereinbarung?",
+      "time": "Welche Regel bestimmte, wann Sie Feierabend machen konnten?",
+      "test": "Lesen Sie den ursprünglichen Wortlaut. Das Kriterium könnte sich zwischen den beiden Fällen geändert haben."
+    },
+    "偏印": {
+      "name": "Indirekte Ressource",
+      "stem": "Eine übersehene Quelle kann eine andere Erklärung nahelegen.",
+      "work": "Was zeigte das zweite Beispiel, das in der Prüfliste fehlte?",
+      "talk": "Welche zusätzliche Information änderte Ihr Verständnis der ersten Nachricht?",
+      "time": "Was haben Sie versucht, als die übliche Art der Erholung nicht half?",
+      "test": "Nennen Sie ein Detail, das der neuen Erklärung widersprechen würde."
+    },
+    "正印": {
+      "name": "Direkte Ressource",
+      "stem": "Der Nutzen einer Anleitung lässt sich besser einschätzen, wenn ihre Quelle bekannt ist.",
+      "work": "Welchen Abschnitt der Anleitung haben Sie bei der Übergabe tatsächlich benutzt?",
+      "talk": "Wann löste ein Blick in dieselbe Quelle ein Missverständnis auf?",
+      "time": "Welches vertraute Ritual machte eine Pause leichter?",
+      "test": "Denken Sie an einen Fall, in dem dieselbe Hilfe verfügbar war und ungenutzt blieb."
+    }
+  },
+  "pairs": {
+    "CLASH": {
+      "label": "Zusammenstoß",
+      "question": "Die Zweige liegen sechs Positionen auseinander. Welche zwei Anliegen verlangten tatsächlich zur selben Zeit Ihre Aufmerksamkeit?"
+    },
+    "COMBINATION_2": {
+      "label": "Sechs Harmonien",
+      "question": "Die Zweige bilden ein überliefertes Paar. Worauf haben sich beide Seiten ausdrücklich geeinigt?"
+    },
+    "COMBINATION_HALF": {
+      "label": "Halbe Dreierverbindung",
+      "question": "Zu dem Paar gehört der mittlere Zweig einer Dreiergruppe. Die dritte Position wird hier nicht geprüft. Welcher Beleg fehlt noch?"
+    },
+    "PUNISHMENT": {
+      "label": "Strafe",
+      "question": "Das ist die traditionelle Bezeichnung eines Musters. Was hat sich in der Abfolge wiederholt und was geschah nur einmal?"
+    },
+    "DESTRUCTION": {
+      "label": "Bruch",
+      "question": "Welcher Teil einer Vereinbarung brauchte eine zweite Erklärung? Der Name belegt keinen Verlust."
+    },
+    "HARM": {
+      "label": "Schädigung",
+      "question": "Was haben Sie erst später bemerkt? Aus der Bezeichnung lassen sich weder Schaden noch Absicht ableiten."
+    }
+  },
+  "faq": [
+    {
+      "q": "Warum zeigen zwei Kalender 15:40 Uhr und dennoch verschiedene Säulen?",
+      "a": "Am 7. August 2017 in Hongkong wechselt die Tabelle um 15:40:01 und die Gegenrechnung um 15:39:59,85 Uhr. Beide Zeiten runden sich auf 15:40 Uhr. Um 15:40:00 ergibt die Tabelle noch Ding Wei (丁未), die Gegenrechnung schon Wu Shen (戊申). Von Sekunde 01 bis 59 ergeben beide Wu Shen."
+    },
+    {
+      "q": "Können unterschiedliche Zeitangaben in Sekunde 00 dieselbe Säule ergeben?",
+      "a": "Ja. Zu Qingming 2027 in Hongkong wird 08:17:31 auf 08:18 und 08:17:29,28 auf 08:17 Uhr gerundet. Um 08:17:00 gilt bei beiden noch der Vormonat. Von 961 Übergängen führten 18 zu verschiedenen Ergebnissen am Minutenanfang und 19 zu verschiedenen gerundeten Angaben. Kein Fall gehörte zu beiden Gruppen."
+    },
+    {
+      "q": "Wieso haben zwei Monate dieselbe Rolle unter den Zehn Göttern?",
+      "a": "Der erste und der elfte Monat 2027 sind Ren Yin (壬寅) und Ren Zi (壬子). Beide tragen den Stamm Ren. Die verborgenen Hauptstämme sind Jia und Gui. Vergleichen Sie beide Ebenen, bevor Sie eine Deutung übertragen."
+    },
+    {
+      "q": "Kann durch eine übersprungene Stunde eine mögliche Tagessäule entfallen?",
+      "a": "In Dhaka fiel am 19. Juni 2009 die gesamte Stunde ab 23 Uhr aus. Alle 1.380 gültigen Minuten ergeben nach beiden Regeln Yi Wei (乙未). Eine erfundene Angabe um 23:30 Uhr würde eine zweite Tagessäule erzeugen."
+    },
+    {
+      "q": "Warum können zwei Regeln gleichzeitig zutreffen?",
+      "a": "Im Beispiel einer Geburt am 29. Februar 2000 um 23:30 Uhr in Shanghai ergibt die Mitternachtsregel Ding Si (丁巳). Der siebte Sonnenmonat 2027 ist Wu Shen (戊申). Si und Shen erfüllen sowohl die Regel der Verbindung als auch die des Bruchs. Beim Tageswechsel um 23 Uhr ergibt sich Wu Wu (戊午). Dann trifft keine der beiden Regeln zu. Der Rechner zeigt beide Varianten."
+    }
+  ],
+  "meta": {
+    "title": "BaZi-Monatskalender und persönliche Auswertung",
+    "description": "Wann beginnt ein BaZi-Monat in Ihrer Zeitzone? Vergleichen Sie Tagessäulen, verborgene Stämme und Zweige. Prüfen Sie bei einem Monatswechsel alle 60 Sekunden einer Minute, auch offline.",
+    "eyebrow": "FatePal · Vier Säulen",
+    "headline": "Wann wechselt Ihr BaZi-Monat?",
+    "lead": "Folgen Sie den zwölf Monaten von einem Frühlingsbeginn zum nächsten. Wählen Sie Ihre Tagessäule oder geben Sie Ihr Geburtsdatum ein. So sehen Sie für jeden Monat, wie sein Stamm zum Tagesstamm steht.",
+    "privacy": "Ihre Angaben bleiben in diesem Tab. Keine Anmeldung und kein Hochladen nötig.",
+    "language": "Sprache",
+    "navigation": "Auf dieser Seite",
+    "reportNav": "Monatsbericht",
+    "minuteNav": "Eine Minute prüfen",
+    "methodNav": "Berechnung"
+  },
+  "intro": {
+    "title": "Ein Monat beginnt an zwei verschiedenen Kalendertagen",
+    "what": "In Hongkong beginnt der erste Monat 2027 am 4. Februar um 09:46:18 Uhr. In Los Angeles ist es noch der 3. Februar, 17:46:18 Uhr. Beide Uhren zeigen denselben Augenblick.",
+    "why": "An beiden Orten lautet die Monatssäule Ren Yin (壬寅). Die Wahl der Anzeigezeitzone ändert daran nichts.",
+    "clock": "Für die Geburtsangabe zählt die Uhr am Geburtsort. Bei 23:30 Uhr kann sich je nach Tagesgrenze eine andere Tagessäule ergeben.",
+    "terms": "Jeder zweite der 24 Abschnitte des Sonnenjahres beginnt mit einem Jie. An diesen zwölf Punkten wechseln die BaZi-Monate. Der Neumond legt eine andere Monatsgrenze fest.",
+    "zones": "Vergleichen Sie die beiden Tagesgrenzen oder laden Sie ein anderes Beispiel."
+  },
+  "form": {
+    "heading": "Persönlichen Kalender erstellen",
+    "sub": "Die voreingestellten Geburtsdaten sind erfunden. Tragen Sie Ihre Daten ein oder wählen Sie nur den Kalender.",
+    "year": "Jahr des ersten Lichun",
+    "showZone": "Zeitzone des Kalenders",
+    "mode": "Ausgangspunkt",
+    "civil": "Geburtsangaben",
+    "given": "Tagessäule bekannt",
+    "calendar": "Nur Kalender",
+    "date": "Geburtsdatum",
+    "time": "Ortszeit",
+    "birthZone": "Zeitzone am Geburtsort",
+    "blank": "Ohne Uhrzeit wird jede Minute des Datums geprüft.",
+    "rule": "Wann beginnt der nächste Tag?",
+    "both": "Beide Regeln vergleichen",
+    "only00": "Um Mitternacht",
+    "only23": "Um 23:00 Uhr",
+    "daypillar": "Tagessäule",
+    "run": "Zwölf Monate anzeigen",
+    "reset": "Beispiel wiederherstellen",
+    "zonehelp": "Verwenden Sie eine IANA-Zeitzone wie Europe/Berlin. Für jeden Monatsbeginn gilt der damalige Abstand zu UTC.",
+    "manualhelp": "Wenn Ihr Horoskop mit wahrer Sonnenzeit arbeitet, übernehmen Sie die Tagessäule direkt. Die Berechnung aus dem Datum verwendet die amtliche Ortszeit.",
+    "changed": "Die Angaben haben sich geändert. Berechnen Sie den Bericht neu.",
+    "clear": "Geburtsdaten löschen"
+  },
+  "case": {
+    "title": "Beispiel ausprobieren",
+    "primary": "Schalttag um 23:30 Uhr",
+    "skipped": "Dhaka · fehlende Stunde",
+    "repeated": "Santiago · doppelte Stunde",
+    "deleted": "Apia · übersprungener Tag",
+    "edge": "Hongkong · Herbstbeginn",
+    "qing": "Hongkong · Qingming",
+    "ny": "New York · zweimal 01:30 Uhr",
+    "gap": "New York · fehlende 02:30 Uhr",
+    "action": "Laden",
+    "active": "Angezeigtes Beispiel"
+  },
+  "event": {
+    "list": "Zwölf Sonnenmonate",
+    "title": "Monat {n}",
+    "term": "Sonnenabschnitt",
+    "start": "Beginn",
+    "end": "Ende",
+    "until": "Der Endzeitpunkt zählt bereits zum nächsten Monat.",
+    "seconds": "Sekunden",
+    "reference": "Nachrechnung mit Skyfield",
+    "calendar": "Kalendertabelle",
+    "noReference": "Außerhalb des unabhängigen Vergleichszeitraums",
+    "before": "früher",
+    "same": "gleicher Zeitpunkt",
+    "later": "später",
+    "local": "Ortszeit",
+    "dates": "Monatsbeginn in UTC",
+    "export": "12 Termine herunterladen (.ics)",
+    "notice": "Die Datei enthält nur die Monatsanfänge. Ihr Kalenderprogramm kann eine andere Zeitzone verwenden oder die Sekunden ausblenden.",
+    "zone": "Anzeigezeitzone"
+  },
+  "reading": {
+    "section": "Ihre Tagessäule und dieser Monat",
+    "heading": "Was ändert sich an der Deutung?",
+    "one": "Zu diesen Angaben passt genau eine Tagessäule.",
+    "two": "Zwei Tagessäulen kommen infrage. Vergleichen Sie die Deutungen, bevor Sie sich für eine Regel entscheiden.",
+    "hours": "Gültige Ortszeitangaben in Minuten",
+    "checks": "Verschiedene Zeitpunkte",
+    "title": "Tagessäule",
+    "role": "Rolle unter den Zehn Göttern",
+    "main": "Verborgener Hauptstamm",
+    "hidden": "Verborgene Stämme im Monatszweig",
+    "visible": "Sichtbarer Monatsstamm",
+    "relationships": "Tageszweig und Monatszweig",
+    "echo": "Monat {n} hat denselben sichtbaren Stamm. Vergleichen Sie die verborgenen Stämme.",
+    "none": "Keine der sechs Paarregeln trifft zu.",
+    "sign": "Tagesstamm",
+    "polarity": "Polarität",
+    "equals": "gleich",
+    "differs": "entgegengesetzt",
+    "evidence": "Wie ergibt sich die Rolle?",
+    "proof": "Säule nachschlagen",
+    "question": "Eine Frage für diesen Monat",
+    "task": "Selbst prüfen",
+    "counter": "Was könnte es noch erklären?",
+    "mark": "Deutung",
+    "nohit": "Das Ergebnis gilt nur für diese beiden Positionen und die sechs geprüften Regeln.",
+    "sameBranch": "Derselbe Zweig an beiden Positionen",
+    "full": "Ganzes Jahr",
+    "stable": "gleiche Rolle",
+    "opposite": "unterschiedliche Rollen",
+    "count": "In {n} der zwölf Monate ändert sich die Rolle des sichtbaren Stamms mit der Tagessäule."
+  },
+  "review": {
+    "label": "Worauf möchten Sie zurückblicken?",
+    "work": "Arbeit",
+    "talk": "Gespräch",
+    "time": "Freizeit",
+    "instruction": "Denken Sie an eine konkrete Situation der letzten Zeit. Wie gut passt die Frage dazu?",
+    "yes": "Passendes Beispiel gefunden",
+    "no": "Gegenbeispiel gefunden",
+    "open": "Noch offen",
+    "reset": "Markierung entfernen",
+    "note": "Die Markierungen bleiben bis zum nächsten Bericht oder bis zum Schließen der Seite im Speicher. Die Markdown-Datei enthält Ihre Markierungen.",
+    "clear": "Alle Markierungen löschen",
+    "all": "Markierte Monate"
+  },
+  "minute": {
+    "title": "Welche Säule gilt in dieser Minute?",
+    "lead": "Eine auf Minuten gerundete Angabe kann einen Wechsel innerhalb der Minute verdecken. Vergleichen Sie die Kalendertabelle mit einer unabhängigen Berechnung der ekliptikalen Länge der Sonne.",
+    "time": "Datum vor Ort",
+    "label": "Uhrzeit vor Ort",
+    "zone": "Zeitzone",
+    "run": "Uhrzeit prüfen",
+    "exact": "Mit Sekundenangabe wird nur diese eine Sekunde geprüft.",
+    "whole": "HH:mm prüft alle 60 vollen Sekunden, HH:mm:ss eine einzelne Sekunde.",
+    "same": "Übereinstimmung",
+    "different": "Verschiedene Monatssäulen",
+    "table_only": "Nur Tabelle",
+    "outside": "Außerhalb des Kalenderbereichs",
+    "left": "Erste Sekunde",
+    "end": "Letzte Sekunde",
+    "count": "Geprüfte Zeitpunkte",
+    "duplicate": "Diese Ortszeit kam mehrfach vor. Die Ergebnisse sind nach UTC-Abstand getrennt.",
+    "gap": "Diese Uhrzeit wurde vor Ort übersprungen. Prüfen Sie den ursprünglichen Eintrag.",
+    "partial": "Einzelne Sekunden kamen auf dieser Uhr nicht vor.",
+    "limited": "Die zweite Monatssäule erscheint nur, wenn beide Monatsgrenzen im unabhängigen Vergleich enthalten sind.",
+    "timeout": "Für diese Uhrzeit liegt kein Ergebnis vor.",
+    "action": "Kalender für dieses Jahr öffnen",
+    "result": "Ergebnis nach Sekunden"
+  },
+  "how": {
+    "title": "So lässt sich die Rechnung prüfen",
+    "basis": "Grundlage ist lunar-javascript 1.7.7. Die Tabellenangaben in UTC+08 werden zuerst in UTC und dann in die Anzeigezeitzone umgerechnet.",
+    "day": "Die Tageszählung setzt den 7. Januar 2000 als Jia Zi (甲子) an. Bei Tageswechsel um 23 Uhr zählt bereits der Folgetag. Bei der Mitternachtsregel bleibt das eingetragene Datum bis 00:00 Uhr gültig.",
+    "daylight": "Bei einem Datum ohne Uhrzeit wird Sekunde 00 jeder Ortszeitminute geprüft. Eine übersprungene Angabe zählt nicht. Eine wiederholte Minute kann zu zwei Zeitpunkten gehören.",
+    "shift": "Die Zeitzone des Kalenders darf von der des Geburtsorts abweichen. Frühere Zeitumstellungen hängen von den Zeitzonendaten Ihres Browsers ab.",
+    "interval": "Der Monatsbeginn ist eingeschlossen, der nächste Beginn ausgeschlossen. Der Januar gehört meist noch zum Jahr, das im vorigen Februar begann.",
+    "check": "Mit Skyfield und JPL DE421 bestimmen wir, wann die scheinbare geozentrische ekliptikale Länge der Sonne 315° erreicht und dann jeweils weitere 30° zurücklegt. Der Vergleich umfasst 961 Übergänge von Februar 1973 bis Februar 2053.",
+    "accuracy": "Der Median der absoluten Abweichungen betrug 0,63 Sekunden, der Höchstwert 8,89 Sekunden. Der Vergleich zweier Modelle belegt keine Genauigkeit auf Hundertstelsekunden.",
+    "horizon": "Außerhalb dieses Zeitraums erscheint nur die Kalendertabelle. Künftige Regeln für Ortszeiten und UTC können sich ändern.",
+    "leap": "Zulässig sind Sekunden von 00 bis 59. Schaltsekunden bleiben unberücksichtigt.",
+    "privacy": "Gespeicherte Berichte können persönliche Daten enthalten. Prüfen Sie die Datei vor der Weitergabe. Externe Links führen von dieser Seite weg.",
+    "credit": "Die traditionellen Rollen und Zweigpaare regen dazu an, Erfahrungen zu überdenken. Sie liefern weder einen Beweis für Ursachen oder Absichten noch eine Vorhersage.",
+    "compare": "Verglichen mit 48 veröffentlichten Monatsanfängen des Hong Kong Observatory stimmte die Tabelle nach Rundung auf die nächste Minute 47-mal und die Gegenrechnung 48-mal überein."
+  },
+  "links": {
+    "title": "Quellen und weitere Prüfungen",
+    "source": "Quellcode",
+    "code": "Vergleich wiederholen",
+    "table": "Alle 2.377 Monatsgrenzen",
+    "seconds": "18 Abweichungen zu Minutenbeginn",
+    "examples": "Hong Kong Observatory",
+    "offsets": "Zeitzonen prüfen",
+    "output": "Bericht speichern",
+    "data": "Offene Daten",
+    "rights": "Urheber und Lizenzen",
+    "studies": "Hinweise zur Prüfung",
+    "report": "Persönlicher Bericht",
+    "mirror": "Als Markdown lesen",
+    "tool": "Rechner öffnen",
+    "switches": "Zeitumstellungen",
+    "related": "Verwandte Werkzeuge",
+    "notice": "Dateiinhalt",
+    "home": "FatePal-Startseite",
+    "official": "Wie Sonnenmonate funktionieren",
+    "daylight": "Tageswechsel um 23 Uhr",
+    "zone": "Zeitzonen am Geburtsort",
+    "shift": "Doppelte Stunden"
+  },
+  "badge": {
+    "example": "Öffentliches Beispiel",
+    "local": "Auf diesem Gerät",
+    "read": "Ergebnis lesen",
+    "report": "Bericht (.md)",
+    "calendar": "Sonnenkalender",
+    "public": "Nur öffentliche Kalenderdaten",
+    "formula": "Berechnung",
+    "table": "Kalendertabelle",
+    "source": "Unabhängige Gegenrechnung",
+    "notes": "Hinweise",
+    "date": "Datum",
+    "both": "Beide Regeln",
+    "file": "Alle Angaben (.json)",
+    "download": "Herunterladen",
+    "range": "Zeitraum",
+    "record": "Geburtsangaben",
+    "year": "Jahressäule",
+    "change": "Gewählte Tagesgrenze",
+    "clock": "Zeitgrundlage"
+  },
+  "error": {
+    "INVALID_FIELDS": "Prüfen Sie die Eingabefelder.",
+    "INVALID_ZONE": "Wählen Sie eine gültige IANA-Zeitzone.",
+    "INVALID_DATE": "Geben Sie ein gültiges gregorianisches Datum im unterstützten Zeitraum ein.",
+    "INVALID_TIME": "Verwenden Sie HH:mm oder HH:mm:ss.",
+    "INVALID_UTC": "Geben Sie einen gültigen UTC-Zeitstempel ein.",
+    "INVALID_YEAR": "Wählen Sie ein Jahr von 1901 bis 2098.",
+    "INVALID_PILLAR": "Wählen Sie eine gültige Tagessäule.",
+    "INVALID_RULE": "Wählen Sie eine Tagesgrenze.",
+    "MISSING_TIME": "Diese Ortszeit wurde übersprungen. Prüfen Sie den Eintrag oder lassen Sie die Uhrzeit leer.",
+    "MISSING_DATE": "In dieser Zeitzone gab es dieses Datum nicht.",
+    "ZONE_RUNTIME": "Ihr Browser kann diese Zeitzone nicht lesen.",
+    "DEFAULT": "Die Berechnung ist fehlgeschlagen. Prüfen Sie Ihre Angaben."
+  },
+  "terms": [
+    "Frühlingsbeginn",
+    "Erwachen der Insekten",
+    "Qingming",
+    "Sommerbeginn",
+    "Ährenzeit",
+    "Kleine Hitze",
+    "Herbstbeginn",
+    "Weißer Tau",
+    "Kalter Tau",
+    "Winterbeginn",
+    "Großer Schnee",
+    "Kleine Kälte"
+  ],
+  "stems": [
+    "Jia",
+    "Yi",
+    "Bing",
+    "Ding",
+    "Wu",
+    "Ji",
+    "Geng",
+    "Xin",
+    "Ren",
+    "Gui"
+  ],
+  "branches": [
+    "Zi",
+    "Chou",
+    "Yin",
+    "Mao",
+    "Chen",
+    "Si",
+    "Wu",
+    "Wei",
+    "Shen",
+    "You",
+    "Xu",
+    "Hai"
+  ],
+  "phase": [
+    "Holz",
+    "Feuer",
+    "Erde",
+    "Metall",
+    "Wasser"
+  ],
+  "polarity": [
+    "Yang",
+    "Yin"
+  ],
+  "direction": [
+    "Die Stämme haben dasselbe Element.",
+    "Das Tageselement nährt das Monatselement.",
+    "Das Tageselement kontrolliert das Monatselement.",
+    "Das Monatselement kontrolliert das Tageselement.",
+    "Das Monatselement nährt das Tageselement."
+  ],
+  "detail": {
+    "column": "Monatssäule",
+    "second": "Geprüfte Sekunden",
+    "folds": "Doppelte Minuten",
+    "export": "Enthält die vollständigen eingetragenen Geburtsdaten, Kalenderdaten und Markierungen.",
+    "summary": "Markdown enthält Tagessäulen, Anzeigezeitzone und Markierungen. Geburtsdatum und Uhrzeit werden weggelassen.",
+    "start": "Diese Minute prüfen",
+    "startminute": "Eine Geburtszeit ohne Sekunden gilt für Sekunde 00. Die gesonderte Minutenprüfung unten erfasst alle 60 Sekunden.",
+    "draw": "Beide Daten vergleichen",
+    "shortcut": "Diesen Monat anzeigen",
+    "share": "Link zu diesem öffentlichen Beispiel kopieren",
+    "changes": "Unten sehen Sie denselben Monat für jede mögliche Tagessäule.",
+    "meaning": "Was bedeuten diese Namen?",
+    "precision": "Bei den weiteren verborgenen Stämmen gibt die Reihenfolge keine Gewichtung an.",
+    "printer": "Diese Ansicht drucken",
+    "leave": "Der Link öffnet die Nachschlagetabelle für diesen Tagesstamm und diese Monatssäule.",
+    "removed": "Geburtsdaten gelöscht."
+  },
+  "compare": {
+    "title": "Worin unterscheiden sich zwei Monate?",
+    "target": "Vergleichen mit",
+    "left": "Gewählter Monat",
+    "hidden": "Frage zum verborgenen Hauptstamm",
+    "none": "Keine gemeinsamen verborgenen Stämme",
+    "same": "Der verborgene Hauptstamm und der sichtbare Stamm ergeben dieselbe Rolle. Die Regel wiederholt sich und zählt deshalb nur einmal.",
+    "start": "Zu diesem Monat wechseln",
+    "tie": "Gleicher sichtbarer Stamm, verschiedene Zweige",
+    "more": "Diese Rolle bei FatePal nachlesen",
+    "names": "Sieben Tötungen und Schädigung sind traditionelle Namen. Prüfen Sie einen konkreten Fall, bevor Sie ihnen eine Bedeutung zuschreiben.",
+    "role": "Die erste Frage vergleicht Tagesstamm und Monatsstamm, die zweite den Tagesstamm mit dem verborgenen Hauptstamm. Betrachten Sie dieselbe Situation aus beiden Blickwinkeln.",
+    "common": "Gemeinsame verborgene Stämme",
+    "guidance": "Vergleichen Sie Monat 1 mit 11 oder 2 mit 12. Bei derselben Tagessäule bleibt die sichtbare Rolle gleich. Der verborgene Hauptstamm wechselt.",
+    "caution": "Hier werden nur Tag und Monat verglichen. Daraus lässt sich keine vorherrschende Rolle im gesamten Horoskop ableiten.",
+    "reading": "Zwei Monate vergleichen"
+  },
+  "cities": [
+    "Hongkong",
+    "Los Angeles"
+  ],
+  "wall": {
+    "title": "Was geschieht, wenn man die Uhrzeit direkt in der Tabelle nachschlägt?",
+    "note": "Für das Hauptergebnis wird jedes Vorkommen der Ortszeit in UTC umgerechnet. Hier lesen wir die notierten Ziffern für Datum und Uhrzeit direkt in der Tabelle für UTC+08 ab. Damit kann ein anderer Augenblick gemeint sein. Eine Korrektur auf wahre Sonnenzeit erfolgt hier nicht.",
+    "direct": "Ziffern der Ortszeit in der Tabelle für UTC+08",
+    "instant": "Tabelle zum tatsächlichen Zeitpunkt",
+    "same": "Beide Zeitregeln ergeben denselben Monat",
+    "changed": "Die Zeitregel ändert den Monat",
+    "question": "Wieso passen beide Vorkommen von 01:30 Uhr zusammen, weichen aber vom archivierten Horoskop ab?",
+    "example": "Am 7. November 2021 war es in New York um 05:30 und 06:30 UTC jeweils 01:30 Uhr. Beide Zeitpunkte liegen nach dem Winterbeginn um 04:58:47 UTC in der Tabelle. Beide ergeben Ji Hai (己亥). Die Angabe 01:30 direkt in der Tabelle für UTC+08 liefert noch Wu Xu (戊戌).",
+    "effect": "Bei der Tagessäule Ji Wei (己未) wird aus dem Räuber des Reichtums der Gefährte. Wei und Xu bilden einen Bruch, bei Wei und Hai greift keine der sechs Regeln.",
+    "count": "Wir verglichen 5.280 Ergebnisse aus 24 Zeitumstellungen. Mit den Uhrzeiten der archivierten Horoskope ließen sich alle bisherigen Monatssäulen wiederholen. Mit den tatsächlichen Zeitpunkten änderten sich 480 Ergebnisse in zwei Fällen. Alle 5.280 stimmten dann mit der unabhängigen Berechnung überein. Pro Zeitpunkt gibt es zwei Einstellungen.",
+    "open": "Zwei Monate für Ji Wei vergleichen",
+    "source": "Archiviertes Beispiel ansehen",
+    "rows": "5.280 Vergleiche ansehen",
+    "choose": "Aktuellen Bericht durch dieses Beispiel ersetzen",
+    "clock": "Zeit im ursprünglichen Horoskop",
+    "archive": "A und B stehen für das erste und das zweite Auftreten von 01:30 Uhr. Die gespeicherte Berechnung nutzte für civil_00 die Ortszeit der Uhr und für solar_00 die wahre Sonnenzeit. Bei beiden begann der Tag um Mitternacht. Der Pfeil führt von der gespeicherten Monatssäule zu der für den UTC-Zeitpunkt berechneten."
+  }
+}

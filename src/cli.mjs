@@ -19,6 +19,7 @@ const help =
   `FatePal ` +
   appVersion +
   ` · offline commands
+  node src/cli.mjs solar --help                Solar months, local minute audit, private Markdown and iCalendar
   node src/cli.mjs case FPX-001                 Recompute one synthetic pair
   node src/cli.mjs verify FPX-049               Read both independent reference rows
   node src/cli.mjs timing [input.json|-]        Compare chart clock and solar terms
@@ -154,10 +155,15 @@ function run([cmd, ...args]) {
 }
 
 try {
-  const result = run(process.argv.slice(2))
-  process.stdout.write(
-    (typeof result === 'string' ? result : JSON.stringify(result, null, 2)) + '\n',
-  )
+  if (process.argv[2] === 'solar') {
+    const { printSolar } = await import('./solar-commands.mjs')
+    printSolar(process.argv.slice(3))
+  } else {
+    const result = run(process.argv.slice(2))
+    process.stdout.write(
+      (typeof result === 'string' ? result : JSON.stringify(result, null, 2)) + '\n',
+    )
+  }
 } catch (err) {
   console.error(err.code === 'ENOENT' ? 'File not found.' : err.message)
   process.exitCode = 1

@@ -6,6 +6,10 @@
 
 **FatePal Chart Lab** is an open-source calculator for comparing **BaZi (Four Pillars), Zi Wei Dou Shu (Ziwei) and Western astrology**. Give it a local time, a UTC offset and coordinates. Change one setting and see exactly which chart fields change.
 
+[**BaZi solar month calendar and personal report**](https://prcrecluse.github.io/fatepal/solar-months/) · [See both months](https://prcrecluse.github.io/fatepal/solar-months/#compare) · [Compare both rules](https://prcrecluse.github.io/fatepal/solar-months/#leap) · [Download ZIP](https://github.com/PRCrecluse/fatepal/releases/download/solar-months-v1.0.0/FatePal-Solar-Months-1.0.0.zip)
+
+[Why do two calendars both say 15:40 but give different pillars?](https://prcrecluse.github.io/fatepal/solar-months/#liqiu) On August 7, 2017 in Hong Kong, the table changes at 15:40:01 and the reference at 15:39:59.85. Both round to 15:40. At 15:40:00 the table still gives 丁未 and the reference gives 戊申. From second 01 through 59, both give 戊申. [Reproduce the comparisons](experiments/solar-months/README.md)
+
 [**Local MCP for BaZi, Zi Wei Dou Shu and Western astrology**](https://prcrecluse.github.io/fatepal/local-tools/) · [Download offline ZIP](https://github.com/PRCrecluse/fatepal/releases/download/local-guide-v1.0.0/FatePal-Local-Tools-1.0.0.zip) · [Input schemas](https://prcrecluse.github.io/fatepal/local-tools/tools.json)
 
 [Can the same Four Pillars give two Midheaven angles?](https://prcrecluse.github.io/fatepal/local-tools/#region) Both occurrences of 01:30 in New York give the same four pillars using civil time. The Midheaven moves from 57.4125° to 71.6983°. The two clock readings are an hour apart in UTC. `node check.mjs --city new-york` · [Check all 18 examples after extracting the ZIP](https://prcrecluse.github.io/fatepal/local-tools/#start)

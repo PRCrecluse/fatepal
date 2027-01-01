@@ -1,0 +1,21 @@
+{
+  "days": 72319,
+  "rules": 144638,
+  "pillarPairs": 3600,
+  "branchPairs": 144,
+  "doubleHits": 100,
+  "hidden": 8400,
+  "secondaryOrder": [
+    "巳"
+  ],
+  "months": 2376,
+  "checkedEdges": 961,
+  "minuteCrossings": 982,
+  "minuteSamples": 58920,
+  "timeLabelChanges": 18,
+  "roundingChanges": 19,
+  "intersection": 0,
+  "wholeSecondChanges": 1004,
+  "partialReference": 2,
+  "visibleStemPairs": 100
+}

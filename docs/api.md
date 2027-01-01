@@ -169,3 +169,34 @@ The `appVersion` export follows the current software. The `version` export and t
 ## Which pillar occurrence does this BaZi reading cite?
 
 Use the [local relationship example](relationship-reading.md) after `npm ci` to inspect the exact positions, secondary relations and a date-only response. Run `node src/cli.mjs relationship -` for JSON on standard input. The [implementation](../src/relationship.mjs) accepts one local chart object or just a date and gender. The [four examples](../examples/relationship-reading.mjs) include an unknown hour. Its return value is separate from the stable chart API.
+
+## How do I compare BaZi solar months?
+
+The [Solar Months examples](../experiments/solar-months/README.md) run locally from the repository root. The standalone entry point does not require an npm install. Use `node src/solar-cli.mjs --help` or the equivalent `node src/cli.mjs solar --help` in a full installation.
+
+```js
+import {
+  birthDays, checkSolarMinute, compareSolarMonths, monthAtInstant,
+  monthReading, monthsOfYear, solarMonthReport
+} from './src/solar-months.mjs'
+
+const birth = {date: '2000-02-29', time: '23:30', timeZone: 'Asia/Shanghai', boundary: 'both'}
+const display = {year: 2027, timeZone: 'Asia/Hong_Kong'}
+const calendar = monthsOfYear(display)
+const possible = birthDays(birth)
+const report = solarMonthReport({...display, birth})
+const seventhMonth = monthReading('丁巳', calendar.months[6].pillar)
+const match = compareSolarMonths('丁巳', '壬寅', '壬子')
+const probe = checkSolarMinute({date: '2017-08-07', time: '15:40', timeZone: 'Asia/Hong_Kong'})
+const instant = monthAtInstant('2017-08-07T07:40:00Z')
+console.log(possible.days.length, report.readings.length, seventhMonth.role,
+  match.shared.visibleStem, probe.instants, instant.status)
+```
+
+This prints `2 2 伤官 true 60 different`. Months are numbered from 1 at Lichun. The seventh month above uses zero-based array index 6 for the month opening at the Start of Autumn. The returned interval includes its start and excludes its end. Calendar years cover 1901–2098.
+
+`birth` accepts either `{dayPillar: '丁巳'}` or a local date with a time zone, optional clock time and day rule `'00'`, `'23'` or `'both'`. Omitting the clock tests every local minute at second zero. A supplied HH:mm in `birthDays` selects the start of that minute. A missing date raises `MISSING_DATE` and a missing time raises `MISSING_TIME`.
+
+`checkSolarMinute` interprets HH:mm as 60 whole seconds or HH:mm:ss as one second. Read the `gaps` array and every offset in `occurrences`. Runs include both their first and last seconds. `status` compares `table` and `reference` at the actual instant. Its values are `same`, `different`, `table_only` and `outside`. The separate `wallTable` applies the written date and time to a fixed UTC+08 table. `wallChanged` is null when either table input lies outside the supported range. The difference between clock conventions can be larger than the difference between calculations.
+
+`monthAtInstant` requires a UTC string ending in `Z`. It accepts up to three fractional digits. A JSON report preserves birth input fields. The [Markdown formatter](../src/solar-report-format.mjs) omits the birth date and time. See the [calendar writer](../src/solar-calendar-file.mjs) for the precise list of event fields.
